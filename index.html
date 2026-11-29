@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>툴랩 — 브라우저에서 바로 쓰는 무료 도구 3종 | 세금체크 KR · ShortSafe · VoiceReady</title>
+<meta name="description" content="연말정산 환급액 계산기 세금체크 KR, 쇼츠·릴스 세이프존 체커 ShortSafe, AI 보이스 대본 점검기 VoiceReady. 설치도 회원가입도 없이 브라우저에서만 동작하는 무료 도구 모음입니다.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f1220">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="툴랩 Tools Lab">
+<meta property="og:title" content="툴랩 — 브라우저에서 바로 쓰는 무료 도구 3종">
+<meta property="og:description" content="연말정산 환급액 계산기, 쇼츠 세이프존 체커, AI 보이스 대본 점검기. 설치·가입 없이 브라우저에서만 동작합니다.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+
+<style>
+  :root{
+    --bg:#0f1220; --panel:#171b2e; --panel2:#1d2238; --line:#2a3050;
+    --text:#e8ebf5; --muted:#9aa3c0; --accent:#6c8bff; --accent2:#41d8b0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -8%, #23306b55, transparent 60%),
+      radial-gradient(700px 420px at 92% 0%, #1c5e5266, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;text-decoration:none}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  nav.top a:hover{color:var(--text)}
+  .hero{padding:64px 0 40px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(28px,4.4vw,44px);line-height:1.24;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.6vw,18px);color:#c3cae0;max-width:640px;margin:0}
+  h2{font-size:22px;letter-spacing:-.02em;margin:56px 0 6px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
+  .cards{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    display:block;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .card:hover{transform:translateY(-2px);border-color:#3b4778}
+  .card .ico{font-size:22px;margin-bottom:8px}
+  .card h3{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
+  .card .tag{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  .card p{margin:8px 0 14px;color:#b9c1d9;font-size:14.5px}
+  .card .go{font-size:14px;font-weight:700;color:var(--accent)}
+  .note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .prose p{color:#c3cae0;font-size:15.5px}
+  .prose ul{color:#c3cae0;font-size:15.5px;padding-left:20px}
+  .prose li{margin:6px 0}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:15px}
+  details p{margin:10px 0 0;color:#b9c1d9;font-size:14.5px}
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text);text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>툴랩 <span style="color:var(--muted);font-weight:600;font-size:13px">Tools Lab</span></a>
+    <nav class="top" aria-label="주요 링크">
+      <a href="#tools">도구</a>
+      <a href="#about">소개</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">설치 없음 · 회원가입 없음 · 무료</span>
+    <h1>필요할 때 바로 여는<br><em>작은 웹 도구 세 개</em></h1>
+    <p class="lead">
+      연말정산 환급액 계산, 쇼츠 세이프존 확인, AI 보이스 대본 점검.
+      세 가지 모두 브라우저 안에서만 계산되고, 입력한 내용은 어디로도 전송되지 않습니다.
+    </p>
+  </section>
+
+  <section id="tools">
+    <h2>지금 쓸 수 있는 도구</h2>
+    <p class="sub">카드를 누르면 해당 도구로 바로 이동합니다.</p>
+
+    <div class="cards">
+      <a class="card" href="/taxcheck-kr/">
+        <div class="ico" aria-hidden="true">🧾</div>
+        <span class="tag">세금 · 계산기</span>
+        <h3>세금체크 KR</h3>
+        <p>2026년 귀속 연말정산 환급액 계산기. 총급여·기납부세액·신용카드·월세·연금저축만 넣으면 근로소득공제와 카드·월세·연금 세액공제를 반영해 예상 환급액 또는 추가납부액을 보여줍니다.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
+
+      <a class="card" href="/shortsafe/">
+        <div class="ico" aria-hidden="true">📱</div>
+        <span class="tag">숏폼 · 제작 도구</span>
+        <h3>ShortSafe</h3>
+        <p>유튜브 쇼츠, 틱톡, 인스타그램 릴스, 네이버 클립에서 UI가 가리는 영역을 내 9:16 영상 위에 그대로 겹쳐 봅니다. 훅과 자막이 잘리지 않는지 확인하고 1080×1920 세이프존 PNG로 내려받을 수 있습니다.</p>
+        <span class="go">세이프존 확인하기 →</span>
+      </a>
+
+      <a class="card" href="/voiceready/">
+        <div class="ico" aria-hidden="true">🎙️</div>
+        <span class="tag">AI 보이스 · 대본</span>
+        <h3>VoiceReady</h3>
+        <p>TTS 대본에서 로봇처럼 읽히는 숫자·약어·브랜드명·긴 문장을 미리 찾아 줍니다. 고친 대본, 쉼 표시, 예상 재생 시간과 ElevenLabs 크레딧 소모까지 한 번에 확인하세요.</p>
+        <span class="go">대본 점검하기 →</span>
+      </a>
+
+      <a class="card" href="#about">
+        <div class="ico" aria-hidden="true">🧭</div>
+        <span class="tag">사이트 안내</span>
+        <h3>이 사이트는 무엇인가요?</h3>
+        <p>반복되는 작은 계산과 확인 작업을 매번 새로 만들지 않으려고 모아 둔 개인 프로젝트 페이지입니다. 서버 없이 정적 파일로만 돌아가서 느리지도, 로그인이 필요하지도 않습니다.</p>
+        <span class="go">소개 읽기 →</span>
+      </a>
+    </div>
+
+    <p class="note">※ 모든 도구는 무료이며, 결과는 참고용입니다. 세금 계산 결과는 실제 신고·정산 금액과 다를 수 있습니다.</p>
+  </section>
+
+  <section id="about" class="prose">
+    <h2>소개</h2>
+    <p>
+      툴랩은 일상에서 자주 마주치는 계산과 확인 작업을 브라우저에서 바로 끝낼 수 있게 만든 도구 모음입니다.
+      연말정산처럼 한 해에 한 번이지만 금액이 큰 계산, 숏폼 영상처럼 매일 올리지만 잘리는 부분을 매번 눈으로 짐작해야 하는 작업,
+      AI 보이스로 녹음하기 전 대본을 다듬는 일 — 이런 것들을 각각 하나의 페이지로 정리했습니다.
+    </p>
+    <p>도구를 만들 때 지킨 원칙은 세 가지입니다.</p>
+    <ul>
+      <li><strong>서버로 보내지 않습니다.</strong> 입력한 급여, 영상, 대본은 브라우저 메모리 안에서만 처리되고 저장되지 않습니다.</li>
+      <li><strong>가입을 요구하지 않습니다.</strong> 열면 바로 쓰고, 닫으면 끝입니다.</li>
+      <li><strong>계산 근거를 숨기지 않습니다.</strong> 어떤 공제와 한도를 적용했는지 화면에서 바로 확인할 수 있게 했습니다.</li>
+    </ul>
+    <p>
+      각 도구의 자세한 사용법과 적용 기준은 해당 페이지에서 확인할 수 있습니다.
+      오류 제보나 개선 제안은 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a>으로 보내 주세요.
+    </p>
+  </section>
+
+  <section id="faq" class="prose">
+    <h2>자주 묻는 질문</h2>
+
+    <details>
+      <summary>정말 무료인가요?</summary>
+      <p>네. 모든 도구는 무료로 제공되며 회원가입이나 결제 정보 입력을 요구하지 않습니다. 사이트 운영 비용은 페이지에 표시되는 광고로 충당합니다.</p>
+    </details>
+
+    <details>
+      <summary>입력한 자료가 저장되거나 전송되나요?</summary>
+      <p>아니요. 계산과 미리보기는 모두 방문자의 브라우저에서 실행됩니다. 서버로 업로드되는 파일이나 입력값은 없으며, 페이지를 닫으면 남지 않습니다. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 참고하세요.</p>
+    </details>
+
+    <details>
+      <summary>휴대폰에서도 쓸 수 있나요?</summary>
+      <p>모든 도구는 모바일 화면에 맞춰 제작되었습니다. 아이폰·안드로이드 브라우저에서 주소만 열면 바로 사용할 수 있습니다.</p>
+    </details>
+
+    <details>
+      <summary>세금체크 KR의 결과를 신고에 그대로 써도 되나요?</summary>
+      <p>참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다.</p>
+    </details>
+
+    <details>
+      <summary>광고가 표시되나요?</summary>
+      <p>사이트 운영을 위해 Google AdSense 광고가 표시될 수 있습니다. 광고는 페이지 콘텐츠와 별개이며, 도구의 계산 결과에는 영향을 주지 않습니다.</p>
+    </details>
+  </section>
+
+  <footer>
+    <div>© 2026 툴랩 Tools Lab · jwrkh0943-ctrl.github.io</div>
+    <div>
+      <a href="/privacy.html">개인정보처리방침</a> ·
+      <a href="/ads.txt">ads.txt</a> ·
+      <a href="mailto:jwrkh0943@gmail.com">문의</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
