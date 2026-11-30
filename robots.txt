@@ -2,3 +2,10 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jwrkh0943-ctrl.github.io/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/aicalc/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/microcalc/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/shortsafe/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/voiceready/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/taxcheck-kr/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/jp-calc/sitemap.xml
+Sitemap: https://jwrkh0943-ctrl.github.io/de-rechner/sitemap.xml
