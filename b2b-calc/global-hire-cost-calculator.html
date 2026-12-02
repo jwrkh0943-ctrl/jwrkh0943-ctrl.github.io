@@ -121,7 +121,7 @@ button{font-family:inherit}
 .nav a{color:var(--text-2);font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap}
 .nav a:hover{background:var(--bg-soft);text-decoration:none}
 .nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
-.theme-toggle{width:36px;height:36px;flex:0 0 auto;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:15px}
+.theme-toggle{min-width:52px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.01em}
 .theme-toggle:hover{border-color:var(--line-strong)}
 .page{max-width:var(--max);margin:0 auto;padding:0 20px 72px}
 .hero{padding:40px 0 6px}
@@ -312,7 +312,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <a href="field-service-margin-calculator.html">Field service margin</a>
       <a href="https://jwrkh0943-ctrl.github.io/">All tools</a>
     </nav>
-    <button class="theme-toggle" type="button" aria-label="Switch colour theme">&#9789;</button>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
 <main class="page" id="main">
@@ -578,7 +578,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
   </section>
 
   <section class="related">
-    <h2>More B2B tools</h2>
+    <h2>Other B2B calculators</h2>
     <div class="related-links">
       <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
       <a href="field-service-margin-calculator.html">Field service job margin</a>
@@ -652,7 +652,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     $('t-sal-sub').textContent = m0(c.salary) + ' \u00d7 12 \u00d7 ' + c.heads;
     $('t-stat-sub').textContent = c.burdenPct + '% of gross salary';
     $('t-fee-sub').textContent = m0(c.fee) + ' \u00d7 12 \u00d7 ' + c.heads + ' vs compliance ' + m0(c.compliance);
-    $('t-setup-sub').textContent = 'None' + ' vs ' + m0(c.setup) + ' over ' + c.years + ' years';
+    $('t-setup-sub').textContent = '\u2014 vs ' + m0(c.setup) + ' over ' + c.years + ' years';
     $('t-total-sub').textContent = eorWins ? 'EOR cheaper by ' + m0(diff) : 'Entity cheaper by ' + m0(-diff);
 
     $('t-sal-e').textContent = m0(c.salaryYear);
@@ -773,7 +773,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
 (function(){
   var b=document.querySelector('.theme-toggle');
   if(!b) return;
-  function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?'\u2600':'\u263D';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');}
+  function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?'Light':'Dark';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');}
   sync();
   b.addEventListener('click',function(){
     var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
