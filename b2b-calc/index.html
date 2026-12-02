@@ -290,6 +290,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
   .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
   .result-card{box-shadow:none;border-color:#bbb}
 }</style>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
 </head><body>
 <a class="skip-link" href="#calc">Skip to the calculator</a>
 <header class="site-header">
@@ -344,11 +345,11 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
 
   <section class="section prose" id="method">
     <h2>How these are built</h2>
-    <p>Each calculator is one HTML file with its CSS and JavaScript inline. There is no framework, no font download, no analytics call and no request after the page loads, which is why they open instantly on a phone in a basement with one bar of signal.</p>
+    <p>Each calculator is one HTML file with its CSS and JavaScript inline. There is no framework and no font download, and the only request that leaves the page comes after it has already rendered: an anonymous page-view count through Google Analytics. That is why they open instantly on a phone in a basement with one bar of signal.</p>
     <p>The rules behind the arithmetic are published on each page, with the date the figures were checked and a link to the government or vendor source. Where a rate varies by state, country or employer, the field is editable instead of hidden &mdash; a calculator that silently assumes 2.7% unemployment insurance is worse than no calculator at all.</p>
     <p>Three principles:</p>
     <ul>
-      <li><strong>Nothing is sent anywhere.</strong> Every number is computed in your browser and disappears when the tab closes.</li>
+      <li><strong>Your numbers are sent nowhere.</strong> Every calculation happens in your browser and disappears when the tab closes. The page counter records that the page was opened, never a figure you entered.</li>
       <li><strong>Estimates are labelled.</strong> Statutory cost is an estimate built from published rates, not a payroll engine; it says so on the page, next to the number.</li>
       <li><strong>The method is visible.</strong> Every result can be rebuilt by hand from the lines shown, which is the only way to check a number you are about to sign.</li>
     </ul>
