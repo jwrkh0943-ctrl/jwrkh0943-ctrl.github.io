@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var KIT_URL = 'https://7118239603124.gumroad.com';
+  var KIT_URL = 'https://7118239603124.gumroad.com/l/eaa-ada-accessibility-kit';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
