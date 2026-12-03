@@ -71,6 +71,13 @@ Shopping and browser tools.
 - [ThumbCheck](thumbcheck/): Chrome extension landing page: checks a YouTube thumbnail at feed size and measures text contrast.
 - [QuickCalc](quickcalc/): Chrome extension landing page: time zones for freelance calls and fee-adjusted hourly rates.
 
+## 2026 money, tax and deadline tools (4 December 2026)
+
+- [FBA & carrier claim calculator](b2b-calc/fba-carrier-claim-calculator.html): English. Amazon FBA claim windows (90 days for a fee overcharge, 60 days for warehouse loss, 60-120 days for returns, 15-75 days for a removal lost in transit), manufacturing-cost valuation with the $5,000 per-unit cap, and UPS/FedEx 15-day late-delivery guarantees with their different start dates.
+- [TaxYear Lab IN (in-calc)](in-calc/): English (en-IN). India's Income-tax Act, 2025 for tax year 2026-27: the default regime in section 202 (0-4 lakh nil to 30% above 24 lakh), the section 156 rebate of 60,000 with marginal relief, the 75,000 standard deduction, surcharge capped at 25%, and the opt-out regime with 80C, 80D, HRA and home-loan interest. French: none.
+- [Maple STR Lab (ca-calc)](ca-calc/): English (en-CA) and [French](ca-calc/fr.html) (fr-CA). Canada's section 67.7 denial for non-compliant short-term rentals: the A x B / C formula, CCA denial, 2026 federal and provincial brackets for all 13 jurisdictions, and a comparison with a 90-day-plus tenancy, including the break-even rent.
+- [FutureFund Lab IE (ie-calc)](ie-calc/): English (en-IE). Ireland's MyFutureFund auto-enrolment from 1 January 2026: 1.5% employee, 1.5% employer and 0.5% State top-up in 2026-28 rising to 6/6/2 by 2035, the 80,000 euro cap, the 55 cent weekly fee, and a projection to age 66 with the 25% tax-free lump sum.
+
 ## Policies
 
 - [Privacy](privacy.html): What the browser stores (a theme choice) and what the analytics script records.

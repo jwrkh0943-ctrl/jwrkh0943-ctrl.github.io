@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FBA overcharge &amp; carrier late-delivery claim calculator (60/90/120-day deadlines)</title>
+<meta name="description" content="Amazon keeps a hard clock on FBA claims: 60 days for warehouse loss, 90 days for a fee charged on wrong weight or dimensions, 60–120 days for a return. UPS and FedEx give you 15 days — from different dates. Add each claim and see the filing deadline, the days left and what you can recover.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/fba-carrier-claim-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="FBA overcharge &amp; carrier late-delivery claim calculator">
+<meta property="og:description" content="Every reimbursement window in one place: Amazon FBA 60/90/120 days, UPS 15 days from the scheduled delivery date, FedEx 15 days from the invoice date. See which claims are still open and what they are worth.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/fba-carrier-claim-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='bold' fill='white' text-anchor='middle'%3EFBA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"FBA overcharge and carrier late-delivery claim calculator",
+  "url":"https://jwrkh0943-ctrl.github.io/b2b-calc/fba-carrier-claim-calculator.html",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any browser",
+  "browserRequirements":"Requires JavaScript",
+  "inLanguage":"en-US",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Tracks Amazon FBA reimbursement and UPS/FedEx service-guarantee claim deadlines and estimates the recoverable amount: fee overcharges charged on wrong weight or dimensions within 90 days, warehouse loss within 60 days, customer returns between 60 and 120 days, removal claims 15 to 75 days, and carrier late deliveries within 15 days.",
+  "featureList":["All Amazon FBA claim windows in one table","90-day fee overcharge window from the charge date","60-day warehouse loss and 60-120 day returns windows","UPS 15 days from the scheduled delivery date","FedEx 15 days from the invoice date","Manufacturing-cost valuation and the $5,000 per-unit cap","Claim log with days left and total recoverable"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":2,"name":"FBA and carrier claim calculator","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/fba-carrier-claim-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How long do I have to claim an FBA fee overcharge?","acceptedAnswer":{"@type":"Answer","text":"90 days from the date the fee was charged. Amazon's weight-and-dimensions reimbursement policy says a request must be submitted within 90 days of the charge, and one claim is allowed per fee charge. The clock runs from the charge date, not from when you noticed."}},
+    {"@type":"Question","name":"What is the window for items lost or damaged in an Amazon warehouse?","acceptedAnswer":{"@type":"Answer","text":"A manual fulfillment-centre operations claim must be submitted no later than 60 days after the item was reported lost or damaged. Since 1 November 2024 Amazon proactively reimburses most warehouse losses and customer-return cases, so a manual claim is only needed when the automatic reimbursement does not arrive."}},
+    {"@type":"Question","name":"When can I claim an FBA customer return?","acceptedAnswer":{"@type":"Answer","text":"Between 60 and 120 days after the customer refund or replacement date. You cannot file earlier than 60 days because the customer needs time to send the item back, and you lose the claim after 120 days."}},
+    {"@type":"Question","name":"How much does Amazon pay for lost inventory?","acceptedAnswer":{"@type":"Answer","text":"For inventory lost or damaged before a customer order, Amazon reimburses your manufacturing or sourcing cost — what you paid the manufacturer, wholesaler or reseller, excluding freight, handling and customs duties. Since 10 March 2025 you can enter your own sourcing cost; if you do not, Amazon uses its own estimate of comparable products. Units lost after a customer order are still reimbursed at the sale price less fees. The maximum is $5,000 per unit."}},
+    {"@type":"Question","name":"Which UPS services still have a service guarantee?","acceptedAnswer":{"@type":"Answer","text":"The UPS Service Guarantee is active for UPS Next Day Air Early, Next Day Air, Next Day Air Saver and 2nd Day Air A.M., plus listed Worldwide Express services. It remains suspended for Ground, Ground Saver, 3 Day Select, standard 2nd Day Air and everything else not on the list."}},
+    {"@type":"Question","name":"Which FedEx services still have a money-back guarantee?","acceptedAnswer":{"@type":"Answer","text":"From 12 February 2026 the FedEx Money-Back Guarantee covers FedEx First Overnight, Priority Overnight, Standard Overnight, 2Day A.M. and the Overnight Extra Hours variants for US payors, plus listed international services. The guarantee remains suspended for all other services."}},
+    {"@type":"Question","name":"When does the carrier claim clock start?","acceptedAnswer":{"@type":"Answer","text":"UPS counts 15 calendar days from the scheduled delivery date. FedEx counts 15 calendar days from the invoice date, or from the ship date if you paid by credit card, cash or cheque when you shipped. Filing both carriers on one schedule is how valid claims get lost."}},
+    {"@type":"Question","name":"What does a late-delivery refund cover?","acceptedAnswer":{"@type":"Answer","text":"Transportation charges for the late shipment only. Neither carrier refunds fuel surcharges, residential delivery charges, address corrections or other accessorials, and a contract that waives guarantee rights defeats the claim."}},
+    {"@type":"Question","name":"Do peak-season extensions change the deadline?","acceptedAnswer":{"@type":"Answer","text":"They change the commitment time, not the 15-day claim window. UPS extends Air and International Air commitment times for deliveries scheduled 27 November 2026 to 2 January 2027, and FedEx extends A.M. commitment times by 90 minutes from 21 November 2026 to 4 January 2027. A delivery that looks late in December may be on time under the extended commitment."}}
+  ]
+}
+</script>
+<style>:root {
+  --bg:#f6f7fb; --card:#ffffff; --card-2:#f2f4fa; --ink:#0f172a; --ink-2:#334155; --sub:#64748b;
+  --line:#e2e8f0; --line-2:#cbd5e1; --brand:#3355ff; --brand-2:#1d3ad6; --brand-soft:#eef1ff;
+  --good:#0a7d5c; --good-soft:#e6f6ef; --warn:#b45309; --warn-soft:#fff4e5; --bad:#b91c1c; --bad-soft:#fdecec;
+  --radius:16px; --max:1120px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --num:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{--bg:#0b1020;--card:#121a2e;--card-2:#17203a;--ink:#eef2ff;--ink-2:#c7d2ea;--sub:#93a3c4;
+  --line:#22304f;--line-2:#31426b;--brand:#8fa4ff;--brand-2:#b6c3ff;--brand-soft:#17203a;
+  --good:#4fd6ad;--good-soft:#10281f;--warn:#fbbf24;--warn-soft:#2a2110;--bad:#f87171;--bad-soft:#2a1414;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.22;letter-spacing:-.02em;font-weight:780}
+p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+.site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head-inner{max-width:var(--max);margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800}
+.brand-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#3355ff,#7c3aed);color:#fff;font-size:11px;font-weight:800}
+.nav{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13.5px}
+.nav a{color:var(--sub);font-weight:650}.nav a:hover{color:var(--ink)}
+.theme-toggle{border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+@media(max-width:780px){.nav a.opt{display:none}.brand .full{display:none}}
+.hero{padding:32px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:750;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4.4vw,38px);max-width:26ch}
+.hero h1 .hl{color:var(--brand)}
+.lede{color:var(--sub);font-size:16px;margin-top:12px;max-width:70ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:var(--sub)}
+.answer{margin:20px 0 4px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:14px;padding:15px 18px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.answer .big{font-size:clamp(22px,3.4vw,29px);font-weight:820;letter-spacing:-.03em}
+.answer .big small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:2px}
+.answer .txt{flex:1 1 320px;font-size:14px;color:var(--sub)}
+.section{margin:32px 0}
+.section>h2{font-size:clamp(19px,2.6vw,23px);margin-bottom:6px}
+.section>.sub{color:var(--sub);font-size:14.5px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.calc-card{padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.field{margin-bottom:12px}
+.field>label{display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.field label .hint{font-weight:500;color:var(--sub);font-size:11.5px}
+.input-row{display:flex;border:1px solid var(--line-2);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:650;padding:10px 12px;font-variant-numeric:tabular-nums;appearance:none}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:flex;align-items:center;padding:0 10px;background:var(--card);color:var(--sub);font-size:12px;font-weight:650;white-space:nowrap;border-left:1px solid var(--line)}
+.field-note{font-size:12px;color:var(--sub);margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-weight:750;font-size:13.5px;padding:10px 14px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-2)}
+.btn-ghost{background:var(--card);color:var(--ink-2);border-color:var(--line-2)}
+.btn-sm{padding:6px 10px;font-size:12.5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;padding:0;margin:0 0 14px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi dt{font-size:11.5px;color:var(--sub);font-weight:650}
+.kpi dd{margin:3px 0 0;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi dd.pos{color:var(--good)}.kpi dd.neg{color:var(--bad)}
+.log{width:100%;border-collapse:collapse;font-size:13.5px}
+.log th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);padding:7px 6px;border-bottom:1px solid var(--line)}
+.log td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.log td.r,.log th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log small{display:block;color:var(--sub);font-size:11.5px}
+.badge{display:inline-block;font-size:11px;font-weight:750;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.b-open{background:var(--good-soft);color:var(--good)}
+.b-urgent{background:var(--warn-soft);color:var(--warn)}
+.b-expired{background:var(--bad-soft);color:var(--bad)}
+.b-wait{background:var(--brand-soft);color:var(--brand)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:560px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--card-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+.tbl tr:last-child td{border-bottom:0}
+.prose{max-width:76ch}
+.prose h3{font-size:16px;margin:20px 0 6px}
+.prose p{color:var(--ink-2);font-size:14.8px;margin-bottom:10px}
+.prose ul,.prose ol{color:var(--ink-2);font-size:14.8px;margin:6px 0 10px}
+.small{font-size:13px;color:var(--sub)}
+.formula{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:11px 14px;font-family:var(--num);font-size:13px;color:var(--ink-2);margin:8px 0 14px;white-space:pre-wrap}
+.callout{display:flex;gap:10px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--ink-2);margin-top:12px}
+.callout.warn{background:var(--warn-soft)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--brand);font-weight:800}
+.faq details[open] summary::before{content:"–"}
+.faq p{margin-top:8px;font-size:14px;color:var(--ink-2)}
+.cta-card{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.site-footer{margin-top:40px;border-top:1px solid var(--line);background:var(--card);padding:24px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.site-footer h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin-bottom:8px}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:13.5px}
+.legal{font-size:12px;color:var(--sub);margin-top:8px}
+.legal a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="https://jwrkh0943-ctrl.github.io/b2b-calc/"><span class="brand-mark">B2B</span><span class="full">B2B Calc Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#calc">Claim calculator</a>
+      <a href="#windows" class="opt">Windows</a>
+      <a href="#carriers" class="opt">Carriers</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All tools</a>
+      <button class="theme-toggle" type="button">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Amazon FBA · UPS · FedEx · deadlines</span>
+    <h1>The money is real. The <span class="hl">clock</span> is what most sellers lose.</h1>
+    <p class="lede">Amazon gives you 60 days for a warehouse loss, 90 days for a fee charged on the wrong weight, and a 60-to-120-day slot for returns. UPS gives you 15 days from the scheduled delivery date; FedEx gives you 15 days from the invoice date. Add each claim below and see the filing date, the days left and what you can recover.</p>
+    <div class="hero-meta">
+      <span>✅ Policy status checked 4 December 2026</span>
+      <span>🔒 Browser-only, nothing uploaded</span>
+      <span>USD / any currency</span>
+    </div>
+  </section>
+
+  <div class="answer" id="answer" aria-live="polite">
+    <div class="big"><small>Recoverable, still open</small><span id="ansTotal">$0</span></div>
+    <div class="txt" id="ansText">Add a claim to see its deadline. Nothing is sent to a server.</div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>Claim log</h2>
+    <p class="sub">Pick the claim type, the event date and the amount. The deadline is calculated from the rule, not from today.</p>
+
+    <div class="grid">
+      <div class="card calc-card">
+        <h3 style="font-size:16px;margin-bottom:10px">Add a claim</h3>
+        <div class="field">
+          <label for="ctype">Claim type</label>
+          <div class="input-row"><select id="ctype">
+            <option value="fba_fee">FBA fee overcharge — wrong weight or dimensions</option>
+            <option value="fba_fc">FBA warehouse lost or damaged</option>
+            <option value="fba_return">FBA customer return not reimbursed</option>
+            <option value="fba_removal_lost">FBA removal lost in transit</option>
+            <option value="fba_removal_other">FBA removal damaged or mis-graded</option>
+            <option value="ups_late">UPS late delivery — service guarantee</option>
+            <option value="fedex_late">FedEx late delivery — money-back guarantee</option>
+          </select></div>
+        </div>
+        <div class="field">
+          <label for="cdate" id="dateLabel">Charge date</label>
+          <div class="input-row"><input id="cdate" type="date" value="2026-11-15"><span class="unit">event</span></div>
+          <p class="field-note" id="dateNote">Fee charged on this date: 90 days to file.</p>
+        </div>
+        <div class="field">
+          <label for="cunits" id="unitsLabel">Units affected</label>
+          <div class="input-row"><input id="cunits" type="number" inputmode="numeric" min="1" step="1" value="40"><span class="unit" id="unitsSuffix">units</span></div>
+        </div>
+        <div class="field">
+          <label for="camount" id="amountLabel">Amount per unit <span class="hint" id="amountHint">overcharge per unit</span></label>
+          <div class="input-row"><input id="camount" type="number" inputmode="decimal" min="0" step="0.01" value="1.85"><span class="unit">$</span></div>
+          <p class="field-note" id="amountNote">For a fee claim, the difference between the fee charged and the fee that should have been charged.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="addBtn" type="button">Add to log</button>
+          <button class="btn btn-ghost" id="sampleBtn" type="button">Load example</button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="card calc-card" id="claimResult">
+        <ul class="kpis">
+          <li class="kpi"><dt>Open claims</dt><dd id="kOpen">0</dd></li>
+          <li class="kpi"><dt>Recoverable, still open</dt><dd id="kOpenValue" class="pos">$0</dd></li>
+          <li class="kpi"><dt>Expired or out of window</dt><dd id="kLostValue" class="neg">$0</dd></li>
+        </ul>
+        <div class="tbl-wrap">
+          <table class="log" id="logTable">
+            <thead><tr><th>Claim</th><th>Event</th><th>File between</th><th class="r">Days left</th><th class="r">Value</th><th></th></tr></thead>
+            <tbody id="logBody"><tr><td colspan="6" class="small">No claims yet. Add one on the left, or load the example.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout" id="logNote">Deadlines are calendar days. Weekends and public holidays do not extend them.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="windows">
+    <h2>Every window, in one place</h2>
+    <p class="sub">Amazon's manual-claim windows took effect on 23 October 2024 and still apply; the valuation change took effect on 10 March 2025.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Claim</th><th>Window</th><th>Counted from</th><th>What it pays</th></tr></thead>
+        <tbody>
+          <tr><td>FBA fee charged on wrong weight or dimensions</td><td>90 days</td><td>Date the fee was charged</td><td>The difference in fees, across the units affected</td></tr>
+          <tr><td>Fulfilment-centre lost or damaged</td><td>Within 60 days</td><td>Date the item was reported lost or damaged</td><td>Manufacturing / sourcing cost per unit (max $5,000)</td></tr>
+          <tr><td>FBA customer return</td><td>60 to 120 days</td><td>Customer refund or replacement date</td><td>Refund or replacement value less fees</td></tr>
+          <tr><td>Removal lost in transit</td><td>15 to 75 days</td><td>Shipment creation date</td><td>Manufacturing / sourcing cost per unit</td></tr>
+          <tr><td>Removal damaged or mis-graded</td><td>Within 60 days</td><td>Date the shipment was delivered back to you</td><td>Cost of the damage or the grading difference</td></tr>
+          <tr><td>UPS late delivery</td><td>15 days</td><td>Scheduled delivery date</td><td>Transportation charges only</td></tr>
+          <tr><td>FedEx late delivery</td><td>15 days</td><td>Invoice date (ship date if paid at shipping)</td><td>Transportation charges only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>One claim per fee charge.</b> Amazon declines a second claim for the same charge, so get the FNSKU, the charge date and the measurement evidence right the first time. A product is not eligible for remeasurement if it has already been remeasured twice in 60 days, if there are no units in the fulfilment centre, or if you have hit the monthly request limit.</div>
+  </section>
+
+  <section class="section" id="carriers">
+    <div class="prose">
+      <h2>What the carriers still guarantee</h2>
+      <h3>UPS — active services</h3>
+      <p>UPS Next Day Air Early, Next Day Air, Next Day Air Saver and 2nd Day Air A.M. domestically, plus Worldwide Express Plus, Worldwide Express, Worldwide Express NA1, Worldwide Express Saver, Worldwide Saver, and Worldwide Express Freight / Freight Midday. Next Day Air Saver is guaranteed to 11:59 p.m., not the afternoon time on the label. Ground, Ground Saver, 3 Day Select and standard 2nd Day Air remain suspended. Notify UPS within <b>15 calendar days of the scheduled delivery date</b>.</p>
+      <h3>FedEx — active services</h3>
+      <p>From 12 February 2026 the Money-Back Guarantee covers First Overnight, Priority Overnight, Standard Overnight, 2Day A.M. and the Overnight Extra Hours variants for US payors, plus International First, International Priority, International Priority Express, International Priority Freight and the DirectDistribution services. Everything else stays suspended. Request the refund within <b>15 calendar days of the invoice date</b>, or from the ship date if you paid by card, cash or cheque at shipping.</p>
+      <h3>Peak 2026 moves the line, not the clock</h3>
+      <p>UPS extends Air and International Air commitment times for deliveries scheduled from 27 November 2026 to 2 January 2027 — 90 minutes for the early services, 3:00 p.m. for commercial Next Day Air and 2nd Day Air A.M., end of day for residential Next Day Air. FedEx extends A.M. commitment times by 90 minutes from 21 November 2026 to 4 January 2027. A package that arrives at 11:00 a.m. in December may be on time under the extended commitment even though it would have been late in March.</p>
+      <div class="formula">Recoverable on a late shipment = transportation charges only
+Fuel surcharge, residential delivery, address correction and other accessorials stay paid.
+A contract term that waives guarantee rights defeats the claim entirely.</div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <h2>Questions sellers ask</h2>
+    <details><summary>Amazon already paid me automatically. Is there anything left to claim?</summary><p>Yes — fee overcharges and removal claims are still manual, and an automatic reimbursement can be wrong. Since 1 November 2024 most warehouse-loss and return cases are reimbursed proactively, so audit the Reimbursements report against your inventory ledger rather than filing the same claim twice.</p></details>
+    <details><summary>My sourcing cost is not in Seller Central. What does Amazon pay?</summary><p>Its own estimate, based on comparable products sold by Amazon, other sellers and wholesale channels. That estimate is usually below your real cost, so enter the sourcing cost under Manage Your Sourcing Cost and keep the supplier invoices.</p></details>
+    <details><summary>Does the $5,000 cap apply per unit or per claim?</summary><p>Per unit. For anything above that, Amazon's own guidance is to consider third-party insurance.</p></details>
+    <details><summary>Can I claim a fee overcharge from last year?</summary><p>Only if the charge is within 90 days. The window runs from the charge date, which is why a monthly audit recovers three months of overcharges while an annual one recovers three weeks' worth.</p></details>
+    <details><summary>My UPS package was late but it had a large-package surcharge. Can I claim?</summary><p>No. Under the UPS Tariff the Service Guarantee does not apply to packages subject to a Large Package Surcharge or Additional Handling, to packages over the size or weight limits, or to a shipment containing such a package.</p></details>
+    <details><summary>Is the refund automatic once I file?</summary><p>No. UPS and FedEx decide under their terms, and the refund is applied as a credit or refund to the paying account. Keep the tracking number, the commitment time and the invoice.</p></details>
+    <details><summary>Is this legal or accounting advice?</summary><p>No. It is a deadline and valuation calculator built from the published policies as at 4 December 2026. The carrier or Amazon decides each claim under its own terms.</p></details>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Sources and check date</h2>
+      <p class="small">Checked on <b>4 December 2026</b>.</p>
+      <ul class="small">
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/G9RFHYM2Y5JDBM7H" rel="noopener">Amazon Seller Central — FBA reimbursement policy</a> and the <a href="https://sellercentral.amazon.com/seller-forums/discussions/t/81c3235d-4c44-47ba-96c5-883cecab3244" rel="noopener">23 October 2024 eligibility-window announcement</a>.</li>
+        <li><a href="https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/ups-service-guarantee" rel="noopener">UPS — Service Guarantee</a> (active services, 2026 holiday modifications).</li>
+        <li><a href="https://www.fedex.com/en-us/service-guide/money-back-guarantee.html" rel="noopener">FedEx — Money-Back Guarantee policy</a> (effective 12 February 2026; holiday commitment times effective 21 November 2026).</li>
+        <li>Manufacturing-cost valuation: Amazon's policy change effective 10 March 2025, and the Manage Your Sourcing Cost page.</li>
+      </ul>
+      <p class="small">This page is general information, not legal, tax or accounting advice.</p>
+    </div>
+  </section>
+
+  <div class="cta-card">
+    <h3>More free B2B calculators</h3>
+    <div class="cta-actions">
+      <a class="btn btn-ghost" href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab</a>
+      <a class="btn btn-ghost" href="https://jwrkh0943-ctrl.github.io/b2b-calc/security-deposit-damages-calculator.html">Security deposit damages</a>
+      <a class="btn btn-ghost" href="https://jwrkh0943-ctrl.github.io/b2b-calc/property-tax-appeal-calculator.html">Property tax appeal</a>
+      <a class="btn btn-ghost" href="https://jwrkh0943-ctrl.github.io/in-calc/">India tax regimes</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>B2B Calc Lab</h4>
+        <p class="small">Free, browser-only calculators for operators, sellers and finance teams.</p>
+      </div>
+      <div>
+        <h4>On this page</h4>
+        <ul>
+          <li><a href="#calc">Claim log</a></li>
+          <li><a href="#windows">Claim windows</a></li>
+          <li><a href="#carriers">Carrier guarantees</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">All tools</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/ca-calc/">Canada s 67.7</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/ie-calc/">Ireland MyFutureFund</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 B2B Calc Lab. General information only — not legal, tax or accounting advice. Policy status checked 4 December 2026. <a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var TYPES = {
+    fba_fee:          { label: 'FBA fee overcharge', from: 'charge',    start: 0,  end: 90,  dateLabel: 'Charge date',            units: true,  perUnit: 'Overcharge per unit',        note: 'Fee charged on this date: 90 days to file.' },
+    fba_fc:           { label: 'FBA warehouse loss', from: 'event',     start: 0,  end: 60,  dateLabel: 'Reported lost / damaged', units: true,  perUnit: 'Sourcing cost per unit',     note: 'Reported date: 60 days to file. Paid at manufacturing cost, max $5,000 a unit.' },
+    fba_return:       { label: 'FBA customer return', from: 'refund',   start: 60, end: 120, dateLabel: 'Refund / replacement date', units: true, perUnit: 'Refund value per unit',      note: 'You can file between day 60 and day 120 after the refund.' },
+    fba_removal_lost: { label: 'Removal lost in transit', from: 'shipment', start: 15, end: 75, dateLabel: 'Shipment creation date', units: true, perUnit: 'Sourcing cost per unit',     note: 'File between day 15 and day 75 after the removal shipment was created.' },
+    fba_removal_other:{ label: 'Removal damaged / grading', from: 'delivered', start: 0, end: 60, dateLabel: 'Delivered back to you', units: true, perUnit: 'Loss per unit',              note: 'Within 60 days of the shipment being delivered back to you.' },
+    ups_late:         { label: 'UPS late delivery', from: 'scheduled',  start: 0,  end: 15,  dateLabel: 'Scheduled delivery date',  units: false, perUnit: 'Transportation charge',      note: 'UPS counts 15 calendar days from the scheduled delivery date.' },
+    fedex_late:       { label: 'FedEx late delivery', from: 'invoice',  start: 0,  end: 15,  dateLabel: 'Invoice date',             units: false, perUnit: 'Transportation charge',      note: 'FedEx counts 15 calendar days from the invoice date — or the ship date if paid at shipping.' }
+  };
+
+  var CAP_PER_UNIT = 5000;
+  var COST_TYPES = { fba_fc: 1, fba_removal_lost: 1 };
+
+  function addDays(iso, n) {
+    var d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function daysBetween(a, b) {
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  }
+  function round2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+  function claimWindow(type, dateISO) {
+    var t = TYPES[type];
+    if (!t || !dateISO) return null;
+    return {
+      startDate: addDays(dateISO, t.start),
+      endDate: addDays(dateISO, t.end),
+      start: t.start, end: t.end
+    };
+  }
+
+  function evaluate(claim, todayISO) {
+    var t = TYPES[claim.type];
+    var w = claimWindow(claim.type, claim.date);
+    var value;
+    if (t.units) {
+      var per = Math.max(0, claim.amount || 0);
+      if (COST_TYPES[claim.type]) per = Math.min(per, CAP_PER_UNIT);
+      value = round2(per * Math.max(0, claim.units || 0));
+    } else {
+      value = round2(Math.max(0, claim.amount || 0));
+    }
+    var today = todayISO;
+    var daysToEnd = daysBetween(today, w.endDate);
+    var daysToStart = daysBetween(today, w.startDate);
+    var status;
+    if (daysToEnd < 0) status = 'expired';
+    else if (daysToStart > 0) status = 'waiting';
+    else if (daysToEnd <= 7) status = 'urgent';
+    else status = 'open';
+    return { window: w, value: value, status: status, daysLeft: daysToEnd, opensIn: daysToStart, label: t.label };
+  }
+
+  /* ---------- UI ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('claimResult')) {
+    window.ClaimCalc = { claimWindow: claimWindow, evaluate: evaluate, addDays: addDays, daysBetween: daysBetween, TYPES: TYPES, CAP_PER_UNIT: CAP_PER_UNIT };
+    return;
+  }
+  var claims = [];
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var todayISO = new Date().toISOString().slice(0, 10);
+
+  function syncForm() {
+    var t = TYPES[$('ctype').value];
+    $('dateLabel').textContent = t.dateLabel;
+    $('dateNote').textContent = t.note;
+    $('unitsLabel').textContent = t.units ? 'Units affected' : 'Units';
+    $('unitsSuffix').textContent = t.units ? 'units' : '—';
+    $('cunits').disabled = !t.units;
+    if (!t.units) $('cunits').value = 1;
+    $('amountLabel').firstChild.nodeValue = t.perUnit + ' ';
+    if (!t.units) $('amountHint').textContent = 'total on the invoice';
+    else $('amountHint').textContent = t.perUnit.toLowerCase();
+    $('amountNote').textContent = t.units
+      ? 'For a cost-based claim the calculator caps each unit at $5,000. For a fee claim, enter the difference per unit.'
+      : 'Transportation charges only — exclude fuel surcharge and accessorials.';
+  }
+
+  function render() {
+    var body = $('logBody');
+    body.innerHTML = '';
+    var openValue = 0, lostValue = 0, openCount = 0;
+    claims.forEach(function (c, i) {
+      var e = evaluate(c, todayISO);
+      if (e.status === 'open' || e.status === 'urgent') { openValue += e.value; openCount++; }
+      if (e.status === 'expired') lostValue += e.value;
+      var tr = document.createElement('tr');
+      var badge = e.status === 'open' ? '<span class="badge b-open">Open</span>'
+        : e.status === 'urgent' ? '<span class="badge b-urgent">' + e.daysLeft + ' days left</span>'
+        : e.status === 'expired' ? '<span class="badge b-expired">Expired</span>'
+        : '<span class="badge b-wait">Opens in ' + e.opensIn + '</span>';
+      tr.innerHTML = '<td><b>' + e.label + '</b><small>' + (TYPES[c.type].units ? c.units + ' units × $' + Number(c.amount).toFixed(2) : 'Transportation charge') + ' · ' + badge + '</small></td>' +
+        '<td>' + c.date + '</td>' +
+        '<td>' + e.window.startDate + ' → ' + e.window.endDate + '</td>' +
+        '<td class="r">' + (e.status === 'expired' ? '—' : e.daysLeft) + '</td>' +
+        '<td class="r">' + money(e.value) + '</td>' +
+        '<td class="r"><button class="btn btn-ghost btn-sm" data-del="' + i + '" type="button">Remove</button></td>';
+      body.appendChild(tr);
+    });
+    if (!claims.length) body.innerHTML = '<tr><td colspan="6" class="small">No claims yet. Add one on the left, or load the example.</td></tr>';
+    $('kOpen').textContent = openCount;
+    $('kOpenValue').textContent = money(openValue);
+    $('kLostValue').textContent = money(lostValue);
+    $('ansTotal').textContent = money(openValue);
+    $('ansText').innerHTML = openCount
+      ? openCount + ' claim' + (openCount === 1 ? '' : 's') + ' still open, worth <b>' + money(openValue) + '</b>. ' + (lostValue > 0 ? money(lostValue) + ' has already fallen outside its window.' : 'Nothing has expired yet.')
+      : 'Add a claim to see its deadline. Nothing is sent to a server.';
+    Array.prototype.forEach.call(body.querySelectorAll('[data-del]'), function (b) {
+      b.addEventListener('click', function () {
+        claims.splice(parseInt(b.getAttribute('data-del'), 10), 1);
+        render();
+      });
+    });
+    window.__log = { claims: claims, openValue: openValue, lostValue: lostValue };
+    return window.__log;
+  }
+
+  $('ctype').addEventListener('change', syncForm);
+  $('addBtn').addEventListener('click', function () {
+    var t = TYPES[$('ctype').value];
+    var date = $('cdate').value;
+    if (!date) { $('cdate').focus(); return; }
+    claims.push({
+      type: $('ctype').value,
+      date: date,
+      units: t.units ? Math.max(1, parseInt($('cunits').value, 10) || 1) : 1,
+      amount: Math.max(0, parseFloat($('camount').value) || 0)
+    });
+    render();
+  });
+  $('clearBtn').addEventListener('click', function () { claims = []; render(); });
+  $('sampleBtn').addEventListener('click', function () {
+    claims = [
+      { type: 'fba_fee', date: addDays(todayISO, -40), units: 180, amount: 2.10 },
+      { type: 'fba_fc', date: addDays(todayISO, -45), units: 12, amount: 6.80 },
+      { type: 'fba_return', date: addDays(todayISO, -70), units: 3, amount: 29.99 },
+      { type: 'ups_late', date: addDays(todayISO, -9), units: 1, amount: 48.20 },
+      { type: 'fedex_late', date: addDays(todayISO, -20), units: 1, amount: 36.40 }
+    ];
+    render();
+  });
+
+  window.ClaimCalc = { claimWindow: claimWindow, evaluate: evaluate, addDays: addDays, daysBetween: daysBetween, TYPES: TYPES, CAP_PER_UNIT: CAP_PER_UNIT };
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('type') && TYPES[q.get('type')]) $('ctype').value = q.get('type');
+  if (q.get('date')) $('cdate').value = q.get('date');
+  syncForm();
+  render();
+})();
+</script>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle');
+  if(!b) return;
+  function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?'Light':'Dark';}
+  sync();
+  b.addEventListener('click',function(){
+    if(b.textContent==='Light'||b.textContent==='Dark'){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',next);
+      try{localStorage.setItem('b2b-theme',next);}catch(e){}
+      sync();
+    }
+  });
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-report-target="#claimResult" data-cta-href="https://jwrkh0943-ctrl.github.io/b2b-calc/" data-cta-label="More B2B calculators" data-cta-note="Free, no sign-up"></script>
+</body>
+</html>
