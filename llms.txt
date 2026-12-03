@@ -8,7 +8,7 @@ Tools Lab is a set of static, client-side tools served from GitHub Pages. Every 
 
 ### Languages
 
-Pages are published in English, Korean, Japanese, German, Spanish, French, Dutch, Portuguese and Italian. Each page's language is noted beside its link.
+Pages are published in English, Korean, Japanese, German, Spanish, French, Dutch, Portuguese, Italian, Swedish and Danish. Each page's language is noted beside its link.
 
 ### Reading the numbers
 
@@ -77,6 +77,13 @@ Shopping and browser tools.
 - [TaxYear Lab IN (in-calc)](in-calc/): English (en-IN). India's Income-tax Act, 2025 for tax year 2026-27: the default regime in section 202 (0-4 lakh nil to 30% above 24 lakh), the section 156 rebate of 60,000 with marginal relief, the 75,000 standard deduction, surcharge capped at 25%, and the opt-out regime with 80C, 80D, HRA and home-loan interest. French: none.
 - [Maple STR Lab (ca-calc)](ca-calc/): English (en-CA) and [French](ca-calc/fr.html) (fr-CA). Canada's section 67.7 denial for non-compliant short-term rentals: the A x B / C formula, CCA denial, 2026 federal and provincial brackets for all 13 jurisdictions, and a comparison with a 90-day-plus tenancy, including the break-even rent.
 - [FutureFund Lab IE (ie-calc)](ie-calc/): English (en-IE). Ireland's MyFutureFund auto-enrolment from 1 January 2026: 1.5% employee, 1.5% employer and 0.5% State top-up in 2026-28 rising to 6/6/2 by 2035, the 80,000 euro cap, the 55 cent weekly fee, and a projection to age 66 with the 25% tax-free lump sum.
+
+## Brazilian, Swedish, Singapore and Danish tools (4 December 2026)
+
+- [Simulador 2027 (br-calc)](br-calc/): Portuguese (pt-BR). Brazil's CBS/IBS transition: 2026 PIS/Cofins against 2027 CBS 11.2% plus IBS 0.1%, credits on purchases, 30%/60%/zero sector reductions, the break-even purchase share and the price increase needed.
+- [ISK-kollen (se-calc)](se-calc/): Swedish. ISK tax 2026 (1.065%) against 2027 (1.164%), the 300,000 SEK tax-free level, the capital base from four quarter values and deposits, deposit timing and the break-even against an ordinary share account.
+- [CPF Desk (sg-calc)](sg-calc/): English (en-SG). CPF from 1 January 2026: the S$8,000 Ordinary Wage ceiling, the higher rates for ages above 55 to 65, the S$102,000 annual ceiling, rounding rules and the 2025 comparison.
+- [Lønklar (dk-calc)](dk-calc/): Danish. Denmark's 2026 three-tier income tax: mellemskat 7.5%, topskat 7.5%, top-topskat 5%, all 98 municipalities, church tax, the tax ceiling and a 2025 comparison.
 
 ## Policies
 
