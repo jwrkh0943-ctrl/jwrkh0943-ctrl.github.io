@@ -35,14 +35,13 @@ Global calculators for creators and operators.
 - [llms.txt generator and AI crawler checker](aicalc/llms-txt-generator.html): English. Writes a compliant llms.txt, audits an existing one, and reports which AI crawlers a robots.txt blocks.
 - [MicroCalc — creator payout calculators](microcalc/): English. Etsy fees, print-on-demand margins, Twitch payouts, TikTok diamonds and YouTube RPM.
 - [B2B Calc Lab](b2b-calc/): English. Payroll and overtime, global hiring cost, field-service margin, EU AI Act Article 50 and crypto 1099-DA tools.
-- [2026 No Tax on Tips and Overtime calculator](b2b-calc/no-tax-tips-overtime-calculator.html): English. IRC 224 and 225: the $25,000 tips cap, the $12,500 overtime cap ($25,000 joint), the FLSA half-premium rule, the $100-per-$1,000 phaseout above $150,000 MAGI, the IRS tipped-occupation list and the FICA and state tax that still applies.
 - [EU CBAM calculator and EUDR validator](eu-trade-calc/): English, German, French and Spanish. CBAM certificate cost and EUDR GeoJSON plot-file validation.
 
 ## Japanese, German, Spanish and French tools
 
 Localised calculators built on each country's rules.
 
-- [手取り計算ラボ (jp-calc)](jp-calc/): Japanese. Mercari fees, freelance withholding and consumption tax, plus an inheritance-registration deadline checker.
+- [手取り計算ラボ (jp-calc)](jp-calc/): Japanese. Mercari fees, freelance withholding and consumption tax, an inheritance-registration deadline checker, and a 2026 income-wall (年収の壁) take-home simulator with the 178万/119万/130万 thresholds and the abolished 106万 wage requirement.
 - [Rechenwerk (de-rechner)](de-rechner/): German. Kleinunternehmer § 19 UStG, invoice VAT and an XRechnung / ZUGFeRD checker.
 - [Cifra Lab (es-calc)](es-calc/): Spanish. Autónomo quota, IRPF, IVA and Mexican aguinaldo and severance calculators.
 - [Chiffre Lab (fr-calc)](fr-calc/): French. Micro-entrepreneur contributions, freelance day rate and a Factur-X checker.
@@ -55,10 +54,6 @@ Localised calculators built on each country's rules.
 ## Traditional Chinese tools
 
 - [年終獎金研究室 (tw-calc)](tw-calc/): Traditional Chinese (zh-Hant-TW). Year-end bonus take-home pay: 5% income tax withholding (2026 threshold NT$90,501), 2.11% NHI supplementary premium on bonuses above 4x the insured amount, split-payment comparison and a 58-level 4x threshold table.
-
-## Arabic and Gulf tools
-
-- [Ghaf Tax Lab (ae-calc)](ae-calc/): English and Arabic (RTL). UAE Small Business Relief (revenue of AED 3m or less) against the standard 0%/9% rates, the loss trap, and the Qualifying Free Zone Person de minimis test. Relief applies to tax periods ending on or before 31 December 2029 (Ministerial Decision 131 of 2026).
 
 ## Product links and extensions
 
