@@ -51,6 +51,8 @@
   h2{font-size:22px;letter-spacing:-.02em;margin:56px 0 6px}
   .sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
   .cards{display:grid;gap:16px;grid-template-columns:1fr}
+  .cards>.card{min-width:0}
+  .cards>.card p,.cards>.card h3{overflow-wrap:anywhere}
   @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
   .card{
     display:block;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));
