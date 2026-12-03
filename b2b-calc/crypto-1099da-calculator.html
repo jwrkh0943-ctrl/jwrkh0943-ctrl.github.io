@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1099-DA Cost Basis Calculator — Crypto Tax &amp; Form 8949 (2026) | B2B Calc Lab</title>
+<meta name="description" content="Free 1099-DA calculator: see the extra tax when box 1g cost basis is blank, then match your exchange CSV with FIFO, LIFO or HIFO and export a Form 8949 Box H/K worksheet. Runs entirely in your browser.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html">
+<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html">
+<link rel="alternate" hreflang="es" href="https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="The 1099-DA leaves cost basis blank. The tax bill doesn't.">
+<meta property="og:description" content="See what a blank box 1g costs, match your exchange CSV with FIFO/LIFO/HIFO, and export a Form 8949 Box H/K worksheet. Free, private, runs in your tab.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%82%BF%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"1099-DA Cost Basis Calculator &amp; Form 8949 Matcher",
+  "url":"https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any (browser)",
+  "inLanguage":["en","es"],
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Compares the tax on a digital asset sale when Form 1099-DA box 1g cost basis is blank against the tax with your real basis, and matches exchange CSV exports with FIFO, LIFO or HIFO into a Form 8949 Box H/K worksheet.",
+  "featureList":["Blank-basis tax comparison","FIFO / LIFO / HIFO cost basis matching","Form 8949 Box G/H/J/K worksheet export","100% in-browser, no upload"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "inLanguage":"en",
+  "mainEntity":[
+    {"@type":"Question","name":"What does a blank cost basis on Form 1099-DA mean?",
+     "acceptedAnswer":{"@type":"Answer","text":"It means the broker did not report your basis to the IRS. It does not mean your basis is zero. For tax year 2026 a broker must report basis for covered digital assets, but assets acquired before 2026, moved in from another exchange, or held outside a custodial broker are noncovered, and box 1g may be blank. You still have to establish basis from your own records."}},
+    {"@type":"Question","name":"Which Form 8949 box do I use for a 1099-DA sale with no basis reported?",
+     "acceptedAnswer":{"@type":"Answer","text":"Box H for a short-term digital asset sale reported on Form 1099-DA without basis reported to the IRS, and Box K for the equivalent long-term sale. If basis was reported, use Box G (short-term) or Box J (long-term). Use Box I or L only when no 1099-DA was issued."}},
+    {"@type":"Question","name":"Is FIFO required for crypto?",
+     "acceptedAnswer":{"@type":"Answer","text":"No single method is mandated by the IRS, but you must be able to identify which units you sold and keep records that support it. FIFO is the default in most software, LIFO and HIFO are accepted when specific identification is documented, and HIFO usually produces the smallest gain in a rising market."}},
+    {"@type":"Question","name":"Does this calculator file anything or send my CSV anywhere?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. The page is a static file. Every calculation and the CSV parsing run in your browser tab, and no file, trade or input is uploaded to a server."}},
+    {"@type":"Question","name":"Are the tax figures official?",
+     "acceptedAnswer":{"@type":"Answer","text":"The brackets and thresholds are the 2026 federal figures from IRS Rev. Proc. 2025-32, checked December 2026. The result is an estimate for planning and review, not tax advice, and it does not know your full return, state rules or basis adjustments."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Tool lab","item":"https://jwrkh0943-ctrl.github.io/"},
+    {"@type":"ListItem","position":2,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":3,"name":"1099-DA cost basis calculator","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/crypto-1099da-calculator.html"}
+  ]
+}
+</script>
+<style>
+:root {
+  --bg:#f4f6fb; --bg-soft:#eaeef7; --card:#ffffff; --card-2:#f8fafd;
+  --line:#e3e8f2; --line-strong:#ccd5e6;
+  --text:#0c1424; --text-2:#2f3d55; --muted:#66748c;
+  --brand:#3355ff; --brand-dark:#1f3ad1; --brand-soft:#eaf0ff;
+  --mint:#0b8f70; --mint-soft:#e3f7f0;
+  --coral:#d94a2f; --coral-soft:#fdeeea;
+  --amber:#a86a00; --amber-soft:#fff4dd;
+  --violet:#6b3fd4;
+  --shadow:0 1px 2px rgba(12,20,36,.04), 0 14px 34px -20px rgba(12,20,36,.28);
+  --shadow-lg:0 2px 8px rgba(12,20,36,.05), 0 36px 70px -36px rgba(12,20,36,.34);
+  --radius:18px; --radius-sm:12px;
+  --font:"Inter","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --max:1140px;
+}
+html[data-theme="dark"]{
+  --bg:#080c15; --bg-soft:#0e1523; --card:#111a2b; --card-2:#162034;
+  --line:#22304a; --line-strong:#31425f;
+  --text:#eef3fb; --text-2:#c5d0e3; --muted:#93a1bb;
+  --brand:#7c98ff; --brand-dark:#5f80ff; --brand-soft:#182647;
+  --mint:#38d6b2; --mint-soft:#0f2f2a;
+  --coral:#ff8f77; --coral-soft:#3a1c17;
+  --amber:#f2b44c; --amber-soft:#3a2b0d;
+  --violet:#b79bff;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 40px -26px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.45), 0 44px 84px -44px #000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.03em;font-weight:780}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.15em}
+li{margin:.3em 0}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.skip-link:focus{top:12px}
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--brand),var(--violet));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.brand-name{font-weight:780;letter-spacing:-.03em;font-size:17px}
+.brand-name span{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--text-2);font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.nav a:hover{background:var(--bg-soft);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
+.theme-toggle{min-width:52px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.theme-toggle:hover{border-color:var(--line-strong)}
+.page{max-width:var(--max);margin:0 auto;padding:0 20px 72px}
+.hero{padding:40px 0 6px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.045em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--brand),var(--violet) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:14px;font-size:clamp(15px,1.7vw,17.5px);color:var(--text-2);max-width:680px}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.section{margin:48px 0 0}
+.section-head{max-width:760px;margin-bottom:18px}
+.section-head h2{font-size:clamp(21px,2.8vw,28px)}
+.section-head p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.calc-wrap{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.calc-card{position:sticky;top:78px}
+.calc-card h2{font-size:18px}
+.calc-card .calc-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.field{margin-top:16px}
+.field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--text-2)}
+.field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+.input-row{display:flex;align-items:stretch;margin-top:7px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font-size:16px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;font-family:inherit}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:grid;place-items:center;padding:0 12px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--bg-soft);border-left:1px solid var(--line);white-space:nowrap}
+input[type="range"]{width:100%;margin-top:10px;accent-color:var(--brand)}
+.seg{display:flex;gap:4px;margin-top:7px;padding:4px;background:var(--bg-soft);border-radius:11px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:transparent;color:var(--text-2);font-weight:650;font-size:12.5px;padding:8px 6px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.field-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.calc-actions{display:flex;gap:8px;margin-top:18px}
+.calc-actions .btn{flex:1}
+details.adv{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:0 14px}
+details.adv summary{cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:700;color:var(--text-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";color:var(--muted);font-weight:700}
+details.adv[open] summary::after{content:"\2212"}
+details.adv .field:first-of-type{margin-top:4px}
+details.adv .field:last-of-type{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.result-card{padding:0;overflow:hidden}
+.result-head{padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-2),var(--card));display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.rh-label{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rh-value{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.rh-sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:420px}
+.result-body{padding:8px 22px 20px}
+.result-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.result-tbl th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 8px 8px;border-bottom:1px solid var(--line)}
+.result-tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.result-tbl tr:last-child td{border-bottom:0}
+.result-tbl .v-name{font-weight:650}
+.result-tbl .v-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.result-tbl .v-cost{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.result-tbl tr.is-total td{background:var(--card-2);font-weight:800}
+.result-tbl tr.is-total .v-name small{font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi dt{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi dd{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi dd small{font-size:12px;font-weight:600;color:var(--muted)}
+.result-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--card-2);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.good{background:var(--mint-soft);color:var(--mint)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.bad{background:var(--coral-soft);color:var(--coral)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin-top:18px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.data th,table.data td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data thead th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;background:var(--card-2)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data .rowlabel{font-weight:700}
+table.data small{color:var(--muted);font-size:11.5px}
+table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+.callout{border-radius:var(--radius-sm);padding:16px 18px;border:1px solid var(--line);background:var(--card-2);display:flex;gap:12px;margin-top:16px;font-size:14px;color:var(--text-2)}
+.callout .ci{font-size:18px;line-height:1.3}
+.callout strong{color:var(--text)}
+.callout.watch{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:color-mix(in srgb,var(--amber-soft) 60%,var(--card))}
+.callout.info{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.callout.bad{border-color:color-mix(in srgb,var(--coral) 35%,var(--line));background:color-mix(in srgb,var(--coral-soft) 60%,var(--card))}
+.cta-card{margin-top:18px;border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta-card h3{font-size:18px}
+.cta-card p{color:var(--text-2);font-size:14px;margin-top:6px;max-width:560px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.disclosure{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.prose{max-width:780px}
+.prose h2{font-size:clamp(21px,2.6vw,26px);margin-top:34px}
+.prose h3{font-size:17.5px;margin-top:24px}
+.prose p{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose ul,.prose ol{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose li strong{color:var(--text)}
+.prose .note{color:var(--muted);font-size:13.5px}
+.prose code{font-family:var(--mono);font-size:13.5px;background:var(--bg-soft);padding:1px 5px;border-radius:5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 18px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:700;font-size:18px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;color:var(--text-2);font-size:14.5px}
+.sources{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.sources li{margin:.4em 0}
+.sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card{display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong);text-decoration:none}
+.tool-card .tc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;color:var(--text)}
+.tool-card p{color:var(--muted);font-size:14px}
+.tool-card .tc-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.tool-card .tc-tag{color:var(--muted)}
+.tool-card .tc-go{color:var(--brand);font-weight:700}
+.related{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.related h2{font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.related-links a{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:13.5px;font-weight:650}
+.related-links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.site-footer{border-top:1px solid var(--line);background:var(--card);margin-top:64px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:26px 20px 38px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);font-size:13.5px;color:var(--muted)}
+.footer-inner h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:8px}
+.footer-inner a{color:var(--text-2)}
+.footer-links{display:grid;gap:6px}
+.footer-inner .more-tools{grid-column:1 / -1;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);padding:16px 18px}
+.more-tools h4{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.mt-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.mt-links a{font-size:13.5px;color:var(--text-2);padding:2px 0;border-bottom:1px solid transparent}
+.mt-links a:hover{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.mt-links a.is-current{color:var(--brand);font-weight:700}
+.footer-legal{border-top:1px solid var(--line);padding:14px 20px 26px;max-width:var(--max);margin:0 auto;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.nowrap{white-space:nowrap}
+@media(max-width:980px){
+  .calc-wrap{grid-template-columns:1fr}
+  .calc-card{position:static}
+  .grid-3{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .header-inner{flex-wrap:wrap;gap:10px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}
+  .nav a{padding:6px 8px}
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .page{padding:0 14px 56px}
+  .card{padding:18px}
+  .result-head{padding:18px}
+  .result-body{padding:4px 14px 16px}
+  .result-tbl thead{display:none}
+  .result-tbl,.result-tbl tbody,.result-tbl tr,.result-tbl td{display:block;width:100%}
+  .result-tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .result-tbl td{border:0;padding:2px 0}
+  .result-tbl .v-cost{text-align:left;margin-top:4px}
+  .footer-inner{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+  table.data{min-width:480px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
+  .result-card{box-shadow:none;border-color:#bbb}
+}
+
+/* ---------- 1099-DA page additions ---------- */
+.lang-toggle{min-width:44px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.lang-toggle:hover{border-color:var(--line-strong);color:var(--brand)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bomb-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:900px}
+.bomb{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.bomb b{display:block;font-size:20px;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.bomb span{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.calc-wrap>*{min-width:0}
+.calc-card,.result-card{min-width:0}
+.csv-scroll{max-width:100%}
+.calc-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checkline{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--text-2);background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.checkline input{margin:3px 0 0;width:16px;height:16px;flex:0 0 auto;accent-color:var(--brand)}
+.checkline strong{display:block;color:var(--text);font-size:13px}
+.checkline span{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+.compare-tbl td.num, .compare-tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.compare-tbl td.blank-col{background:color-mix(in srgb,var(--coral-soft) 45%,transparent)}
+.compare-tbl td.real-col{background:color-mix(in srgb,var(--mint-soft) 45%,transparent)}
+.compare-tbl tr.is-total td{font-weight:800;background:var(--card-2)}
+.compare-tbl tr.is-total td.blank-col{background:color-mix(in srgb,var(--coral-soft) 70%,var(--card-2))}
+.compare-tbl tr.is-total td.real-col{background:color-mix(in srgb,var(--mint-soft) 70%,var(--card-2))}
+.verdict{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 16px;border-radius:12px;border:1px dashed var(--line-strong);background:var(--card-2)}
+.verdict .v-label{font-size:12.5px;color:var(--muted);font-weight:650;letter-spacing:.02em}
+.verdict .v-box{font-size:14.5px;font-weight:800;color:var(--text)}
+.verdict .v-box small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.seg.big button{padding:10px 8px;font-size:13px}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dropzone{margin-top:12px;border:1.5px dashed var(--line-strong);border-radius:12px;background:var(--card-2);padding:18px 16px;text-align:center;transition:border-color .15s ease,background .15s ease}
+.dropzone.is-over{border-color:var(--brand);background:var(--brand-soft)}
+.dropzone b{display:block;font-size:14px;color:var(--text)}
+.dropzone span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.dropzone input[type=file]{margin:12px auto 0;display:block;max-width:100%;font-size:12.5px;color:var(--text-2)}
+.paste-wrap{margin-top:10px}
+.paste-wrap textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card-2);color:var(--text);font-family:var(--mono);font-size:12px;line-height:1.5;resize:vertical}
+.paste-wrap .calc-actions{margin-top:8px}
+.csv-scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.csv-scroll table.data{min-width:760px;margin:0;box-shadow:none}
+.csv-scroll table.data thead th{position:sticky;top:0;z-index:2}
+.csv-scroll table.data th,.csv-scroll table.data td{padding:8px 10px;font-size:12.5px}
+.box-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.box-badge.h{background:var(--amber-soft);color:var(--amber)}
+.box-badge.k{background:var(--violet);color:#fff}
+.nullval{color:var(--coral);font-weight:700}
+.warnlist{margin-top:12px;display:grid;gap:6px}
+.warn-item{font-size:12.5px;color:var(--text-2);background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line));border-radius:9px;padding:9px 11px}
+.warn-item.bad{background:var(--coral-soft);border-color:color-mix(in srgb,var(--coral) 30%,var(--line))}
+.sum-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.sum-box{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum-box dt,.sum-box .sb-l{font-size:11.5px;color:var(--muted);font-weight:650}
+.sum-box .sb-v{margin-top:4px;font-size:18px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sum-box .sb-v small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.export-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mini{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+.boxmap td:first-child{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.gumroad{border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--mint-soft) 70%,var(--card)),var(--card))}
+.gumroad .btn-primary{background:var(--mint);color:#04231b}
+.gumroad .btn-primary:hover{background:color-mix(in srgb,var(--mint) 85%,#000)}
+.price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:4px}
+.price-now{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.price-now small{font-size:13px;font-weight:600;color:var(--muted)}
+.pack-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--text-2)}
+.pack-list li{display:flex;gap:8px;align-items:flex-start}
+.pack-list li::before{content:"\2713";color:var(--mint);font-weight:800;line-height:1.5}
+.disclaimer{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card-2);font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.6}
+.disclaimer strong{color:var(--text-2)}
+@media(max-width:980px){
+  .sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bomb-strip{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .field-row{grid-template-columns:1fr}
+  .sum-grid{grid-template-columns:1fr 1fr}
+  .bomb{display:flex;gap:10px;align-items:baseline}
+  .bomb b{font-size:17px;flex:0 0 auto}
+  .compare-tbl,.compare-tbl tbody,.compare-tbl tr,.compare-tbl td{display:block;width:100%}
+  .compare-tbl thead{display:none}
+  .compare-tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .compare-tbl td{border:0;padding:3px 0}
+  .compare-tbl td.num{text-align:left}
+  .compare-tbl td.blank-col,.compare-tbl td.real-col{padding:4px 8px;border-radius:6px}
+  .csv-scroll table.data{min-width:700px}
+  .hero-actions .btn{flex:1}
+}
+@media(max-width:720px){
+  .result-tbl.compare-tbl{display:table;width:100%;font-size:12px;table-layout:fixed}
+  .result-tbl.compare-tbl thead{display:table-header-group}
+  .result-tbl.compare-tbl tbody{display:table-row-group}
+  .result-tbl.compare-tbl tr{display:table-row;border:0;padding:0}
+  .result-tbl.compare-tbl th{display:table-cell;padding:10px 3px 6px;font-size:9.5px;letter-spacing:0;text-align:left}
+  .result-tbl.compare-tbl th.num{text-align:right}
+  .result-tbl.compare-tbl td{display:table-cell;border-bottom:1px solid var(--line);padding:8px 3px;vertical-align:middle}
+  .result-tbl.compare-tbl td.num{text-align:right}
+  .result-tbl.compare-tbl td.blank-col,.result-tbl.compare-tbl td.real-col{border-radius:0}
+  .result-tbl.compare-tbl .v-name{font-size:11.5px;line-height:1.3}
+  .result-tbl.compare-tbl .v-name small{font-size:9.5px;margin-top:1px}
+  .result-tbl.compare-tbl .v-cost{font-size:11.5px;white-space:nowrap}
+}
+@media(max-width:720px){
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:10px 11px}
+  .kpi dt{font-size:10.5px}
+  .kpi dd{font-size:16px}
+}
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#compare">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="B2B Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">B2B</span>
+      <span class="brand-name">B2B <span>Calc</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="#compare" aria-current="page" data-i18n="nav.compare">1099-DA compare</a>
+      <a href="#match" data-i18n="nav.match">CSV matcher</a>
+      <a href="#method" data-i18n="nav.how">How it works</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.all">All tools</a>
+    </nav>
+    <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language to Spanish">ES</button>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+<main class="page" id="main">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Form 1099-DA &middot; tax year 2026 &middot; United States</span>
+    <h1><span data-i18n="hero.h1a">The 1099-DA leaves cost basis blank.</span> <span class="hl" data-i18n="hero.h1b">The tax bill doesn&rsquo;t.</span></h1>
+    <p class="hero-sub" data-i18n="hero.sub">Brokers now send the IRS your gross proceeds, and for anything you bought before 2026 or moved in from another exchange, box 1g can be empty. A blank is not zero &mdash; but a return that leaves it that way is read as zero. Put your numbers in once and see the gap between filing the blank and filing your real cost.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span><span data-i18n="hero.m1">2026 federal brackets &middot; Rev. Proc. 2025-32</span></span>
+      <span data-i18n="hero.m2">Form 8949 Box H / K</span>
+      <span data-i18n="hero.m3">Nothing leaves this tab</span>
+    </div>
+    <div class="bomb-strip">
+      <div class="bomb"><b data-i18n="hero.b1n">$0</b><span data-i18n="hero.b1">the basis the IRS sees when box 1g is blank</span></div>
+      <div class="bomb"><b data-i18n="hero.b2n">15&ndash;24%</b><span data-i18n="hero.b2">the federal rate usually applied to the phantom gain</span></div>
+      <div class="bomb"><b data-i18n="hero.b3n">1 row</b><span data-i18n="hero.b3">per sale on Form 8949, with your own basis in column (e)</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-sm" href="#compare" data-i18n="hero.cta1">Check my numbers</a>
+      <a class="btn btn-ghost btn-sm" href="#match" data-i18n="hero.cta2">Match my CSV instead</a>
+    </div>
+  </section>
+  <section class="section" id="compare">
+    <div class="section-head">
+      <h2 data-i18n="cmp.h2">1. What the blank box 1g actually costs</h2>
+      <p data-i18n="cmp.sub">One sale is enough to see it. The left column is what happens when the basis on the form is empty and nothing is added; the right column is the same sale reported on Form 8949 with the cost you actually paid.</p>
+    </div>
+    <div class="calc-wrap">
+      <form class="card calc-card" id="a-form" onsubmit="return false">
+        <h2 data-i18n="cmp.formh">The sale on your 1099-DA</h2>
+        <p class="calc-sub" data-i18n="cmp.formsub">Defaults describe a long-term Bitcoin sale: $120,000 of proceeds against a $30,000 cost, with $95,000 of other taxable income.</p>
+
+        <div class="field">
+          <label for="a-proceeds" data-i18n="cmp.proceeds">Gross proceeds <span class="hint">box 1f</span></label>
+          <div class="input-row">
+            <input id="a-proceeds" type="number" min="0" max="100000000" step="100" value="120000" inputmode="decimal">
+            <span class="unit">$</span>
+          </div>
+          <p class="field-note" data-i18n="cmp.proceedsNote">Box 1f on Form 1099-DA, after the broker deducts sale fees. Copy the figure as printed.</p>
+        </div>
+
+        <div class="field">
+          <label for="a-basis" data-i18n="cmp.basis">What you actually paid <span class="hint">cost + fees</span></label>
+          <div class="input-row">
+            <input id="a-basis" type="number" min="0" max="100000000" step="100" value="30000" inputmode="decimal">
+            <span class="unit">$</span>
+          </div>
+          <p class="field-note" data-i18n="cmp.basisNote">Purchase price plus the fee you paid to buy, for the units you sold. This becomes column (e) of Form 8949.</p>
+        </div>
+
+        <label class="checkline" for="a-blank">
+          <input id="a-blank" type="checkbox" checked>
+          <span><strong data-i18n="cmp.blank">Box 1g on my 1099-DA is blank</strong><span data-i18n="cmp.blankNote">Or box 9 (noncovered) is checked. Leave this on to model the broker reporting no basis at all.</span></span>
+        </label>
+
+        <div class="field">
+          <label for="a-formbasis" data-i18n="cmp.formbasis">Basis printed on the form <span class="hint">box 2 checked</span></label>
+          <div class="input-row">
+            <input id="a-formbasis" type="number" min="0" max="100000000" step="100" value="0" inputmode="decimal" disabled>
+            <span class="unit">$</span>
+          </div>
+          <p class="field-note" data-i18n="cmp.formbasisNote">Only when the broker did report basis. With the box above checked this is read as $0, which is what a blank becomes on the return.</p>
+        </div>
+
+        <div class="field">
+          <span class="rowlabel" data-i18n="cmp.held">Holding period</span>
+          <div class="seg" id="a-term" role="group" aria-label="Holding period">
+            <button type="button" data-term="long" aria-pressed="true" data-i18n="cmp.long">More than 1 year</button>
+            <button type="button" data-term="short" aria-pressed="false" data-i18n="cmp.short">1 year or less</button>
+          </div>
+          <p class="field-note" data-i18n="cmp.heldNote">Long-term uses the 0 / 15 / 20% capital gain rates. Short-term is taxed as ordinary income.</p>
+        </div>
+
+        <div class="field">
+          <label for="a-status" data-i18n="cmp.status">Filing status</label>
+          <select id="a-status">
+            <option value="single" data-i18n="cmp.single">Single</option>
+            <option value="mfj" data-i18n="cmp.mfj">Married filing jointly</option>
+            <option value="hoh" data-i18n="cmp.hoh">Head of household</option>
+            <option value="mfs" data-i18n="cmp.mfs">Married filing separately</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="a-other" data-i18n="cmp.other">Other taxable income <span class="hint">after deductions</span></label>
+          <div class="input-row">
+            <input id="a-other" type="number" min="0" max="10000000" step="1000" value="95000" inputmode="decimal">
+            <span class="unit">$ / year</span>
+          </div>
+          <p class="field-note" data-i18n="cmp.otherNote">Wages, business income and everything else on the return. It decides which bracket the gain lands in.</p>
+        </div>
+
+        <details class="adv" id="a-adv">
+          <summary data-i18n="cmp.adv">Advanced: state tax and the 3.8% surtax</summary>
+          <div class="field">
+            <label for="a-state" data-i18n="cmp.state">State income tax rate</label>
+            <div class="input-row">
+              <input id="a-state" type="number" min="0" max="15" step="0.1" value="0" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-note" data-i18n="cmp.stateNote">A flat estimate only. Nine states have no income tax; others tax gains as ordinary income.</p>
+          </div>
+          <label class="checkline" for="a-niit">
+            <input id="a-niit" type="checkbox" checked>
+            <span><strong data-i18n="cmp.niit">Include the 3.8% net investment income tax</strong><span data-i18n="cmp.niitNote">Applies above $200,000 MAGI single, $250,000 joint, $125,000 separate.</span></span>
+          </label>
+        </details>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="a-reset" data-i18n="cmp.reset">Reset</button>
+        </div>
+        <pre id="a-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <div class="rh-label" data-i18n="res.label">Extra tax if the basis stays blank</div>
+              <div class="rh-value num" id="r-save">$0</div>
+              <div class="rh-sub" id="r-save-sub">&nbsp;</div>
+            </div>
+            <span class="pill bad" id="r-pill">0% of proceeds</span>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt data-i18n="res.k1">Tax on the blank</dt><dd id="k-blanktax">$0</dd></div>
+              <div class="kpi"><dt data-i18n="res.k2">Tax with your basis</dt><dd id="k-realtax">$0</dd></div>
+              <div class="kpi"><dt data-i18n="res.k3">Basis you recover</dt><dd id="k-basis">$0</dd></div>
+              <div class="kpi"><dt data-i18n="res.k4">Form 8949 box</dt><dd id="k-box">H</dd></div>
+              <div class="kpi"><dt data-i18n="res.k5">Gain you report</dt><dd id="k-gain">$0</dd></div>
+              <div class="kpi"><dt data-i18n="res.k6">Rate on the phantom gain</dt><dd id="k-rate">0%</dd></div>
+            </dl>
+
+            <table class="result-tbl compare-tbl" style="margin-top:18px">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="res.line">Line</th>
+                  <th scope="col" class="num" data-i18n="res.colBlank">Blank box 1g</th>
+                  <th scope="col" class="num" data-i18n="res.colReal">Your basis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="v-name" data-i18n="res.proceeds">Proceeds<small>box 1f</small></td><td class="v-cost num blank-col" id="t-p1">$0</td><td class="v-cost num real-col" id="t-p2">$0</td></tr>
+                <tr><td class="v-name" data-i18n="res.basis">Cost basis<small>column (e)</small></td><td class="v-cost num blank-col" id="t-b1">$0</td><td class="v-cost num real-col" id="t-b2">$0</td></tr>
+                <tr><td class="v-name" data-i18n="res.gain">Gain or loss<small>column (h)</small></td><td class="v-cost num blank-col" id="t-g1">$0</td><td class="v-cost num real-col" id="t-g2">$0</td></tr>
+                <tr><td class="v-name" data-i18n="res.fed">Federal income tax<small id="t-fed-sub">2026 brackets</small></td><td class="v-cost num blank-col" id="t-f1">$0</td><td class="v-cost num real-col" id="t-f2">$0</td></tr>
+                <tr><td class="v-name" data-i18n="res.niit">Net investment income tax<small>3.8%</small></td><td class="v-cost num blank-col" id="t-n1">$0</td><td class="v-cost num real-col" id="t-n2">$0</td></tr>
+                <tr><td class="v-name" data-i18n="res.state">State tax<small id="t-state-sub">flat estimate</small></td><td class="v-cost num blank-col" id="t-s1">$0</td><td class="v-cost num real-col" id="t-s2">$0</td></tr>
+                <tr class="is-total"><td class="v-name" data-i18n="res.total">Total tax on this sale</td><td class="v-cost num blank-col" id="t-t1">$0</td><td class="v-cost num real-col" id="t-t2">$0</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout watch" id="a-note-wrap">
+              <span class="ci" aria-hidden="true">&#9888;</span>
+              <div id="a-note">&nbsp;</div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span data-i18n="res.foot1">2026 federal brackets and thresholds: IRS Rev. Proc. 2025-32.</span>
+            <span data-i18n="res.foot2">Estimate only &mdash; not tax, legal or accounting advice.</span>
+          </div>
+        </div>
+
+        <div class="cta-card gumroad">
+          <div>
+            <h3 data-i18n="cta.h">Get the whole worksheet, offline</h3>
+            <p data-i18n="cta.p">The free calculators cover one sale and one CSV at a time. The $29 pack adds the offline reconciler that handles every exchange at once, the Excel / Google Sheets matching template, the pre-filled Form 8949 Box H/K worksheet and a 12-page guide to rebuilding basis the IRS will accept.</p>
+            <div class="price-row"><span class="price-now">$29 <small data-i18n="cta.price">one-time &middot; instant download</small></span></div>
+            <ul class="pack-list">
+              <li data-i18n="cta.l1">Offline HTML tool: multi-file CSV import, FIFO / LIFO / HIFO, 8949 CSV export</li>
+              <li data-i18n="cta.l2">Excel &amp; Google Sheets matching template with a worked example</li>
+              <li data-i18n="cta.l3">Form 8949 Box G / H / J / K worksheet, blank + filled sample</li>
+              <li data-i18n="cta.l4">12-page 2026 noncovered-asset guide (PDF)</li>
+            </ul>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://7118239603124.gumroad.com/l/1099-da-cost-basis-reconciler" data-aff="gumroad" target="_blank" rel="noopener" data-i18n="cta.btn">Get the $29 pack &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="match">
+    <div class="section-head">
+      <h2 data-i18n="mch.h2">2. Match a whole exchange export to Form 8949</h2>
+      <p data-i18n="mch.sub">Drop in the CSV your exchange gives you. The page finds the buys and sells, matches each sale to the units you held under FIFO, LIFO or HIFO, splits short-term from long-term, and writes the rows as a Form 8949 Box H / K worksheet. The file is parsed in this tab only.</p>
+    </div>
+    <div class="calc-wrap">
+      <form class="card calc-card" id="b-form" onsubmit="return false">
+        <h2 data-i18n="mch.formh">Your trades</h2>
+        <p class="calc-sub" data-i18n="mch.formsub">No account, no upload. A sample export is already loaded so you can see the output before you use your own file.</p>
+
+        <div class="field">
+          <span class="rowlabel" data-i18n="mch.method">Cost basis method</span>
+          <div class="seg big" id="b-method" role="group" aria-label="Cost basis method">
+            <button type="button" data-method="fifo" aria-pressed="true">FIFO</button>
+            <button type="button" data-method="lifo" aria-pressed="false">LIFO</button>
+            <button type="button" data-method="hifo" aria-pressed="false">HIFO</button>
+          </div>
+          <p class="field-note" data-i18n="mch.methodNote">FIFO sells your oldest units first. LIFO the newest. HIFO the most expensive, which usually leaves the smallest gain &mdash; and needs the clearest records.</p>
+        </div>
+
+        <div class="field">
+          <span class="rowlabel" data-i18n="mch.presets">Sample exports</span>
+          <div class="preset-row" id="b-presets">
+            <button type="button" class="chip" data-preset="a" aria-pressed="true" data-i18n="mch.pA">3 assets, 2024&ndash;2026</button>
+            <button type="button" class="chip" data-preset="b" aria-pressed="false" data-i18n="mch.pB">Kraken-style CSV</button>
+            <button type="button" class="chip" data-preset="c" aria-pressed="false" data-i18n="mch.pC">Transfer-in with no basis</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="b-drop">
+          <b data-i18n="mch.drop">Drop your CSV here</b>
+          <span data-i18n="mch.dropSub">or choose a file &mdash; Coinbase, Kraken, Binance, Gemini and most others work</span>
+          <input type="file" id="b-file" accept=".csv,.txt,text/csv">
+        </div>
+
+        <details class="adv" id="b-paste-wrap">
+          <summary data-i18n="mch.pasteSummary">Or paste the CSV text</summary>
+          <div class="paste-wrap">
+            <textarea id="b-paste" spellcheck="false" aria-label="Paste CSV text"></textarea>
+            <div class="calc-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="b-parse" data-i18n="mch.parse">Parse pasted CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="b-clear" data-i18n="mch.clear">Clear</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="b-reset" data-i18n="mch.reset">Reload the sample</button>
+        </div>
+        <pre id="b-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <div class="rh-label" data-i18n="mch.rlabel">Net gain after matching</div>
+              <div class="rh-value num" id="b-gain">$0</div>
+              <div class="rh-sub" id="b-status">&nbsp;</div>
+            </div>
+            <span class="pill" id="b-methodpill">FIFO</span>
+          </div>
+          <div class="result-body">
+            <div class="sum-grid">
+              <div class="sum-box"><div class="sb-l" data-i18n="mch.s1">Proceeds</div><div class="sb-v" id="b-proceeds">$0</div></div>
+              <div class="sum-box"><div class="sb-l" data-i18n="mch.s2">Cost basis</div><div class="sb-v" id="b-basis">$0</div></div>
+              <div class="sum-box"><div class="sb-l" data-i18n="mch.s3">Short-term gain</div><div class="sb-v" id="b-short">$0</div></div>
+              <div class="sum-box"><div class="sb-l" data-i18n="mch.s4">Long-term gain</div><div class="sb-v" id="b-long">$0</div></div>
+            </div>
+
+            <div class="warnlist" id="b-warn" aria-live="polite"></div>
+
+            <div class="csv-scroll">
+              <table class="data" id="b-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="mch.tAsset">Asset</th>
+                    <th scope="col" data-i18n="mch.tAcq">Acquired</th>
+                    <th scope="col" data-i18n="mch.tSold">Sold</th>
+                    <th scope="col" class="n" data-i18n="mch.tUnits">Units</th>
+                    <th scope="col" class="n" data-i18n="mch.tPro">Proceeds</th>
+                    <th scope="col" class="n" data-i18n="mch.tBasis">Basis</th>
+                    <th scope="col" class="n" data-i18n="mch.tGain">Gain / loss</th>
+                    <th scope="col" data-i18n="mch.tTerm">Term</th>
+                    <th scope="col" data-i18n="mch.tBox">8949</th>
+                  </tr>
+                </thead>
+                <tbody id="b-rows">
+                  <tr><td colspan="9" class="muted" data-i18n="mch.empty">Load a CSV or a sample to see the matched rows.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="export-row">
+              <button type="button" class="btn btn-primary btn-sm" id="b-export" data-i18n="mch.export">Download 8949 worksheet CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="b-copy" data-i18n="mch.copy">Copy rows</button>
+            </div>
+            <p class="mini" data-i18n="mch.exportNote">The export keeps one row per matched lot, the columns Form 8949 asks for, and a Box column (H = short-term, K = long-term) so the rows can be split onto the right copy of the form.</p>
+          </div>
+          <div class="result-foot">
+            <span data-i18n="mch.foot1">Fees on a buy are added to basis; fees on a sale reduce proceeds.</span>
+            <span data-i18n="mch.foot2">Same-asset matching only. Review the rows before filing.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section prose" id="method">
+    <h2 data-i18n="how.h1">Why a blank box 1g turns into a tax bill</h2>
+    <p data-i18n="how.p1">Form 1099-DA is new, and 2026 is the first year basis reporting is mandatory for covered digital assets. A covered asset is one the broker held for you in a custodial account from the moment you acquired it, on or after January 1, 2026. Everything else is <strong>noncovered</strong>: coins bought in 2024 and still sitting on the exchange, units moved in from another wallet, anything held in self-custody. For those, the broker sends the IRS your gross proceeds and leaves box 1g empty.</p>
+    <p data-i18n="how.p2">An empty box is not a zero. But tax software that imports the form has nothing else to put there, so the sale arrives on your return as proceeds with a $0 basis, and the entire amount is treated as gain. That is the gap this page measures: not a penalty the IRS adds, but a number that flows straight into your tax because nobody put the cost back in.</p>
+
+    <h3 data-i18n="how.h2">What the IRS actually receives</h3>
+    <div class="tbl-wrap">
+      <table class="data boxmap">
+        <thead>
+          <tr><th scope="col" data-i18n="how.tBox">Box</th><th scope="col" data-i18n="how.tWhat">What it holds</th><th scope="col" data-i18n="how.tUse">Why it matters here</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1a</td><td data-i18n="how.b1a">Description of the digital asset</td><td data-i18n="how.b1aU">The asset name your row on Form 8949 must match.</td></tr>
+          <tr><td>1c</td><td data-i18n="how.b1c">Number of units sold</td><td data-i18n="how.b1cU">Ties the proceeds to specific units when you match lots.</td></tr>
+          <tr><td>1d / 1e</td><td data-i18n="how.b1de">Date acquired / date sold</td><td data-i18n="how.b1deU">May be blank on noncovered assets &mdash; your own records decide short or long term.</td></tr>
+          <tr><td>1f</td><td data-i18n="how.b1f">Gross proceeds</td><td data-i18n="how.b1fU">Already reported to the IRS. Copy it into column (d) exactly.</td></tr>
+          <tr><td>1g</td><td data-i18n="how.b1g">Cost or other basis</td><td data-i18n="how.b1gU">Blank means not reported, not zero. A printed &ldquo;-0-&rdquo; is a real zero.</td></tr>
+          <tr><td>2</td><td data-i18n="how.b2">Basis reported to the IRS</td><td data-i18n="how.b2U">Checked &rarr; Form 8949 Box G (short) or J (long). Unchecked &rarr; Box H or K.</td></tr>
+          <tr><td>6</td><td data-i18n="how.b6">Short-term or long-term indicator</td><td data-i18n="how.b6U">The broker&rsquo;s guess. Your acquisition records override it.</td></tr>
+          <tr><td>9</td><td data-i18n="how.b9">Noncovered security</td><td data-i18n="how.b9U">The flag that explains why 1d and 1g are empty.</td></tr>
+          <tr><td>12a / 12b</td><td data-i18n="how.b12">Units transferred in / date transferred</td><td data-i18n="how.b12U">A transfer-in is noncovered even inside a custodial broker.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 data-i18n="how.h3">Where the basis usually goes missing</h3>
+    <ul>
+      <li data-i18n="how.li1"><strong>Bought before 2026.</strong> The most common case by far. A 2021 purchase sold in 2026 is noncovered no matter which exchange holds it.</li>
+      <li data-i18n="how.li2"><strong>Moved between exchanges.</strong> The receiving broker did not acquire the asset for you, so it reports proceeds without basis. The old exchange&rsquo;s history still has the cost.</li>
+      <li data-i18n="how.li3"><strong>From a wallet, a hardware device or a DeFi protocol.</strong> No custodial broker, no 1099-DA, and the sale still belongs on Form 8949 &mdash; Box I or L when no form was issued.</li>
+      <li data-i18n="how.li4"><strong>Airdrops, forks and staking rewards.</strong> Basis is the fair market value when you received them, which is ordinary income at that moment; the later sale uses that value as cost.</li>
+      <li data-i18n="how.li5"><strong>Stablecoins and certain NFTs.</strong> Brokers may use optional reporting methods and leave basis and dates off the form entirely.</li>
+    </ul>
+
+    <h3 data-i18n="how.h4">How to rebuild it in an afternoon</h3>
+    <ol>
+      <li data-i18n="how.st1"><strong>Collect the statements.</strong> Every exchange you used, the year-end transaction history and any bank or card records that show the purchase. Export CSV, not screenshots.</li>
+      <li data-i18n="how.st2"><strong>Match units, not dollars.</strong> A sale consumes specific units. FIFO takes the oldest, HIFO the most expensive. The method decides which cost lands on this sale.</li>
+      <li data-i18n="how.st3"><strong>Put fees in the right place.</strong> Buying fees increase basis; selling fees reduce proceeds. Both shrink the gain.</li>
+      <li data-i18n="how.st4"><strong>Write the identification down.</strong> If you use HIFO or pick specific lots, keep a record made before you file that names the lots and the method, and apply it consistently.</li>
+      <li data-i18n="how.st5"><strong>File Form 8949, not a guess.</strong> Proceeds in column (d), your basis in column (e), the difference in column (h), Box H for short-term and Box K for long-term 1099-DA sales without reported basis.</li>
+    </ol>
+
+    <h3 data-i18n="how.h5">FIFO, LIFO or HIFO &mdash; what changes</h3>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead>
+          <tr><th scope="col" data-i18n="how.mMethod">Method</th><th scope="col" data-i18n="how.mSells">Sells first</th><th scope="col" data-i18n="how.mEffect">Effect on this year&rsquo;s gain</th><th scope="col" data-i18n="how.mDoc">Record you need</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">FIFO</td><td data-i18n="how.fifoS">Oldest units</td><td data-i18n="how.fifoE">Neutral. Usually long-term in a portfolio held over a year.</td><td data-i18n="how.fifoD">The exchange export itself.</td></tr>
+          <tr><td class="rowlabel">LIFO</td><td data-i18n="how.lifoS">Newest units</td><td data-i18n="how.lifoE">Often short-term, taxed at ordinary rates &mdash; can be worse.</td><td data-i18n="how.lifoD">Lot identification kept with the export.</td></tr>
+          <tr><td class="rowlabel">HIFO</td><td data-i18n="how.hifoS">Highest cost units</td><td data-i18n="how.hifoE">Smallest gain, so the smallest tax, in a market that rose.</td><td data-i18n="how.hifoD">Specific identification, written before filing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" data-i18n="how.mNote">The IRS does not prescribe one method, but it does require that you can identify the units sold and support it with records. Pick one, apply it consistently, and keep the matching sheet.</p>
+
+    <h3 data-i18n="how.h6">What the rate does to the number</h3>
+    <p data-i18n="how.p3">Every $10,000 of missing basis is $10,000 of extra gain. At the 2026 long-term rates that is $0, $1,500 or $2,000 of federal tax depending on your bracket, plus 3.8% above the surtax thresholds and any state tax. On a short-term sale it is the ordinary rate: 22% or 24% for most people who trade actively, and 32% to 37% at the top. A $40,000 gap is a five-figure bill in the wrong bracket.</p>
+
+    <h2 data-i18n="how.h7">Sources</h2>
+    <ul class="sources">
+      <li data-i18n="how.src1">IRS, <a href="https://www.irs.gov/instructions/i8949" target="_blank" rel="noopener">Instructions for Form 8949 (2025)</a> &mdash; boxes G, H, I for short-term and J, K, L for long-term digital assets; Box H / K for 1099-DA sales without reported basis.</li>
+      <li data-i18n="how.src2">IRS, <a href="https://www.irs.gov/pub/irs-pdf/i1099da--2025.pdf" target="_blank" rel="noopener">Instructions for Form 1099-DA (2025)</a> &mdash; 2026 mandatory basis for covered securities, voluntary basis for noncovered, box 9.</li>
+      <li data-i18n="how.src3">IRS, <a href="https://www.irs.gov/businesses/understanding-your-form-1099-da" target="_blank" rel="noopener">Understanding your Form 1099-DA</a> &mdash; you must calculate basis before you file.</li>
+      <li data-i18n="how.src4">IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32</a> &mdash; 2026 rate tables, capital gain thresholds and standard deduction.</li>
+      <li data-i18n="how.src5">IRS, <a href="https://www.irs.gov/individuals/net-investment-income-tax" target="_blank" rel="noopener">Net Investment Income Tax</a> &mdash; 3.8% and the $200,000 / $250,000 thresholds.</li>
+    </ul>
+    <p class="note" data-i18n="how.checked">Rates and thresholds last checked December 3, 2026.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head"><h2 data-i18n="faq.h">Questions people ask before they file</h2></div>
+    <div class="faq">
+      <details open>
+        <summary data-i18n="faq.q1">My 1099-DA shows proceeds but no basis. Is my basis zero?</summary>
+        <p data-i18n="faq.a1">No. A blank box 1g means the broker did not report basis to the IRS, usually because the asset is noncovered &mdash; bought before 2026, transferred in, or held outside a custodial account. Zero is only zero when the form prints &ldquo;-0-&rdquo;. You establish the real basis from your own records and put it in column (e) of Form 8949.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Which box on Form 8949 do I check?</summary>
+        <p data-i18n="faq.a2">Digital assets use their own boxes. Basis reported to the IRS: Box G for short-term, Box J for long-term. Basis not reported: Box H for short-term, Box K for long-term. No 1099-DA at all: Box I or Box L. Do not use Box C or F for digital assets.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Does the IRS really match the 1099-DA to my return?</summary>
+        <p data-i18n="faq.a3">The form is filed with the IRS under your taxpayer ID, and the agency runs matching programmes against reported income. A mismatch usually arrives as a CP2000 notice proposing the difference, which you answer with the Form 8949 and supporting records. Filing the basis correctly the first time is cheaper than answering the letter.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Can I use HIFO to reduce the gain?</summary>
+        <p data-i18n="faq.a4">Specific identification lets you choose which units you sold, and the highest-cost units produce the smallest gain. It has to be supported: identify the lots, keep the record, and apply the method consistently. If you cannot show which units you sold, FIFO is what most software and auditors will assume.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">I moved coins between exchanges. Who reports the basis?</summary>
+        <p data-i18n="faq.a5">Usually nobody. The receiving broker did not acquire the asset for you, so the sale is noncovered and box 1g is blank. Your original exchange&rsquo;s history has the purchase price; the transfer itself is not a taxable sale. Match the buy on the old platform to the sell on the new one.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Does this page file my return or send my CSV anywhere?</summary>
+        <p data-i18n="faq.a6">No. It is a static page with no backend: parsing, matching and tax arithmetic all run in your browser tab, and nothing is uploaded. The export is a CSV you review and carry into your filing software or give to your accountant.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">What about losses, or a sale below cost?</summary>
+        <p data-i18n="faq.a7">A loss reduces the gain on other sales, and up to $3,000 of net capital loss can offset ordinary income in a year, with the rest carried forward. This calculator treats the sale on its own, so a negative result is an estimate of the deduction&rsquo;s value at your marginal rate, not a refund figure.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="disclaimer" data-i18n="disc.text"><strong>Not tax advice.</strong> This is a pre-check and arithmetic aid for Form 1099-DA and Form 8949. It does not know your whole return, your state&rsquo;s rules, your basis adjustments or whether a particular asset is covered. Confirm the figures with a CPA or enrolled agent before you file, and keep the records that support every basis number.</div>
+  </section>
+
+  <section class="related">
+    <h2 data-i18n="rel.h">Related calculators</h2>
+    <div class="related-links">
+      <a href="contractor-vs-employee-cost-calculator.html" data-i18n="rel.l1">1099 vs W-2 cost</a>
+      <a href="payroll-overtime-calculator.html" data-i18n="rel.l2">Payroll &amp; overtime cost</a>
+      <a href="california-overtime-calculator.html" data-i18n="rel.l3">California overtime</a>
+      <a href="global-hire-cost-calculator.html" data-i18n="rel.l4">Global hire cost</a>
+      <a href="https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html" data-i18n="rel.l5">Automation ROI calculator</a>
+      <a href="index.html" data-i18n="rel.l6">All B2B calculators</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4 data-i18n="foot.more">More free tools</h4>
+      <div class="mt-links">
+        <a href="crypto-1099da-calculator.html" class="is-current">1099-DA cost basis calculator</a>
+        <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+        <a href="california-overtime-calculator.html">California overtime</a>
+        <a href="payroll-overtime-calculator.html">Payroll &amp; overtime</a>
+        <a href="field-service-margin-calculator.html">Field service margin</a>
+        <a href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/">Korean tax calculators</a>
+        <a href="https://jwrkh0943-ctrl.github.io/">All free tools</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--text)">B2B Calc Lab</strong>
+      <p style="margin-top:6px" data-i18n="foot.about">Free calculators for the people who price work, run payroll and file the paperwork. Every number runs in your browser, and every rate is dated and sourced.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot.calc">B2B calculators</h4>
+      <div class="footer-links">
+        <a href="crypto-1099da-calculator.html">1099-DA crypto basis</a>
+        <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+        <a href="payroll-overtime-calculator.html">Payroll &amp; overtime</a>
+        <a href="global-hire-cost-calculator.html">Global hiring cost</a>
+        <a href="field-service-margin-calculator.html">Field service margin</a>
+      </div>
+    </div>
+    <div>
+      <h4 data-i18n="foot.aboutH">About</h4>
+      <div class="footer-links">
+        <a href="/privacy.html" data-i18n="foot.privacy">Privacy</a>
+        <a href="index.html#method" data-i18n="foot.how">How we build these</a>
+        <a href="index.html#disclosure" data-i18n="foot.disc">Advertising &amp; disclosure</a>
+        <a href="https://jwrkh0943-ctrl.github.io/" data-i18n="foot.all">All free tools</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal" data-i18n="foot.legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Tax figures last checked December 3, 2026; statutory rates change, so confirm before you file.</div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle');
+  if(!b) return;
+  function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?'Light':'Dark';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');}
+  sync();
+  b.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('b2b-theme',next);}catch(e){}
+    sync();
+  });
+})();
+</script>
+
+<script>
+/* Bilingual strings for the 1099-DA calculator. English is the source; Spanish is a full translation. */
+var I18N = {
+  en: {
+    "nav.compare": "1099-DA compare",
+    "nav.match": "CSV matcher",
+    "nav.how": "How it works",
+    "nav.faq": "FAQ",
+    "nav.all": "All tools",
+    "hero.eyebrow": "Form 1099-DA &middot; tax year 2026 &middot; United States",
+    "hero.h1a": "The 1099-DA leaves cost basis blank.",
+    "hero.h1b": "The tax bill doesn&rsquo;t.",
+    "hero.sub": "Brokers now send the IRS your gross proceeds, and for anything you bought before 2026 or moved in from another exchange, box 1g can be empty. A blank is not zero &mdash; but a return that leaves it that way is read as zero. Put your numbers in once and see the gap between filing the blank and filing your real cost.",
+    "hero.m1": "2026 federal brackets &middot; Rev. Proc. 2025-32",
+    "hero.m2": "Form 8949 Box H / K",
+    "hero.m3": "Nothing leaves this tab",
+    "hero.b1n": "$0",
+    "hero.b1": "the basis the IRS sees when box 1g is blank",
+    "hero.b2n": "15&ndash;24%",
+    "hero.b2": "the federal rate usually applied to the phantom gain",
+    "hero.b3n": "1 row",
+    "hero.b3": "per sale on Form 8949, with your own basis in column (e)",
+    "hero.cta1": "Check my numbers",
+    "hero.cta2": "Match my CSV instead",
+
+    "cmp.h2": "1. What the blank box 1g actually costs",
+    "cmp.sub": "One sale is enough to see it. The left column is what happens when the basis on the form is empty and nothing is added; the right column is the same sale reported on Form 8949 with the cost you actually paid.",
+    "cmp.formh": "The sale on your 1099-DA",
+    "cmp.formsub": "Defaults describe a long-term Bitcoin sale: $120,000 of proceeds against a $30,000 cost, with $95,000 of other taxable income.",
+    "cmp.proceeds": "Gross proceeds <span class='hint'>box 1f</span>",
+    "cmp.proceedsNote": "Box 1f on Form 1099-DA, after the broker deducts sale fees. Copy the figure as printed.",
+    "cmp.basis": "What you actually paid <span class='hint'>cost + fees</span>",
+    "cmp.basisNote": "Purchase price plus the fee you paid to buy, for the units you sold. This becomes column (e) of Form 8949.",
+    "cmp.blank": "Box 1g on my 1099-DA is blank",
+    "cmp.blankNote": "Or box 9 (noncovered) is checked. Leave this on to model the broker reporting no basis at all.",
+    "cmp.formbasis": "Basis printed on the form <span class='hint'>box 2 checked</span>",
+    "cmp.formbasisNote": "Only when the broker did report basis. With the box above checked this is read as $0, which is what a blank becomes on the return.",
+    "cmp.held": "Holding period",
+    "cmp.long": "More than 1 year",
+    "cmp.short": "1 year or less",
+    "cmp.heldNote": "Long-term uses the 0 / 15 / 20% capital gain rates. Short-term is taxed as ordinary income.",
+    "cmp.status": "Filing status",
+    "cmp.single": "Single",
+    "cmp.mfj": "Married filing jointly",
+    "cmp.hoh": "Head of household",
+    "cmp.mfs": "Married filing separately",
+    "cmp.other": "Other taxable income <span class='hint'>after deductions</span>",
+    "cmp.otherNote": "Wages, business income and everything else on the return. It decides which bracket the gain lands in.",
+    "cmp.adv": "Advanced: state tax and the 3.8% surtax",
+    "cmp.state": "State income tax rate",
+    "cmp.stateNote": "A flat estimate only. Nine states have no income tax; others tax gains as ordinary income.",
+    "cmp.niit": "Include the 3.8% net investment income tax",
+    "cmp.niitNote": "Applies above $200,000 MAGI single, $250,000 joint, $125,000 separate.",
+    "cmp.reset": "Reset",
+    "res.label": "Extra tax if the basis stays blank",
+    "res.k1": "Tax on the blank",
+    "res.k2": "Tax with your basis",
+    "res.k3": "Basis you recover",
+    "res.k4": "Form 8949 box",
+    "res.k5": "Gain you report",
+    "res.k6": "Rate on the phantom gain",
+    "res.line": "Line",
+    "res.colBlank": "Blank box 1g",
+    "res.colReal": "Your basis",
+    "res.proceeds": "Proceeds<small>box 1f</small>",
+    "res.basis": "Cost basis<small>column (e)</small>",
+    "res.gain": "Gain or loss<small>column (h)</small>",
+    "res.fed": "Federal income tax<small id='t-fed-sub'>2026 brackets</small>",
+    "res.niit": "Net investment income tax<small>3.8%</small>",
+    "res.state": "State tax<small id='t-state-sub'>flat estimate</small>",
+    "res.total": "Total tax on this sale",
+    "res.foot1": "2026 federal brackets and thresholds: IRS Rev. Proc. 2025-32.",
+    "res.foot2": "Estimate only &mdash; not tax, legal or accounting advice.",
+    "cta.h": "Get the whole worksheet, offline",
+    "cta.p": "The free calculators cover one sale and one CSV at a time. The $29 pack adds the offline reconciler that handles every exchange at once, the Excel / Google Sheets matching template, the pre-filled Form 8949 Box H/K worksheet and a 12-page guide to rebuilding basis the IRS will accept.",
+    "cta.price": "one-time &middot; instant download",
+    "cta.l1": "Offline HTML tool: multi-file CSV import, FIFO / LIFO / HIFO, 8949 CSV export",
+    "cta.l2": "Excel &amp; Google Sheets matching template with a worked example",
+    "cta.l3": "Form 8949 Box G / H / J / K worksheet, blank + filled sample",
+    "cta.l4": "12-page 2026 noncovered-asset guide (PDF)",
+    "cta.btn": "Get the $29 pack &rarr;",
+
+    "mch.h2": "2. Match a whole exchange export to Form 8949",
+    "mch.sub": "Drop in the CSV your exchange gives you. The page finds the buys and sells, matches each sale to the units you held under FIFO, LIFO or HIFO, splits short-term from long-term, and writes the rows as a Form 8949 Box H / K worksheet. The file is parsed in this tab only.",
+    "mch.formh": "Your trades",
+    "mch.formsub": "No account, no upload. A sample export is already loaded so you can see the output before you use your own file.",
+    "mch.method": "Cost basis method",
+    "mch.methodNote": "FIFO sells your oldest units first. LIFO the newest. HIFO the most expensive, which usually leaves the smallest gain &mdash; and needs the clearest records.",
+    "mch.presets": "Sample exports",
+    "mch.pA": "3 assets, 2024&ndash;2026",
+    "mch.pB": "Kraken-style CSV",
+    "mch.pC": "Transfer-in with no basis",
+    "mch.drop": "Drop your CSV here",
+    "mch.dropSub": "or choose a file &mdash; Coinbase, Kraken, Binance, Gemini and most others work",
+    "mch.pasteSummary": "Or paste the CSV text",
+    "mch.parse": "Parse pasted CSV",
+    "mch.clear": "Clear",
+    "mch.reset": "Reload the sample",
+    "mch.rlabel": "Net gain after matching",
+    "mch.s1": "Proceeds",
+    "mch.s2": "Cost basis",
+    "mch.s3": "Short-term gain",
+    "mch.s4": "Long-term gain",
+    "mch.tAsset": "Asset",
+    "mch.tAcq": "Acquired",
+    "mch.tSold": "Sold",
+    "mch.tUnits": "Units",
+    "mch.tPro": "Proceeds",
+    "mch.tBasis": "Basis",
+    "mch.tGain": "Gain / loss",
+    "mch.tTerm": "Term",
+    "mch.tBox": "8949",
+    "mch.empty": "Load a CSV or a sample to see the matched rows.",
+    "mch.export": "Download 8949 worksheet CSV",
+    "mch.copy": "Copy rows",
+    "mch.exportNote": "The export keeps one row per matched lot, the columns Form 8949 asks for, and a Box column (H = short-term, K = long-term) so the rows can be split onto the right copy of the form.",
+    "mch.foot1": "Fees on a buy are added to basis; fees on a sale reduce proceeds.",
+    "mch.foot2": "Same-asset matching only. Review the rows before filing.",
+    "mch.copied": "Rows copied to the clipboard.",
+    "mch.copyFail": "Could not copy. Use the CSV download.",
+
+    "how.h1": "Why a blank box 1g turns into a tax bill",
+    "how.p1": "Form 1099-DA is new, and 2026 is the first year basis reporting is mandatory for covered digital assets. A covered asset is one the broker held for you in a custodial account from the moment you acquired it, on or after January 1, 2026. Everything else is <strong>noncovered</strong>: coins bought in 2024 and still sitting on the exchange, units moved in from another wallet, anything held in self-custody. For those, the broker sends the IRS your gross proceeds and leaves box 1g empty.",
+    "how.p2": "An empty box is not a zero. But tax software that imports the form has nothing else to put there, so the sale arrives on your return as proceeds with a $0 basis, and the entire amount is treated as gain. That is the gap this page measures: not a penalty the IRS adds, but a number that flows straight into your tax because nobody put the cost back in.",
+    "how.h2": "What the IRS actually receives",
+    "how.tBox": "Box",
+    "how.tWhat": "What it holds",
+    "how.tUse": "Why it matters here",
+    "how.b1a": "Description of the digital asset",
+    "how.b1aU": "The asset name your row on Form 8949 must match.",
+    "how.b1c": "Number of units sold",
+    "how.b1cU": "Ties the proceeds to specific units when you match lots.",
+    "how.b1de": "Date acquired / date sold",
+    "how.b1deU": "May be blank on noncovered assets &mdash; your own records decide short or long term.",
+    "how.b1f": "Gross proceeds",
+    "how.b1fU": "Already reported to the IRS. Copy it into column (d) exactly.",
+    "how.b1g": "Cost or other basis",
+    "how.b1gU": "Blank means not reported, not zero. A printed &ldquo;-0-&rdquo; is a real zero.",
+    "how.b2": "Basis reported to the IRS",
+    "how.b2U": "Checked &rarr; Form 8949 Box G (short) or J (long). Unchecked &rarr; Box H or K.",
+    "how.b6": "Short-term or long-term indicator",
+    "how.b6U": "The broker&rsquo;s guess. Your acquisition records override it.",
+    "how.b9": "Noncovered security",
+    "how.b9U": "The flag that explains why 1d and 1g are empty.",
+    "how.b12": "Units transferred in / date transferred",
+    "how.b12U": "A transfer-in is noncovered even inside a custodial broker.",
+    "how.h3": "Where the basis usually goes missing",
+    "how.li1": "<strong>Bought before 2026.</strong> The most common case by far. A 2021 purchase sold in 2026 is noncovered no matter which exchange holds it.",
+    "how.li2": "<strong>Moved between exchanges.</strong> The receiving broker did not acquire the asset for you, so it reports proceeds without basis. The old exchange&rsquo;s history still has the cost.",
+    "how.li3": "<strong>From a wallet, a hardware device or a DeFi protocol.</strong> No custodial broker, no 1099-DA, and the sale still belongs on Form 8949 &mdash; Box I or L when no form was issued.",
+    "how.li4": "<strong>Airdrops, forks and staking rewards.</strong> Basis is the fair market value when you received them, which is ordinary income at that moment; the later sale uses that value as cost.",
+    "how.li5": "<strong>Stablecoins and certain NFTs.</strong> Brokers may use optional reporting methods and leave basis and dates off the form entirely.",
+    "how.h4": "How to rebuild it in an afternoon",
+    "how.st1": "<strong>Collect the statements.</strong> Every exchange you used, the year-end transaction history and any bank or card records that show the purchase. Export CSV, not screenshots.",
+    "how.st2": "<strong>Match units, not dollars.</strong> A sale consumes specific units. FIFO takes the oldest, HIFO the most expensive. The method decides which cost lands on this sale.",
+    "how.st3": "<strong>Put fees in the right place.</strong> Buying fees increase basis; selling fees reduce proceeds. Both shrink the gain.",
+    "how.st4": "<strong>Write the identification down.</strong> If you use HIFO or pick specific lots, keep a record made before you file that names the lots and the method, and apply it consistently.",
+    "how.st5": "<strong>File Form 8949, not a guess.</strong> Proceeds in column (d), your basis in column (e), the difference in column (h), Box H for short-term and Box K for long-term 1099-DA sales without reported basis.",
+    "how.h5": "FIFO, LIFO or HIFO &mdash; what changes",
+    "how.mMethod": "Method",
+    "how.mSells": "Sells first",
+    "how.mEffect": "Effect on this year&rsquo;s gain",
+    "how.mDoc": "Record you need",
+    "how.fifoS": "Oldest units",
+    "how.fifoE": "Neutral. Usually long-term in a portfolio held over a year.",
+    "how.fifoD": "The exchange export itself.",
+    "how.lifoS": "Newest units",
+    "how.lifoE": "Often short-term, taxed at ordinary rates &mdash; can be worse.",
+    "how.lifoD": "Lot identification kept with the export.",
+    "how.hifoS": "Highest cost units",
+    "how.hifoE": "Smallest gain, so the smallest tax, in a market that rose.",
+    "how.hifoD": "Specific identification, written before filing.",
+    "how.mNote": "The IRS does not prescribe one method, but it does require that you can identify the units sold and support it with records. Pick one, apply it consistently, and keep the matching sheet.",
+    "how.h6": "What the rate does to the number",
+    "how.p3": "Every $10,000 of missing basis is $10,000 of extra gain. At the 2026 long-term rates that is $0, $1,500 or $2,000 of federal tax depending on your bracket, plus 3.8% above the surtax thresholds and any state tax. On a short-term sale it is the ordinary rate: 22% or 24% for most people who trade actively, and 32% to 37% at the top. A $40,000 gap is a five-figure bill in the wrong bracket.",
+    "how.h7": "Sources",
+    "how.src1": "IRS, <a href='https://www.irs.gov/instructions/i8949' target='_blank' rel='noopener'>Instructions for Form 8949 (2025)</a> &mdash; boxes G, H, I for short-term and J, K, L for long-term digital assets; Box H / K for 1099-DA sales without reported basis.",
+    "how.src2": "IRS, <a href='https://www.irs.gov/pub/irs-pdf/i1099da--2025.pdf' target='_blank' rel='noopener'>Instructions for Form 1099-DA (2025)</a> &mdash; 2026 mandatory basis for covered securities, voluntary basis for noncovered, box 9.",
+    "how.src3": "IRS, <a href='https://www.irs.gov/businesses/understanding-your-form-1099-da' target='_blank' rel='noopener'>Understanding your Form 1099-DA</a> &mdash; you must calculate basis before you file.",
+    "how.src4": "IRS, <a href='https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' target='_blank' rel='noopener'>Rev. Proc. 2025-32</a> &mdash; 2026 rate tables, capital gain thresholds and standard deduction.",
+    "how.src5": "IRS, <a href='https://www.irs.gov/individuals/net-investment-income-tax' target='_blank' rel='noopener'>Net Investment Income Tax</a> &mdash; 3.8% and the $200,000 / $250,000 thresholds.",
+    "how.checked": "Rates and thresholds last checked December 3, 2026.",
+    "faq.h": "Questions people ask before they file",
+    "faq.q1": "My 1099-DA shows proceeds but no basis. Is my basis zero?",
+    "faq.a1": "No. A blank box 1g means the broker did not report basis to the IRS, usually because the asset is noncovered &mdash; bought before 2026, transferred in, or held outside a custodial account. Zero is only zero when the form prints &ldquo;-0-&rdquo;. You establish the real basis from your own records and put it in column (e) of Form 8949.",
+    "faq.q2": "Which box on Form 8949 do I check?",
+    "faq.a2": "Digital assets use their own boxes. Basis reported to the IRS: Box G for short-term, Box J for long-term. Basis not reported: Box H for short-term, Box K for long-term. No 1099-DA at all: Box I or Box L. Do not use Box C or F for digital assets.",
+    "faq.q3": "Does the IRS really match the 1099-DA to my return?",
+    "faq.a3": "The form is filed with the IRS under your taxpayer ID, and the agency runs matching programmes against reported income. A mismatch usually arrives as a CP2000 notice proposing the difference, which you answer with the Form 8949 and supporting records. Filing the basis correctly the first time is cheaper than answering the letter.",
+    "faq.q4": "Can I use HIFO to reduce the gain?",
+    "faq.a4": "Specific identification lets you choose which units you sold, and the highest-cost units produce the smallest gain. It has to be supported: identify the lots, keep the record, and apply the method consistently. If you cannot show which units you sold, FIFO is what most software and auditors will assume.",
+    "faq.q5": "I moved coins between exchanges. Who reports the basis?",
+    "faq.a5": "Usually nobody. The receiving broker did not acquire the asset for you, so the sale is noncovered and box 1g is blank. Your original exchange&rsquo;s history has the purchase price; the transfer itself is not a taxable sale. Match the buy on the old platform to the sell on the new one.",
+    "faq.q6": "Does this page file my return or send my CSV anywhere?",
+    "faq.a6": "No. It is a static page with no backend: parsing, matching and tax arithmetic all run in your browser tab, and nothing is uploaded. The export is a CSV you review and carry into your filing software or give to your accountant.",
+    "faq.q7": "What about losses, or a sale below cost?",
+    "faq.a7": "A loss reduces the gain on other sales, and up to $3,000 of net capital loss can offset ordinary income in a year, with the rest carried forward. This calculator treats the sale on its own, so a negative result is an estimate of the deduction&rsquo;s value at your marginal rate, not a refund figure.",
+    "disc.text": "<strong>Not tax advice.</strong> This is a pre-check and arithmetic aid for Form 1099-DA and Form 8949. It does not know your whole return, your state&rsquo;s rules, your basis adjustments or whether a particular asset is covered. Confirm the figures with a CPA or enrolled agent before you file, and keep the records that support every basis number.",
+    "rel.h": "Related calculators",
+    "rel.l1": "1099 vs W-2 cost",
+    "rel.l2": "Payroll &amp; overtime cost",
+    "rel.l3": "California overtime",
+    "rel.l4": "Global hire cost",
+    "rel.l5": "Automation ROI calculator",
+    "rel.l6": "All B2B calculators",
+    "foot.more": "More free tools",
+    "foot.about": "Free calculators for the people who price work, run payroll and file the paperwork. Every number runs in your browser, and every rate is dated and sourced.",
+    "foot.calc": "B2B calculators",
+    "foot.aboutH": "About",
+    "foot.privacy": "Privacy",
+    "foot.how": "How we build these",
+    "foot.disc": "Advertising &amp; disclosure",
+    "foot.all": "All free tools",
+    "foot.legal": "&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Tax figures last checked December 3, 2026; statutory rates change, so confirm before you file."
+  },
+  es: {
+    "nav.compare": "Comparar 1099-DA",
+    "nav.match": "Emparejar CSV",
+    "nav.how": "C&oacute;mo funciona",
+    "nav.faq": "Preguntas",
+    "nav.all": "Todas las herramientas",
+    "hero.eyebrow": "Formulario 1099-DA &middot; a&ntilde;o fiscal 2026 &middot; Estados Unidos",
+    "hero.h1a": "El 1099-DA deja la base en blanco.",
+    "hero.h1b": "La factura fiscal no.",
+    "hero.sub": "Los br&oacute;kers ahora env&iacute;an al IRS tus ingresos brutos y, en todo lo que compraste antes de 2026 o transferiste desde otro exchange, la casilla 1g puede quedar vac&iacute;a. Un espacio en blanco no es cero, pero una declaraci&oacute;n que lo deja as&iacute; se lee como cero. Ingresa tus cifras una vez y mira la diferencia entre declarar el blanco y declarar tu costo real.",
+    "hero.m1": "Tramos federales 2026 &middot; Rev. Proc. 2025-32",
+    "hero.m2": "Formulario 8949 casillas H / K",
+    "hero.m3": "Nada sale de esta pesta&ntilde;a",
+    "hero.b1n": "$0",
+    "hero.b1": "la base que ve el IRS cuando la casilla 1g est&aacute; vac&iacute;a",
+    "hero.b2n": "15&ndash;24%",
+    "hero.b2": "la tasa federal que suele aplicarse a la ganancia fantasma",
+    "hero.b3n": "1 fila",
+    "hero.b3": "por venta en el Formulario 8949, con tu propia base en la columna (e)",
+    "hero.cta1": "Revisar mis cifras",
+    "hero.cta2": "Mejor emparejar mi CSV",
+
+    "cmp.h2": "1. Cu&aacute;nto cuesta realmente la casilla 1g vac&iacute;a",
+    "cmp.sub": "Una sola venta basta para verlo. La columna izquierda es lo que pasa cuando la base del formulario est&aacute; vac&iacute;a y no se a&ntilde;ade nada; la derecha es la misma venta declarada en el Formulario 8949 con el costo que realmente pagaste.",
+    "cmp.formh": "La venta de tu 1099-DA",
+    "cmp.formsub": "Los valores por defecto describen una venta de Bitcoin a largo plazo: $120,000 de ingresos brutos contra un costo de $30,000, con $95,000 de otros ingresos gravables.",
+    "cmp.proceeds": "Ingresos brutos <span class='hint'>casilla 1f</span>",
+    "cmp.proceedsNote": "Casilla 1f del Formulario 1099-DA, despu&eacute;s de que el br&oacute;ker descuente las comisiones de venta. Copia la cifra tal como aparece.",
+    "cmp.basis": "Lo que realmente pagaste <span class='hint'>costo + comisiones</span>",
+    "cmp.basisNote": "Precio de compra m&aacute;s la comisi&oacute;n que pagaste, para las unidades que vendiste. Es la columna (e) del Formulario 8949.",
+    "cmp.blank": "La casilla 1g de mi 1099-DA est&aacute; vac&iacute;a",
+    "cmp.blankNote": "O la casilla 9 (no cubierto) est&aacute; marcada. D&eacute;jalo activo para modelar que el br&oacute;ker no reporta ninguna base.",
+    "cmp.formbasis": "Base impresa en el formulario <span class='hint'>casilla 2 marcada</span>",
+    "cmp.formbasisNote": "Solo si el br&oacute;ker s&iacute; report&oacute; la base. Con la casilla anterior marcada, esto se lee como $0, que es lo que un blanco se convierte en la declaraci&oacute;n.",
+    "cmp.held": "Per&iacute;odo de tenencia",
+    "cmp.long": "M&aacute;s de 1 a&ntilde;o",
+    "cmp.short": "1 a&ntilde;o o menos",
+    "cmp.heldNote": "A largo plazo se aplican las tasas de 0 / 15 / 20%. A corto plazo tributa como renta ordinaria.",
+    "cmp.status": "Estado civil fiscal",
+    "cmp.single": "Soltero",
+    "cmp.mfj": "Casado declarando conjuntamente",
+    "cmp.hoh": "Cabeza de familia",
+    "cmp.mfs": "Casado declarando por separado",
+    "cmp.other": "Otros ingresos gravables <span class='hint'>despu&eacute;s de deducciones</span>",
+    "cmp.otherNote": "Salarios, ingresos de negocio y todo lo dem&aacute;s de la declaraci&oacute;n. Decide en qu&eacute; tramo cae la ganancia.",
+    "cmp.adv": "Avanzado: impuesto estatal y el recargo del 3.8%",
+    "cmp.state": "Tasa de impuesto estatal",
+    "cmp.stateNote": "Solo una estimaci&oacute;n plana. Nueve estados no cobran impuesto sobre la renta; otros gravan las ganancias como renta ordinaria.",
+    "cmp.niit": "Incluir el impuesto del 3.8% sobre rentas de inversi&oacute;n",
+    "cmp.niitNote": "Aplica por encima de $200,000 de MAGI individual, $250,000 conjunta, $125,000 separada.",
+    "cmp.reset": "Restablecer",
+    "res.label": "Impuesto extra si la base queda en blanco",
+    "res.k1": "Impuesto con el blanco",
+    "res.k2": "Impuesto con tu base",
+    "res.k3": "Base que recuperas",
+    "res.k4": "Casilla del 8949",
+    "res.k5": "Ganancia que declaras",
+    "res.k6": "Tasa sobre la ganancia fantasma",
+    "res.line": "Concepto",
+    "res.colBlank": "Casilla 1g vac&iacute;a",
+    "res.colReal": "Tu base",
+    "res.proceeds": "Ingresos brutos<small>casilla 1f</small>",
+    "res.basis": "Base del costo<small>columna (e)</small>",
+    "res.gain": "Ganancia o p&eacute;rdida<small>columna (h)</small>",
+    "res.fed": "Impuesto federal sobre la renta<small id='t-fed-sub'>tramos 2026</small>",
+    "res.niit": "Impuesto sobre rentas de inversi&oacute;n<small>3.8%</small>",
+    "res.state": "Impuesto estatal<small id='t-state-sub'>estimaci&oacute;n plana</small>",
+    "res.total": "Impuesto total de esta venta",
+    "res.foot1": "Tramos y umbrales federales 2026: IRS Rev. Proc. 2025-32.",
+    "res.foot2": "Solo una estimaci&oacute;n &mdash; no es asesor&iacute;a fiscal, legal ni contable.",
+    "cta.h": "Ll&eacute;vate la hoja completa, sin conexi&oacute;n",
+    "cta.p": "Las calculadoras gratuitas cubren una venta y un CSV a la vez. El paquete de $29 a&ntilde;ade el conciliador sin conexi&oacute;n que procesa todos los exchanges de una vez, la plantilla de emparejamiento para Excel / Google Sheets, la hoja del Formulario 8949 casillas H/K ya preparada y una gu&iacute;a de 12 p&aacute;ginas para reconstruir la base que el IRS aceptar&aacute;.",
+    "cta.price": "pago &uacute;nico &middot; descarga inmediata",
+    "cta.l1": "Herramienta HTML sin conexi&oacute;n: varios CSV, FIFO / LIFO / HIFO, exportaci&oacute;n 8949",
+    "cta.l2": "Plantilla de emparejamiento para Excel y Google Sheets con ejemplo resuelto",
+    "cta.l3": "Hoja del Formulario 8949 casillas G / H / J / K, vac&iacute;a y de ejemplo",
+    "cta.l4": "Gu&iacute;a 2026 de activos no cubiertos, 12 p&aacute;ginas (PDF)",
+    "cta.btn": "Comprar el paquete de $29 &rarr;",
+
+    "mch.h2": "2. Empareja un export completo del exchange con el Formulario 8949",
+    "mch.sub": "Suelta el CSV que te da tu exchange. La p&aacute;gina encuentra las compras y ventas, empareja cada venta con las unidades que ten&iacute;as bajo FIFO, LIFO o HIFO, separa corto y largo plazo, y escribe las filas como hoja del Formulario 8949 casillas H / K. El archivo se procesa solo en esta pesta&ntilde;a.",
+    "mch.formh": "Tus operaciones",
+    "mch.formsub": "Sin cuenta y sin subir nada. Un export de ejemplo ya est&aacute; cargado para que veas el resultado antes de usar tu archivo.",
+    "mch.method": "M&eacute;todo de base del costo",
+    "mch.methodNote": "FIFO vende primero las unidades m&aacute;s antiguas. LIFO las m&aacute;s nuevas. HIFO las m&aacute;s caras, que suele dejar la menor ganancia y exige los registros m&aacute;s claros.",
+    "mch.presets": "Exports de ejemplo",
+    "mch.pA": "3 activos, 2024&ndash;2026",
+    "mch.pB": "CSV estilo Kraken",
+    "mch.pC": "Transferencia sin base",
+    "mch.drop": "Suelta tu CSV aqu&iacute;",
+    "mch.dropSub": "o elige un archivo &mdash; Coinbase, Kraken, Binance, Gemini y la mayor&iacute;a funcionan",
+    "mch.pasteSummary": "O pega el texto CSV",
+    "mch.parse": "Procesar CSV pegado",
+    "mch.clear": "Limpiar",
+    "mch.reset": "Recargar el ejemplo",
+    "mch.rlabel": "Ganancia neta tras emparejar",
+    "mch.s1": "Ingresos brutos",
+    "mch.s2": "Base del costo",
+    "mch.s3": "Ganancia a corto plazo",
+    "mch.s4": "Ganancia a largo plazo",
+    "mch.tAsset": "Activo",
+    "mch.tAcq": "Adquirido",
+    "mch.tSold": "Vendido",
+    "mch.tUnits": "Unidades",
+    "mch.tPro": "Ingresos",
+    "mch.tBasis": "Base",
+    "mch.tGain": "Ganancia / p&eacute;rdida",
+    "mch.tTerm": "Plazo",
+    "mch.tBox": "8949",
+    "mch.empty": "Carga un CSV o un ejemplo para ver las filas emparejadas.",
+    "mch.export": "Descargar CSV del 8949",
+    "mch.copy": "Copiar filas",
+    "mch.exportNote": "La exportaci&oacute;n guarda una fila por lote emparejado, las columnas que pide el Formulario 8949 y una columna Box (H = corto plazo, K = largo plazo) para repartir las filas en la copia correcta del formulario.",
+    "mch.foot1": "Las comisiones de compra se suman a la base; las de venta reducen los ingresos.",
+    "mch.foot2": "Emparejamiento solo dentro del mismo activo. Revisa las filas antes de declarar.",
+    "mch.copied": "Filas copiadas al portapapeles.",
+    "mch.copyFail": "No se pudo copiar. Usa la descarga CSV.",
+
+    "how.h1": "Por qu&eacute; una casilla 1g vac&iacute;a se convierte en una factura fiscal",
+    "how.p1": "El Formulario 1099-DA es nuevo, y 2026 es el primer a&ntilde;o en que el reporte de base es obligatorio para activos digitales cubiertos. Un activo cubierto es el que el br&oacute;ker mantuvo para ti en una cuenta custodial desde el momento en que lo adquiriste, el 1 de enero de 2026 o despu&eacute;s. Todo lo dem&aacute;s es <strong>no cubierto</strong>: monedas compradas en 2024 que siguen en el exchange, unidades tra&iacute;das desde otra cartera, cualquier cosa en autocustodia. Para esas, el br&oacute;ker env&iacute;a al IRS tus ingresos brutos y deja la casilla 1g vac&iacute;a.",
+    "how.p2": "Una casilla vac&iacute;a no es un cero. Pero el software fiscal que importa el formulario no tiene otra cosa que poner, as&iacute; que la venta llega a tu declaraci&oacute;n como ingresos con base $0 y todo el importe se trata como ganancia. Esa es la brecha que mide esta p&aacute;gina: no una sanci&oacute;n que a&ntilde;ade el IRS, sino un n&uacute;mero que entra directo en tu impuesto porque nadie volvi&oacute; a poner el costo.",
+    "how.h2": "Lo que el IRS recibe realmente",
+    "how.tBox": "Casilla",
+    "how.tWhat": "Qu&eacute; contiene",
+    "how.tUse": "Por qu&eacute; importa aqu&iacute;",
+    "how.b1a": "Descripci&oacute;n del activo digital",
+    "how.b1aU": "El nombre del activo que tu fila del Formulario 8949 debe coincidir.",
+    "how.b1c": "N&uacute;mero de unidades vendidas",
+    "how.b1cU": "Une los ingresos con unidades concretas al emparejar lotes.",
+    "how.b1de": "Fecha de adquisici&oacute;n / fecha de venta",
+    "how.b1deU": "Pueden faltar en activos no cubiertos &mdash; tus registros deciden corto o largo plazo.",
+    "how.b1f": "Ingresos brutos",
+    "how.b1fU": "Ya reportados al IRS. C&oacute;pialos en la columna (d) exactamente.",
+    "how.b1g": "Costo u otra base",
+    "how.b1gU": "En blanco significa no reportado, no cero. Un &ldquo;-0-&rdquo; impreso es un cero real.",
+    "how.b2": "Base reportada al IRS",
+    "how.b2U": "Marcada &rarr; Formulario 8949 casilla G (corto) o J (largo). Sin marcar &rarr; H o K.",
+    "how.b6": "Indicador de corto o largo plazo",
+    "how.b6U": "La suposici&oacute;n del br&oacute;ker. Tus registros de adquisici&oacute;n mandan.",
+    "how.b9": "Valor no cubierto",
+    "how.b9U": "La marca que explica por qu&eacute; 1d y 1g est&aacute;n vac&iacute;as.",
+    "how.b12": "Unidades transferidas / fecha de transferencia",
+    "how.b12U": "Una transferencia es no cubierta incluso dentro de un br&oacute;ker custodial.",
+    "how.h3": "D&oacute;nde suele perderse la base",
+    "how.li1": "<strong>Comprado antes de 2026.</strong> El caso m&aacute;s com&uacute;n con diferencia. Una compra de 2021 vendida en 2026 es no cubierta sin importar el exchange.",
+    "how.li2": "<strong>Movido entre exchanges.</strong> El br&oacute;ker receptor no adquiri&oacute; el activo para ti, as&iacute; que reporta ingresos sin base. El historial del exchange antiguo todav&iacute;a tiene el costo.",
+    "how.li3": "<strong>Desde una cartera, un dispositivo f&iacute;sico o un protocolo DeFi.</strong> Sin br&oacute;ker custodial no hay 1099-DA, y la venta sigue yendo en el Formulario 8949 &mdash; casilla I o L cuando no se emiti&oacute; formulario.",
+    "how.li4": "<strong>Airdrops, forks y recompensas de staking.</strong> La base es el valor de mercado cuando las recibiste, que es renta ordinaria en ese momento; la venta posterior usa ese valor como costo.",
+    "how.li5": "<strong>Stablecoins y ciertos NFT.</strong> Los br&oacute;kers pueden usar m&eacute;todos opcionales y dejar la base y las fechas fuera del formulario.",
+    "how.h4": "C&oacute;mo reconstruirla en una tarde",
+    "how.st1": "<strong>Re&uacute;ne los extractos.</strong> Cada exchange que usaste, el historial del a&ntilde;o y cualquier registro bancario o de tarjeta que muestre la compra. Exporta CSV, no capturas de pantalla.",
+    "how.st2": "<strong>Empareja unidades, no d&oacute;lares.</strong> Una venta consume unidades concretas. FIFO toma las m&aacute;s antiguas, HIFO las m&aacute;s caras. El m&eacute;todo decide qu&eacute; costo cae en esta venta.",
+    "how.st3": "<strong>Pon las comisiones en su sitio.</strong> Las de compra aumentan la base; las de venta reducen los ingresos. Ambas bajan la ganancia.",
+    "how.st4": "<strong>Deja la identificaci&oacute;n por escrito.</strong> Si usas HIFO o eliges lotes concretos, guarda un registro hecho antes de declarar que nombre los lotes y el m&eacute;todo, y apl&iacute;calo de forma consistente.",
+    "how.st5": "<strong>Presenta el Formulario 8949, no una suposici&oacute;n.</strong> Ingresos en la columna (d), tu base en la (e), la diferencia en la (h), casilla H para corto plazo y K para largo plazo en ventas 1099-DA sin base reportada.",
+    "how.h5": "FIFO, LIFO o HIFO &mdash; qu&eacute; cambia",
+    "how.mMethod": "M&eacute;todo",
+    "how.mSells": "Vende primero",
+    "how.mEffect": "Efecto en la ganancia de este a&ntilde;o",
+    "how.mDoc": "Registro que necesitas",
+    "how.fifoS": "Unidades m&aacute;s antiguas",
+    "how.fifoE": "Neutral. Normalmente largo plazo en una cartera de m&aacute;s de un a&ntilde;o.",
+    "how.fifoD": "El propio export del exchange.",
+    "how.lifoS": "Unidades m&aacute;s nuevas",
+    "how.lifoE": "A menudo corto plazo, gravado a tasas ordinarias &mdash; puede ser peor.",
+    "how.lifoD": "Identificaci&oacute;n de lotes guardada con el export.",
+    "how.hifoS": "Unidades de mayor costo",
+    "how.hifoE": "La menor ganancia, y por tanto el menor impuesto, en un mercado que subi&oacute;.",
+    "how.hifoD": "Identificaci&oacute;n espec&iacute;fica, escrita antes de declarar.",
+    "how.mNote": "El IRS no impone un m&eacute;todo, pero s&iacute; exige que puedas identificar las unidades vendidas y respaldarlo con registros. Elige uno, apl&iacute;calo de forma consistente y guarda la hoja de emparejamiento.",
+    "how.h6": "Qu&eacute; le hace la tasa al n&uacute;mero",
+    "how.p3": "Cada $10,000 de base faltante son $10,000 de ganancia extra. Con las tasas de largo plazo de 2026 eso es $0, $1,500 o $2,000 de impuesto federal seg&uacute;n tu tramo, m&aacute;s 3.8% por encima de los umbrales del recargo y el impuesto estatal. En una venta a corto plazo es la tasa ordinaria: 22% o 24% para la mayor&iacute;a de quienes operan activamente, y 32% a 37% en la cima. Una brecha de $40,000 es una factura de cinco cifras en el tramo equivocado.",
+    "how.h7": "Fuentes",
+    "how.src1": "IRS, <a href='https://www.irs.gov/instructions/i8949' target='_blank' rel='noopener'>Instructions for Form 8949 (2025)</a> &mdash; casillas G, H, I para corto plazo y J, K, L para largo plazo; H / K para ventas 1099-DA sin base reportada.",
+    "how.src2": "IRS, <a href='https://www.irs.gov/pub/irs-pdf/i1099da--2025.pdf' target='_blank' rel='noopener'>Instructions for Form 1099-DA (2025)</a> &mdash; base obligatoria 2026 para valores cubiertos, voluntaria para no cubiertos, casilla 9.",
+    "how.src3": "IRS, <a href='https://www.irs.gov/businesses/understanding-your-form-1099-da' target='_blank' rel='noopener'>Understanding your Form 1099-DA</a> &mdash; debes calcular la base antes de declarar.",
+    "how.src4": "IRS, <a href='https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' target='_blank' rel='noopener'>Rev. Proc. 2025-32</a> &mdash; tablas de tasas 2026, umbrales de ganancias de capital y deducci&oacute;n est&aacute;ndar.",
+    "how.src5": "IRS, <a href='https://www.irs.gov/individuals/net-investment-income-tax' target='_blank' rel='noopener'>Net Investment Income Tax</a> &mdash; 3.8% y umbrales de $200,000 / $250,000.",
+    "how.checked": "Tasas y umbrales comprobados por &uacute;ltima vez el 3 de diciembre de 2026.",
+    "faq.h": "Preguntas que surgen antes de declarar",
+    "faq.q1": "Mi 1099-DA muestra ingresos pero no base. &iquest;Mi base es cero?",
+    "faq.a1": "No. Una casilla 1g vac&iacute;a significa que el br&oacute;ker no report&oacute; la base al IRS, normalmente porque el activo es no cubierto: comprado antes de 2026, transferido o mantenido fuera de una cuenta custodial. Cero solo es cero cuando el formulario imprime &ldquo;-0-&rdquo;. La base real se establece con tus registros y va en la columna (e) del Formulario 8949.",
+    "faq.q2": "&iquest;Qu&eacute; casilla del Formulario 8949 marco?",
+    "faq.a2": "Los activos digitales usan casillas propias. Base reportada al IRS: casilla G a corto plazo, J a largo plazo. Base no reportada: H a corto plazo, K a largo plazo. Sin 1099-DA: casilla I o L. No uses C o F para activos digitales.",
+    "faq.q3": "&iquest;El IRS compara de verdad el 1099-DA con mi declaraci&oacute;n?",
+    "faq.a3": "El formulario se presenta al IRS con tu identificaci&oacute;n fiscal y la agencia cruza la informaci&oacute;n con los ingresos declarados. Una diferencia suele llegar como carta CP2000 proponiendo el ajuste, que respondes con el Formulario 8949 y los registros. Declarar bien la base la primera vez sale m&aacute;s barato que contestar la carta.",
+    "faq.q4": "&iquest;Puedo usar HIFO para reducir la ganancia?",
+    "faq.a4": "La identificaci&oacute;n espec&iacute;fica te permite elegir qu&eacute; unidades vendiste, y las de mayor costo producen la menor ganancia. Hay que respaldarlo: identificar los lotes, guardar el registro y aplicar el m&eacute;todo con coherencia. Si no puedes mostrar qu&eacute; unidades vendiste, la mayor&iacute;a del software y de los revisores asumir&aacute; FIFO.",
+    "faq.q5": "Mov&iacute; monedas entre exchanges. &iquest;Qui&eacute;n reporta la base?",
+    "faq.a5": "Normalmente nadie. El br&oacute;ker receptor no adquiri&oacute; el activo para ti, as&iacute; que la venta es no cubierta y la casilla 1g queda vac&iacute;a. El historial de tu exchange original tiene el precio de compra; la transferencia en s&iacute; no es una venta gravable. Empareja la compra antigua con la venta nueva.",
+    "faq.q6": "&iquest;Esta p&aacute;gina presenta mi declaraci&oacute;n o env&iacute;a mi CSV?",
+    "faq.a6": "No. Es una p&aacute;gina est&aacute;tica sin servidor: el an&aacute;lisis, el emparejamiento y la aritm&eacute;tica fiscal corren en tu navegador y no se sube nada. La exportaci&oacute;n es un CSV que revisas y llevas a tu software o a tu contador.",
+    "faq.q7": "&iquest;Y las p&eacute;rdidas o una venta por debajo del costo?",
+    "faq.a7": "Una p&eacute;rdida reduce la ganancia de otras ventas, y hasta $3,000 de p&eacute;rdida neta de capital pueden compensar renta ordinaria en un a&ntilde;o, con el resto a compensar en a&ntilde;os siguientes. Esta calculadora trata la venta por separado, as&iacute; que un resultado negativo estima el valor de la deducci&oacute;n a tu tasa marginal, no un reembolso.",
+    "disc.text": "<strong>No es asesor&iacute;a fiscal.</strong> Es una revisi&oacute;n previa y una ayuda aritm&eacute;tica para el Formulario 1099-DA y el 8949. No conoce toda tu declaraci&oacute;n, las reglas de tu estado, tus ajustes de base ni si un activo concreto est&aacute; cubierto. Confirma las cifras con un CPA o agente inscrito antes de declarar y guarda los registros que respaldan cada base.",
+    "rel.h": "Calculadoras relacionadas",
+    "rel.l1": "Costo 1099 vs W-2",
+    "rel.l2": "N&oacute;mina y horas extra",
+    "rel.l3": "Horas extra de California",
+    "rel.l4": "Costo de contrataci&oacute;n global",
+    "rel.l5": "Calculadora de ROI de automatizaci&oacute;n",
+    "rel.l6": "Todas las calculadoras B2B",
+    "foot.more": "M&aacute;s herramientas gratis",
+    "foot.about": "Calculadoras gratuitas para quienes ponen precio al trabajo, corren la n&oacute;mina y presentan el papeleo. Cada n&uacute;mero corre en tu navegador y cada tasa tiene fecha y fuente.",
+    "foot.calc": "Calculadoras B2B",
+    "foot.aboutH": "Acerca de",
+    "foot.privacy": "Privacidad",
+    "foot.how": "C&oacute;mo las construimos",
+    "foot.disc": "Publicidad y divulgaci&oacute;n",
+    "foot.all": "Todas las herramientas",
+    "foot.legal": "&copy; 2026 B2B Calc Lab &middot; sitio est&aacute;tico sin cuentas ni servidor. Cifras fiscales comprobadas el 3 de diciembre de 2026; las tasas cambian, confirma antes de declarar."
+  }
+};
+function tr(lang, key) {
+  var d = I18N[lang] || I18N.en;
+  return (d[key] !== undefined) ? d[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+}
+
+</script>
+<script>
+/* 1099-DA cost basis calculator — all arithmetic runs in this tab. */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var money0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  var num = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+  function m(v) { return money.format(isFinite(v) ? v : 0); }
+  function m0(v) { return money0.format(isFinite(v) ? v : 0); }
+  function n(v) { return num.format(isFinite(v) ? v : 0); }
+  function pct(v, d) { return (isFinite(v) ? v : 0).toFixed(d === undefined ? 1 : d) + '%'; }
+  function clamp(v, lo, hi, d) { v = parseFloat(v); if (!isFinite(v)) return d; return Math.min(hi, Math.max(lo, v)); }
+  function val(id, d) { var el = $(id); if (!el) return d; var v = parseFloat(el.value); return isFinite(v) ? v : d; }
+
+  /* ---------------- language ---------------- */
+  var LANG = 'en';
+  function applyLang(lang) {
+    LANG = (lang === 'es') ? 'es' : 'en';
+    document.documentElement.lang = LANG;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      nodes[i].innerHTML = tr(LANG, key);
+    }
+    var lb = $('lang-toggle');
+    if (lb) {
+      lb.textContent = LANG === 'es' ? 'EN' : 'ES';
+      lb.setAttribute('aria-label', LANG === 'es' ? 'Switch language to English' : 'Cambiar el idioma a espa\u00f1ol');
+    }
+    try { localStorage.setItem('crypto-lang', LANG); } catch (e) {}
+    renderA();
+    renderB();
+    syncMethodUI();
+    syncTermUI();
+  }
+
+  /* ---------------- 2026 federal tax tables (Rev. Proc. 2025-32) ---------------- */
+  /*__TAX_START__*/
+  var TAX = {
+    single: { br: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]], z: 49450, f: 545500, niit: 200000 },
+    mfj:    { br: [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]], z: 98900, f: 613700, niit: 250000 },
+    hoh:    { br: [[17700, .10], [67450, .12], [105700, .22], [201750, .24], [256200, .32], [640600, .35], [Infinity, .37]], z: 66200, f: 579600, niit: 200000 },
+    mfs:    { br: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [384350, .35], [Infinity, .37]], z: 49450, f: 306850, niit: 125000 }
+  };
+  function ordinaryTax(x, st) {
+    var t = 0, prev = 0, br = TAX[st].br;
+    for (var i = 0; i < br.length; i++) {
+      if (x > prev) { t += (Math.min(x, br[i][0]) - prev) * br[i][1]; prev = br[i][0]; }
+      else break;
+    }
+    return t;
+  }
+  function ltcgTax(totalTaxable, ltcg, st) {
+    var T = TAX[st];
+    var ord = Math.max(0, totalTaxable - ltcg);
+    var start = ord, end = ord + ltcg;
+    var p0 = Math.max(0, Math.min(end, T.z) - start);
+    var p15 = Math.max(0, Math.min(end, T.f) - Math.max(start, T.z));
+    var p20 = Math.max(0, end - Math.max(start, T.f));
+    void p0;
+    return p15 * .15 + p20 * .20;
+  }
+  function fedOnGain(other, gain, term, st) {
+    if (gain >= 0) {
+      if (term === 'long') {
+        var total = ordinaryTax(other, st) + ltcgTax(other + gain, gain, st);
+        return total - ordinaryTax(other, st);
+      }
+      return ordinaryTax(other + gain, st) - ordinaryTax(other, st);
+    }
+    var use = Math.min(-gain, 3000);
+    return -(ordinaryTax(other, st) - ordinaryTax(Math.max(0, other - use), st));
+  }
+  function taxOnGain(other, gain, term, st, niitOn, stateRate) {
+    var fed = fedOnGain(other, gain, term, st);
+    var niit = 0;
+    if (niitOn && gain > 0) {
+      var excess = Math.max(0, other + gain - TAX[st].niit);
+      niit = .038 * Math.min(gain, excess);
+    }
+    var state = Math.max(0, gain) * (stateRate / 100);
+    return { fed: fed, niit: niit, state: state, total: fed + niit + state };
+  }
+
+  /*__TAX_END__*/
+
+  /* ---------------- calculator A ---------------- */
+  var termA = 'long';
+  function syncTermUI() {
+    var seg = $('a-term');
+    if (!seg) return;
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-term') === termA ? 'true' : 'false');
+    var note = $('a-blank');
+    var fb = $('a-formbasis');
+    if (note && fb) fb.disabled = note.checked;
+  }
+  function noteFor(r, ctx) {
+    var s = LANG === 'es' ? {
+      enter: 'Ingresa los ingresos brutos de la casilla 1f para empezar.',
+      nogap: 'No hay brecha: la base del formulario coincide con lo que pagaste, as\u00ed que el impuesto es el mismo en las dos columnas.',
+      lower: 'La base del formulario es mayor que la que introduces: revisa las dos cifras antes de usar el resultado.',
+      loss: 'Con esta base la venta arroja una p\u00e9rdida de capital de {loss}. Puedes compensar ganancias de otras ventas y hasta $3,000 de renta ordinaria este a\u00f1o; el resto pasa al siguiente. Aun as\u00ed debes presentar la fila del 8949.',
+      blank: 'La casilla 1g est\u00e1 vac\u00eda. En la declaraci\u00f3n debes llenar la columna (e) con {basis} o el IRS ver\u00e1 {gain} de ganancia. Presenta el Formulario 8949 con la casilla {box} marcada y guarda los registros de compra que respaldan esa base.',
+      reported: 'La casilla 2 est\u00e1 marcada y el br\u00f3ker report\u00f3 {fb}. Si tu base real es {basis}, declara la del br\u00f3ker en la columna (e) y anota la diferencia de {diff} en la columna (g) con el c\u00f3digo que corresponda, para que la columna (h) muestre la ganancia correcta.'
+    } : {
+      enter: 'Enter the gross proceeds from box 1f to start.',
+      nogap: 'No gap: the basis on the form matches what you paid, so the tax is the same in both columns.',
+      lower: 'The basis on the form is higher than the one you entered \u2014 check both figures before using the result.',
+      loss: 'At this basis the sale produces a capital loss of {loss}. It can offset gains on your other sales and up to $3,000 of ordinary income this year, with the rest carried forward. You still report the row on Form 8949.',
+      blank: 'Box 1g is blank. Your return has to put {basis} in column (e) or the IRS sees {gain} of gain. File Form 8949 with Box {box} checked and keep the purchase records that support that basis.',
+      reported: 'Box 2 is checked and the broker reported {fb}. If your real basis is {basis}, report the broker figure in column (e) and put the {diff} difference in column (g) with the right code, so column (h) shows the true gain.'
+    };
+    return s[r].replace('{basis}', m(ctx.basis)).replace('{gain}', m(ctx.gain)).replace('{box}', ctx.box)
+      .replace('{loss}', m(Math.abs(ctx.gain))).replace('{fb}', m(ctx.formBasis)).replace('{diff}', m(Math.abs(ctx.formBasis - ctx.basis)));
+  }
+  function renderA() {
+    if (!$('a-proceeds')) return;
+    var proceeds = Math.max(0, val('a-proceeds', 120000));
+    var basis = Math.max(0, val('a-basis', 30000));
+    var blank = $('a-blank') ? $('a-blank').checked : true;
+    var formBasis = blank ? 0 : Math.max(0, val('a-formbasis', 0));
+    var other = Math.max(0, val('a-other', 95000));
+    var stateRate = clamp($('a-state') ? $('a-state').value : 0, 0, 15, 0);
+    var niitOn = $('a-niit') ? $('a-niit').checked : true;
+    var st = $('a-status') ? $('a-status').value : 'single';
+    if (!TAX[st]) st = 'single';
+
+    var gainBlank = proceeds - formBasis;
+    var gainReal = proceeds - basis;
+    var tBlank = taxOnGain(other, gainBlank, termA, st, niitOn, stateRate);
+    var tReal = taxOnGain(other, gainReal, termA, st, niitOn, stateRate);
+    var save = tBlank.total - tReal.total;
+    var box = blank ? (termA === 'long' ? 'K' : 'H') : (termA === 'long' ? 'J' : 'G');
+
+    var saveEl = $('r-save');
+    saveEl.textContent = (save < 0 ? '-' : '') + m(Math.abs(save));
+    saveEl.style.color = save > 0.5 ? 'var(--coral)' : 'var(--text)';
+    $('r-save-sub').textContent = LANG === 'es'
+      ? 'sobre ' + m(proceeds) + ' de ingresos brutos \u00b7 ' + (termA === 'long' ? 'largo plazo' : 'corto plazo')
+      : 'on ' + m(proceeds) + ' of gross proceeds \u00b7 ' + (termA === 'long' ? 'long-term' : 'short-term');
+    var pill = $('r-pill');
+    pill.textContent = proceeds > 0 ? pct(save / proceeds * 100) + (LANG === 'es' ? ' de los ingresos' : ' of proceeds') : '\u2014';
+    pill.className = 'pill ' + (save > 0.5 ? 'bad' : 'good');
+
+    $('k-blanktax').textContent = m0(tBlank.total);
+    $('k-realtax').textContent = m0(tReal.total);
+    $('k-basis').textContent = m0(Math.max(0, basis - formBasis));
+    $('k-box').textContent = box;
+    $('k-gain').textContent = m0(gainReal);
+    $('k-rate').textContent = proceeds > 0 ? pct(tBlank.total / proceeds * 100) : '0%';
+
+    $('t-p1').textContent = m(proceeds); $('t-p2').textContent = m(proceeds);
+    $('t-b1').textContent = m(formBasis); $('t-b2').textContent = m(basis);
+    $('t-g1').textContent = m(gainBlank); $('t-g2').textContent = m(gainReal);
+    $('t-f1').textContent = m(tBlank.fed); $('t-f2').textContent = m(tReal.fed);
+    $('t-n1').textContent = m(tBlank.niit); $('t-n2').textContent = m(tReal.niit);
+    $('t-s1').textContent = m(tBlank.state); $('t-s2').textContent = m(tReal.state);
+    $('t-t1').textContent = m(tBlank.total); $('t-t2').textContent = m(tReal.total);
+
+    var fedSubLabel = LANG === 'es' ? 'tramos 2026' : '2026 brackets';
+    var fedSub = document.querySelector('#t-fed-sub');
+    if (fedSub) fedSub.textContent = fedSubLabel;
+    var stateSub = document.querySelector('#t-state-sub');
+    if (stateSub) stateSub.textContent = stateRate + '% ' + (LANG === 'es' ? 'plano' : 'flat');
+
+    var k = 'blank';
+    if (proceeds <= 0) k = 'enter';
+    else if (basis <= formBasis + 0.005) k = 'nogap';
+    else if (formBasis > basis + 0.005) { k = 'lower'; }
+    else if (gainReal < 0) k = 'loss';
+    else if (!blank) k = 'reported';
+    $('a-note').textContent = noteFor(k, { basis: basis, formBasis: formBasis, gain: gainBlank, box: box });
+    $('a-summary').textContent = (LANG === 'es' ? 'Impuesto con la casilla 1g vac\u00eda ' : 'Tax with a blank box 1g ') + m(tBlank.total) +
+      (LANG === 'es' ? ', con tu base ' : ', with your basis ') + m(tReal.total) +
+      (LANG === 'es' ? ', diferencia ' : ', difference ') + m(save) + '. Box ' + box + '.';
+  }
+  function resetA() {
+    if (!$('a-proceeds')) return;
+    $('a-proceeds').value = 120000;
+    $('a-basis').value = 30000;
+    $('a-blank').checked = true;
+    $('a-formbasis').value = 0;
+    $('a-other').value = 95000;
+    $('a-state').value = 0;
+    $('a-niit').checked = true;
+    $('a-status').value = 'single';
+    termA = 'long';
+    syncTermUI();
+    renderA();
+  }
+
+  /*__ENGINE_START__*/
+  /* ---------------- CSV parsing ---------------- */
+  function detectDelim(line) {
+    var cands = [',', ';', '\t'], best = ',', bestCount = -1;
+    for (var i = 0; i < cands.length; i++) {
+      var c = 0, q = false;
+      for (var j = 0; j < line.length; j++) {
+        var ch = line[j];
+        if (ch === '"') q = !q;
+        else if (!q && ch === cands[i]) c++;
+      }
+      if (c > bestCount) { bestCount = c; best = cands[i]; }
+    }
+    return best;
+  }
+  function parseCSV(text) {
+    text = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+    if (!text) return [];
+    var firstLine = text.split('\n')[0];
+    var d = detectDelim(firstLine);
+    var rows = [], row = [], field = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else q = false;
+        } else field += ch;
+      } else if (ch === '"') {
+        q = true;
+      } else if (ch === d) {
+        row.push(field); field = '';
+      } else if (ch === '\n') {
+        row.push(field); rows.push(row); row = []; field = '';
+      } else {
+        field += ch;
+      }
+    }
+    row.push(field);
+    rows.push(row);
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ''); }
+  var ALIAS = {
+    date: ['date', 'timestamp', 'time', 'datetime', 'tradedate', 'transactiondate', 'createdat', 'dateutc', 'opendate', 'fecha'],
+    type: ['type', 'side', 'transactiontype', 'action', 'activity', 'operation', 'tradetype', 'descripcion', 'tipo'],
+    asset: ['asset', 'symbol', 'currency', 'coin', 'ticker', 'token', 'assetname', 'activo', 'moneda'],
+    amount: ['amount', 'quantity', 'quantitytransacted', 'units', 'size', 'volume', 'cryptoamount', 'assetamount', 'cantidad'],
+    price: ['price', 'priceperunit', 'unitprice', 'priceattransaction', 'rate', 'unitpriceusd', 'precio'],
+    total: ['total', 'totalvalue', 'value', 'subtotal', 'proceeds', 'totalinclusiveoffeesandorspread', 'cost', 'netvalue', 'grossproceeds', 'notional', 'importe', 'valor'],
+    fee: ['fee', 'fees', 'feesandorspread', 'feeusd', 'transactionfee', 'commission', 'comision'],
+    basis: ['costbasis', 'basis', 'basisusd', 'costbasisusd', 'acquisitioncost', 'base'],
+    wallet: ['exchange', 'wallet', 'account', 'platform', 'source', 'destination', 'cartera'],
+    notes: ['notes', 'description', 'comment', 'label', 'nota']
+  };
+  function findCol(headers, field) {
+    var al = ALIAS[field];
+    for (var i = 0; i < headers.length; i++) {
+      var h = headers[i];
+      for (var j = 0; j < al.length; j++) if (h === al[j]) return i;
+    }
+    for (var k = 0; k < headers.length; k++) {
+      for (var l = 0; l < al.length; l++) if (headers[k].indexOf(al[l]) === 0 && al[l].length > 3) return k;
+    }
+    return -1;
+  }
+  function parseNum(v) {
+    if (v === null || v === undefined) return NaN;
+    var s = String(v).trim();
+    if (!s || s === '-' || s === '--') return NaN;
+    var neg = /^\(.*\)$/.test(s);
+    s = s.replace(/[(),$\s\u00a0]/g, '').replace(/[^0-9.\-]/g, '');
+    var x = parseFloat(s);
+    if (!isFinite(x)) return NaN;
+    return neg ? -x : x;
+  }
+  function parseDate(v) {
+    var s = String(v || '').trim();
+    if (!s) return null;
+    var m1 = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+    if (m1) return Date.UTC(+m1[1], +m1[2] - 1, +m1[3], 12);
+    var m2 = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);
+    if (m2) {
+      var a = +m2[1], b = +m2[2], y = +m2[3];
+      if (y < 100) y += y < 70 ? 2000 : 1900;
+      var day, mon;
+      if (a > 12) { day = a; mon = b; } else { mon = a; day = b; }
+      if (mon < 1 || mon > 12 || day < 1 || day > 31) return null;
+      return Date.UTC(y, mon - 1, day, 12);
+    }
+    var m3 = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);
+    if (m3) {
+      var months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      var mi = -1;
+      for (var i = 0; i < 12; i++) if (m3[2].toLowerCase().indexOf(months[i]) === 0) mi = i;
+      if (mi >= 0) return Date.UTC(+m3[3], mi, +m3[1], 12);
+    }
+    var dt = new Date(s);
+    return isNaN(dt.getTime()) ? null : Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), 12);
+  }
+  function addYear(ms) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear() + 1, mo = d.getUTCMonth(), day = d.getUTCDate();
+    var test = new Date(Date.UTC(y, mo, day));
+    if (test.getUTCMonth() !== mo) day = 28;
+    return Date.UTC(y, mo, day, 12);
+  }
+  function isLong(acq, sold) { return sold > addYear(acq); }
+  function fmtDate(ms) {
+    if (!ms) return '\u2014';
+    var d = new Date(ms);
+    return String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + String(d.getUTCDate()).padStart(2, '0') + '/' + d.getUTCFullYear();
+  }
+  function classify(t) {
+    var s = String(t || '').toLowerCase();
+    if (!s) return 'skip';
+    if (/(withdraw|transfer out|transferout|send|sent|outgoing|retiro|envio)/.test(s)) return 'out';
+    if (/(deposit|transfer in|transferin|receive|received|incoming|deposito|recib)/.test(s)) return 'in';
+    if (/(sell|sale|sold|dispos|spend|convert out|convertout|trade out|venta|vendi)/.test(s)) return 'sell';
+    if (/(buy|purchase|acquir|convert in|convertin|trade in|reward|staking|interest|income|bonus|earn|compra|recompensa)/.test(s)) return 'buy';
+    if (/(fee|adjust|ajuste)/.test(s)) return 'skip';
+    return 'unknown';
+  }
+
+  var PRESETS = {
+    a: 'Date,Type,Asset,Amount,Price,Total,Fee,Wallet\n2024-01-15,Buy,BTC,0.5,42000,21000,25,Coinbase\n2024-03-02,Buy,BTC,1,62000,62000,40,Coinbase\n2025-02-10,Buy,ETH,8,2600,20800,30,Coinbase\n2025-06-01,Buy,ETH,4,3400,13600,20,Kraken\n2025-09-12,Buy,SOL,120,140,16800,10,Phantom\n2026-01-20,Sell,BTC,0.75,95000,71250,50,Coinbase\n2026-02-05,Sell,ETH,10,3100,31000,35,Kraken\n2026-03-11,Sell,SOL,60,190,11400,8,Coinbase\n',
+    b: 'txid,time,type,asset,amount,price,cost,fee\nTXR1,2024-05-04 10:12:00,buy,ETH,5,2900,14500,14.5\nTXR2,2024-11-18 09:00:00,buy,ETH,3,3300,9900,9.9\nTXR3,2026-02-14 12:30:00,sell,ETH,6,3200,19200,19.2\n',
+    c: 'Date,Type,Asset,Amount,Price,Total,Fee,Wallet,Cost Basis\n2025-12-01,Transfer In,ADA,5000,0,0,0,Ledger,\n2026-02-20,Sell,ADA,2000,0.75,1500,6,Coinbase,\n'
+  };
+
+  var stateB = { method: 'fifo', rows: [], result: null, warnings: [], source: 'a' };
+
+  function parseTrades(text) {
+    var table = parseCSV(text);
+    var warnings = [];
+    if (!table.length) return { trades: [], warnings: warnings, rows: 0 };
+
+    var headerIdx = 0, headers = null;
+    for (var i = 0; i < Math.min(table.length, 6); i++) {
+      var h = table[i].map(norm);
+      var hasType = findCol(h, 'type') >= 0, hasAsset = findCol(h, 'asset') >= 0;
+      var hasAmt = findCol(h, 'amount') >= 0 || findCol(h, 'total') >= 0;
+      if (hasType && hasAsset && hasAmt) { headerIdx = i; headers = h; break; }
+    }
+    if (!headers) {
+      headers = table[0].map(norm);
+      warnings.push(LANG === 'es' ? 'No se reconocieron los encabezados; se us\u00f3 la primera fila como cabecera.' : 'Column names were not recognised; the first row was used as the header.');
+    }
+    var cols = {
+      date: findCol(headers, 'date'), type: findCol(headers, 'type'), asset: findCol(headers, 'asset'),
+      amount: findCol(headers, 'amount'), price: findCol(headers, 'price'), total: findCol(headers, 'total'),
+      fee: findCol(headers, 'fee'), basis: findCol(headers, 'basis'), wallet: findCol(headers, 'wallet')
+    };
+    var totalIncludesFee = headers.some(function (x) { return x.indexOf('inclusive') >= 0; });
+
+    var trades = [], unknown = {}, skipped = 0, badDate = 0, transfers = 0, rowsSeen = 0;
+    for (var r = headerIdx + 1; r < table.length; r++) {
+      var cells = table[r];
+      rowsSeen++;
+      var get = function (c) { return (c >= 0 && c < cells.length) ? cells[c] : ''; };
+      var kind = classify(get(cols.type));
+      if (kind === 'unknown') { var raw = String(get(cols.type)).trim() || '(blank)'; unknown[raw] = (unknown[raw] || 0) + 1; skipped++; continue; }
+      if (kind === 'skip') { skipped++; continue; }
+      if (kind === 'out') { skipped++; continue; }
+      if (kind === 'in') { transfers++; continue; }
+      var asset = String(get(cols.asset)).trim().toUpperCase();
+      var dt = parseDate(get(cols.date));
+      var amt = Math.abs(parseNum(get(cols.amount)));
+      var price = parseNum(get(cols.price));
+      var total = parseNum(get(cols.total));
+      var fee = parseNum(get(cols.fee));
+      if (!isFinite(fee)) fee = 0;
+      if (!asset) { skipped++; continue; }
+      if (!isFinite(amt) || amt <= 0) {
+        if (isFinite(total) && isFinite(price) && price > 0) amt = total / price;
+        else { skipped++; continue; }
+      }
+      if (!isFinite(total)) total = isFinite(price) ? amt * price : NaN;
+      if (!isFinite(total)) { skipped++; continue; }
+      if (!dt) { badDate++; continue; }
+      if (kind === 'buy') {
+        trades.push({ kind: 'buy', asset: asset, date: dt, units: amt, unitCost: (total + (totalIncludesFee ? 0 : fee)) / amt });
+      } else {
+        var proceeds = total - (totalIncludesFee ? 0 : fee);
+        trades.push({ kind: 'sell', asset: asset, date: dt, units: amt, proceeds: proceeds });
+      }
+    }
+    var unknownTypes = Object.keys(unknown);
+    if (skipped - (Object.keys(unknown).reduce(function (s, k) { return s + unknown[k]; }, 0)) > 0) {
+      // counted below via generic message
+    }
+    if (unknownTypes.length) {
+      warnings.push((LANG === 'es' ? 'Se omitieron filas con un tipo no reconocido: ' : 'Rows with an unrecognised type were skipped: ') + unknownTypes.slice(0, 4).map(function (t) { return t + ' (' + unknown[t] + ')'; }).join(', ') + '.');
+    }
+    if (badDate) warnings.push((LANG === 'es' ? badDate + ' filas ten\u00edan una fecha ilegible y se omitieron.' : badDate + ' rows had an unreadable date and were skipped.'));
+    if (transfers) warnings.push((LANG === 'es' ? transfers + (transfers === 1 ? ' fila de transferencia o dep\u00f3sito no se usa como lote.' : ' filas de transferencia o dep\u00f3sito no se usan como lotes.') + ' La base debe venir del exchange que hizo la compra original.' : transfers + (transfers === 1 ? ' transfer-in row is not used as a lot.' : ' transfer-in rows are not used as lots.') + ' Its basis has to come from the exchange where the asset was bought.'));
+    var usable = trades.length;
+    if (rowsSeen && usable === 0) warnings.push(LANG === 'es' ? 'No se encontraron compras ni ventas utilizables en este archivo.' : 'No usable buys or sells were found in this file.');
+    return { trades: trades, warnings: warnings, rows: rowsSeen };
+  }
+
+  function matchTrades(trades, method) {
+    var lots = [], sales = [];
+    trades.forEach(function (t) {
+      if (t.kind === 'buy') lots.push({ asset: t.asset, date: t.date, units: t.units, remaining: t.units, unitCost: t.unitCost });
+      else sales.push({ asset: t.asset, date: t.date, units: t.units, proceeds: t.proceeds });
+    });
+    sales.sort(function (a, b) { return a.date - b.date; });
+    var out = [], warnings = [], missingUnits = 0, assets = {};
+    sales.forEach(function (sale) {
+      var pool = lots.filter(function (l) { return l.asset === sale.asset && l.remaining > 1e-9; });
+      if (method === 'lifo') pool.sort(function (a, b) { return b.date - a.date; });
+      else if (method === 'hifo') pool.sort(function (a, b) { return (b.unitCost - a.unitCost) || (a.date - b.date); });
+      else pool.sort(function (a, b) { return a.date - b.date; });
+      var left = sale.units;
+      assets[sale.asset] = true;
+      for (var i = 0; i < pool.length && left > 1e-9; i++) {
+        var lot = pool[i];
+        var take = Math.min(left, lot.remaining);
+        var share = sale.proceeds * (take / sale.units);
+        var basis = take * lot.unitCost;
+        out.push({ asset: sale.asset, acq: lot.date, sold: sale.date, units: take, proceeds: share, basis: basis, gain: share - basis, term: isLong(lot.date, sale.date) ? 'long' : 'short', unknown: false });
+        lot.remaining -= take;
+        left -= take;
+      }
+      if (left > 1e-9) {
+        var share2 = sale.proceeds * (left / sale.units);
+        out.push({ asset: sale.asset, acq: null, sold: sale.date, units: left, proceeds: share2, basis: 0, gain: share2, term: 'short', unknown: true });
+        missingUnits += left;
+        warnings.push((LANG === 'es'
+          ? sale.asset + ': ' + n(left) + ' unidades vendidas sin compra correspondiente en el archivo. Esas unidades se emparejan con base $0; a\u00f1ade el lote que falta antes de declarar.'
+          : sale.asset + ': ' + n(left) + ' units sold with no matching purchase in the file. Those units are matched at $0 basis \u2014 add the missing lot before filing.'));
+      }
+    });
+    // initialise remaining for untouched lots (for counts)
+    var lotCount = lots.length;
+    var totals = { proceeds: 0, basis: 0, gain: 0, short: 0, long: 0 };
+    out.forEach(function (r) {
+      totals.proceeds += r.proceeds; totals.basis += r.basis; totals.gain += r.gain;
+      if (r.term === 'long') totals.long += r.gain; else totals.short += r.gain;
+    });
+    return { rows: out, sales: sales.length, lots: lotCount, assets: Object.keys(assets).length, warnings: warnings.concat([]), missingUnits: missingUnits, totals: totals };
+  }
+
+  /*__ENGINE_END__*/
+
+  function syncMethodUI() {
+    var seg = $('b-method');
+    if (!seg) return;
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-method') === stateB.method ? 'true' : 'false');
+    var p = $('b-methodpill');
+    if (p) p.textContent = stateB.method.toUpperCase();
+  }
+
+  function renderB() {
+    if (!$('b-rows')) return;
+    var res = stateB.result;
+    if (!res) {
+      $('b-rows').innerHTML = '<tr><td colspan="9" class="muted">' + tr(LANG, 'mch.empty') + '</td></tr>';
+      return;
+    }
+    var t = res.totals;
+    $('b-gain').textContent = (t.gain < 0 ? '-' : '') + m0(Math.abs(t.gain));
+    $('b-gain').style.color = t.gain < 0 ? 'var(--mint)' : 'var(--text)';
+    $('b-proceeds').textContent = m0(t.proceeds);
+    $('b-basis').textContent = m0(t.basis);
+    $('b-short').textContent = (t.short < 0 ? '-' : '') + m0(Math.abs(t.short));
+    $('b-long').textContent = (t.long < 0 ? '-' : '') + m0(Math.abs(t.long));
+    $('b-status').textContent = (LANG === 'es'
+      ? res.rows.length + ' filas \u00b7 ' + res.sales + ' ventas \u00b7 ' + res.assets + ' activos \u00b7 m\u00e9todo ' + stateB.method.toUpperCase()
+      : res.rows.length + ' matched rows \u00b7 ' + res.sales + ' sales \u00b7 ' + res.assets + ' assets \u00b7 ' + stateB.method.toUpperCase());
+
+    var warnEl = $('b-warn');
+    var html = '';
+    res.warnings.forEach(function (w) { html += '<div class="warn-item">' + escapeHtml(w) + '</div>'; });
+    stateB.warnings.forEach(function (w) { html += '<div class="warn-item">' + escapeHtml(w) + '</div>'; });
+    warnEl.innerHTML = html;
+
+    var rows = res.rows.slice(0, 300).map(function (r) {
+      var box = r.term === 'long' ? 'K' : 'H';
+      var term = r.term === 'long' ? (LANG === 'es' ? 'Largo' : 'Long') : (LANG === 'es' ? 'Corto' : 'Short');
+      return '<tr>' +
+        '<td class="rowlabel">' + escapeHtml(r.asset) + '</td>' +
+        '<td class="nowrap">' + (r.acq ? fmtDate(r.acq) : '<span class="nullval">' + (LANG === 'es' ? 'desconocida' : 'unknown') + '</span>') + '</td>' +
+        '<td class="nowrap">' + fmtDate(r.sold) + '</td>' +
+        '<td class="n">' + n(r.units) + '</td>' +
+        '<td class="n">' + m(r.proceeds) + '</td>' +
+        '<td class="n">' + (r.unknown ? '<span class="nullval">$0.00</span>' : m(r.basis)) + '</td>' +
+        '<td class="n" style="color:' + (r.gain < 0 ? 'var(--mint)' : 'inherit') + '">' + m(r.gain) + '</td>' +
+        '<td>' + term + '</td>' +
+        '<td><span class="box-badge ' + box.toLowerCase() + '">' + box + '</span></td>' +
+        '</tr>';
+    }).join('');
+    if (res.rows.length > 300) {
+      rows += '<tr><td colspan="9" class="muted">' + (LANG === 'es' ? 'Mostrando las primeras 300 filas de ' + res.rows.length + '. La exportaci\u00f3n incluye todas.' : 'Showing the first 300 of ' + res.rows.length + ' rows. The export includes all of them.') + '</td></tr>';
+    }
+    $('b-rows').innerHTML = rows;
+    $('b-summary').textContent = (LANG === 'es' ? 'Ganancia neta ' : 'Net gain ') + m(t.gain) + (LANG === 'es' ? ', base ' : ', basis ') + m(t.basis) + '.';
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  function run(text) {
+    var parsed = parseTrades(text);
+    stateB.warnings = parsed.warnings;
+    stateB.result = matchTrades(parsed.trades, stateB.method);
+    renderB();
+  }
+  function runPreset(key) {
+    stateB.source = key;
+    var chips = document.querySelectorAll('#b-presets .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-preset') === key ? 'true' : 'false');
+    run(PRESETS[key]);
+  }
+  function setMethod(m) {
+    stateB.method = m;
+    syncMethodUI();
+    var text = stateB.lastText || PRESETS[stateB.source] || PRESETS.a;
+    stateB.lastText = text;
+    run(text);
+  }
+
+  /* ---------------- export ---------------- */
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function buildCSV() {
+    if (!stateB.result) return '';
+    var lines = [['Form 8949 Box', 'Description', 'Date acquired', 'Date sold', 'Proceeds', 'Cost basis', 'Gain or loss', 'Term', 'Asset', 'Units']];
+    stateB.result.rows.forEach(function (r) {
+      lines.push([r.term === 'long' ? 'K' : 'H', r.asset + ' ' + n(r.units) + ' units', fmtDate(r.acq), fmtDate(r.sold),
+        r.proceeds.toFixed(2), r.basis.toFixed(2), r.gain.toFixed(2), r.term === 'long' ? 'Long-term' : 'Short-term', r.asset, r.units]);
+    });
+    return lines.map(function (l) { return l.map(csvCell).join(','); }).join('\r\n');
+  }
+  function downloadCSV() {
+    var csv = buildCSV();
+    if (!csv) return;
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'form-8949-box-H-K-worksheet.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    if (window.gtag) window.gtag('event', 'tool_export', { tool: 'crypto_1099da', method: stateB.method, rows: stateB.result.rows.length });
+  }
+
+  /* ---------------- wiring ---------------- */
+  function initA() {
+    if (!$('a-form')) return;
+    var ids = ['a-proceeds', 'a-basis', 'a-formbasis', 'a-other', 'a-state'];
+    ids.forEach(function (id) { if ($(id)) $(id).addEventListener('input', renderA); });
+    if ($('a-blank')) $('a-blank').addEventListener('change', function () { syncTermUI(); renderA(); });
+    if ($('a-niit')) $('a-niit').addEventListener('change', renderA);
+    if ($('a-status')) $('a-status').addEventListener('change', renderA);
+    if ($('a-reset')) $('a-reset').addEventListener('click', resetA);
+    var seg = $('a-term');
+    if (seg) {
+      seg.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        termA = b.getAttribute('data-term');
+        syncTermUI(); renderA();
+      });
+    }
+  }
+  function initB() {
+    if (!$('b-form')) return;
+    var seg = $('b-method');
+    if (seg) seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      setMethod(b.getAttribute('data-method'));
+    });
+    var chips = document.querySelectorAll('#b-presets .chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener('click', function () {
+        var key = this.getAttribute('data-preset');
+        stateB.lastText = PRESETS[key];
+        runPreset(key);
+      });
+    }
+    var file = $('b-file');
+    if (file) file.addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        stateB.lastText = String(reader.result || '');
+        run(stateB.lastText);
+        var chips = document.querySelectorAll('#b-presets .chip');
+        for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
+      };
+      reader.readAsText(f);
+    });
+    var drop = $('b-drop');
+    if (drop) {
+      ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+      ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); }); });
+      drop.addEventListener('drop', function (e) {
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () { stateB.lastText = String(reader.result || ''); run(stateB.lastText); };
+        reader.readAsText(f);
+      });
+    }
+    if ($('b-parse')) $('b-parse').addEventListener('click', function () {
+      stateB.lastText = $('b-paste').value;
+      run(stateB.lastText);
+    });
+    if ($('b-clear')) $('b-clear').addEventListener('click', function () { $('b-paste').value = ''; });
+    if ($('b-reset')) $('b-reset').addEventListener('click', function () { stateB.lastText = PRESETS.a; runPreset('a'); });
+    if ($('b-export')) $('b-export').addEventListener('click', downloadCSV);
+    if ($('b-copy')) $('b-copy').addEventListener('click', function () {
+      var csv = buildCSV();
+      var done = function () { $('b-copy').textContent = tr(LANG, 'mch.copied'); setTimeout(function () { $('b-copy').textContent = tr(LANG, 'mch.copy'); }, 2200); };
+      var fail = function () { $('b-copy').textContent = tr(LANG, 'mch.copyFail'); setTimeout(function () { $('b-copy').textContent = tr(LANG, 'mch.copy'); }, 2600); };
+      if (navigator.clipboard && csv) navigator.clipboard.writeText(csv).then(done, fail); else fail();
+    });
+  }
+
+  function init() {
+    initA(); initB();
+    var saved = null;
+    try { saved = localStorage.getItem('crypto-lang'); } catch (e) {}
+    var q = (location.search || '').toLowerCase();
+    var lang = /[?&]lang=es/.test(q) ? 'es' : /[?&]lang=en/.test(q) ? 'en' : (saved || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
+    applyLang(lang === 'es' ? 'es' : 'en');
+    if ($('lang-toggle')) $('lang-toggle').addEventListener('click', function () {
+      applyLang(LANG === 'es' ? 'en' : 'es');
+      if (window.gtag) window.gtag('event', 'language_switch', { tool: 'crypto_1099da', language: LANG });
+    });
+    stateB.lastText = PRESETS.a;
+    runPreset('a');
+    if (lang !== 'en') renderA();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-cta-href="https://7118239603124.gumroad.com/l/1099-da-cost-basis-reconciler" data-cta-label="Get the 1099-DA worksheet pack" data-cta-note="Form 8949 export &middot; $29"></script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</body>
+</html>
