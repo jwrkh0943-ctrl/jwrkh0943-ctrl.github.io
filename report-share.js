@@ -57,6 +57,7 @@
     es: { copy: 'Copiar informe', copied: 'Informe copiado', fail: 'No se pudo copiar', share: 'Compartir enlace', shared: 'Enlace copiado', label: 'Guarda o comparte este resultado', bar: 'Resumen y compartir', cta: 'Más herramientas gratis', a11y: 'Guardar o compartir el resultado' },
     fr: { copy: 'Copier le rapport', copied: 'Rapport copié', fail: 'Copie impossible', share: 'Partager le lien', shared: 'Lien copié', label: 'Enregistrez ou partagez ce résultat', bar: 'Résumé et partage', cta: 'Plus d’outils gratuits', a11y: 'Enregistrer ou partager le résultat' },
     pl: { copy: 'Kopiuj raport', copied: 'Raport skopiowany', fail: 'Nie udało się skopiować', share: 'Udostępnij link', shared: 'Link skopiowany', label: 'Zapisz lub udostępnij wynik', bar: 'Wynik i udostępnianie', cta: 'Więcej darmowych narzędzi', a11y: 'Zapisz lub udostępnij wynik' },
+    it: { copy: 'Copia il rapporto', copied: 'Rapporto copiato', fail: 'Copia non riuscita', share: 'Condividi il link', shared: 'Link copiato', label: 'Salva o condividi questo risultato', bar: 'Risultato e condivisione', cta: 'Altri strumenti gratuiti', a11y: 'Salva o condividi il risultato' },
     id: { copy: 'Salin laporan', copied: 'Laporan disalin', fail: 'Gagal menyalin', share: 'Bagikan tautan', shared: 'Tautan disalin', label: 'Simpan atau bagikan hasil ini', bar: 'Ringkasan & bagikan', cta: 'Alat gratis lainnya', a11y: 'Simpan atau bagikan hasil' }
   };
   var t = S[LANG];
@@ -140,6 +141,19 @@
       close: 'Zamknij',
       view: 'Otwórz pełne narzędzie',
       free: 'Bezpłatnie · bez rejestracji'
+    },
+    it: {
+      row: 'Incorpora questo strumento nel tuo sito',
+      btn: 'Incorpora',
+      title: 'Incorpora questo strumento',
+      lede: 'Incolla il codice qui sotto nell’HTML del tuo blog o sito: i visitatori calcolano direttamente, senza lasciare la pagina. WordPress: blocco HTML · Blogger: vista HTML · Notion: /embed.',
+      copy: 'Copia il codice',
+      copied: 'Codice di incorporazione copiato',
+      preview: 'Anteprima',
+      note: 'Gratuito — lascia solo il link alla fonte qui sotto.',
+      close: 'Chiudi',
+      view: 'Apri lo strumento completo',
+      free: 'Gratuito · senza registrazione'
     },
     id: {
       row: 'Pasang kalkulator ini di situsmu',
