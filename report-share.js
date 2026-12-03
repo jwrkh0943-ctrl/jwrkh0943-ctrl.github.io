@@ -40,14 +40,15 @@
     if (/\/taxcheck-kr\//.test(p)) { return 'ko'; }
     if (/\/pl-ksef\//.test(p)) { return 'pl'; }
     if (/\/id-calc\//.test(p)) { return 'id'; }
+    if (/\/tw-calc\//.test(p)) { return 'zh'; }
     return 'en';
   }
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl|zh)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl|zh)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
@@ -59,7 +60,8 @@
     fr: { copy: 'Copier le rapport', copied: 'Rapport copié', fail: 'Copie impossible', share: 'Partager le lien', shared: 'Lien copié', label: 'Enregistrez ou partagez ce résultat', bar: 'Résumé et partage', cta: 'Plus d’outils gratuits', a11y: 'Enregistrer ou partager le résultat' },
     pl: { copy: 'Kopiuj raport', copied: 'Raport skopiowany', fail: 'Nie udało się skopiować', share: 'Udostępnij link', shared: 'Link skopiowany', label: 'Zapisz lub udostępnij wynik', bar: 'Wynik i udostępnianie', cta: 'Więcej darmowych narzędzi', a11y: 'Zapisz lub udostępnij wynik' },
     it: { copy: 'Copia il rapporto', copied: 'Rapporto copiato', fail: 'Copia non riuscita', share: 'Condividi il link', shared: 'Link copiato', label: 'Salva o condividi questo risultato', bar: 'Risultato e condivisione', cta: 'Altri strumenti gratuiti', a11y: 'Salva o condividi il risultato' },
-    id: { copy: 'Salin laporan', copied: 'Laporan disalin', fail: 'Gagal menyalin', share: 'Bagikan tautan', shared: 'Tautan disalin', label: 'Simpan atau bagikan hasil ini', bar: 'Ringkasan & bagikan', cta: 'Alat gratis lainnya', a11y: 'Simpan atau bagikan hasil' }
+    id: { copy: 'Salin laporan', copied: 'Laporan disalin', fail: 'Gagal menyalin', share: 'Bagikan tautan', shared: 'Tautan disalin', label: 'Simpan atau bagikan hasil ini', bar: 'Ringkasan & bagikan', cta: 'Alat gratis lainnya', a11y: 'Simpan atau bagikan hasil' },
+    zh: { copy: '複製結果', copied: '已複製結果', fail: '複製失敗', share: '分享連結', shared: '已複製連結', label: '把這個結果存下來或分享', bar: '結果摘要 · 分享', cta: '更多免費工具', a11y: '儲存或分享計算結果' }
   };
   var t = S[LANG];
 
@@ -194,6 +196,19 @@
       close: 'Schließen',
       view: 'Rechner in voller Ansicht öffnen',
       free: 'Kostenlos · ohne Anmeldung'
+    },
+    zh: {
+      row: '把這個計算機放進你的網站',
+      btn: '嵌入',
+      title: '嵌入這個計算機',
+      lede: '把下面的程式碼貼進部落格或網站的 HTML，訪客不用離開你的頁面就能直接計算。WordPress 用自訂 HTML 區塊、Blogger 用 HTML 檢視、Notion 用 /embed。',
+      copy: '複製程式碼',
+      copied: '已複製嵌入程式碼',
+      preview: '預覽',
+      note: '可免費使用，請保留下方的來源連結。',
+      close: '關閉',
+      view: '開啟完整計算機',
+      free: '免費 · 免註冊'
     }
   };
   var e = E[LANG] || E.en;
