@@ -26,6 +26,9 @@ Everyday money and content tasks in Korean.
 
 ## English-language tools
 
+- [Payday Super deadline & SGC calculator (Australia)](au-calc/payday-super-calculator.html): English (en-AU). The 7-business-day super deadline with every statewide holiday, the 12% SG, and the super guarantee charge: notional earnings, 0-60% administrative uplift, choice loading.
+
+
 Global calculators for creators and operators.
 
 - [AI Calc Lab — AI cost calculators](aicalc/): English. Voice, avatar video, shorts clipping, video generation and LLM token costs from each vendor's own price list.
