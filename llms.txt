@@ -35,6 +35,7 @@ Global calculators for creators and operators.
 - [llms.txt generator and AI crawler checker](aicalc/llms-txt-generator.html): English. Writes a compliant llms.txt, audits an existing one, and reports which AI crawlers a robots.txt blocks.
 - [MicroCalc — creator payout calculators](microcalc/): English. Etsy fees, print-on-demand margins, Twitch payouts, TikTok diamonds and YouTube RPM.
 - [B2B Calc Lab](b2b-calc/): English. Payroll and overtime, global hiring cost, field-service margin, EU AI Act Article 50 and crypto 1099-DA tools.
+- [2026 No Tax on Tips and Overtime calculator](b2b-calc/no-tax-tips-overtime-calculator.html): English. IRC 224 and 225: the $25,000 tips cap, the $12,500 overtime cap ($25,000 joint), the FLSA half-premium rule, the $100-per-$1,000 phaseout above $150,000 MAGI, the IRS tipped-occupation list and the FICA and state tax that still applies.
 - [EU CBAM calculator and EUDR validator](eu-trade-calc/): English, German, French and Spanish. CBAM certificate cost and EUDR GeoJSON plot-file validation.
 
 ## Japanese, German, Spanish and French tools
