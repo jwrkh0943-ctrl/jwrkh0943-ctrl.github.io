@@ -570,7 +570,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     <div class="faq">
       <details open>
         <summary>How much more than salary does an employee really cost?</summary>
-        <p>Usually 15% to 35%. Statutory taxes add about 8%, health cover $6,000 to $18,000, a match adds its percentage, and equipment and recruiting add a few points. The default on this page lands near 25%.</p>
+        <p>Usually 15% to 35%. Statutory taxes add about 8%, health cover $6,000 to $18,000, a match adds its percentage, and equipment and recruiting add a few points. The default on this page lands at 28%.</p>
       </details>
       <details>
         <summary>What rate should I offer a contractor to match an employee?</summary>
@@ -671,10 +671,10 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     $('r-total-sub').textContent = m0(r.salary) + ' salary + ' + m0(r.total - r.salary) + ' employer cost';
     $('r-pill').textContent = '+' + (r.uplift * 100).toFixed(0) + '% over salary';
 
-    $('k-hour').textContent = m0(r.costPerHour);
+    $('k-hour').textContent = '$' + r.costPerHour.toFixed(2);
     $('k-break').textContent = '$' + r.breakEven.toFixed(2);
     $('k-cont').textContent = m0(r.contCost);
-    $('k-diff').textContent = (r.diff >= 0 ? '+' : '−') + m0(Math.abs(r.diff));
+    $('k-diff').textContent = (r.diff >= 0 ? '1099 +' : 'W-2 +') + m0(Math.abs(r.diff));
     $('k-prod').textContent = n0(r.productive) + ' h';
     $('k-tax').textContent = m0(r.fica + r.futa + r.suta);
 
@@ -693,7 +693,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     $('t-hire').textContent = m0(r.hireAnnual);
     $('t-hire-sub').textContent = m0(r.hire) + ' over ' + r.tenure + ' year' + (r.tenure === 1 ? '' : 's');
     $('t-total').textContent = m0(r.total);
-    $('t-total-sub').textContent = m0(r.costPerHour) + ' per productive hour';
+    $('t-total-sub').textContent = '$' + r.costPerHour.toFixed(2) + ' per productive hour';
     $('t-cont').textContent = m0(r.contCost);
     $('t-cont-sub').textContent = '$' + r.crate + ' x ' + n0(r.contHours) + ' billed hours';
     $('t-cheap').textContent = r.diff > 0 ? 'W-2 by ' + m0(r.diff) : '1099 by ' + m0(-r.diff);
@@ -702,7 +702,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     var note = 'The salary costs ' + m0(r.total) + ' a year once employer taxes, benefits, equipment and recruiting are included — '
       + (r.uplift * 100).toFixed(0) + '% above the wage, or ' + m0(r.costPerHour) + ' per productive hour. '
       + 'A 1099 contractor billing ' + n0(r.contHours) + ' hours a year costs the same at $' + r.breakEven.toFixed(2) + ' an hour. '
-      + 'At $' + r.crate + ' the contractor ' + (r.diff > 0 ? 'costs ' + m0(r.diff) + ' less' : 'costs ' + m0(-r.diff) + ' more') + ' a year.';
+      + 'At $' + r.crate + ' the contractor ' + (r.diff > 0 ? 'costs ' + m0(r.diff) + ' more' : 'costs ' + m0(-r.diff) + ' less') + ' a year.';
     $('e-note').innerHTML = note;
     $('e-summary').textContent = 'W-2 total ' + m0(r.total) + '; break-even contractor rate $' + r.breakEven.toFixed(2) + '; contractor at $' + r.crate + ' is ' + m0(r.contCost) + '.';
   }
