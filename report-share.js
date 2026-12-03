@@ -41,14 +41,15 @@
     if (/\/pl-ksef\//.test(p)) { return 'pl'; }
     if (/\/id-calc\//.test(p)) { return 'id'; }
     if (/\/tw-calc\//.test(p)) { return 'zh'; }
+    if (/\/pt-calc\//.test(p)) { return 'pt'; }
     return 'en';
   }
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl|zh|ar)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl|zh|ar)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
@@ -62,6 +63,7 @@
     it: { copy: 'Copia il rapporto', copied: 'Rapporto copiato', fail: 'Copia non riuscita', share: 'Condividi il link', shared: 'Link copiato', label: 'Salva o condividi questo risultato', bar: 'Risultato e condivisione', cta: 'Altri strumenti gratuiti', a11y: 'Salva o condividi il risultato' },
     id: { copy: 'Salin laporan', copied: 'Laporan disalin', fail: 'Gagal menyalin', share: 'Bagikan tautan', shared: 'Tautan disalin', label: 'Simpan atau bagikan hasil ini', bar: 'Ringkasan & bagikan', cta: 'Alat gratis lainnya', a11y: 'Simpan atau bagikan hasil' },
     zh: { copy: '複製結果', copied: '已複製結果', fail: '複製失敗', share: '分享連結', shared: '已複製連結', label: '把這個結果存下來或分享', bar: '結果摘要 · 分享', cta: '更多免費工具', a11y: '儲存或分享計算結果' },
+    pt: { copy: 'Copiar relatório', copied: 'Relatório copiado', fail: 'Não foi possível copiar', share: 'Partilhar link', shared: 'Link copiado', label: 'Guarde ou partilhe este resultado', bar: 'Resumo e partilha', cta: 'Mais ferramentas gratuitas', a11y: 'Guardar ou partilhar o resultado' },
     ar: { copy: 'نسخ التقرير', copied: 'تم نسخ التقرير', fail: 'تعذر النسخ', share: 'مشاركة الرابط', shared: 'تم نسخ الرابط', label: 'احفظ هذه النتيجة أو شاركها', bar: 'الملخص والمشاركة', cta: 'المزيد من الأدوات المجانية', a11y: 'حفظ النتيجة أو مشاركتها' }
   };
   var t = S[LANG] || S.en;
@@ -119,6 +121,19 @@
       close: 'Cerrar',
       view: 'Abrir la calculadora completa',
       free: 'Gratis · sin registro'
+    },
+    pt: {
+      row: 'Incorpore esta calculadora no seu site',
+      btn: 'Incorporar',
+      title: 'Incorporar esta calculadora',
+      lede: 'Cole o código abaixo no HTML do seu blog ou site: os visitantes calculam aí mesmo, sem sair da sua página. WordPress: bloco HTML personalizado · Blogger: vista HTML · Notion: /embed.',
+      copy: 'Copiar código',
+      copied: 'Código de incorporação copiado',
+      preview: 'Pré-visualizar',
+      note: 'Gratuito — basta manter o link da fonte abaixo.',
+      close: 'Fechar',
+      view: 'Abrir a calculadora completa',
+      free: 'Gratuito · sem registo'
     },
     fr: {
       row: 'Intégrez cette calculatrice à votre site',
