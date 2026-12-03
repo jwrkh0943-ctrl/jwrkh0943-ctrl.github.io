@@ -236,6 +236,13 @@
     return ttl.length > 90 ? ttl.slice(0, 88) + '…' : ttl;
   }
 
+  /* the short name used in the iframe's source bar (no marketing tail) */
+  function shortTitle() {
+    var t = clean(pageTitle()).split(/[|｜–—·:]/)[0];
+    if (t.length > 60) { t = t.slice(0, 58) + '…'; }
+    return t || siteName();
+  }
+
   /* ======================================================================
      embed mode (the page is inside someone else's site)
      ====================================================================== */
@@ -256,7 +263,7 @@
       + 'html.rs-embed body{margin-top:0!important;padding-top:0!important;overflow-x:hidden}'
       + 'html.rs-embed body > header,html.rs-embed body > footer,html.rs-embed body > nav,'
       + 'html.rs-embed .site-header,html.rs-embed .site-footer,html.rs-embed header.site,html.rs-embed footer.site,'
-      + 'html.rs-embed .mobile-bar,html.rs-embed .mobile-summary,html.rs-embed .rs-bar,html.rs-embed .rs-embed-row,'
+      + 'html.rs-embed .mobile-bar,html.rs-embed .mobile-summary,html.rs-embed .rs-bar,html.rs-embed .rs-embed-row,html.rs-embed .rs-inline,'
       + 'html.rs-embed .skip-link,html.rs-embed .skip,html.rs-embed .breadcrumbs,html.rs-embed .breadcrumb,'
       + 'html.rs-embed .cookie-bar,html.rs-embed #cookie,html.rs-embed .topbar'
       + (extra ? ',' + extra : '')
@@ -273,7 +280,7 @@
     document.head.appendChild(st);
 
     /* belt and braces: some themes put the header/footer inside a wrapper */
-    var kill = '.site-header,.site-footer,header.site,footer.site,.mobile-bar,.mobile-summary,.rs-bar,.rs-embed-row,.topbar';
+    var kill = '.site-header,.site-footer,header.site,footer.site,.mobile-bar,.mobile-summary,.rs-bar,.rs-embed-row,.rs-inline,.topbar';
     Array.prototype.forEach.call(document.querySelectorAll(kill), function (n) {
       if (n.parentNode) { n.style.display = 'none'; }
     });
@@ -285,7 +292,7 @@
     bar.className = 'rs-embed-brand';
     bar.innerHTML =
       '<span>' + e.free + '</span><span aria-hidden="true">·</span>' +
-      '<a href="' + canonicalUrl() + '" target="_blank" rel="noopener">' + esc(pageTitle()) + '</a>' +
+      '<a href="' + canonicalUrl() + '" target="_blank" rel="noopener">' + esc(shortTitle()) + '</a>' +
       '<span>by</span>' +
       '<a href="' + siteRoot() + '" target="_blank" rel="noopener">' + esc(siteName()) + '</a>' +
       '<span aria-hidden="true">·</span>' +
