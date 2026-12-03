@@ -1,0 +1,56 @@
+# Tools Lab
+
+> Free browser-only calculators and checkers for sellers, freelancers, small businesses and content creators. No accounts and no uploads: every number is computed on the visitor's device.
+
+Base URL: https://jwrkh0943-ctrl.github.io/
+
+Tools Lab is a set of static, client-side tools served from GitHub Pages. Every page runs entirely in the browser; no input is transmitted to a server and there is no sign-up.
+
+### Languages
+
+Pages are published in English, Korean, Japanese, German, Spanish and French. Each page's language is noted beside its link.
+
+### Reading the numbers
+
+Each page carries the date its prices or legal rules were checked and links the source. Where a figure is an estimate, the page says so in the same paragraph. Nothing here is tax, legal or financial advice.
+
+## Korean-language tools
+
+Everyday money and content tasks in Korean.
+
+- [세금체크 KR — year-end refund calculator](taxcheck-kr/): Korean. Refund or extra payment estimate from salary, withheld tax, card and rent deductions.
+- [쿠팡·스마트스토어·크몽 실수령 마진 계산기](taxcheck-kr/margin.html): Korean. Take-home margin after platform fees, VAT and income tax for Coupang, Smart Store and Kmong sellers.
+- [크리에이터 실수령 계산기](taxcheck-kr/creator.html): Korean. AdSense and Coupang Partners income after tax and health-insurance contributions.
+- [숏폼 세이프존 체커 ShortSafe](shortsafe/): Korean. Overlay YouTube Shorts, TikTok, Reels and Naver Clip UI on a 9:16 video before export.
+- [AI 보이스 대본 점검 VoiceReady](voiceready/): Korean. Flags numbers, acronyms and long sentences that a TTS voice reads wrong, with estimated ElevenLabs credits.
+
+## English-language tools
+
+Global calculators for creators and operators.
+
+- [AI Calc Lab — AI cost calculators](aicalc/): English. Voice, avatar video, shorts clipping, video generation and LLM token costs from each vendor's own price list.
+- [llms.txt generator and AI crawler checker](aicalc/llms-txt-generator.html): English. Writes a compliant llms.txt, audits an existing one, and reports which AI crawlers a robots.txt blocks.
+- [MicroCalc — creator payout calculators](microcalc/): English. Etsy fees, print-on-demand margins, Twitch payouts, TikTok diamonds and YouTube RPM.
+- [B2B Calc Lab](b2b-calc/): English. Payroll and overtime, global hiring cost, field-service margin, EU AI Act Article 50 and crypto 1099-DA tools.
+- [EU CBAM calculator and EUDR validator](eu-trade-calc/): English, German, French and Spanish. CBAM certificate cost and EUDR GeoJSON plot-file validation.
+
+## Japanese, German, Spanish and French tools
+
+Localised calculators built on each country's rules.
+
+- [手取り計算ラボ (jp-calc)](jp-calc/): Japanese. Mercari fees, freelance withholding and consumption tax, plus an inheritance-registration deadline checker.
+- [Rechenwerk (de-rechner)](de-rechner/): German. Kleinunternehmer § 19 UStG, invoice VAT and an XRechnung / ZUGFeRD checker.
+- [Cifra Lab (es-calc)](es-calc/): Spanish. Autónomo quota, IRPF, IVA and Mexican aguinaldo and severance calculators.
+- [Chiffre Lab (fr-calc)](fr-calc/): French. Micro-entrepreneur contributions, freelance day rate and a Factur-X checker.
+
+## Product links and extensions
+
+Shopping and browser tools.
+
+- [Shorts product link hub](finds/): One card per product featured in a video, with the current store link.
+- [ThumbCheck](thumbcheck/): Chrome extension landing page: checks a YouTube thumbnail at feed size and measures text contrast.
+- [QuickCalc](quickcalc/): Chrome extension landing page: time zones for freelance calls and fee-adjusted hourly rates.
+
+## Policies
+
+- [Privacy](privacy.html): What the browser stores (a theme choice) and what the analytics script records.
