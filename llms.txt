@@ -89,6 +89,13 @@ Shopping and browser tools.
 - [CPF Desk (sg-calc)](sg-calc/): English (en-SG). CPF from 1 January 2026: the S$8,000 Ordinary Wage ceiling, the higher rates for ages above 55 to 65, the S$102,000 annual ceiling, rounding rules and the 2025 comparison.
 - [Lønklar (dk-calc)](dk-calc/): Danish. Denmark's 2026 three-tier income tax: mellemskat 7.5%, topskat 7.5%, top-topskat 5%, all 98 municipalities, church tax, the tax ceiling and a 2025 comparison.
 
+## Nordic, Alpine, Philippine and Saudi tools (4 December 2026)
+
+- [Kraftpris Lab (no-calc)](no-calc/): Norwegian. Norgespris at 40 ore/kWh against stromstotte of 90% above 77 ore for 2026, the 5,000 kWh monthly cap, elavgift 7.13 ore, Enova 1 ore and 25% VAT, the break-even spot price (40 ore), and the proposed 2027 levels of 45 ore and 79 ore.
+- [AktivPlus Rechner (at-calc)](at-calc/): German (de-AT). Austria's tax-free overtime surcharge in 2026 (first 15 hours, max 170 euro) and 2027 (10 hours, 120 euro), the 400 euro pool for Sunday, holiday and night work, and the Aktivpension from 2027: 1,250 euro a month tax-free and no 10.25% employee pension contribution, with the 2026 tariff and SV rates.
+- [PSE Cost Lab (ph-calc)](ph-calc/): English (en-PH). The Philippine stock transaction tax at 0.1% since 1 July 2025 (RA 12214), broker commission plus 12% VAT, PSE and SCCP fees, the break-even sell price for a round trip, annual savings against 0.6%, dividend withholding and the 15% tax on unlisted shares.
+- [GOSI & Fatoora Lab (sa-calc)](sa-calc/): English and Arabic. GOSI for 2026 with the old track at 21.5% and the new track at 23.5% from July 2026, the SAR 45,000 cap and non-Saudi 2%, plus a ZATCA Phase 2 wave checker across waves 1-25 and the e-invoicing penalty scale.
+
 ## Policies
 
 - [Privacy](privacy.html): What the browser stores (a theme choice) and what the analytics script records.
