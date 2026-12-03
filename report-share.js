@@ -45,9 +45,9 @@
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de|pl|id)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|pl|id|it)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de|pl|id)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|pl|id|it)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
