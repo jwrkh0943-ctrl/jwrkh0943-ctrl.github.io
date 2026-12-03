@@ -8,7 +8,7 @@ Tools Lab is a set of static, client-side tools served from GitHub Pages. Every 
 
 ### Languages
 
-Pages are published in English, Korean, Japanese, German, Spanish, French and Dutch. Each page's language is noted beside its link.
+Pages are published in English, Korean, Japanese, German, Spanish, French, Dutch, Portuguese and Italian. Each page's language is noted beside its link.
 
 ### Reading the numbers
 
@@ -39,7 +39,7 @@ Global calculators for creators and operators.
 - [2026 No Tax on Tips and Overtime calculator](b2b-calc/no-tax-tips-overtime-calculator.html): English. IRC 224 and 225: the $25,000 tips cap, the $12,500 overtime cap ($25,000 joint), the FLSA half-premium rule, the $100-per-$1,000 phaseout above $150,000 MAGI, the IRS tipped-occupation list and the FICA and state tax that still applies.
 - [EU CBAM calculator and EUDR validator](eu-trade-calc/): English, German, French and Spanish. CBAM certificate cost and EUDR GeoJSON plot-file validation.
 
-## Japanese, German, Spanish and French tools
+## Japanese, German, Spanish, French, Portuguese, Italian and Dutch tools
 
 Localised calculators built on each country's rules.
 
@@ -49,6 +49,10 @@ Localised calculators built on each country's rules.
 - [Boleta de honorarios Chile 2026-2028](es-calc/boleta-honorarios-chile.html): Spanish (Chile). Withholding of 15.25% (2026), 16% (2027) and 17% (2028), gross-to-net and net-to-gross.
 - [Cifra Lab (es-calc)](es-calc/): Spanish. Autónomo quota, IRPF, IVA and Mexican aguinaldo and severance calculators.
 - [Chiffre Lab (fr-calc)](fr-calc/): French. Micro-entrepreneur contributions, freelance day rate and a Factur-X checker.
+- [DPE: louer ou rénover (fr-calc)](fr-calc/dpe-renovation-roi.html): French. Rental-ban calendar (G 2025, F 2028, E 2034), MaPrimeRénov' 2026 for a two- or three-class renovation, remaining cost, energy savings, the value discount recovered and the payback period, plus the electricity conversion factor change (1.9 to 1.7) on 1 January 2027.
+- [IRS Jovem Lab (pt-calc)](pt-calc/): Portuguese (pt-PT). The 10-year IRS Jovem exemption (100/75/50/25 %), the 55 x IAS cap (EUR 29,542.15 in 2026), the average-rate method that includes exempt income, and annual and monthly net pay.
+- [Forfettario Lab (it-calc)](it-calc/): Italian. 2027 flat-rate regime: EUR 100,000 threshold for income taxes against EUR 85,000 for VAT, immediate exit above EUR 115,000, ATECO coefficients, 2026 INPS contributions and the 35 % contribution reduction.
+- [ZZP Check (nl-calc)](nl-calc/): Dutch. Wet DBA check on sham self-employment: 12 criteria, the end of the soft landing on 1 January 2027, the low-hourly-rate legal presumption in force on 31 December 2026, plus an indicative assessment and fine scenarios.
 - [Meerwaarde Lab (be-calc)](be-calc/): Dutch (nl-BE) and [French](be-calc/fr.html) (fr-BE). Belgian capital gains tax from 1 January 2026: 10 % rate, € 10,000 exemption per person, same-year losses, the 31 December 2025 reference value and recovery of excess withholding tax.
 
 ## Indonesian tools
