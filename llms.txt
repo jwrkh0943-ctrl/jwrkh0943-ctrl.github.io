@@ -21,6 +21,7 @@ Everyday money and content tasks in Korean.
 - [세금체크 KR — year-end refund calculator](taxcheck-kr/): Korean. Refund or extra payment estimate from salary, withheld tax, card and rent deductions.
 - [쿠팡·스마트스토어·크몽 실수령 마진 계산기](taxcheck-kr/margin.html): Korean. Take-home margin after platform fees, VAT and income tax for Coupang, Smart Store and Kmong sellers.
 - [크리에이터 실수령 계산기](taxcheck-kr/creator.html): Korean. AdSense and Coupang Partners income after tax and health-insurance contributions.
+- [퇴직금·실업급여·연차수당 계산기](taxcheck-kr/severance-unemployment-calculator.html): Korean. Severance pay after retirement income tax, 2026 job-seeker benefit (68,100/66,048 KRW per day, 120-270 days) and unused annual leave pay.
 - [숏폼 세이프존 체커 ShortSafe](shortsafe/): Korean. Overlay YouTube Shorts, TikTok, Reels and Naver Clip UI on a 9:16 video before export.
 - [AI 보이스 대본 점검 VoiceReady](voiceready/): Korean. Flags numbers, acronyms and long sentences that a TTS voice reads wrong, with estimated ElevenLabs credits.
 
@@ -42,8 +43,10 @@ Global calculators for creators and operators.
 
 Localised calculators built on each country's rules.
 
+- [インボイス 2割→3割特例・簡易・本則 比較](jp-calc/invoice-3wari-tokurei.html): Japanese. 4-way consumption-tax comparison for 2026-2028: the 20% special measure, the new 30% measure for sole traders, simplified taxation and standard taxation, including the 70% input credit for non-registered suppliers.
 - [手取り計算ラボ (jp-calc)](jp-calc/): Japanese. Mercari fees, freelance withholding and consumption tax, an inheritance-registration deadline checker, and a 2026 income-wall (年収の壁) take-home simulator with the 178万/119万/130万 thresholds and the abolished 106万 wage requirement.
 - [Rechenwerk (de-rechner)](de-rechner/): German. Kleinunternehmer § 19 UStG, invoice VAT and an XRechnung / ZUGFeRD checker.
+- [Boleta de honorarios Chile 2026-2028](es-calc/boleta-honorarios-chile.html): Spanish (Chile). Withholding of 15.25% (2026), 16% (2027) and 17% (2028), gross-to-net and net-to-gross.
 - [Cifra Lab (es-calc)](es-calc/): Spanish. Autónomo quota, IRPF, IVA and Mexican aguinaldo and severance calculators.
 - [Chiffre Lab (fr-calc)](fr-calc/): French. Micro-entrepreneur contributions, freelance day rate and a Factur-X checker.
 - [Meerwaarde Lab (be-calc)](be-calc/): Dutch (nl-BE) and [French](be-calc/fr.html) (fr-BE). Belgian capital gains tax from 1 January 2026: 10 % rate, € 10,000 exemption per person, same-year losses, the 31 December 2025 reference value and recovery of excess withholding tax.
