@@ -336,7 +336,16 @@
     copyText(buildReport(), t.copied);
     track('sticky_copy');
   });
-  bar.querySelector('.rs-bar-cta').addEventListener('click', function () { track('sticky_cta'); });
+  var ctaEl = bar.querySelector('.rs-bar-cta');
+  try {
+    var ctaUrl = new URL(CTA_HREF, location.href);
+    ctaEl.rel = 'noopener';
+    if (ctaUrl.host !== location.host) {
+      ctaEl.target = '_blank';
+      ctaEl.rel = 'sponsored noopener';
+    }
+  } catch (e) { ctaEl.rel = 'noopener'; }
+  ctaEl.addEventListener('click', function () { track('sticky_cta'); });
 
   window.addEventListener('resize', function () { if (revealed) { fitBottomBars(); } });
 
