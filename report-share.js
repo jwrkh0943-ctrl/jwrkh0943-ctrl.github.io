@@ -61,9 +61,10 @@
     pl: { copy: 'Kopiuj raport', copied: 'Raport skopiowany', fail: 'Nie udało się skopiować', share: 'Udostępnij link', shared: 'Link skopiowany', label: 'Zapisz lub udostępnij wynik', bar: 'Wynik i udostępnianie', cta: 'Więcej darmowych narzędzi', a11y: 'Zapisz lub udostępnij wynik' },
     it: { copy: 'Copia il rapporto', copied: 'Rapporto copiato', fail: 'Copia non riuscita', share: 'Condividi il link', shared: 'Link copiato', label: 'Salva o condividi questo risultato', bar: 'Risultato e condivisione', cta: 'Altri strumenti gratuiti', a11y: 'Salva o condividi il risultato' },
     id: { copy: 'Salin laporan', copied: 'Laporan disalin', fail: 'Gagal menyalin', share: 'Bagikan tautan', shared: 'Tautan disalin', label: 'Simpan atau bagikan hasil ini', bar: 'Ringkasan & bagikan', cta: 'Alat gratis lainnya', a11y: 'Simpan atau bagikan hasil' },
-    zh: { copy: '複製結果', copied: '已複製結果', fail: '複製失敗', share: '分享連結', shared: '已複製連結', label: '把這個結果存下來或分享', bar: '結果摘要 · 分享', cta: '更多免費工具', a11y: '儲存或分享計算結果' }
+    zh: { copy: '複製結果', copied: '已複製結果', fail: '複製失敗', share: '分享連結', shared: '已複製連結', label: '把這個結果存下來或分享', bar: '結果摘要 · 分享', cta: '更多免費工具', a11y: '儲存或分享計算結果' },
+    ar: { copy: 'نسخ التقرير', copied: 'تم نسخ التقرير', fail: 'تعذر النسخ', share: 'مشاركة الرابط', shared: 'تم نسخ الرابط', label: 'احفظ هذه النتيجة أو شاركها', bar: 'الملخص والمشاركة', cta: 'المزيد من الأدوات المجانية', a11y: 'حفظ النتيجة أو مشاركتها' }
   };
-  var t = S[LANG];
+  var t = S[LANG] || S.en;
 
   /* ---------- embed strings ---------- */
   var E = {
@@ -183,6 +184,19 @@
       close: 'Tutup',
       view: 'Buka kalkulator lengkap',
       free: 'Gratis · tanpa pendaftaran'
+    },
+    ar: {
+      row: 'ضمّن هذه الأداة في موقعك',
+      btn: 'ضمّن',
+      title: 'ضمّن هذه الأداة',
+      lede: 'الصق الكود أدناه في HTML مدونتك أو موقعك — يحسب الزائر مباشرة دون مغادرة صفحتك. ووردبريس: كتلة HTML · بلوجر: عرض HTML · نوشن: /embed.',
+      copy: 'نسخ الكود',
+      copied: 'تم نسخ كود التضمين',
+      preview: 'معاينة',
+      note: 'مجاني — أبقِ رابط المصدر أدناه.',
+      close: 'إغلاق',
+      view: 'افتح الأداة كاملة',
+      free: 'مجاني · بلا تسجيل'
     },
     de: {
       row: 'Diesen Rechner auf Ihrer Website einbetten',

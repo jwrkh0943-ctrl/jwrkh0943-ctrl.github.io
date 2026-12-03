@@ -55,6 +55,10 @@ Localised calculators built on each country's rules.
 
 - [年終獎金研究室 (tw-calc)](tw-calc/): Traditional Chinese (zh-Hant-TW). Year-end bonus take-home pay: 5% income tax withholding (2026 threshold NT$90,501), 2.11% NHI supplementary premium on bonuses above 4x the insured amount, split-payment comparison and a 58-level 4x threshold table.
 
+## Arabic and Gulf tools
+
+- [Ghaf Tax Lab (ae-calc)](ae-calc/): English and Arabic (RTL). UAE Small Business Relief (revenue of AED 3m or less) against the standard 0%/9% rates, the loss trap, and the Qualifying Free Zone Person de minimis test. Relief applies to tax periods ending on or before 31 December 2029 (Ministerial Decision 131 of 2026).
+
 ## Product links and extensions
 
 Shopping and browser tools.
