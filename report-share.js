@@ -39,14 +39,15 @@
     if (/\/fr-calc\//.test(p) || /\/fr\//.test(p)) { return 'fr'; }
     if (/\/taxcheck-kr\//.test(p)) { return 'ko'; }
     if (/\/pl-ksef\//.test(p)) { return 'pl'; }
+    if (/\/id-calc\//.test(p)) { return 'id'; }
     return 'en';
   }
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de|pl)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|pl|id)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de|pl)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|pl|id)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
@@ -55,7 +56,8 @@
     ja: { copy: '結果をコピー', copied: 'コピーしました', fail: 'コピーできませんでした', share: 'リンクを共有', shared: 'リンクをコピーしました', label: '結果を保存・共有', bar: '結果の保存と共有', cta: '無料ツールをもっと見る', a11y: '計算結果の保存と共有' },
     es: { copy: 'Copiar informe', copied: 'Informe copiado', fail: 'No se pudo copiar', share: 'Compartir enlace', shared: 'Enlace copiado', label: 'Guarda o comparte este resultado', bar: 'Resumen y compartir', cta: 'Más herramientas gratis', a11y: 'Guardar o compartir el resultado' },
     fr: { copy: 'Copier le rapport', copied: 'Rapport copié', fail: 'Copie impossible', share: 'Partager le lien', shared: 'Lien copié', label: 'Enregistrez ou partagez ce résultat', bar: 'Résumé et partage', cta: 'Plus d’outils gratuits', a11y: 'Enregistrer ou partager le résultat' },
-    pl: { copy: 'Kopiuj raport', copied: 'Raport skopiowany', fail: 'Nie udało się skopiować', share: 'Udostępnij link', shared: 'Link skopiowany', label: 'Zapisz lub udostępnij wynik', bar: 'Wynik i udostępnianie', cta: 'Więcej darmowych narzędzi', a11y: 'Zapisz lub udostępnij wynik' }
+    pl: { copy: 'Kopiuj raport', copied: 'Raport skopiowany', fail: 'Nie udało się skopiować', share: 'Udostępnij link', shared: 'Link skopiowany', label: 'Zapisz lub udostępnij wynik', bar: 'Wynik i udostępnianie', cta: 'Więcej darmowych narzędzi', a11y: 'Zapisz lub udostępnij wynik' },
+    id: { copy: 'Salin laporan', copied: 'Laporan disalin', fail: 'Gagal menyalin', share: 'Bagikan tautan', shared: 'Tautan disalin', label: 'Simpan atau bagikan hasil ini', bar: 'Ringkasan & bagikan', cta: 'Alat gratis lainnya', a11y: 'Simpan atau bagikan hasil' }
   };
   var t = S[LANG];
 
@@ -138,6 +140,19 @@
       close: 'Zamknij',
       view: 'Otwórz pełne narzędzie',
       free: 'Bezpłatnie · bez rejestracji'
+    },
+    id: {
+      row: 'Pasang kalkulator ini di situsmu',
+      btn: 'Sematkan',
+      title: 'Sematkan kalkulator ini',
+      lede: 'Tempel kode di bawah ke HTML blog atau situsmu — pengunjung bisa menghitung langsung tanpa meninggalkan halaman. WordPress: blok HTML khusus · Blogger: tampilan HTML · Notion: /embed.',
+      copy: 'Salin kode',
+      copied: 'Kode sematan disalin',
+      preview: 'Pratinjau',
+      note: 'Gratis dipakai — cukup pertahankan tautan sumber di bawah.',
+      close: 'Tutup',
+      view: 'Buka kalkulator lengkap',
+      free: 'Gratis · tanpa pendaftaran'
     },
     de: {
       row: 'Diesen Rechner auf Ihrer Website einbetten',

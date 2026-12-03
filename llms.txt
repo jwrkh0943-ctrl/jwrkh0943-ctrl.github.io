@@ -43,6 +43,10 @@ Localised calculators built on each country's rules.
 - [Cifra Lab (es-calc)](es-calc/): Spanish. Autónomo quota, IRPF, IVA and Mexican aguinaldo and severance calculators.
 - [Chiffre Lab (fr-calc)](fr-calc/): French. Micro-entrepreneur contributions, freelance day rate and a Factur-X checker.
 
+## Indonesian tools
+
+- [UntungLab (id-calc)](id-calc/): Indonesian. Shopee admin fees and Gratis Ongkir XTRA, TikTok Shop/Tokopedia platform and dynamic commission, net profit, BEP price and a side-by-side comparison.
+
 ## Product links and extensions
 
 Shopping and browser tools.
