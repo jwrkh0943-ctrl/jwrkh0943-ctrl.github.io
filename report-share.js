@@ -38,14 +38,15 @@
     if (/\/es-calc\//.test(p) || /\/es\//.test(p)) { return 'es'; }
     if (/\/fr-calc\//.test(p) || /\/fr\//.test(p)) { return 'fr'; }
     if (/\/taxcheck-kr\//.test(p)) { return 'ko'; }
+    if (/\/pl-ksef\//.test(p)) { return 'pl'; }
     return 'en';
   }
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|pl)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|pl)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
@@ -53,7 +54,8 @@
     de: { copy: 'Bericht kopieren', copied: 'Bericht kopiert', fail: 'Kopieren fehlgeschlagen', share: 'Link teilen', shared: 'Link kopiert', label: 'Ergebnis speichern oder teilen', bar: 'Ergebnis & Teilen', cta: 'Weitere Gratis-Rechner', a11y: 'Ergebnis speichern oder teilen' },
     ja: { copy: '結果をコピー', copied: 'コピーしました', fail: 'コピーできませんでした', share: 'リンクを共有', shared: 'リンクをコピーしました', label: '結果を保存・共有', bar: '結果の保存と共有', cta: '無料ツールをもっと見る', a11y: '計算結果の保存と共有' },
     es: { copy: 'Copiar informe', copied: 'Informe copiado', fail: 'No se pudo copiar', share: 'Compartir enlace', shared: 'Enlace copiado', label: 'Guarda o comparte este resultado', bar: 'Resumen y compartir', cta: 'Más herramientas gratis', a11y: 'Guardar o compartir el resultado' },
-    fr: { copy: 'Copier le rapport', copied: 'Rapport copié', fail: 'Copie impossible', share: 'Partager le lien', shared: 'Lien copié', label: 'Enregistrez ou partagez ce résultat', bar: 'Résumé et partage', cta: 'Plus d’outils gratuits', a11y: 'Enregistrer ou partager le résultat' }
+    fr: { copy: 'Copier le rapport', copied: 'Rapport copié', fail: 'Copie impossible', share: 'Partager le lien', shared: 'Lien copié', label: 'Enregistrez ou partagez ce résultat', bar: 'Résumé et partage', cta: 'Plus d’outils gratuits', a11y: 'Enregistrer ou partager le résultat' },
+    pl: { copy: 'Kopiuj raport', copied: 'Raport skopiowany', fail: 'Nie udało się skopiować', share: 'Udostępnij link', shared: 'Link skopiowany', label: 'Zapisz lub udostępnij wynik', bar: 'Wynik i udostępnianie', cta: 'Więcej darmowych narzędzi', a11y: 'Zapisz lub udostępnij wynik' }
   };
   var t = S[LANG];
 
@@ -123,6 +125,19 @@
       close: '閉じる',
       view: '計算ツールを開く',
       free: '無料・登録不要'
+    },
+    pl: {
+      row: 'Osadź to narzędzie na swojej stronie',
+      btn: 'Osadź',
+      title: 'Osadź to narzędzie',
+      lede: 'Wklej kod poniżej w HTML swojego bloga lub strony — odwiedzający sprawdzą wszystko na miejscu, bez opuszczania Twojej witryny. WordPress: blok HTML · Blogger: widok HTML · Notion: /embed.',
+      copy: 'Kopiuj kod',
+      copied: 'Kod osadzenia skopiowany',
+      preview: 'Podgląd',
+      note: 'Bezpłatnie — zostaw tylko link do źródła poniżej.',
+      close: 'Zamknij',
+      view: 'Otwórz pełne narzędzie',
+      free: 'Bezpłatnie · bez rejestracji'
     },
     de: {
       row: 'Diesen Rechner auf Ihrer Website einbetten',
