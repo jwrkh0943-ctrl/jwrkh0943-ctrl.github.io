@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowflake Auto-Suspend Savings Calculator: 60 Seconds vs 10 Minutes (2026) | B2B Calc Lab</title>
+<meta name="description" content="Enter your warehouse size, edition and query rhythm to see what the default 600-second AUTO_SUSPEND costs you and what a 60-second setting saves &mdash; at the 20 November 2026 credit prices, including Gen2 rates and the 60-second resume minimum.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/snowflake-cost-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="Snowflake Auto-Suspend Savings Calculator: 60 Seconds vs 10 Minutes">
+<meta property="og:description" content="What idle warehouse time costs at the default 600-second auto-suspend, and what a 60-second setting saves after the 60-second resume minimum &mdash; with Gen2 credits and current list prices.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/snowflake-cost-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Snowflake Auto-Suspend Savings Calculator",
+  "url":"https://jwrkh0943-ctrl.github.io/b2b-calc/snowflake-cost-calculator.html",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any browser",
+  "browserRequirements":"Requires JavaScript",
+  "inLanguage":"en",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Prices Snowflake warehouse compute at the 2026-11-20 Service Consumption Table rates and compares the default 600-second AUTO_SUSPEND with a 60-second setting, including the 60-second resume minimum, Gen2 credit rates and idle time between queries.",
+  "featureList":["Gen1 and Gen2 credits per hour","24 regions and three editions","Auto-suspend 600s versus 60s","60-second resume minimum","Monthly and annual savings","Cost by warehouse size"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":2,"name":"Snowflake auto-suspend cost","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/snowflake-cost-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is Snowflake's default auto-suspend?",
+     "acceptedAnswer":{"@type":"Answer","text":"600 seconds, ten minutes, for a warehouse created without an AUTO_SUSPEND setting. Setting it to 0 or NULL means the warehouse never suspends and bills every second of the month. The background process that suspends idle warehouses runs about every 30 seconds, so a value below 30 or not a multiple of 30 may not behave as precisely as it reads."}},
+    {"@type":"Question","name":"Is there a minimum charge each time a warehouse resumes?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. A standard warehouse that starts or resumes consumes a minimum of one minute of credits, then bills per second rounded up. An interactive warehouse consumes a minimum of 60 minutes each time it starts, and a Snowpark container compute node five minutes. That minimum is why a very short auto-suspend can cost more than it saves on a workload that fires one quick query at a time."}},
+    {"@type":"Question","name":"How many credits does each warehouse size use per hour?",
+     "acceptedAnswer":{"@type":"Answer","text":"A Gen1 X-Small uses 1 credit an hour and each size up doubles it, to 512 at 6X-Large. Gen2, which new standard warehouses default to where it is available, uses 1.35 times the Gen1 credits on AWS and Google Cloud and 1.25 times on Azure, up to 4X-Large. Snowpark-optimized warehouses run from 6 credits an hour at Medium to 768 at 6X-Large."}},
+    {"@type":"Question","name":"What does a credit cost?",
+     "acceptedAnswer":{"@type":"Answer","text":"On-demand list price on AWS US East is $2.00 on Standard, $3.00 on Enterprise, $4.00 on Business Critical and $6.00 on Virtual Private Snowflake. Regions differ: Enterprise runs from $3.00 to $4.90 across commercial regions, and Korea, Japan and Europe pay more than Virginia. A capacity contract replaces the list price with the rate on your order form, which is why the calculator lets you type your own price per credit."}},
+    {"@type":"Question","name":"Does auto-suspend clear the warehouse cache?",
+     "acceptedAnswer":{"@type":"Answer","text":"The local disk cache is dropped when a warehouse suspends, so the first query after a resume reads from storage again. The data does not have to be re-loaded from your cloud storage in full, but micro-partition scans cost more time and, on large tables, more credits than the same query on a warm warehouse. That re-warm cost is the real counterweight to a 60-second setting, and it is why the calculator shows the extra resumes separately."}},
+    {"@type":"Question","name":"Why does my bill include time when nothing was running?",
+     "acceptedAnswer":{"@type":"Answer","text":"Because a warehouse bills until its auto-suspend timer runs out, not until the last query finishes. On the 600-second default a warehouse that receives a query every five minutes never suspends at all and bills the whole day. That is the idle time this calculator prices."}},
+    {"@type":"Question","name":"Do cloud services and storage stop when the warehouse suspends?",
+     "acceptedAnswer":{"@type":"Answer","text":"Storage bills continuously on the average data stored, including Time Travel and Fail-safe, and is unaffected by auto-suspend. Cloud services for compilation, metadata and logins bill only on days they exceed 10% of that day's warehouse credits, in UTC, so a very small warehouse can produce a cloud-services line. Serverless features such as Snowpipe, automatic clustering and materialized view maintenance bill credits with no warehouse of yours running."}},
+    {"@type":"Question","name":"What else cuts a Snowflake bill more than auto-suspend?",
+     "acceptedAnswer":{"@type":"Answer","text":"In order of typical effect: one size smaller (each step doubles or halves the hourly credits), a query timeout and resource monitor so a runaway query cannot bill for hours, clustering keys so the same query scans fewer micro-partitions, transient tables where Fail-safe is not needed, and moving dashboards to a scheduled refresh so they stop waking the warehouse every few minutes. Auto-suspend is the cheapest change to make first because it is one ALTER WAREHOUSE statement."}}
+  ]
+}
+</script>
+<style>:root {
+  --bg:#f4f6fb; --bg-soft:#eaeef7; --card:#ffffff; --card-2:#f8fafd;
+  --line:#e3e8f2; --line-strong:#ccd5e6;
+  --text:#0c1424; --text-2:#2f3d55; --muted:#66748c;
+  --brand:#3355ff; --brand-dark:#1f3ad1; --brand-soft:#eaf0ff;
+  --mint:#0b8f70; --mint-soft:#e3f7f0;
+  --coral:#d94a2f; --coral-soft:#fdeeea;
+  --amber:#a86a00; --amber-soft:#fff4dd;
+  --violet:#6b3fd4;
+  --shadow:0 1px 2px rgba(12,20,36,.04), 0 14px 34px -20px rgba(12,20,36,.28);
+  --shadow-lg:0 2px 8px rgba(12,20,36,.05), 0 36px 70px -36px rgba(12,20,36,.34);
+  --radius:18px; --radius-sm:12px;
+  --font:"Inter","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --max:1140px;
+}
+html[data-theme="dark"]{
+  --bg:#080c15; --bg-soft:#0e1523; --card:#111a2b; --card-2:#162034;
+  --line:#22304a; --line-strong:#31425f;
+  --text:#eef3fb; --text-2:#c5d0e3; --muted:#93a1bb;
+  --brand:#7c98ff; --brand-dark:#5f80ff; --brand-soft:#182647;
+  --mint:#38d6b2; --mint-soft:#0f2f2a;
+  --coral:#ff8f77; --coral-soft:#3a1c17;
+  --amber:#f2b44c; --amber-soft:#3a2b0d;
+  --violet:#b79bff;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 40px -26px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.45), 0 44px 84px -44px #000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.03em;font-weight:780}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.15em}
+li{margin:.3em 0}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.skip-link:focus{top:12px}
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--brand),var(--violet));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.brand-name{font-weight:780;letter-spacing:-.03em;font-size:17px}
+.brand-name span{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--text-2);font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.nav a:hover{background:var(--bg-soft);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
+.theme-toggle{min-width:52px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.theme-toggle:hover{border-color:var(--line-strong)}
+.page{max-width:var(--max);margin:0 auto;padding:0 20px 72px}
+.hero{padding:40px 0 6px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.045em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--brand),var(--violet) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:14px;font-size:clamp(15px,1.7vw,17.5px);color:var(--text-2);max-width:680px}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.section{margin:48px 0 0}
+.section-head{max-width:760px;margin-bottom:18px}
+.section-head h2{font-size:clamp(21px,2.8vw,28px)}
+.section-head p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.calc-wrap{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.calc-card{position:sticky;top:78px}
+.calc-card h2{font-size:18px}
+.calc-card .calc-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.field{margin-top:16px}
+.field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--text-2)}
+.field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+.input-row{display:flex;align-items:stretch;margin-top:7px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font-size:16px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;font-family:inherit}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:grid;place-items:center;padding:0 12px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--bg-soft);border-left:1px solid var(--line);white-space:nowrap}
+input[type="range"]{width:100%;margin-top:10px;accent-color:var(--brand)}
+.seg{display:flex;gap:4px;margin-top:7px;padding:4px;background:var(--bg-soft);border-radius:11px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:transparent;color:var(--text-2);font-weight:650;font-size:12.5px;padding:8px 6px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.field-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.calc-actions{display:flex;gap:8px;margin-top:18px}
+.calc-actions .btn{flex:1}
+details.adv{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:0 14px}
+details.adv summary{cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:700;color:var(--text-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";color:var(--muted);font-weight:700}
+details.adv[open] summary::after{content:"\2212"}
+details.adv .field:first-of-type{margin-top:4px}
+details.adv .field:last-of-type{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.result-card{padding:0;overflow:hidden}
+.result-head{padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-2),var(--card));display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.rh-label{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rh-value{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.rh-sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:420px}
+.result-body{padding:8px 22px 20px}
+.result-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.result-tbl th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 8px 8px;border-bottom:1px solid var(--line)}
+.result-tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.result-tbl tr:last-child td{border-bottom:0}
+.result-tbl .v-name{font-weight:650}
+.result-tbl .v-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.result-tbl .v-cost{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.result-tbl tr.is-total td{background:var(--card-2);font-weight:800}
+.result-tbl tr.is-total .v-name small{font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi dt{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi dd{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi dd small{font-size:12px;font-weight:600;color:var(--muted)}
+.result-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--card-2);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.good{background:var(--mint-soft);color:var(--mint)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.bad{background:var(--coral-soft);color:var(--coral)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin-top:18px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.data th,table.data td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data thead th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;background:var(--card-2)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data .rowlabel{font-weight:700}
+table.data small{color:var(--muted);font-size:11.5px}
+table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+.callout{border-radius:var(--radius-sm);padding:16px 18px;border:1px solid var(--line);background:var(--card-2);display:flex;gap:12px;margin-top:16px;font-size:14px;color:var(--text-2)}
+.callout .ci{font-size:18px;line-height:1.3}
+.callout strong{color:var(--text)}
+.callout.watch{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:color-mix(in srgb,var(--amber-soft) 60%,var(--card))}
+.callout.info{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.callout.bad{border-color:color-mix(in srgb,var(--coral) 35%,var(--line));background:color-mix(in srgb,var(--coral-soft) 60%,var(--card))}
+.cta-card{margin-top:18px;border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta-card h3{font-size:18px}
+.cta-card p{color:var(--text-2);font-size:14px;margin-top:6px;max-width:560px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.disclosure{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.prose{max-width:780px}
+.prose h2{font-size:clamp(21px,2.6vw,26px);margin-top:34px}
+.prose h3{font-size:17.5px;margin-top:24px}
+.prose p{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose ul,.prose ol{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose li strong{color:var(--text)}
+.prose .note{color:var(--muted);font-size:13.5px}
+.prose code{font-family:var(--mono);font-size:13.5px;background:var(--bg-soft);padding:1px 5px;border-radius:5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 18px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:700;font-size:18px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;color:var(--text-2);font-size:14.5px}
+.sources{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.sources li{margin:.4em 0}
+.sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card{display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong);text-decoration:none}
+.tool-card .tc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;color:var(--text)}
+.tool-card p{color:var(--muted);font-size:14px}
+.tool-card .tc-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.tool-card .tc-tag{color:var(--muted)}
+.tool-card .tc-go{color:var(--brand);font-weight:700}
+.related{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.related h2{font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.related-links a{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:13.5px;font-weight:650}
+.related-links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.site-footer{border-top:1px solid var(--line);background:var(--card);margin-top:64px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:26px 20px 38px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);font-size:13.5px;color:var(--muted)}
+.footer-inner h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:8px}
+.footer-inner a{color:var(--text-2)}
+.footer-links{display:grid;gap:6px}
+.footer-inner .more-tools{grid-column:1 / -1;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);padding:16px 18px}
+.more-tools h4{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.mt-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.mt-links a{font-size:13.5px;color:var(--text-2);padding:2px 0;border-bottom:1px solid transparent}
+.mt-links a:hover{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.mt-links a.is-current{color:var(--brand);font-weight:700}
+.footer-legal{border-top:1px solid var(--line);padding:14px 20px 26px;max-width:var(--max);margin:0 auto;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.nowrap{white-space:nowrap}
+@media(max-width:980px){
+  .calc-wrap{grid-template-columns:1fr}
+  .calc-card{position:static}
+  .grid-3{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .header-inner{flex-wrap:wrap;gap:10px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}
+  .nav a{padding:6px 8px}
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .page{padding:0 14px 56px}
+  .card{padding:18px}
+  .result-head{padding:18px}
+  .result-body{padding:4px 14px 16px}
+  .result-tbl thead{display:none}
+  .result-tbl,.result-tbl tbody,.result-tbl tr,.result-tbl td{display:block;width:100%}
+  .result-tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .result-tbl td{border:0;padding:2px 0}
+  .result-tbl .v-cost{text-align:left;margin-top:4px}
+  .footer-inner{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+  table.data{min-width:480px}
+}
+.check{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.check li{margin:.6em 0}
+.check strong{color:var(--text)}
+@media(max-width:720px){table.data{min-width:0;font-size:12.5px}table.data th,table.data td{padding:8px 6px}table.data .rowlabel small{display:block}table.data th.n,table.data td.n{white-space:normal}}
+@media(max-width:720px){.nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav a{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
+  .result-card{box-shadow:none;border-color:#bbb}
+}
+
+/* page-level hardening: keep long selects and the grid inside the viewport */
+.calc-wrap{grid-template-columns:minmax(0,390px) minmax(0,1fr)}
+.field,.input-row{min-width:0}
+.callout>div{min-width:0}
+.callout code{overflow-wrap:anywhere}
+
+.as-row{min-width:0}
+.as-row .input-row{flex:1 1 0;min-width:0}
+.as-row select{width:100%}
+@media(max-width:520px){.as-row{display:grid!important;grid-template-columns:1fr}}
+.input-row select,.input-row input{min-width:0;max-width:100%}
+textarea{max-width:100%}
+@media(max-width:980px){.calc-wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head><body>
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="B2B Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">B2B</span>
+      <span class="brand-name">B2B <span>Calc</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="snowflake-cost-calculator.html" aria-current="page">Snowflake cost</a>
+      <a href="https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html">Automation ROI</a>
+      <a href="payroll-overtime-calculator.html">Payroll</a>
+      <a href="security-deposit-damages-calculator.html">Deposit damages</a>
+      <a href="https://jwrkh0943-ctrl.github.io/">All tools</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+<main class="page" id="main">
+  <section class="hero">
+    <span class="eyebrow">Snowflake &middot; compute credits &middot; Service Consumption Table effective 20 November 2026</span>
+    <h1>Your warehouse is billing <span class="hl">ten minutes after the last query.</span></h1>
+    <p class="hero-sub">Snowflake's default AUTO_SUSPEND is 600 seconds. On a dashboard that queries every few minutes, the warehouse never sleeps, and the credits are spent waiting. Enter your size, edition and query rhythm to see what that idle time costs at list price, what a 60-second setting saves after the 60-second resume minimum, and where a shorter timer stops paying.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>List prices, 24 regions, Gen1 + Gen2</span>
+      <span>60-second resume minimum modelled</span>
+      <span>Runs offline in your browser</span>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="c-form" onsubmit="return false">
+        <h2>Your warehouse</h2>
+        <p class="calc-sub">Defaults: three Medium Gen2 warehouses, Enterprise edition in AWS Virginia, 120 queries a day each, 25 seconds per query, six minutes apart, moving from 600s to 60s.</p>
+
+        <div class="field">
+          <label for="c-region">Cloud and region <span class="hint">sets the credit price</span></label>
+          <div class="input-row">
+            <select id="c-region" aria-label="Cloud provider and region">
+              <optgroup label="AWS">
+                <option value="us-east-1">AWS &mdash; US East (N. Virginia)</option>
+                <option value="us-west-2">AWS &mdash; US West (Oregon)</option>
+                <option value="ca-central-1">AWS &mdash; Canada (Central)</option>
+                <option value="eu-west-1">AWS &mdash; Europe (Ireland)</option>
+                <option value="eu-central-1">AWS &mdash; Europe (Frankfurt)</option>
+                <option value="eu-west-2">AWS &mdash; Europe (London)</option>
+                <option value="eu-north-1">AWS &mdash; Europe (Stockholm)</option>
+                <option value="eu-west-3">AWS &mdash; Europe (Paris)</option>
+                <option value="ap-northeast-1">AWS &mdash; Asia Pacific (Tokyo)</option>
+                <option value="ap-northeast-2">AWS &mdash; Asia Pacific (Seoul)</option>
+                <option value="ap-southeast-1">AWS &mdash; Asia Pacific (Singapore)</option>
+                <option value="ap-southeast-2">AWS &mdash; Asia Pacific (Sydney)</option>
+                <option value="ap-south-1">AWS &mdash; Asia Pacific (Mumbai)</option>
+                <option value="sa-east-1">AWS &mdash; South America (Sao Paulo)</option>
+              </optgroup>
+              <optgroup label="Azure">
+                <option value="eastus2">Azure &mdash; East US 2 (Virginia)</option>
+                <option value="westeurope">Azure &mdash; West Europe (Netherlands)</option>
+                <option value="uksouth">Azure &mdash; UK South (London)</option>
+                <option value="japaneast">Azure &mdash; Japan East (Tokyo)</option>
+                <option value="koreacentral">Azure &mdash; Korea Central</option>
+                <option value="australiaeast">Azure &mdash; Australia East (New South Wales)</option>
+              </optgroup>
+              <optgroup label="GCP">
+                <option value="us-central1">GCP &mdash; US Central 1 (Iowa)</option>
+                <option value="us-east4">GCP &mdash; US East 4 (N. Virginia)</option>
+                <option value="europe-west2">GCP &mdash; Europe West 2 (London)</option>
+                <option value="europe-west4">GCP &mdash; Europe West 4 (Netherlands)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-edition">Edition <span class="hint">price per credit</span></label>
+          <div class="input-row">
+            <select id="c-edition" aria-label="Snowflake edition">
+              <option value="1">Standard &mdash; $2.00</option>
+              <option value="2" selected>Enterprise &mdash; $3.00</option>
+              <option value="3">Business Critical &mdash; $4.00</option>
+              <option value="4">Virtual Private Snowflake &mdash; $6.00</option>
+            </select>
+          </div>
+          <p class="field-note" id="price-note">Enterprise list price in AWS US East (N. Virginia): $3.00 a credit, storage $23.00 a TB a month.</p>
+        </div>
+
+        <details class="adv">
+          <summary>Contract price and storage</summary>
+          <div class="field">
+            <label for="c-price">Your price per credit <span class="hint">override the list price</span></label>
+            <div class="input-row">
+              <input id="c-price" type="number" min="0.5" max="20" step="0.01" value="3.00" inputmode="decimal" aria-label="Price per platform credit in US dollars">
+              <span class="unit">$ / credit</span>
+            </div>
+            <p class="field-note">A capacity contract is a discount on the list price. Type the rate from your order form; leave the value alone to use list.</p>
+          </div>
+          <div class="field">
+            <label for="c-tb">Data stored <span class="hint">average, after compression</span></label>
+            <div class="input-row">
+              <input id="c-tb" type="number" min="0" max="100000" step="0.5" value="10" inputmode="decimal" aria-label="Terabytes stored on average">
+              <span class="unit">TB</span>
+            </div>
+            <p class="field-note">Storage does not change with auto-suspend. It is here so the saving is read against the whole bill.</p>
+          </div>
+        </details>
+
+        <div class="field">
+          <label for="c-gen">Warehouse generation <span class="hint">credits per hour</span></label>
+          <div class="input-row">
+            <select id="c-gen" aria-label="Warehouse generation and type">
+              <option value="gen2" selected>Gen2 standard &mdash; new default</option>
+              <option value="gen1">Gen1 standard</option>
+              <option value="snowpark">Snowpark-optimized (16&times; memory)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-size">Warehouse size <span class="hint">credits per hour</span></label>
+          <div class="input-row">
+            <select id="c-size" aria-label="Warehouse size">
+              <option value="XS">X-Small</option>
+              <option value="S">Small</option>
+              <option value="M" selected>Medium</option>
+              <option value="L">Large</option>
+              <option value="XL">X-Large</option>
+              <option value="2XL">2X-Large</option>
+              <option value="3XL">3X-Large</option>
+              <option value="4XL">4X-Large</option>
+              <option value="5XL">5X-Large</option>
+              <option value="6XL">6X-Large</option>
+            </select>
+          </div>
+          <p class="field-note" id="credit-note">Medium Gen2 on AWS: 5.4 credits an hour, $16.20 an hour at $3.00.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-wh">Warehouses like this <span class="hint">same size and rhythm</span></label>
+          <div class="input-row">
+            <input id="c-wh" type="number" min="1" max="200" step="1" value="3" inputmode="numeric" aria-label="Number of warehouses">
+            <span class="unit">warehouses</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-q">Queries per day <span class="hint">per warehouse</span></label>
+          <div class="input-row">
+            <input id="c-q" type="number" min="1" max="20000" step="10" value="120" inputmode="numeric" aria-label="Queries per day per warehouse">
+            <span class="unit">queries</span>
+          </div>
+          <p class="field-note">From Account Usage QUERY_HISTORY: count the queries a day this warehouse runs, not the rows they scan.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-r">Average query runtime <span class="hint">seconds</span></label>
+          <div class="input-row">
+            <input id="c-r" type="number" min="1" max="3600" step="1" value="25" inputmode="numeric" aria-label="Average query runtime in seconds">
+            <span class="unit">seconds</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-gap">Average gap between queries <span class="hint">minutes</span></label>
+          <div class="input-row">
+            <input id="c-gap" type="number" min="0.1" max="1440" step="0.5" value="6" inputmode="decimal" aria-label="Average minutes between queries">
+            <span class="unit">minutes</span>
+          </div>
+          <p class="field-note">A gap shorter than the auto-suspend setting keeps the warehouse running. This is the number that decides whether the timer matters at all.</p>
+        </div>
+
+        <div class="field">
+          <label>Auto-suspend now &rarr; proposed</label>
+          <div class="as-row" style="display:flex;gap:8px;margin-top:7px">
+            <div class="input-row" style="flex:1">
+              <select id="c-old" aria-label="Current auto-suspend in seconds">
+                <option value="0">Never (0)</option>
+                <option value="900">15 min (900s)</option>
+                <option value="600" selected>10 min (600s) &mdash; default</option>
+                <option value="300">5 min (300s)</option>
+                <option value="120">2 min (120s)</option>
+                <option value="60">60 s</option>
+              </select>
+            </div>
+            <div class="input-row" style="flex:1">
+              <select id="c-new" aria-label="Proposed auto-suspend in seconds">
+                <option value="900">15 min (900s)</option>
+                <option value="600">10 min (600s)</option>
+                <option value="300">5 min (300s)</option>
+                <option value="120">2 min (120s)</option>
+                <option value="60" selected>60 s</option>
+                <option value="30">30 s &mdash; poller limit</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="button" id="c-copy">Copy result</button>
+          <button class="btn btn-ghost" type="button" id="c-reset">Reset</button>
+        </div>
+        <p class="disclosure">No account, no server. Nothing you type leaves this page.</p>
+      </form>
+
+      <div>
+        <div class="card result-card" id="resultCard">
+          <div class="result-head">
+            <div>
+              <div class="rh-label" id="rh-label">Monthly saving at 60 s</div>
+              <div class="rh-value num" id="rh-value">$12,893</div>
+              <div class="rh-sub" id="rh-sub">3 warehouses &middot; Medium Gen2 &middot; Enterprise in AWS US East (N. Virginia) &middot; from 600 s to 60 s.</div>
+            </div>
+            <div><span class="pill" id="rh-pill">69% lower</span></div>
+          </div>
+          <div class="result-body">
+            <table class="result-tbl">
+              <tbody>
+                <tr><td class="v-name">Compute now<small id="v-now-note">600-second auto-suspend</small></td><td class="v-cost" id="v-now">$18,725</td></tr>
+                <tr><td class="v-name">Compute at 60 s<small id="v-new-note">after the resume minimum</small></td><td class="v-cost" id="v-new">$5,832</td></tr>
+                <tr><td class="v-name">Saving<small>per month, all warehouses</small></td><td class="v-cost" id="v-save">$12,893</td></tr>
+                <tr><td class="v-name">Saving per year<small>same rhythm, no growth</small></td><td class="v-cost" id="v-year">$154,718</td></tr>
+                <tr><td class="v-name">Storage<small id="v-storage-note">10 TB at list, unaffected</small></td><td class="v-cost" id="v-storage">$230</td></tr>
+                <tr class="is-total"><td class="v-name">Bill now &rarr; after<small>compute + storage, list prices</small></td><td class="v-cost" id="v-total">$18,955 &rarr; $6,062</td></tr>
+              </tbody>
+            </table>
+            <dl class="kpis">
+              <dt class="sr-only">Key figures</dt>
+              <div class="kpi"><dt>Idle minutes billed a day</dt><dd id="k-idle">64,852 <small>now</small></dd></div>
+              <div class="kpi"><dt>Resumes a day</dt><dd id="k-resume">360</dd></div>
+              <div class="kpi"><dt>Cost per 1,000 queries</dt><dd id="k-cpq">$540.00</dd></div>
+            </dl>
+            <div class="callout warn" id="c-verdict">
+              <span class="ci" aria-hidden="true">&#128161;</span>
+              <div><strong id="verdict-title">The gap sits between the two timers, which is where the saving lives.</strong> <span id="verdict-text">A 360-second gap bills 360 seconds today and 60 seconds after the change. The extra resume minimum is 35 seconds a query.</span></div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span id="foot-price">$3.00 / credit &middot; 5.4 credits an hour &middot; 30-day month basis</span>
+            <span>List price, before contract discount</span>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Size</th><th class="n">Credits / hr</th><th class="n">$ / hr</th><th class="n">Month now</th><th class="n">Month at 60 s</th><th class="n">Saving</th></tr>
+            </thead>
+            <tbody id="size-table"></tbody>
+          </table>
+        </div>
+
+        <div class="callout info" style="margin-top:16px">
+          <span class="ci" aria-hidden="true">&#9881;</span>
+          <div><strong>The one-line change:</strong> <code id="alter-sql">ALTER WAREHOUSE IF EXISTS &lt;name&gt; SET AUTO_SUSPEND = 60;</code> &mdash; then check the saving in <code>ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY</code> after a week, and watch the credits per query, not just the total. If the first query after each resume becomes expensive, the cache re-warm is eating the saving.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Why ten minutes is expensive</h2>
+    <p>A Snowflake warehouse bills from the moment it starts until its auto-suspend timer runs out &mdash; not until the last query finishes. The default is 600 seconds, so every burst of work is followed by ten minutes of billed waiting. On a dashboard that refreshes every five minutes the warehouse never reaches the end of the timer at all: it bills 24 hours a day, and the useful work inside that is a rounding error.</p>
+    <p>The arithmetic of the change is simple until the resume minimum enters it. If queries arrive six minutes apart, a 600-second timer bills each gap in full, six minutes, while a 60-second timer bills one minute and then suspends. Each gap saves five minutes. But every suspension is followed by a resume, and a resume consumes at least one minute of credits even if the query runs for two seconds. On a warehouse where the average query is 25 seconds, the resume minimum adds 35 seconds per query &mdash; still far less than the five minutes saved. Where queries arrive one minute apart and each runs three seconds, the same change bills 60 seconds per query instead of three, and the &ldquo;saving&rdquo; turns into a loss. That is the crossover this page lets you find before you run the ALTER.</p>
+
+    <h3>What the model assumes</h3>
+    <ul>
+      <li>Queries are evenly spaced at the average gap you enter, one warehouse serving them, 30 days a month.</li>
+      <li>Idle time bills up to the auto-suspend setting; the timer is polled about every 30 seconds, so 30 and 60 are the realistic floor.</li>
+      <li>A resume bills a minimum of 60 seconds; a running warehouse bills per second, rounded up.</li>
+      <li>Gen2 credits are 1.35&times; Gen1 on AWS and Google Cloud and 1.25&times; on Azure, up to 4X-Large. Gen2 is the default for a standard warehouse created without a GENERATION clause where it is available.</li>
+      <li>List prices, before any capacity-contract discount, and no cloud-services or serverless credits, which do not depend on this setting.</li>
+    </ul>
+
+    <h2>What a credit and a warehouse hour cost in 2026</h2>
+    <p>On-demand list price in AWS US East (N. Virginia) is $2.00 a credit on Standard, $3.00 on Enterprise, $4.00 on Business Critical and $6.00 on Virtual Private Snowflake. The region moves that: Enterprise is $4.05 in Seoul and Tokyo, $4.00 in London, $3.90 in Dublin and Frankfurt, $4.65 in São Paulo. A capacity contract applies a discount to the list price in your order form, so the calculator takes your own figure per credit.</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Size</th><th class="n">Gen1 credits / hr</th><th class="n">Gen2 AWS &amp; GCP</th><th class="n">Gen2 Azure</th><th class="n">Snowpark-optimized</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlabel">X-Small</td><td class="n">1</td><td class="n">1.35</td><td class="n">1.25</td><td class="n">&mdash;</td></tr>
+          <tr><td class="rowlabel">Small</td><td class="n">2</td><td class="n">2.7</td><td class="n">2.5</td><td class="n">&mdash;</td></tr>
+          <tr><td class="rowlabel">Medium</td><td class="n">4</td><td class="n">5.4</td><td class="n">5</td><td class="n">6</td></tr>
+          <tr><td class="rowlabel">Large</td><td class="n">8</td><td class="n">10.8</td><td class="n">10</td><td class="n">12</td></tr>
+          <tr><td class="rowlabel">X-Large</td><td class="n">16</td><td class="n">21.6</td><td class="n">20</td><td class="n">24</td></tr>
+          <tr><td class="rowlabel">2X-Large</td><td class="n">32</td><td class="n">43.2</td><td class="n">40</td><td class="n">48</td></tr>
+          <tr><td class="rowlabel">3X-Large</td><td class="n">64</td><td class="n">86.4</td><td class="n">80</td><td class="n">96</td></tr>
+          <tr><td class="rowlabel">4X-Large</td><td class="n">128</td><td class="n">172.8</td><td class="n">160</td><td class="n">192</td></tr>
+          <tr><td class="rowlabel">5X-Large</td><td class="n">256</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">384</td></tr>
+          <tr><td class="rowlabel">6X-Large</td><td class="n">512</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">768</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Source: Snowflake Service Consumption Table, Tables 1(a), 1(b) and 2(a), effective 20 November 2026. Storage is $23.00 a TB a month in AWS US East and runs to $40.50 in São Paulo.</p>
+
+    <h2>Five changes that usually beat auto-suspend</h2>
+    <ol>
+      <li><strong>One size smaller.</strong> Each step halves the hourly credits. If a Medium finishes the same query as fast as a Large because the query is not parallel enough, the Large is paying double for nothing &mdash; test it before you believe it.</li>
+      <li><strong>A statement timeout and a resource monitor.</strong> A runaway query on a 4X-Large bills $384 an hour. <code>STATEMENT_TIMEOUT_IN_SECONDS</code> and a resource monitor with a suspend trigger cost nothing to set.</li>
+      <li><strong>Clustering that matches the filter.</strong> The same query on a well-clustered table scans a fraction of the micro-partitions, which cuts credits and the re-warm cost that makes a short auto-suspend painful.</li>
+      <li><strong>Transient tables where Fail-safe is not needed.</strong> Fail-safe is seven days of storage you pay for and cannot query; transient tables drop it.</li>
+      <li><strong>Scheduled dashboards.</strong> A dashboard that refreshes every five minutes keeps a warehouse awake all day for the two minutes someone actually looks at it. Moving the refresh to working hours is the same saving as auto-suspend, without the cold-start cost.</li>
+    </ol>
+
+    <h2>Questions FinOps teams ask</h2>
+    <div class="faq">
+      <details><summary>How low can AUTO_SUSPEND go?</summary><p>Any integer of zero or more, but the suspending process polls about every 30 seconds, so a value below 30 or not a multiple of 30 is allowed and may not behave precisely. Sixty seconds is the practical floor, and the calculator treats 30 as the same work with more resume churn.</p></details>
+      <details><summary>Does a suspended warehouse cost anything?</summary><p>No compute credits, and no minimum while suspended. Storage, Time Travel and Fail-safe continue, and serverless features such as Snowpipe and automatic clustering bill independently of any warehouse.</p></details>
+      <details><summary>Is Gen2 more expensive?</summary><p>Per hour, yes: 1.35 times the Gen1 credits on AWS and Google Cloud, 1.25 on Azure. It is meant to finish the same work sooner, so it wins only where the query time falls by more than that factor. A warehouse created by a script since the 2026_03 bundle may be Gen2 without anyone choosing it &mdash; check <code>SHOW WAREHOUSES</code> for the generation before comparing two months of billing.</p></details>
+      <details><summary>What about interactive warehouses?</summary><p>An interactive warehouse has a 60-minute minimum charge every time it starts, so a 60-second auto-suspend on an interactive warehouse saves almost nothing and can add an hour of credits per wake-up. Use it for sub-second dashboards that stay busy, not for sporadic queries.</p></details>
+      <details><summary>How do I check the saving without a month of waiting?</summary><p><code>ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY</code> gives credits by warehouse and hour, and <code>QUERY_HISTORY</code> gives query time. Compare credits per query before and after the change over the same number of queries; if credits per query rose by more than the idle time fell, the re-warm is winning and a middle setting such as 300 seconds is the better answer.</p></details>
+    </div>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf" rel="noopener nofollow">Snowflake Service Consumption Table</a>, effective 20 November 2026: Tables 1(a), 1(b), 2(a), 3(a) and the one-minute resume minimum.</li>
+      <li><a href="https://docs.snowflake.com/en/sql-reference/sql/alter-warehouse" rel="noopener nofollow">Snowflake documentation, ALTER WAREHOUSE</a>: AUTO_SUSPEND default 600, zero means never, the 30-second poll interval, GENERATION default 2.</li>
+      <li><a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_03/bcr-2250" rel="noopener nofollow">Behaviour change bundle 2026_03</a>: Gen2 is the default generation for new standard warehouses where available.</li>
+      <li>Prices are on-demand list prices; capacity contracts, taxes, data transfer, support and AI Credits are excluded.</li>
+    </ul>
+    <p class="note">Snowflake's pricing and warehouse behaviour change on Snowflake's schedule. Check the consumption table and your own order form before you budget from this page.</p>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Related</h2>
+    <div class="related-links">
+      <a href="https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html">Workflow automation ROI</a>
+      <a href="payroll-overtime-calculator.html">Payroll cost</a>
+      <a href="security-deposit-damages-calculator.html">Security deposit damages</a>
+      <a href="index.html">All B2B calculators</a>
+    </div>
+  </nav>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More B2B tools</h4>
+      <div class="mt-links">
+        <a href="snowflake-cost-calculator.html" class="is-current">Snowflake auto-suspend cost</a>
+        <a href="security-deposit-damages-calculator.html">Security deposit damages</a>
+        <a href="property-tax-appeal-calculator.html">Property tax appeal</a>
+        <a href="no-tax-tips-overtime-calculator.html">No tax on tips &amp; overtime</a>
+        <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
+        <a href="global-hire-cost-calculator.html">Global hiring cost</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All B2B calculators</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--text)">B2B Calc Lab</strong>
+      <p style="margin-top:6px">Free cost and tax calculators for the people who price the work and run the payroll. Every number runs in your browser, and every rate is dated and sourced.</p>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <div class="footer-links">
+        <a href="#calc">Auto-suspend calculator</a>
+        <a href="index.html#method">How we build these</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="index.html#disclosure">Advertising &amp; disclosure</a>
+        <a href="https://jwrkh0943-ctrl.github.io/">All free tools</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Credit prices from the Service Consumption Table effective 20 November 2026; check your order form for contract rates.</div>
+</footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  var REGIONS = [{"id":"us-east-1","cloud":"AWS","label":"US East (N. Virginia)","prices":[2.0,3.0,4.0,6.0],"storage":23.0},{"id":"us-west-2","cloud":"AWS","label":"US West (Oregon)","prices":[2.0,3.0,4.0,6.0],"storage":23.0},{"id":"ca-central-1","cloud":"AWS","label":"Canada (Central)","prices":[2.25,3.5,4.5,6.75],"storage":25.0},{"id":"eu-west-1","cloud":"AWS","label":"Europe (Ireland)","prices":[2.6,3.9,5.2,7.8],"storage":23.0},{"id":"eu-central-1","cloud":"AWS","label":"Europe (Frankfurt)","prices":[2.6,3.9,5.2,7.8],"storage":24.5},{"id":"eu-west-2","cloud":"AWS","label":"Europe (London)","prices":[2.7,4.0,5.4,8.1],"storage":24.0},{"id":"eu-north-1","cloud":"AWS","label":"Europe (Stockholm)","prices":[2.4,3.6,4.8,7.2],"storage":23.0},{"id":"eu-west-3","cloud":"AWS","label":"Europe (Paris)","prices":[2.6,3.9,5.2,7.8],"storage":24.0},{"id":"ap-northeast-1","cloud":"AWS","label":"Asia Pacific (Tokyo)","prices":[2.85,4.3,5.7,8.55],"storage":25.0},{"id":"ap-northeast-2","cloud":"AWS","label":"Asia Pacific (Seoul)","prices":[2.75,4.05,5.5,8.25],"storage":25.0},{"id":"ap-southeast-1","cloud":"AWS","label":"Asia Pacific (Singapore)","prices":[2.5,3.7,5.0,7.5],"storage":25.0},{"id":"ap-southeast-2","cloud":"AWS","label":"Asia Pacific (Sydney)","prices":[2.75,4.05,5.5,8.25],"storage":25.0},{"id":"ap-south-1","cloud":"AWS","label":"Asia Pacific (Mumbai)","prices":[2.0,3.0,4.0,6.0],"storage":23.0},{"id":"sa-east-1","cloud":"AWS","label":"South America (Sao Paulo)","prices":[3.1,4.65,6.2,9.3],"storage":40.5},{"id":"eastus2","cloud":"Azure","label":"East US 2 (Virginia)","prices":[2.0,3.0,4.0,6.0],"storage":23.0},{"id":"westeurope","cloud":"Azure","label":"West Europe (Netherlands)","prices":[2.6,3.9,5.2,7.8],"storage":23.0},{"id":"uksouth","cloud":"Azure","label":"UK South (London)","prices":[2.7,4.0,5.4,8.1],"storage":24.0},{"id":"japaneast","cloud":"Azure","label":"Japan East (Tokyo)","prices":[2.85,4.3,5.7,8.55],"storage":25.0},{"id":"koreacentral","cloud":"Azure","label":"Korea Central","prices":[2.75,4.05,5.5,8.25],"storage":25.0},{"id":"australiaeast","cloud":"Azure","label":"Australia East (New South Wales)","prices":[2.75,4.05,5.5,8.25],"storage":25.0},{"id":"us-central1","cloud":"GCP","label":"US Central 1 (Iowa)","prices":[2.0,3.0,4.0,6.0],"storage":20.0},{"id":"us-east4","cloud":"GCP","label":"US East 4 (N. Virginia)","prices":[2.0,3.0,4.0,6.0],"storage":23.0},{"id":"europe-west2","cloud":"GCP","label":"Europe West 2 (London)","prices":[2.7,4.0,5.4,8.1],"storage":23.0},{"id":"europe-west4","cloud":"GCP","label":"Europe West 4 (Netherlands)","prices":[2.6,3.9,5.2,7.8],"storage":20.0}];
+  var CREDITS = {"gen1":{"XS":1,"S":2,"M":4,"L":8,"XL":16,"2XL":32,"3XL":64,"4XL":128,"5XL":256,"6XL":512},"gen2":{"XS":1.35,"S":2.7,"M":5.4,"L":10.8,"XL":21.6,"2XL":43.2,"3XL":86.4,"4XL":172.8},"gen2azure":{"XS":1.25,"S":2.5,"M":5,"L":10,"XL":20,"2XL":40,"3XL":80,"4XL":160},"snowpark":{"M":6,"L":12,"XL":24,"2XL":48,"3XL":96,"4XL":192,"5XL":384,"6XL":768}};
+  var SIZES = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'];
+  var LABEL = {XS:'X-Small',S:'Small',M:'Medium',L:'Large',XL:'X-Large','2XL':'2X-Large','3XL':'3X-Large','4XL':'4X-Large','5XL':'5X-Large','6XL':'6X-Large'};
+  var REGMAP = {};
+  REGIONS.forEach(function(r){ REGMAP[r.id] = r; });
+  var $ = function(id){ return document.getElementById(id); };
+  function money(n, dec){
+    var d = (dec === undefined) ? 0 : dec;
+    return '$' + n.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function num(n){ return n.toLocaleString('en-US', {maximumFractionDigits:0}); }
+
+  function creditsFor(gen, size, cloud){
+    if (gen === 'gen1') { return CREDITS.gen1[size] || 0; }
+    if (gen === 'snowpark') { return CREDITS.snowpark[size] || 0; }
+    if (cloud === 'Azure') { return CREDITS.gen2azure[size] || 0; }
+    return CREDITS.gen2[size] || 0;
+  }
+
+  function region(){
+    var r = REGMAP[$('c-region').value] || REGIONS[0];
+    return r;
+  }
+  function listPrice(){
+    var r = region();
+    return r.prices[+$('c-edition').value - 1];
+  }
+
+  /* billed seconds for a warehouse-day at auto-suspend A (seconds) */
+  function billedSeconds(q, rt, gapMin, A){
+    var gap = gapMin * 60;
+    if (A === 0) { return 86400; }                 /* never suspends */
+    if (gap <= A) {
+      /* warehouse stays running between queries; one start minimum at most */
+      var startMin = Math.max(0, 60 - rt);
+      return q * rt + (q - 1) * gap + Math.min(gap, A) + startMin;
+    }
+    /* every gap outlives the timer: suspend + resume per query */
+    var resumeMin = Math.max(0, 60 - rt);
+    return q * rt + q * A + q * resumeMin;
+  }
+
+  function cost(q, rt, gap, A, credits, price, wh){
+    var sec = billedSeconds(q, rt, gap, A) * wh;
+    return sec / 3600 * credits * price * 30;      /* 30 days */
+  }
+
+  var DEFAULTS = {region:'us-east-1', edition:2, gen:'gen2', size:'M', wh:3, q:120, rt:25, gap:6, old:600, new:60, price:3, tb:10};
+
+  function compute(){
+    var r = region();
+    var ed = +$('c-edition').value;
+    var list = r.prices[ed - 1];
+    var price = Math.max(0.01, +$('c-price').value || list);
+    var gen = $('c-gen').value;
+    var size = $('c-size').value;
+    var wh = Math.max(1, +$('c-wh').value || 1);
+    var q = Math.max(1, +$('c-q').value || 1);
+    var rt = Math.max(1, +$('c-r').value || 1);
+    var gap = Math.max(0.05, +$('c-gap').value || 0.05);
+    var Aold = +$('c-old').value;
+    var Anew = +$('c-new').value;
+    var tb = Math.max(0, +$('c-tb').value || 0);
+    var credits = creditsFor(gen, size, r.cloud);
+
+    var now = cost(q, rt, gap, Aold, credits, price, wh);
+    var next = cost(q, rt, gap, Anew, credits, price, wh);
+    var save = now - next;
+    var storage = tb * r.storage;
+
+    var pct = now > 0 ? (save / now * 100) : 0;
+    $('rh-value').textContent = (save >= 0 ? money(save) : '-' + money(-save));
+    $('rh-label').textContent = save >= 0 ? 'Monthly saving at ' + Anew + ' s' : 'Monthly extra at ' + Anew + ' s';
+    $('rh-sub').textContent = wh + (wh === 1 ? ' warehouse' : ' warehouses') + ' \u00b7 ' + LABEL[size] + ' ' +
+      (gen === 'gen1' ? 'Gen1' : gen === 'snowpark' ? 'Snowpark-optimized' : 'Gen2 (' + r.cloud + ')') + ' \u00b7 ' +
+      ['Standard','Enterprise','Business Critical','VPS'][ed-1] + ' in ' + r.cloud + ' ' + r.label + ' \u00b7 from ' + Aold + ' s to ' + Anew + ' s.';
+
+    var pill = $('rh-pill');
+    if (save > 0.5) { pill.className = 'pill good'; pill.textContent = pct.toFixed(0) + '% lower'; }
+    else if (save < -0.5) { pill.className = 'pill bad'; pill.textContent = Math.abs(pct).toFixed(0) + '% higher'; }
+    else { pill.className = 'pill warn'; pill.textContent = 'No change'; }
+
+    $('v-now').textContent = money(now);
+    $('v-new').textContent = money(next);
+    $('v-save').textContent = money(save);
+    $('v-year').textContent = money(save * 12);
+    $('v-now-note').textContent = Aold === 0 ? 'auto-suspend off (0) \u2014 bills every hour' : Aold + '-second auto-suspend';
+    $('v-new-note').textContent = 'includes the 60-second resume minimum';
+    $('v-storage').textContent = money(storage);
+    $('v-storage-note').textContent = tb + ' TB at ' + money(r.storage, 2) + ' a TB, unaffected by the setting';
+    $('v-total').textContent = money(now + storage) + ' \u2192 ' + money(next + storage);
+
+    var idleSec = billedSeconds(q, rt, gap, Aold) * wh * 30 - q * rt * 30 * wh;
+    $('k-idle').innerHTML = num(Math.max(0, idleSec) / 60) + ' <small>now</small>';
+    var resumes = (Anew === 0 || gap * 60 <= Anew) ? 1 : q;
+    $('k-resume').textContent = num(resumes * wh);
+    $('k-cpq').textContent = money(next / (q * 30 * wh) * 1000, 2);
+
+    var gapSec = gap * 60;
+    var resumeMin = Math.max(0, 60 - rt);
+    var vTitle = $('verdict-title'), vText = $('verdict-text'), box = $('c-verdict');
+    box.className = 'callout warn';
+    if (save > 0.5) {
+      if (gapSec > Aold) {
+        vTitle.textContent = 'The gap outlives even the current timer, so each query is its own start.';
+        vText.textContent = 'Each gap bills the full ' + Aold + ' seconds today and ' + Anew + ' seconds after the change. The resume minimum adds ' + Math.round(resumeMin) + ' seconds a query against ' + Math.round(gapSec - Anew) + ' seconds saved.';
+      } else {
+        vTitle.textContent = 'The gap sits between the two timers, which is where the saving lives.';
+        vText.textContent = 'A ' + Math.round(gapSec) + '-second gap bills ' + Math.round(gapSec) + ' seconds today and ' + Anew + ' seconds after the change. The extra resume minimum is ' + Math.round(resumeMin) + ' seconds a query.';
+      }
+    } else if (save < -0.5) {
+      box.className = 'callout bad';
+      vTitle.textContent = 'A shorter timer costs more at this rhythm.';
+      vText.textContent = 'Queries arrive every ' + Math.round(gapSec) + ' seconds, inside both timers, so the warehouse never sleeps either way \u2014 but the shorter one adds resumes of at least 60 seconds each. Keep ' + (Aold === 0 ? 'auto-resume off' : Aold + ' seconds') + ' or widen the gap.';
+    } else {
+      vTitle.textContent = 'This setting changes nothing at your query rhythm.';
+      vText.textContent = 'Queries arrive every ' + Math.round(gapSec) + ' seconds, so the warehouse stays awake under both settings. Change the schedule, size or generation instead.';
+    }
+
+    $('credit-note').textContent = LABEL[size] + ' ' + (gen === 'gen1' ? 'Gen1' : gen === 'snowpark' ? 'Snowpark-optimized' : 'Gen2 (' + r.cloud + ')') +
+      ': ' + credits + ' credits an hour, ' + money(credits * price, 2) + ' an hour at ' + money(price, 2) + '.';
+    $('price-note').textContent = ['Standard','Enterprise','Business Critical','Virtual Private Snowflake'][ed-1] +
+      ' list price in ' + r.cloud + ' ' + r.label + ': ' + money(list, 2) + ' a credit, storage ' + money(r.storage, 2) + ' a TB a month.';
+    $('foot-price').textContent = money(price, 2) + ' / credit \u00b7 ' + credits + ' credits an hour \u00b7 30-day month basis';
+    $('alter-sql').textContent = 'ALTER WAREHOUSE IF EXISTS <name> SET AUTO_SUSPEND = ' + Anew + ';';
+
+    /* size table */
+    var rows = '';
+    SIZES.forEach(function(sz){
+      var c = creditsFor(gen, sz, r.cloud);
+      if (!c) { return; }
+      var a = cost(q, rt, gap, Aold, c, price, wh);
+      var b = cost(q, rt, gap, Anew, c, price, wh);
+      var act = sz === size ? ' class="is-active"' : '';
+      rows += '<tr' + act + '><td class="rowlabel">' + LABEL[sz] + '<small>' + c + ' cr/hr</small></td><td class="n">' + c +
+        '</td><td class="n">' + money(c * price, 2) + '</td><td class="n">' + money(a) + '</td><td class="n">' + money(b) +
+        '</td><td class="n">' + money(a - b) + '</td></tr>';
+    });
+    $('size-table').innerHTML = rows;
+
+    var out = {now:now, next:next, save:save, storage:storage, credits:credits, price:price, pct:pct, resumes:resumes, size:size, gen:gen, region:r.id};
+    window.__snow = out;
+    if (window.gtag) { window.gtag('event','tool_calc',{tool:'snowflake_autosuspend',size:size,gen:gen,save:Math.round(save)}); }
+    return out;
+  }
+
+  function syncSizes(){
+    var r = region(), gen = $('c-gen').value, sel = $('c-size');
+    Array.prototype.forEach.call(sel.options, function(o){
+      var ok = creditsFor(gen, o.value, r.cloud) > 0;
+      o.disabled = !ok;
+      o.textContent = LABEL[o.value] + (ok ? '' : ' \u2014 not offered in this generation');
+    });
+    if (creditsFor(gen, sel.value, r.cloud) === 0) { sel.value = 'M'; }
+  }
+  function reset(){
+    $('c-region').value = DEFAULTS.region;
+    $('c-edition').value = DEFAULTS.edition;
+    $('c-gen').value = DEFAULTS.gen;
+    $('c-size').value = DEFAULTS.size;
+    $('c-wh').value = DEFAULTS.wh;
+    $('c-q').value = DEFAULTS.q;
+    $('c-r').value = DEFAULTS.rt;
+    $('c-gap').value = DEFAULTS.gap;
+    $('c-old').value = DEFAULTS.old;
+    $('c-new').value = DEFAULTS.new;
+    $('c-price').value = DEFAULTS.price;
+    $('c-tb').value = DEFAULTS.tb;
+    syncPrice();
+    syncSizes();
+    compute();
+  }
+
+  /* keep the override in step with the list price of the chosen region/edition until edited */
+  var priceTouched = false;
+  function syncPrice(){ $('c-price').value = listPrice().toFixed(2); }
+  $('c-price').addEventListener('input', function(){ priceTouched = true; });
+  $('c-region').addEventListener('change', function(){ if (!priceTouched) { syncPrice(); } syncSizes(); compute(); });
+  $('c-edition').addEventListener('change', function(){ if (!priceTouched) { syncPrice(); } compute(); });
+  $('c-gen').addEventListener('change', function(){ syncSizes(); compute(); });
+  $('c-form').addEventListener('input', compute);
+  $('c-form').addEventListener('change', compute);
+  $('c-reset').addEventListener('click', reset);
+
+  $('c-copy').addEventListener('click', function(){
+    var v = window.__snow || compute();
+    var txt = 'Snowflake auto-suspend: ' + money(v.now) + ' a month now, ' + money(v.next) + ' at ' + $('c-new').value +
+      ' s, saving ' + money(v.save) + ' a month (' + money(v.save * 12) + ' a year), list prices, ' + v.credits +
+      ' credits/hr at ' + money(v.price, 2) + ', ' + $('c-wh').value + ' warehouses. ' + window.location.href;
+    var btn = this;
+    function done(){ var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = o; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+    else {
+      var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(t); done();
+    }
+  });
+
+  window.__snowcalc = {compute:compute, billedSeconds:billedSeconds, creditsFor:creditsFor};
+  syncSizes();
+  compute();
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle');
+  if(!b) return;
+  function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?'Light':'Dark';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');}
+  sync();
+  b.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('b2b-theme',next);}catch(e){}
+    sync();
+  });
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-cta-href="https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html" data-cta-label="Price the automation that fills it" data-cta-note="Free ROI calculator"></script>
+</body>
+</html>
