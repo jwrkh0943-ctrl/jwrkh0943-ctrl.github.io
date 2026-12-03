@@ -63,7 +63,7 @@
       band3sub: 'The cheap errors are gone. What is left is usually contrast, focus or keyboard order.',
       band2sub: 'These are the findings that appear in demand letters and enforcement notices.',
       band1sub: 'A page in this state fails basic assistive-technology use on most templates.',
-      sCount: '{n} findings in {k} rule groups', sNone: 'No finding — but a clean scan is not a certificate',
+      sCount: '{n} findings in {k} rule groups', sCount1: '{n} finding in {k} rule groups', sNone: 'No finding — but a clean scan is not a certificate',
       sevCritical: 'critical', sevMajor: 'major', sevMinor: 'minor',
       foundOne: '{n} element', foundMany: '{n} elements', moreOf: '+ {n} more of the same',
       fix: 'Replace with', copyFix: 'Copy', copiedFix: 'Copied',
@@ -190,7 +190,7 @@
       band3sub: 'Die billigen Fehler sind weg. Was bleibt, sind meist Kontrast, Fokus oder Tastaturreihenfolge.',
       band2sub: 'Diese Befunde stehen in Abmahnungen und Behördenbescheiden.',
       band1sub: 'So sind die meisten Templates für assistive Technik kaum benutzbar.',
-      sCount: '{n} Befunde in {k} Regelgruppen', sNone: 'Kein Befund — ein sauberer Scan ist trotzdem kein Zertifikat',
+      sCount: '{n} Befunde in {k} Regelgruppen', sCount1: '{n} Befund in {k} Regelgruppen', sNone: 'Kein Befund — ein sauberer Scan ist trotzdem kein Zertifikat',
       sevCritical: 'kritisch', sevMajor: 'wichtig', sevMinor: 'gering',
       foundOne: '{n} Element', foundMany: '{n} Elemente', moreOf: '+ {n} weitere desselben Musters',
       fix: 'Ersetzen durch', copyFix: 'Kopieren', copiedFix: 'Kopiert',
@@ -301,7 +301,7 @@
       band3sub: 'Les erreurs faciles ont disparu. Restent souvent contraste, focus ou ordre clavier.',
       band2sub: 'Ce sont les constats qui figurent dans les mises en demeure et les notifications.',
       band1sub: 'Dans cet état, la plupart des gabarits sont inutilisables avec une technologie d’assistance.',
-      sCount: '{n} constats dans {k} groupes de règles', sNone: 'Aucun constat — un scan propre n’est pas un certificat',
+      sCount: '{n} constats dans {k} groupes de règles', sCount1: '{n} constat dans {k} groupes de règles', sNone: 'Aucun constat — un scan propre n’est pas un certificat',
       sevCritical: 'critique', sevMajor: 'majeur', sevMinor: 'mineur',
       foundOne: '{n} élément', foundMany: '{n} éléments', moreOf: '+ {n} autres du même type',
       fix: 'À remplacer par', copyFix: 'Copier', copiedFix: 'Copié',
@@ -412,7 +412,7 @@
       band3sub: 'Los errores baratos ya no están. Lo que queda suele ser contraste, foco u orden del teclado.',
       band2sub: 'Estos son los hallazgos que aparecen en reclamaciones y requerimientos.',
       band1sub: 'Así, la mayoría de las plantillas son inutilizables con tecnología de asistencia.',
-      sCount: '{n} hallazgos en {k} grupos de reglas', sNone: 'Sin hallazgos — un escaneo limpio no es un certificado',
+      sCount: '{n} hallazgos en {k} grupos de reglas', sCount1: '{n} hallazgo en {k} grupos de reglas', sNone: 'Sin hallazgos — un escaneo limpio no es un certificado',
       sevCritical: 'crítico', sevMajor: 'importante', sevMinor: 'menor',
       foundOne: '{n} elemento', foundMany: '{n} elementos', moreOf: '+ {n} más del mismo tipo',
       fix: 'Sustituir por', copyFix: 'Copiar', copiedFix: 'Copiado',
@@ -1042,7 +1042,7 @@
     verdict.textContent = label;
     var total = s.rows.reduce(function (a, r) { return a + r.items.filter(function (x) { return !x.more; }).length + (r.items.some(function (x) { return x.more; }) ? 12 : 0); }, 0);
     sub.textContent = s.rows.length
-      ? fmt(t.sCount, { n: total, k: s.rows.length }) + ' · ' + subLabel
+      ? fmt(total === 1 ? t.sCount1 : t.sCount, { n: total, k: s.rows.length }) + ' · ' + subLabel
       : (t.noIssues + ' ' + subLabel);
     pill.hidden = true;
 
