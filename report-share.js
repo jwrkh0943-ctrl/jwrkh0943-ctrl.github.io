@@ -122,8 +122,9 @@
     for (var i = 0; i < cands.length && out.length < REPORT_MAX_ROWS; i++) {
       var el = cands[i];
       if (el.closest('.rs-inline')) { continue; }
-      /* keep leaf-ish rows only */
+      /* keep leaf-ish rows only, and never read a table header as a result */
       if (el.querySelector('.rowline, .rrow, .brow, tr')) { continue; }
+      if (el.tagName === 'TR' && (el.querySelector('th') || (el.closest && el.closest('thead')))) { continue; }
       var kids = el.children;
       if (kids.length < 2 || kids.length > 3) { continue; }
       var statCard = el.classList.contains('stat') || el.classList.contains('counter');
