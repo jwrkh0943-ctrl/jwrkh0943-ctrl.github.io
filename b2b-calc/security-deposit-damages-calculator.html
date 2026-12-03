@@ -493,8 +493,8 @@ textarea{max-width:100%}
             <dl class="kpis">
               <dt class="sr-only">Key figures</dt>
               <div class="kpi"><dt>Small-claims limit</dt><dd id="k-sc">$12,500</dd></div>
-              <div class="kpi"><dt>Attorney fees</dt><dd id="k-fees">Often recoverable</dd></div>
-              <div class="kpi"><dt>Filing window</dt><dd id="k-window">2 yrs</dd></div>
+              <div class="kpi"><dt>Attorney fees</dt><dd id="k-fees">Check the statute</dd></div>
+              <div class="kpi"><dt>Clock starts</dt><dd id="k-window">Move-out</dd></div>
             </dl>
             <div class="callout info" id="c-trigger">
               <span class="ci" aria-hidden="true">&#9878;</span>
@@ -705,8 +705,11 @@ textarea{max-width:100%}
     return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
   }
   var FROM_FORWARD = {TX:1, CT:1, MN:1, RI:1, WY:1};
-  var FEES = {CA:'Often recoverable', TX:'Yes, if you win', MA:'Yes, mandatory', NY:'Rarely', FL:'Yes, prevailing party', IL:'Yes', WA:'No', CO:'Yes', GA:'Yes', MD:'Yes', NJ:'Yes', OH:'Yes', OR:'Yes', PA:'No', VA:'Yes', MN:'Yes', WI:'Yes', MI:'Yes', NC:'No', AZ:'No', NV:'No', HI:'Yes', SC:'Yes', VT:'Yes', ME:'Yes', CT:'Yes', RI:'Yes', DC:'Yes', DE:'No', IN:'Yes', IA:'Yes', KS:'No', KY:'No', LA:'No', MS:'Yes', MO:'No', MT:'No', NE:'No', NH:'No', NM:'Yes', ND:'Yes', OK:'Yes', SD:'No', TN:'No', UT:'No', WV:'No', WY:'No', AL:'Yes', AK:'Yes', AR:'No', ID:'Yes'};
-  var WINDOW = {CA:'2 yrs', TX:'2 yrs', NY:'3 yrs', FL:'1 yr', IL:'2 yrs', WA:'2 yrs', MA:'3 yrs', CO:'1 yr', GA:'6 yrs', MD:'3 yrs', NJ:'6 yrs', OH:'2 yrs', OR:'6 yrs', PA:'4 yrs', VA:'5 yrs', MN:'6 yrs', NC:'1 yr', AZ:'1 yr', MI:'6 yrs', WI:'6 yrs'};
+  /* derive the fee note from the statute summary shown for the state */
+  function feeNote(s){
+    var t = (s.note || '').toLowerCase();
+    return t.indexOf('fee') >= 0 ? 'In the statute' : 'Not in the statute';
+  }
 
   function stateInfo(s){
     var basis = s.b === 'add' ? 'plus ' + (s.m === 1 ? 'a penalty' : s.m + '\u00d7 the amount withheld')
@@ -768,8 +771,8 @@ textarea{max-width:100%}
       : (s.b === 'total' ? s.m + '\u00d7 amount due, penalty = ' + (s.m-1) + '\u00d7 withheld' : s.m + '\u00d7 the withheld amount') + (s.f ? ' + ' + money(s.f) + ' flat' : '');
     $('v-total').textContent = money(total);
     $('k-sc').textContent = money(s.sc);
-    $('k-fees').textContent = FEES[s.c] || 'Check the statute';
-    $('k-window').textContent = WINDOW[s.c] || 'Check the statute';
+    $('k-fees').textContent = feeNote(s);
+    $('k-window').textContent = (s.c in FROM_FORWARD) ? 'Later of move-out / forwarding address' : 'Move-out';
     $('foot-statute').textContent = s.statute;
     $('trigger-text').textContent = s.t + '. ' + s.note;
 
