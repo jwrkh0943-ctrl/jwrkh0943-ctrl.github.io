@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>B2B Cost Calculators: Payroll, Global Hiring and Job Margin | B2B Calc Lab</title>
-<meta name="description" content="Three free calculators for small business operators: the true cost of an hourly employee with overtime and employer taxes, a global hire through an EOR versus a local entity, and a field-service job price at your target margin. No account, no server.">
+<title>B2B Cost Calculators: Payroll, Overtime, 1099 vs W-2, Global Hiring | B2B Calc Lab</title>
+<meta name="description" content="Five free calculators for small business operators: California daily overtime and double time, 1099 contractor versus W-2 employee cost, the true cost of an hourly employee with employer taxes, a global hire through an EOR versus a local entity, and a field-service job price at your target margin. No account, no server.">
 <link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#3355ff">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="B2B Calc Lab">
 <meta property="og:title" content="B2B Cost Calculators: Payroll, Global Hiring and Job Margin | B2B Calc Lab">
-<meta property="og:description" content="Three free calculators for small business operators: the true cost of an hourly employee with overtime and employer taxes, a global hire through an EOR versus a local entity, and a field-service job price at your target margin. No account, no server.">
+<meta property="og:description" content="Five free calculators for small business operators: California overtime, 1099 vs W-2 cost, payroll and employer taxes, global hiring, and field-service job margin. No account, no server.">
 <meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -300,9 +300,11 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <span class="brand-name">B2B <span>Calc</span></span>
     </a>
     <nav class="nav" aria-label="Calculators">
+      <a href="california-overtime-calculator.html">California overtime</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
       <a href="payroll-overtime-calculator.html">Payroll &amp; overtime</a>
-      <a href="global-hire-cost-calculator.html">Global hiring cost</a>
-      <a href="field-service-margin-calculator.html">Field service margin</a>
+      <a href="global-hire-cost-calculator.html">Global hiring</a>
+      <a href="field-service-margin-calculator.html">Field service</a>
       <a href="https://jwrkh0943-ctrl.github.io/">All tools</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
@@ -311,8 +313,8 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
 <main class="page" id="main">
   <section class="hero">
     <span class="eyebrow">B2B Calc Lab &middot; rates checked December 2026</span>
-    <h1>Three calculators for the <span class="hl">money side of running a business</span></h1>
-    <p class="hero-sub">What an overtime hour really costs. What a hire abroad costs once statutory contributions and a platform fee are on the invoice. What a job has to be priced at to leave a margin after drive time and overhead. Each one is a single page that loads instantly and keeps your numbers in the browser.</p>
+    <h1>Five calculators for the <span class="hl">money side of running a business</span></h1>
+    <p class="hero-sub">What an overtime hour really costs in California. What a hire costs as a W-2 employee versus a 1099 contractor. What a hire abroad costs once statutory contributions and a platform fee are on the invoice. What a job has to be priced at to leave a margin after drive time and overhead. Each one is a single page that loads instantly and keeps your numbers in the browser.</p>
     <div class="hero-meta">
       <span><span class="dot-live" aria-hidden="true"></span>Free &middot; no account &middot; no server</span>
       <span>Every rate dated and sourced</span>
@@ -333,6 +335,18 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
         <h3>Global hire cost</h3>
         <p>Salary plus employer statutory cost plus EOR fee, for seven hiring countries, against the fixed cost of a local entity. Shows the headcount where an entity starts to win.</p>
         <div class="tc-foot"><span class="tc-tag">EOR vs entity</span><span class="tc-go">Open &rarr;</span></div>
+      </a>
+      <a class="card tool-card" href="california-overtime-calculator.html">
+        <span class="tc-icon" aria-hidden="true">&#128336;</span>
+        <h3>California overtime</h3>
+        <p>Daily overtime after 8 hours, double time after 12, the weekly 40 and the seventh-day rule &mdash; priced against the federal rule for exactly the same hours.</p>
+        <div class="tc-foot"><span class="tc-tag">US &middot; Labor Code &sect;510</span><span class="tc-go">Open &rarr;</span></div>
+      </a>
+      <a class="card tool-card" href="contractor-vs-employee-cost-calculator.html">
+        <span class="tc-icon" aria-hidden="true">&#129309;</span>
+        <h3>1099 vs W-2 cost</h3>
+        <p>The true annual cost of an employee &mdash; taxes, benefits, PTO, recruiting &mdash; the cost per productive hour, and the contractor rate where the two break even.</p>
+        <div class="tc-foot"><span class="tc-tag">Hiring &middot; classification</span><span class="tc-go">Open &rarr;</span></div>
       </a>
       <a class="card tool-card" href="field-service-margin-calculator.html">
         <span class="tc-icon" aria-hidden="true">&#128295;</span>
@@ -364,7 +378,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     <div class="faq">
       <details open>
         <summary>Are these free?</summary>
-        <p>Yes, all three, with no account and no email address. Nothing you type is transmitted.</p>
+        <p>Yes, all five, with no account and no email address. Nothing you type is transmitted.</p>
       </details>
       <details>
         <summary>How current are the rates?</summary>
@@ -382,8 +396,10 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
   </section>
 
   <section class="related">
-    <h2>All three calculators</h2>
+    <h2>All five calculators</h2>
     <div class="related-links">
+      <a href="california-overtime-calculator.html">California daily &amp; weekly overtime</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 contractor vs W-2 employee cost</a>
       <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
       <a href="global-hire-cost-calculator.html">Global hire cost &mdash; EOR vs entity</a>
       <a href="field-service-margin-calculator.html">Field service job margin</a>
@@ -394,6 +410,8 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     <div class="more-tools">
       <h4>More B2B tools</h4>
       <div class="mt-links">
+        <a href="california-overtime-calculator.html">California overtime calculator</a>
+        <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost calculator</a>
         <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
         <a href="global-hire-cost-calculator.html">Global hiring cost (EOR vs entity)</a>
         <a href="field-service-margin-calculator.html">Field service job margin</a>
@@ -406,6 +424,8 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     <div>
       <h4>B2B calculators</h4>
       <div class="footer-links">
+        <a href="california-overtime-calculator.html">California overtime</a>
+        <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
         <a href="payroll-overtime-calculator.html">Payroll &amp; overtime</a>
         <a href="global-hire-cost-calculator.html">Global hiring cost</a>
         <a href="field-service-margin-calculator.html">Field service margin</a>
