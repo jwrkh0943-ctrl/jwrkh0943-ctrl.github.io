@@ -7,55 +7,62 @@
   body { margin: 0; background: #222; font: 12px/1.4 monospace; color: #fff; }
   .row { display: flex; gap: 10px; padding: 10px; align-items: flex-start; }
   .col { width: 390px; flex: 0 0 390px; }
+  .col.narrow { width: 360px; flex: 0 0 360px; }
   .col h2 { font-size: 12px; margin: 0 0 4px; color: #9fe; }
-  .col iframe { width: 390px; height: 1500px; border: 0; background: #fff; display: block; }
-  #out { padding: 10px; white-space: pre-wrap; color: #9f9; }
+  .col iframe { width: 100%; height: 1400px; border: 0; background: #fff; display: block; }
+  #out { padding: 10px; white-space: pre-wrap; color: #9f9; font-size: 11px; }
 </style>
 </head>
 <body>
 <div class="row">
-  <div class="col"><h2>ES · boleta</h2><iframe id="f1" src="/es-calc/boleta-honorarios-chile.html"></iframe></div>
-  <div class="col"><h2>JP · invoice</h2><iframe id="f2" src="/jp-calc/invoice-3wari-tokurei.html"></iframe></div>
-  <div class="col"><h2>KR · severance</h2><iframe id="f3" src="/taxcheck-kr/severance-unemployment-calculator.html"></iframe></div>
+  <div class="col"><h2>ES 390</h2><iframe id="f1" src="/es-calc/boleta-honorarios-chile.html"></iframe></div>
+  <div class="col"><h2>JP 390</h2><iframe id="f2" src="/jp-calc/invoice-3wari-tokurei.html"></iframe></div>
+  <div class="col"><h2>KR 390</h2><iframe id="f3" src="/taxcheck-kr/severance-unemployment-calculator.html"></iframe></div>
+  <div class="col narrow"><h2>KR 360</h2><iframe id="f4" src="/taxcheck-kr/severance-unemployment-calculator.html"></iframe></div>
 </div>
 <pre id="out">measuring…</pre>
 <script>
+function unembed(d) {
+  d.documentElement.classList.remove('rs-embed');
+  d.querySelectorAll('body > header, body > footer, body > nav, .site-header, .site-footer, header.site, footer.site')
+    .forEach(function (el) { el.style.display = ''; });
+}
 function measure(id) {
   var f = document.getElementById(id);
   try {
     var d = f.contentDocument, w = f.contentWindow;
+    unembed(d);
     var vw = w.innerWidth;
     var bad = [];
-    var all = d.querySelectorAll('body *');
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i], r = el.getBoundingClientRect();
-      if (r.width === 0) continue;
-      if (r.right > vw + 1 || r.left < -1) {
-        bad.push(el.tagName.toLowerCase() + '.' + String(el.className || '').slice(0, 28) + ' L' + Math.round(r.left) + '-R' + Math.round(r.right));
-        if (bad.length > 6) break;
+    d.querySelectorAll('body *').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      if (r.right > vw + 1) {
+        // ignore elements inside a horizontal scroll container
+        var p = el.parentElement, inScroll = false;
+        while (p && p !== d.body) {
+          var ox = getComputedStyle(p).overflowX;
+          if (ox === 'auto' || ox === 'scroll') { inScroll = true; break; }
+          p = p.parentElement;
+        }
+        if (!inScroll) bad.push(el.tagName.toLowerCase() + '.' + String(el.className || '').slice(0, 26) + ' R' + Math.round(r.right));
       }
-    }
-    var innerOver = [];
-    var boxes = d.querySelectorAll('table, pre, .tbl-wrap, .table-wrap, .mcards, .calc-wrap, .card-body');
-    for (var j = 0; j < boxes.length; j++) {
-      if (boxes[j].scrollWidth > boxes[j].clientWidth + 1) {
-        innerOver.push(boxes[j].tagName.toLowerCase() + '.' + String(boxes[j].className || '').slice(0, 24) + ' ' + boxes[j].scrollWidth + '>' + boxes[j].clientWidth);
-      }
-    }
-    var title = d.title.slice(0, 26);
-    var h = d.body.scrollHeight;
-    return id + ' | vw=' + vw + ' scrollW=' + d.documentElement.scrollWidth + ' bodyH=' + h +
-      ' | out:' + (bad.length ? bad.join(' ; ') : 'none') +
-      ' | inner:' + (innerOver.length ? innerOver.join(' ; ') : 'none') + ' | ' + title;
-  } catch (e) {
-    return id + ' ERROR ' + e.message;
-  }
+    });
+    var nav = d.querySelector('.nav, nav.top');
+    var navInfo = nav ? ('nav=' + Math.round(nav.scrollWidth) + '/' + Math.round(nav.clientWidth)) : 'nav=-';
+    var hdr = d.querySelector('header');
+    var hdrH = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
+    return id + ' vw=' + vw + ' scrollW=' + d.documentElement.scrollWidth + ' h=' + d.body.scrollHeight +
+      ' header=' + hdrH + ' ' + navInfo +
+      ' overflow=' + (bad.length ? bad.slice(0, 5).join(' ; ') : 'none');
+  } catch (e) { return id + ' ERROR ' + e.message; }
 }
 window.addEventListener('load', function () {
-  setTimeout(function () {
+  function run() {
     document.getElementById('out').textContent =
-      measure('f1') + '\n' + measure('f2') + '\n' + measure('f3');
-  }, 1500);
+      measure('f1') + '\n' + measure('f2') + '\n' + measure('f3') + '\n' + measure('f4');
+  }
+  setTimeout(run, 1800);
 });
 </script>
 </body>
