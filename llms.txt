@@ -8,7 +8,7 @@ Tools Lab is a set of static, client-side tools served from GitHub Pages. Every 
 
 ### Languages
 
-Pages are published in English, Korean, Japanese, German, Spanish and French. Each page's language is noted beside its link.
+Pages are published in English, Korean, Japanese, German, Spanish, French and Dutch. Each page's language is noted beside its link.
 
 ### Reading the numbers
 
@@ -45,6 +45,7 @@ Localised calculators built on each country's rules.
 - [Rechenwerk (de-rechner)](de-rechner/): German. Kleinunternehmer § 19 UStG, invoice VAT and an XRechnung / ZUGFeRD checker.
 - [Cifra Lab (es-calc)](es-calc/): Spanish. Autónomo quota, IRPF, IVA and Mexican aguinaldo and severance calculators.
 - [Chiffre Lab (fr-calc)](fr-calc/): French. Micro-entrepreneur contributions, freelance day rate and a Factur-X checker.
+- [Meerwaarde Lab (be-calc)](be-calc/): Dutch (nl-BE) and [French](be-calc/fr.html) (fr-BE). Belgian capital gains tax from 1 January 2026: 10 % rate, € 10,000 exemption per person, same-year losses, the 31 December 2025 reference value and recovery of excess withholding tax.
 
 ## Indonesian tools
 
