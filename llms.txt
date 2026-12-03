@@ -51,6 +51,10 @@ Localised calculators built on each country's rules.
 
 - [UntungLab (id-calc)](id-calc/): Indonesian. Shopee admin fees and Gratis Ongkir XTRA, TikTok Shop/Tokopedia platform and dynamic commission, net profit, BEP price and a side-by-side comparison.
 
+## Traditional Chinese tools
+
+- [年終獎金研究室 (tw-calc)](tw-calc/): Traditional Chinese (zh-Hant-TW). Year-end bonus take-home pay: 5% income tax withholding (2026 threshold NT$90,501), 2.11% NHI supplementary premium on bonuses above 4x the insured amount, split-payment comparison and a 58-level 4x threshold table.
+
 ## Product links and extensions
 
 Shopping and browser tools.
