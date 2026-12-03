@@ -1264,6 +1264,7 @@ var I18N = {
     "warn.needSqft": "Add your living area in square feet &mdash; without it the comps cannot be turned into a value.",
     "warn.needComp": "Add at least one comparable sale with a price and a square footage.",
     "warn.twoComps": "Only two comps are filled in. A third, close on size and age, is what makes a packet hold up at a hearing.",
+    "warn.oneComp": "Only one comp is filled in. A single sale is not evidence &mdash; a board expects at least three.",
     "warn.outlier": "Comp {n} is {pct}% away from the median. A board may discount it, so explain the difference or use a closer sale.",
     "warn.negative": "Your assessment is at or below the value these comps support. There is no reduction to ask for on this evidence.",
     "warn.reqZero": "The indicated value rounds to zero &mdash; check the square footages and the assessment level.",
@@ -1568,6 +1569,7 @@ var I18N = {
     "warn.needSqft": "Agrega la superficie habitable en pies cuadrados: sin ella los comparables no se convierten en valor.",
     "warn.needComp": "Agrega al menos una venta comparable con precio y superficie.",
     "warn.twoComps": "Solo hay dos comparables. El tercero, cercano en tamaño y antigüedad, es lo que sostiene el expediente en una audiencia.",
+    "warn.oneComp": "Solo hay un comparable. Una sola venta no es evidencia: el tribunal espera al menos tres.",
     "warn.outlier": "El comparable {n} está {pct}% lejos de la mediana. El tribunal puede descontarlo: explica la diferencia o usa una venta más cercana.",
     "warn.negative": "Tu avalúo está en el valor que sostienen estos comparables o por debajo. Con esta evidencia no hay reducción que pedir.",
     "warn.reqZero": "El valor indicado se redondea a cero: revisa las superficies y el nivel de avalúo.",
@@ -2310,6 +2312,7 @@ function tr(lang, key) {
 
     /* warnings */
     if (d.comps.length === 2) m.warn.push({ cls: '', t: T('warn.twoComps') });
+    if (d.comps.length === 1) m.warn.push({ cls: '', t: T('warn.oneComp') });
     d.comps.forEach(function (c) {
       var dev = m.medPpsf ? ((c.ppsf - m.medPpsf) / m.medPpsf) * 100 : 0;
       if (Math.abs(dev) >= 20) {
