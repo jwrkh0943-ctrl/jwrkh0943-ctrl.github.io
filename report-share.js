@@ -41,6 +41,8 @@
     if (/\/pl-ksef\//.test(p)) { return 'pl'; }
     if (/\/id-calc\//.test(p)) { return 'id'; }
     if (/\/tw-calc\//.test(p)) { return 'zh'; }
+    if (/\/fi-calc\//.test(p)) { return 'fi'; }
+    if (/\/ro-calc\//.test(p)) { return 'ro'; }
     if (/\/se-calc\//.test(p)) { return 'sv'; }
     if (/\/dk-calc\//.test(p)) { return 'da'; }
     if (/\/pt-calc\//.test(p)) { return 'pt'; }
@@ -49,9 +51,9 @@
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar|sv|da|no|nb)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar|sv|da|no|nb|fi|ro)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar|sv|da|no|nb)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar|sv|da|no|nb|fi|ro)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
@@ -70,6 +72,9 @@
     sv: { copy: 'Kopiera rapport', copied: 'Rapporten kopierad', fail: 'Kunde inte kopiera', share: 'Dela länk', shared: 'Länken kopierad', label: 'Spara eller dela resultatet', bar: 'Resultat och delning', cta: 'Fler gratis kalkylatorer', a11y: 'Spara eller dela resultatet' },
     da: { copy: 'Kopiér rapport', copied: 'Rapporten er kopieret', fail: 'Kunne ikke kopiere', share: 'Del link', shared: 'Linket er kopieret', label: 'Gem eller del dette resultat', bar: 'Resultat og deling', cta: 'Flere gratis beregnere', a11y: 'Gem eller del resultatet' },
     no: { copy: 'Kopier regnestykket', copied: 'Regnestykket er kopiert', fail: 'Kunne ikke kopiere', share: 'Del lenke', shared: 'Lenken er kopiert', label: 'Lagre eller del dette resultatet', bar: 'Resultat og deling', cta: 'Flere gratis kalkulatorer', a11y: 'Lagre eller del resultatet' }
+,
+    fi: { copy: 'Kopioi raportti', copied: 'Raportti kopioitu', fail: 'Kopiointi epäonnistui', share: 'Jaa linkki', shared: 'Linkki kopioitu', label: 'Tallenna tai jaa tämä tulos', bar: 'Tulosyhteenveto', cta: 'Lisää ilmaisia työkaluja', a11y: 'Tallenna tai jaa laskennan tulos' },
+    ro: { copy: 'Copiază raportul', copied: 'Raport copiat', fail: 'Copierea a eșuat', share: 'Distribuie linkul', shared: 'Link copiat', label: 'Salvează sau distribuie rezultatul', bar: 'Rezumat și distribuire', cta: 'Mai multe instrumente gratuite', a11y: 'Salvează sau distribuie rezultatul' },
   };
   var t = S[LANG] || S.en;
 
@@ -217,6 +222,32 @@
       close: 'إغلاق',
       view: 'افتح الأداة كاملة',
       free: 'مجاني · بلا تسجيل'
+    },
+    fi: {
+      row: 'Liitä tämä laskuri omalle sivustollesi',
+      btn: 'Upota',
+      title: 'Upota tämä laskuri',
+      lede: 'Liitä alla oleva koodi blogisi tai sivustosi HTML:ään — vierailijat laskevat suoraan sivullasi. WordPress: HTML-lohko · Blogger: HTML-näkymä · Notion: /embed.',
+      copy: 'Kopioi koodi',
+      copied: 'Upotuskoodi kopioitu',
+      preview: 'Esikatselu',
+      note: 'Ilmainen käyttää — jätä lähdelinkki alle.',
+      close: 'Sulje',
+      view: 'Avaa koko laskuri',
+      free: 'Ilmainen · ei rekisteröitymistä'
+    },
+    ro: {
+      row: 'Pune acest calculator pe site-ul tău',
+      btn: 'Încorporează',
+      title: 'Încorporează acest calculator',
+      lede: 'Lipește codul de mai jos în HTML-ul blogului sau site-ului tău — vizitatorii calculează direct pe pagina ta. WordPress: bloc HTML · Blogger: vizualizare HTML · Notion: /embed.',
+      copy: 'Copiază codul',
+      copied: 'Cod de încorporare copiat',
+      preview: 'Previzualizare',
+      note: 'Gratuit — păstrează linkul sursă de mai jos.',
+      close: 'Închide',
+      view: 'Deschide calculatorul complet',
+      free: 'Gratuit · fără cont'
     },
     de: {
       row: 'Diesen Rechner auf Ihrer Website einbetten',
