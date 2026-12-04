@@ -433,6 +433,7 @@ textarea{max-width:100%}
                 <option value="stripe" selected>Stripe &mdash; cards, Apple Pay, Google Pay</option>
                 <option value="paypal_checkout">PayPal Checkout, Venmo, Guest Checkout</option>
                 <option value="paypal_card">PayPal — credit and debit card payments</option>
+                <option value="paypal_gs">PayPal goods &amp; services &mdash; direct, no fixed fee</option>
               </optgroup>
               <optgroup label="Marketplace with its own checkout">
                 <option value="gumroad">Gumroad &mdash; direct link (10% + 50&cent; + processing)</option>
@@ -734,6 +735,10 @@ textarea{max-width:100%}
       parts:[{label:'Card processing', pct:0.0299, fixed:0.49}],
       intl:0.015, subPct:0, mor:false,
       note:'PayPal US standard credit and debit card payments: 2.99% + 49¢; international transactions add 1.5%.' },
+    { id:'paypal_gs', name:'PayPal goods & services', blurb:'direct account to account',
+      parts:[{label:'Goods & services', pct:0.0299, fixed:0}],
+      intl:0.015, subPct:0, mor:false,
+      note:'PayPal US send/receive money for goods and services: 2.99% with no fixed fee in that rate row; international commercial transactions add 1.5%.' },
     { id:'gumroad', name:'Gumroad', blurb:'direct link, merchant of record',
       parts:[{label:'Gumroad platform', pct:0.10, fixed:0.50}, {label:'Card processing', pct:0.029, fixed:0.30}],
       intl:0, subPct:0, mor:true, tier:true,
