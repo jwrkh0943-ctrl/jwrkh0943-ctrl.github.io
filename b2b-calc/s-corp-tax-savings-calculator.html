@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S-Corp Tax Savings Calculator 2026&ndash;2027: Net Savings &amp; Break-Even Profit | B2B Calc Lab</title>
+<meta name="description" content="Enter your profit and a reasonable salary to see the self-employment tax an S-corp actually removes, the income tax and QBI changes it adds, the state entity tax it owes, and the profit below which the election costs more than it saves. 2026 and 2027 federal rates.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/s-corp-tax-savings-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="S-Corp Tax Savings Calculator: Net Savings and Break-Even Profit">
+<meta property="og:description" content="What the 15.3% self-employment tax really leaves behind when you elect S-corp status: payroll tax on the salary only, the QBI deduction change, state entity taxes and compliance costs, and the profit where the election stops paying.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/s-corp-tax-savings-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"S-Corp Tax Savings Calculator",
+  "url":"https://jwrkh0943-ctrl.github.io/b2b-calc/s-corp-tax-savings-calculator.html",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any browser",
+  "browserRequirements":"Requires JavaScript",
+  "inLanguage":"en",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Compares a sole proprietor on Schedule C with an S corporation at the 2026 and 2027 federal rates: self-employment tax on 92.35% of profit versus FICA on a reasonable salary, the section 199A deduction with its W-2 wage limit and specified-service phase-out, state entity-level S-corporation taxes, compliance costs, net savings and break-even profit.",
+  "featureList":["Sole prop SE tax versus S-corp FICA","Section 199A QBI with wage limit","Specified service business phase-out","State entity tax for CA, IL, NY, NJ, MA","Accounting and payroll cost","Break-even profit","Salary sensitivity table","2026 and 2027 rates"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":2,"name":"S-corp tax savings and break-even profit","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/s-corp-tax-savings-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does an S-corp save 15.3% of my profit?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. Only the salary is subject to Social Security and Medicare tax, and the rest of the profit becomes a distribution that is exempt from those two taxes. But the rest of the profit was never taxed for Social Security and Medicare as a sole proprietor either: Schedule C pays 15.3% on 92.35% of profit, and half of that is deductible against income tax. The real saving is the 15.3% on the salary that would otherwise have been on the profit, less the income tax and QBI changes, the state entity tax and the added accounting and payroll cost. At $180,000 of profit, a $72,000 salary and $2,400 of added costs, that is about $8,400 a year, not $27,540."}},
+    {"@type":"Question","name":"What salary counts as reasonable compensation?",
+     "acceptedAnswer":{"@type":"Answer","text":"The IRS publishes no formula. Its fact sheet FS-2008-25 and the Form 1120-S instructions say that distributions to an officer must be treated as wages to the extent they are reasonable compensation, and the courts weigh training and experience, duties and responsibilities, time and effort, dividend history, pay to non-shareholder employees, what comparable businesses pay, compensation agreements and any formula used. Where all the receipts come from the owner's own services there is little room for distributions; where staff and equipment generate them there is more. The IRS can reclassify distributions as wages and assess the employment tax plus penalties."}},
+    {"@type":"Question","name":"How is the section 199A QBI deduction affected?",
+     "acceptedAnswer":{"@type":"Answer","text":"As a sole proprietor, QBI is profit minus the deductible half of self-employment tax. As an S-corp, QBI is the K-1 amount after the salary, the employer payroll tax and the other business costs, while the W-2 wages the S-corp pays support the wage limit on the deduction. Below the threshold the deduction is simply 20% of QBI, so the S-corp's smaller QBI gives a smaller deduction and a slightly higher income tax. Above the threshold a business that is not a specified service business can keep the deduction up to 50% of W-2 wages, which a sole proprietor with no employees cannot, so the S-corp can win there. A specified service business loses the deduction entirely above the top of the phase-in range in either structure."}},
+    {"@type":"Question","name":"Which states make an S-corp more expensive?",
+     "acceptedAnswer":{"@type":"Answer","text":"California charges the greater of $800 or 1.5% of net income. Illinois charges a 1.5% personal property replacement tax on S-corp net income. New York charges a fixed dollar minimum of $25 to $4,500 by New York receipts, and New York City does not follow the federal election at all. New Jersey charges an S-corp minimum of $375 to $1,500 by receipts. Massachusetts charges a $456 minimum excise. Texas, Florida and Washington add nothing at ordinary small-business income, and the District of Columbia does not recognise the S election, so it files as a corporation."}},
+    {"@type":"Question","name":"When does an S-corp cost more than it saves?",
+     "acceptedAnswer":{"@type":"Answer","text":"Below the break-even profit, which this page computes. Three cases make it worse than the tax tables suggest. If the owner already has W-2 wages above the $184,500 Social Security wage base in 2026 or $192,300 in 2027, the sole proprietor's 12.4% is already zero while the S-corp still pays the employer's 6.2% on the salary. If the salary is set high to look defensible, most of the 15.3% comes back. And in California, Illinois or New Jersey the entity tax and the accounting bill can exceed the payroll tax saved on a profit under roughly $70,000."}},
+    {"@type":"Question","name":"What do the added accounting and payroll costs cover?",
+     "acceptedAnswer":{"@type":"Answer","text":"A Form 1120-S with the K-1s, payroll processing and the quarterly Forms 941, annual W-2 and W-3, state payroll registrations, the state annual report or franchise return, and usually a registered agent. Small firms quote about $1,500 to $2,500 a year for a one-owner S-corp with no employees, and $2,500 to $3,500 once there is a payroll, a second state or a retirement plan. The calculator starts at $2,400 because that is where most quotes land, and the number is editable."}},
+    {"@type":"Question","name":"When do I have to file Form 2553?",
+     "acceptedAnswer":{"@type":"Answer","text":"No later than two months and 15 days after the start of the tax year the election is to take effect, or at any time during the previous tax year. For a calendar-year business that wants the election effective 1 January 2027, that is 15 March 2027. A new entity has two months and 15 days from the day its first tax year begins. A late election can still be fixed under Rev. Proc. 2013-30 if the entity and all shareholders reported consistently as an S-corp and less than three years and 75 days have passed."}},
+    {"@type":"Question","name":"Is the 0.9% additional Medicare tax avoided too?",
+     "acceptedAnswer":{"@type":"Answer","text":"On the distribution, yes; on the salary, no. The 0.9% applies to wages and to self-employment income above $200,000 for a single filer and $250,000 for a joint return, and the thresholds are not indexed. An S-corp whose salary sits below the threshold converts the excess into distributions that carry no additional Medicare tax, which is why the saving per dollar is 15.3% below the wage base and up to 3.8% above it."}},
+    {"@type":"Question","name":"What happens above the Social Security wage base?",
+     "acceptedAnswer":{"@type":"Answer","text":"The 12.4% Social Security part stops at $184,500 of wages in 2026 and $192,300 in 2027, in both structures. Above that line the only payroll tax left is the 2.9% Medicare tax plus the 0.9% additional tax, so the S-corp's maximum saving per dollar of profit falls to 3.8% and the fixed costs take much longer to recover. The calculator applies the cap, including the case where a spouse's W-2 wages have already used it up."}},
+    {"@type":"Question","name":"Is this a tax return?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate built from published 2026 and 2027 federal figures, one state entity tax at a time and a simplified business. It does not model state income tax on the owner's return, the qualified business income of a rental, the self-employed health insurance deduction, retirement contributions, the additional Medicare tax withheld elsewhere, or the corpus of state rules that differ for S-corps. Use it to decide whether to pay a CPA for a real projection, not to file."}}
+  ]
+}
+</script>
+<style>:root {
+  --bg:#f4f6fb; --bg-soft:#eaeef7; --card:#ffffff; --card-2:#f8fafd;
+  --line:#e3e8f2; --line-strong:#ccd5e6;
+  --text:#0c1424; --text-2:#2f3d55; --muted:#66748c;
+  --brand:#3355ff; --brand-dark:#1f3ad1; --brand-soft:#eaf0ff;
+  --mint:#0b8f70; --mint-soft:#e3f7f0;
+  --coral:#d94a2f; --coral-soft:#fdeeea;
+  --amber:#a86a00; --amber-soft:#fff4dd;
+  --violet:#6b3fd4;
+  --shadow:0 1px 2px rgba(12,20,36,.04), 0 14px 34px -20px rgba(12,20,36,.28);
+  --shadow-lg:0 2px 8px rgba(12,20,36,.05), 0 36px 70px -36px rgba(12,20,36,.34);
+  --radius:18px; --radius-sm:12px;
+  --font:"Inter","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --max:1140px;
+}
+html[data-theme="dark"]{
+  --bg:#080c15; --bg-soft:#0e1523; --card:#111a2b; --card-2:#162034;
+  --line:#22304a; --line-strong:#31425f;
+  --text:#eef3fb; --text-2:#c5d0e3; --muted:#93a1bb;
+  --brand:#7c98ff; --brand-dark:#5f80ff; --brand-soft:#182647;
+  --mint:#38d6b2; --mint-soft:#0f2f2a;
+  --coral:#ff8f77; --coral-soft:#3a1c17;
+  --amber:#f2b44c; --amber-soft:#3a2b0d;
+  --violet:#b79bff;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 40px -26px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.45), 0 44px 84px -44px #000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.03em;font-weight:780}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.15em}
+li{margin:.3em 0}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.skip-link:focus{top:12px}
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--brand),var(--violet));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.brand-name{font-weight:780;letter-spacing:-.03em;font-size:17px}
+.brand-name span{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--text-2);font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.nav a:hover{background:var(--bg-soft);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
+.theme-toggle{min-width:52px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.theme-toggle:hover{border-color:var(--line-strong)}
+.page{max-width:var(--max);margin:0 auto;padding:0 20px 72px}
+.hero{padding:40px 0 6px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.045em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--brand),var(--violet) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:14px;font-size:clamp(15px,1.7vw,17.5px);color:var(--text-2);max-width:680px}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.section{margin:48px 0 0}
+.section-head{max-width:760px;margin-bottom:18px}
+.section-head h2{font-size:clamp(21px,2.8vw,28px)}
+.section-head p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.calc-wrap{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.calc-card{position:sticky;top:78px}
+.calc-card h2{font-size:18px}
+.calc-card .calc-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.field{margin-top:16px}
+.field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--text-2)}
+.field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+.input-row{display:flex;align-items:stretch;margin-top:7px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font-size:16px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;font-family:inherit}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:grid;place-items:center;padding:0 12px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--bg-soft);border-left:1px solid var(--line);white-space:nowrap}
+input[type="range"]{width:100%;margin-top:10px;accent-color:var(--brand)}
+.seg{display:flex;gap:4px;margin-top:7px;padding:4px;background:var(--bg-soft);border-radius:11px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:transparent;color:var(--text-2);font-weight:650;font-size:12.5px;padding:8px 6px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.field-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.calc-actions{display:flex;gap:8px;margin-top:18px}
+.calc-actions .btn{flex:1}
+details.adv{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:0 14px}
+details.adv summary{cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:700;color:var(--text-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";color:var(--muted);font-weight:700}
+details.adv[open] summary::after{content:"\2212"}
+details.adv .field:first-of-type{margin-top:4px}
+details.adv .field:last-of-type{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.result-card{padding:0;overflow:hidden}
+.result-head{padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-2),var(--card));display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.rh-label{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rh-value{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.rh-sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:420px}
+.result-body{padding:8px 22px 20px}
+.result-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.result-tbl th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 8px 8px;border-bottom:1px solid var(--line)}
+.result-tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.result-tbl tr:last-child td{border-bottom:0}
+.result-tbl .v-name{font-weight:650}
+.result-tbl .v-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.result-tbl .v-cost{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.result-tbl tr.is-total td{background:var(--card-2);font-weight:800}
+.result-tbl tr.is-total .v-name small{font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi dt{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi dd{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi dd small{font-size:12px;font-weight:600;color:var(--muted)}
+.result-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--card-2);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.good{background:var(--mint-soft);color:var(--mint)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.bad{background:var(--coral-soft);color:var(--coral)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin-top:18px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.data th,table.data td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data thead th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;background:var(--card-2)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data .rowlabel{font-weight:700}
+table.data small{color:var(--muted);font-size:11.5px}
+table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+.callout{border-radius:var(--radius-sm);padding:16px 18px;border:1px solid var(--line);background:var(--card-2);display:flex;gap:12px;margin-top:16px;font-size:14px;color:var(--text-2)}
+.callout .ci{font-size:18px;line-height:1.3}
+.callout strong{color:var(--text)}
+.callout.watch{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:color-mix(in srgb,var(--amber-soft) 60%,var(--card))}
+.callout.info{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.callout.bad{border-color:color-mix(in srgb,var(--coral) 35%,var(--line));background:color-mix(in srgb,var(--coral-soft) 60%,var(--card))}
+.cta-card{margin-top:18px;border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta-card h3{font-size:18px}
+.cta-card p{color:var(--text-2);font-size:14px;margin-top:6px;max-width:560px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.disclosure{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.prose{max-width:780px}
+.prose h2{font-size:clamp(21px,2.6vw,26px);margin-top:34px}
+.prose h3{font-size:17.5px;margin-top:24px}
+.prose p{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose ul,.prose ol{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose li strong{color:var(--text)}
+.prose .note{color:var(--muted);font-size:13.5px}
+.prose code{font-family:var(--mono);font-size:13.5px;background:var(--bg-soft);padding:1px 5px;border-radius:5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 18px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:700;font-size:18px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;color:var(--text-2);font-size:14.5px}
+.sources{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.sources li{margin:.4em 0}
+.sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card{display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong);text-decoration:none}
+.tool-card .tc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;color:var(--text)}
+.tool-card p{color:var(--muted);font-size:14px}
+.tool-card .tc-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.tool-card .tc-tag{color:var(--muted)}
+.tool-card .tc-go{color:var(--brand);font-weight:700}
+.related{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.related h2{font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.related-links a{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:13.5px;font-weight:650}
+.related-links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.site-footer{border-top:1px solid var(--line);background:var(--card);margin-top:64px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:26px 20px 38px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);font-size:13.5px;color:var(--muted)}
+.footer-inner h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:8px}
+.footer-inner a{color:var(--text-2)}
+.footer-links{display:grid;gap:6px}
+.footer-inner .more-tools{grid-column:1 / -1;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);padding:16px 18px}
+.more-tools h4{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.mt-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.mt-links a{font-size:13.5px;color:var(--text-2);padding:2px 0;border-bottom:1px solid transparent}
+.mt-links a:hover{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.mt-links a.is-current{color:var(--brand);font-weight:700}
+.footer-legal{border-top:1px solid var(--line);padding:14px 20px 26px;max-width:var(--max);margin:0 auto;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.nowrap{white-space:nowrap}
+@media(max-width:980px){
+  .calc-wrap{grid-template-columns:1fr}
+  .calc-card{position:static}
+  .grid-3{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .header-inner{flex-wrap:wrap;gap:10px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}
+  .nav a{padding:6px 8px}
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .page{padding:0 14px 56px}
+  .card{padding:18px}
+  .result-head{padding:18px}
+  .result-body{padding:4px 14px 16px}
+  .result-tbl thead{display:none}
+  .result-tbl,.result-tbl tbody,.result-tbl tr,.result-tbl td{display:block;width:100%}
+  .result-tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .result-tbl td{border:0;padding:2px 0}
+  .result-tbl .v-cost{text-align:left;margin-top:4px}
+  .footer-inner{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+  table.data{min-width:480px}
+}
+.check{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.check li{margin:.6em 0}
+.check strong{color:var(--text)}
+@media(max-width:720px){table.data{min-width:0;font-size:12.5px}table.data th,table.data td{padding:8px 6px}table.data .rowlabel small{display:block}table.data th.n,table.data td.n{white-space:normal}}
+@media(max-width:720px){.nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav a{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
+  .result-card{box-shadow:none;border-color:#bbb}
+}
+
+/* page-level hardening: keep long selects and the grid inside the viewport */
+.calc-wrap{grid-template-columns:minmax(0,390px) minmax(0,1fr)}
+.field,.input-row{min-width:0}
+.callout>div{min-width:0}
+.callout code{overflow-wrap:anywhere}
+
+.as-row{min-width:0}
+.as-row .input-row{flex:1 1 0;min-width:0}
+.as-row select{width:100%}
+@media(max-width:520px){.as-row{display:grid!important;grid-template-columns:1fr}}
+.input-row select,.input-row input{min-width:0;max-width:100%}
+textarea{max-width:100%}
+@media(max-width:980px){.calc-wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* page additions */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card-2);color:var(--text-2);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.cmp th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;padding:0 8px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.cmp th:first-child{text-align:left}
+.cmp td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp td:first-child{text-align:left;white-space:normal;font-weight:650}
+.cmp td small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
+.cmp tr.total td{background:var(--card-2);font-weight:800}
+.cmp tr.diff td{color:var(--mint);font-weight:800}
+.cmp tr.diff.neg td{color:var(--coral)}
+.cmp .col-sc{background:color-mix(in srgb,var(--brand-soft) 30%,transparent)}
+.cmp tr.total .col-sc{background:color-mix(in srgb,var(--brand-soft) 60%,transparent)}
+.chart-card{margin-top:18px;padding:18px 18px 10px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chart-head h3{font-size:15.5px}
+.chart-head span{font-size:12.5px;color:var(--muted)}
+.chart-svg{width:100%;height:auto;display:block;margin-top:8px}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#calc,#disclosure{scroll-margin-top:72px}
+@media(max-width:720px){
+  .cmp{font-size:12.5px}
+  .cmp th,.cmp td{padding:9px 4px}
+  .cmp td small{font-size:11px}
+}
+</style>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="B2B Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">B2B</span>
+      <span class="brand-name">B2B <span>Calc</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="s-corp-tax-savings-calculator.html" aria-current="page">S-corp savings</a>
+      <a href="snowflake-cost-calculator.html">Snowflake cost</a>
+      <a href="payroll-overtime-calculator.html">Payroll</a>
+      <a href="security-deposit-damages-calculator.html">Deposit damages</a>
+      <a href="https://jwrkh0943-ctrl.github.io/">All tools</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+<main class="page" id="main">
+  <section class="hero">
+    <span class="eyebrow">S corporation &middot; 2026 and 2027 federal rates &middot; Form 2553</span>
+    <h1>An S-corp does not save you 15.3%. It saves you <span class="hl">15.3% of your salary.</span></h1>
+    <p class="hero-sub">The profit above your wage was never subject to Social Security and Medicare tax &mdash; as a sole proprietor it only ever paid income tax. Enter your profit and a defensible salary to see the payroll tax the election actually removes, the income tax and QBI changes that come with it, the fee your state charges the corporation, the accounting bill, and the profit below which the whole election costs more than it saves.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>Rev. Proc. 2025-32 and 2026-35 rates</span>
+      <span>QBI wage limit and SSTB phase-out modelled</span>
+      <span>Runs offline in your browser</span>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="c-form" onsubmit="return false">
+        <h2>Your business</h2>
+        <p class="calc-sub">Defaults: $180,000 of net profit, a $72,000 salary, single filer, no other wages, no state entity tax and $2,400 of added compliance cost.</p>
+
+        <div class="field">
+          <label for="c-year">Tax year <span class="hint">rates and thresholds</span></label>
+          <div class="input-row">
+            <select id="c-year" aria-label="Tax year">
+              <option value="2026" selected>2026 &mdash; return filed in 2027</option>
+              <option value="2027">2027 &mdash; return filed in 2028</option>
+            </select>
+          </div>
+          <p class="field-note" id="year-note">2026: Social Security wage base $184,500, QBI threshold $201,750 single and $403,500 joint.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-filing">Filing status <span class="hint">brackets and thresholds</span></label>
+          <div class="input-row">
+            <select id="c-filing" aria-label="Filing status">
+              <option value="single" selected>Single or head of household</option>
+              <option value="mfj">Married filing jointly</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-profit">Net business profit <span class="hint">before your own pay</span></label>
+          <div class="input-row">
+            <input id="c-profit" type="number" min="0" max="50000000" step="1000" value="180000" inputmode="numeric" aria-label="Annual net business profit before owner pay, in US dollars">
+            <span class="unit">$ / year</span>
+          </div>
+          <p class="field-note">What the business earns before the owner is paid &mdash; the Schedule C line 31 figure today, or revenue minus expenses for the corporation.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-salary">Reasonable salary (W-2) <span class="hint">the part that pays FICA</span></label>
+          <div class="input-row">
+            <input id="c-salary" type="number" min="0" max="50000000" step="1000" value="72000" inputmode="numeric" aria-label="Annual reasonable salary paid as W-2 wages">
+            <span class="unit">$ / year</span>
+          </div>
+          <div class="chips" role="group" aria-label="Salary as a share of profit">
+            <button type="button" class="chip" data-pct="20">20%</button>
+            <button type="button" class="chip" data-pct="30">30%</button>
+            <button type="button" class="chip" data-pct="40" aria-pressed="true">40%</button>
+            <button type="button" class="chip" data-pct="50">50%</button>
+            <button type="button" class="chip" data-pct="60">60%</button>
+          </div>
+          <p class="field-note" id="salary-note">40% of profit. The IRS has no formula: the wage must stand up as reasonable for your duties, hours and market, and distributions cannot replace it.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-other">Other household W-2 wages <span class="hint">yours or a spouse's</span></label>
+          <div class="input-row">
+            <input id="c-other" type="number" min="0" max="50000000" step="1000" value="0" inputmode="numeric" aria-label="Other W-2 wages in the household, in US dollars">
+            <span class="unit">$ / year</span>
+          </div>
+          <p class="field-note">These wages can use up the Social Security wage base and push the household over the additional Medicare threshold, which changes the answer a lot.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-state">State where you operate <span class="hint">entity-level tax</span></label>
+          <div class="input-row">
+            <select id="c-state" aria-label="State">
+              <option value="none" selected>Other state or no entity-level S-corp tax</option>
+              <option value="CA">California</option>
+              <option value="IL">Illinois</option>
+              <option value="NY">New York (outside NYC)</option>
+              <option value="NJ">New Jersey</option>
+              <option value="MA">Massachusetts</option>
+              <option value="TX">Texas</option>
+              <option value="FL">Florida</option>
+              <option value="WA">Washington</option>
+              <option value="DC">District of Columbia</option>
+            </select>
+          </div>
+          <p class="field-note" id="state-note">Most states charge the S-corp nothing beyond a small annual report fee.</p>
+        </div>
+
+        <details class="adv">
+          <summary>Costs, receipts and business type</summary>
+          <div class="field">
+            <label for="c-extra">Accounting + payroll cost <span class="hint">added by the election</span></label>
+            <div class="input-row">
+              <input id="c-extra" type="number" min="0" max="50000" step="100" value="2400" inputmode="numeric" aria-label="Annual accounting and payroll cost added by the S-corp election">
+              <span class="unit">$ / year</span>
+            </div>
+            <p class="field-note">1120-S and K-1, payroll and Forms 941, W-2 and W-3, the state annual report. Quotes run $1,500 to $3,500.</p>
+          </div>
+          <div class="field">
+            <label for="c-receipts">Gross receipts <span class="hint">NY, NJ and TX thresholds</span></label>
+            <div class="input-row">
+              <input id="c-receipts" type="number" min="0" max="500000000" step="10000" value="0" inputmode="numeric" aria-label="Annual gross receipts, used for state thresholds">
+              <span class="unit">$ / year</span>
+            </div>
+            <p class="field-note">Leave 0 to use twice your profit. New Jersey and New York set their minimum by receipts, not by profit.</p>
+          </div>
+          <div class="field">
+            <label for="c-override">State entity tax override <span class="hint">blank uses the table</span></label>
+            <div class="input-row">
+              <input id="c-override" type="number" min="0" max="100000" step="10" value="" inputmode="numeric" aria-label="Override the state entity-level tax" placeholder="automatic">
+              <span class="unit">$ / year</span>
+            </div>
+            <p class="field-note">Type your own figure when your state charges an amount the table does not model.</p>
+          </div>
+          <div class="field">
+            <label for="c-sstb">Business type <span class="hint">QBI phase-out</span></label>
+            <div class="input-row">
+              <select id="c-sstb" aria-label="Specified service trade or business">
+                <option value="0" selected>Most businesses &mdash; not a specified service</option>
+                <option value="1">Specified service &mdash; consulting, law, health, finance, athletics</option>
+              </select>
+            </div>
+            <p class="field-note">A specified service business loses the 20% QBI deduction entirely above the top of the phase-in range, in either structure.</p>
+          </div>
+        </details>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="button" id="c-copy">Copy result</button>
+          <button class="btn btn-ghost" type="button" id="c-reset">Reset</button>
+        </div>
+        <p class="disclosure">No account, no server. Nothing you type leaves this page.</p>
+      </form>
+
+      <div>
+        <div class="card result-card" id="resultCard">
+          <div class="result-head">
+            <div>
+              <div class="rh-label" id="rh-label">Net saving with an S-corp</div>
+              <div class="rh-value num" id="rh-value">$8,377</div>
+              <div class="rh-sub" id="rh-sub">$180,000 profit &middot; $72,000 salary &middot; single filer &middot; no state entity tax.</div>
+            </div>
+            <div><span class="pill" id="rh-pill">4.7% of profit</span></div>
+          </div>
+          <div class="result-body">
+            <table class="cmp">
+              <thead>
+                <tr><th>Line</th><th>Sole prop</th><th class="col-sc">S-corp</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Social Security + Medicare<small id="payroll-note">SE tax on 92.35% versus FICA on the salary</small></td><td id="v-se-sole">$25,433</td><td class="col-sc" id="v-se-sc">$11,058</td></tr>
+                <tr><td>Federal income tax<small id="itax-note">after the standard deduction and QBI</small></td><td id="v-itax-sole">$21,625</td><td class="col-sc" id="v-itax-sc">$25,224</td></tr>
+                <tr><td>199A QBI deduction<small>shown for context, already inside the income tax</small></td><td id="v-qbi-sole">$30,237</td><td class="col-sc" id="v-qbi-sc">$20,010</td></tr>
+                <tr><td>State entity tax<small id="v-state-name">no entity-level tax</small></td><td id="v-state-sole">&mdash;</td><td class="col-sc" id="v-state-sc">&mdash;</td></tr>
+                <tr><td>Accounting + payroll<small>1120-S, W-2, state filing</small></td><td id="v-extra-sole">&mdash;</td><td class="col-sc" id="v-extra-sc">$2,400</td></tr>
+                <tr class="total"><td>Total tax and cost<small>what the year costs before your own spending</small></td><td id="v-total-sole">$47,058</td><td class="col-sc" id="v-total-sc">$38,681</td></tr>
+                <tr><td>Tax as a share of profit</td><td id="v-rate-sole">26.1%</td><td class="col-sc" id="v-rate-sc">21.5%</td></tr>
+                <tr class="diff" id="v-diff-row"><td>Advantage of the S-corp</td><td>&mdash;</td><td class="col-sc" id="v-diff">+$8,377</td></tr>
+              </tbody>
+            </table>
+            <dl class="kpis">
+              <dt class="sr-only">Key figures</dt>
+              <div class="kpi"><dt>Break-even profit</dt><dd id="k-even">$29,218 <small>salary kept at 40%</small></dd></div>
+              <div class="kpi"><dt>Payroll tax saved</dt><dd id="k-payroll">$14,375 <small>a year</small></dd></div>
+              <div class="kpi"><dt>QBI deduction change</dt><dd id="k-qbi">&minus;$10,227 <small>costs income tax</small></dd></div>
+            </dl>
+            <div class="callout info" id="c-verdict">
+              <span class="ci" aria-hidden="true">&#128161;</span>
+              <div><strong id="verdict-title">The election pays at this profit.</strong> <span id="verdict-text">Every dollar of salary below the $184,500 wage base removes 15.3% of payroll tax, and a $72,000 salary removes $14,375. The QBI deduction falls by about $10,227, worth roughly $2,500 of income tax, and the compliance cost takes $2,400.</span></div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span id="foot-note">2026 federal rates &middot; Rev. Proc. 2025-32 &middot; state income tax on the owner not modelled</span>
+            <span>Estimate, not a filing</span>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>Net saving at every profit level</h3>
+            <span id="chart-note">Salary held at 40% of profit</span>
+          </div>
+          <svg class="chart-svg" id="chart" viewBox="0 0 640 210" role="img" aria-labelledby="chart-title">
+            <title id="chart-title">Net annual saving from an S-corp by profit level</title>
+            <g id="chart-body"></g>
+          </svg>
+          <div class="chart-legend">
+            <span><i style="background:var(--mint)"></i>S-corp ahead</span>
+            <span><i style="background:var(--coral)"></i>S-corp behind</span>
+            <span><i style="background:var(--line-strong)"></i>Break-even line</span>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Salary as a share of profit</th><th class="n">Salary</th><th class="n">Payroll tax</th><th class="n">Income tax</th><th class="n">Total + cost</th><th class="n">Net saving</th></tr>
+            </thead>
+            <tbody id="sens-body"></tbody>
+          </table>
+        </div>
+        <p class="field-note" style="margin-top:8px">Your profit at five salary levels. Lowering the salary raises the saving and raises the audit risk; raising it restores some QBI deduction, which is why the income tax falls as the payroll tax rises.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Where the 15.3% actually goes</h2>
+    <p>As a sole proprietor you pay self-employment tax on 92.35% of net profit: 12.4% for Social Security up to the wage base, 2.9% for Medicare on everything, plus 0.9% above $200,000 single or $250,000 joint. Half of the Social Security and Medicare part is deductible against income tax. As an S-corp you pay 15.3% on the salary, split between you and the corporation, and nothing on the K-1 distribution. Both structures pay the same income tax rate on the same income, so the comparison reduces to a short list of differences:</p>
+    <ul>
+      <li><strong>Payroll tax saved</strong> = sole proprietor SE tax &minus; (employee FICA + employer FICA + FUTA). The employer half is a deductible business expense, so it also lowers the income tax slightly.</li>
+      <li><strong>Income tax change</strong> = the tax on the S-corp's lower QBI deduction, on the additional Medicare tax the salary escapes and on the deductible payroll taxes, minus the tax on the compliance costs.</li>
+      <li><strong>State entity tax</strong> for the states that charge one, and <strong>accounting and payroll</strong> for everybody.</li>
+    </ul>
+    <p>At $180,000 of profit with a $72,000 salary the payroll tax saved is $14,375, the income tax rises by about $3,600 because the QBI deduction shrinks, and the compliance cost is $2,400. The difference, roughly $8,400, is the real prize &mdash; 4.7% of profit, not 15.3%.</p>
+
+    <h3>What the model assumes</h3>
+    <ul>
+      <li>One owner, a calendar year, no employees other than the owner, and all profit earned in one state.</li>
+      <li>The salary is paid evenly through the year and is treated as the owner's only FICA wage from the corporation; other household W-2 wages are entered separately and use up the wage base first.</li>
+      <li>Employer Social Security is capped at the wage base on the corporation's own payroll; the employee side is capped after the household's other wages, as on Form 1040.</li>
+      <li>QBI is profit minus the deductible half of SE tax for the sole proprietor, and the K-1 amount for the S-corp; there is no qualified property, so the wage limit is the only limit that applies.</li>
+      <li>The standard deduction is taken; itemised deductions, the self-employed health insurance deduction, retirement contributions, the QBI of a rental, and state income tax on the owner's return are not modelled.</li>
+      <li>State entity tax is computed on the S-corp's net income before that tax, or on receipts for the fixed-minimum states.</li>
+      <li>No tax credits, no alternative minimum tax, no net investment income tax on the distribution.</li>
+    </ul>
+
+    <h2>The 2026 and 2027 figures used here</h2>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Item</th><th class="n">2026</th><th class="n">2027</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlabel">Social Security wage base</td><td class="n">$184,500</td><td class="n">$192,300</td><td>SSA COLA fact sheets</td></tr>
+          <tr><td class="rowlabel">OASDI / Medicare rates</td><td class="n">12.4% / 2.9%</td><td class="n">12.4% / 2.9%</td><td>IRC 1401, 3101</td></tr>
+          <tr><td class="rowlabel">Additional Medicare threshold</td><td class="n">$200k / $250k</td><td class="n">$200k / $250k</td><td>Not indexed</td></tr>
+          <tr><td class="rowlabel">SE tax base</td><td class="n">92.35%</td><td class="n">92.35%</td><td>IRC 1402(a)(12)</td></tr>
+          <tr><td class="rowlabel">QBI threshold &mdash; single / joint</td><td class="n">$201,750 / $403,500</td><td class="n">$208,300 / $416,600</td><td>Rev. Proc. 2025-32, 2026-35</td></tr>
+          <tr><td class="rowlabel">QBI phase-in range</td><td class="n">$75k / $150k</td><td class="n">$75k / $150k</td><td>OBBBA 70105, made permanent</td></tr>
+          <tr><td class="rowlabel">QBI minimum deduction</td><td class="n">$400 at $1,000 QBI</td><td class="n">$415 at $1,030 QBI</td><td>IRC 199A(i)</td></tr>
+          <tr><td class="rowlabel">Standard deduction &mdash; single / joint</td><td class="n">$16,100 / $32,200</td><td class="n">$16,600 / $33,200</td><td>Rev. Proc. 2025-32, 2026-35</td></tr>
+          <tr><td class="rowlabel">Top rate of 37% starts</td><td class="n">$640,600 / $768,700</td><td class="n">$661,375 / $793,650</td><td>Rev. Proc. 2025-32, 2026-35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The 20% QBI rate was left unchanged by the One Big Beautiful Bill Act; the phase-in ranges were widened from $50,000 and $100,000 to $75,000 and $150,000, and the deduction was made permanent from 2026. Both years are in the selector, so a projection for a 2027 tax year uses the thresholds the IRS published in November 2026.</p>
+
+    <h2>Which states charge the corporation</h2>
+    <p>The federal comparison is only half of the decision. These are the entity-level costs an S-corp pays that a sole proprietor does not, at the profit you entered:</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>State</th><th>What the S-corp itself pays</th><th class="n">At your profit</th></tr></thead>
+        <tbody id="state-body"></tbody>
+      </table>
+    </div>
+    <p class="note">California and Illinois are a percentage of net income, so they scale with the business. New York, New Jersey and Massachusetts charge a fixed minimum; New York City does not recognise the federal S election and taxes the corporation on its own, and the District of Columbia treats the S-corp as a C corporation. State income tax on the owner's own return is not in this table: it is broadly the same in both structures, except in the states that tax the entity.</p>
+
+    <h2>Reasonable compensation is the hinge</h2>
+    <p>Nothing in the code gives a percentage. The IRS says distributions to an officer must be treated as wages to the extent they are reasonable compensation, and it lists the factors the courts use: training and experience, duties and responsibilities, time and effort devoted to the business, dividend history, pay to non-shareholder employees, the timing and manner of bonuses, what comparable businesses pay for similar services, compensation agreements, and any formula used. It also says the starting point is where the receipts come from: receipts generated by the owner's own services point to wages, and receipts generated by staff and equipment leave room for distributions.</p>
+    <p>That is why the calculator refuses to tell you the &ldquo;optimal&rdquo; salary: the lowest defensible wage produces the highest saving on paper and the largest reclassification risk in an audit. The salary sensitivity table shows what each level is worth so you can price that risk. What the IRS can do is reclassify the distributions as wages, assess the employment tax that should have been withheld, and add penalties and interest; the Tax Court has upheld that in <em>Joly</em> and <em>Veterinary Surgical Consultants</em>, and the Eighth Circuit in <em>Watson</em>.</p>
+
+    <h2>When the election loses money</h2>
+    <p>Three situations account for most of the losses. A profit under the break-even line: the fixed compliance cost and the state minimum are larger than the payroll tax saved, so the first year or two of an S-corp can cost more than it returns. A household that already has W-2 wages above the wage base: the sole proprietor's 12.4% is already gone, but the corporation still pays the employer's 6.2% on the salary, and the S-corp can lose thousands &mdash; the calculator shows this when you enter other wages. And a salary set too high, which gives back most of the 15.3% the election was meant to avoid.</p>
+    <p>Two administrative costs are not in the arithmetic but belong in the decision: a payroll of one still has quarterly Forms 941 and an annual W-2, and an S-corp that misses the reasonable-compensation rule carries employment-tax exposure for every year the IRS can reach.</p>
+
+    <h2>Questions owners ask before filing Form 2553</h2>
+    <div class="faq">
+      <details><summary>Does an S-corp save 15.3% of my profit?</summary><p>No. Only the salary is subject to Social Security and Medicare tax, and the rest of the profit becomes a distribution that is exempt from those two taxes. But the rest of the profit was never taxed for Social Security and Medicare as a sole proprietor either: Schedule C pays 15.3% on 92.35% of profit, and half of that is deductible against income tax. The real saving is the 15.3% on the salary that would otherwise have been on the profit, less the income tax and QBI changes, the state entity tax and the added accounting and payroll cost. At $180,000 of profit, a $72,000 salary and $2,400 of added costs, that is about $8,400 a year, not $27,540.</p></details>
+      <details><summary>What salary counts as reasonable compensation?</summary><p>The IRS publishes no formula. Its fact sheet FS-2008-25 and the Form 1120-S instructions say that distributions to an officer must be treated as wages to the extent they are reasonable compensation, and the courts weigh training and experience, duties and responsibilities, time and effort, dividend history, pay to non-shareholder employees, what comparable businesses pay, compensation agreements and any formula used. Where all the receipts come from the owner's own services there is little room for distributions; where staff and equipment generate them there is more. The IRS can reclassify distributions as wages and assess the employment tax plus penalties.</p></details>
+      <details><summary>How is the section 199A QBI deduction affected?</summary><p>As a sole proprietor, QBI is profit minus the deductible half of self-employment tax. As an S-corp, QBI is the K-1 amount after the salary, the employer payroll tax and the other business costs, while the W-2 wages the S-corp pays support the wage limit on the deduction. Below the threshold the deduction is simply 20% of QBI, so the S-corp's smaller QBI gives a smaller deduction and a slightly higher income tax. Above the threshold a business that is not a specified service business can keep the deduction up to 50% of W-2 wages, which a sole proprietor with no employees cannot, so the S-corp can win there. A specified service business loses the deduction entirely above the top of the phase-in range in either structure.</p></details>
+      <details><summary>Which states make an S-corp more expensive?</summary><p>California charges the greater of $800 or 1.5% of net income. Illinois charges a 1.5% personal property replacement tax on S-corp net income. New York charges a fixed dollar minimum of $25 to $4,500 by New York receipts, and New York City does not follow the federal election at all. New Jersey charges an S-corp minimum of $375 to $1,500 by receipts. Massachusetts charges a $456 minimum excise. Texas, Florida and Washington add nothing at ordinary small-business income, and the District of Columbia does not recognise the S election, so it files as a corporation.</p></details>
+      <details><summary>When does an S-corp cost more than it saves?</summary><p>Below the break-even profit, which this page computes. Three cases make it worse than the tax tables suggest. If the owner already has W-2 wages above the $184,500 Social Security wage base in 2026 or $192,300 in 2027, the sole proprietor's 12.4% is already zero while the S-corp still pays the employer's 6.2% on the salary. If the salary is set high to look defensible, most of the 15.3% comes back. And in California, Illinois or New Jersey the entity tax and the accounting bill can exceed the payroll tax saved on a profit under roughly $70,000.</p></details>
+      <details><summary>What do the added accounting and payroll costs cover?</summary><p>A Form 1120-S with the K-1s, payroll processing and the quarterly Forms 941, annual W-2 and W-3, state payroll registrations, the state annual report or franchise return, and usually a registered agent. Small firms quote about $1,500 to $2,500 a year for a one-owner S-corp with no employees, and $2,500 to $3,500 once there is a payroll, a second state or a retirement plan. The calculator starts at $2,400 because that is where most quotes land, and the number is editable.</p></details>
+      <details><summary>When do I have to file Form 2553?</summary><p>No later than two months and 15 days after the start of the tax year the election is to take effect, or at any time during the previous tax year. For a calendar-year business that wants the election effective 1 January 2027, that is 15 March 2027. A new entity has two months and 15 days from the day its first tax year begins. A late election can still be fixed under Rev. Proc. 2013-30 if the entity and all shareholders reported consistently as an S-corp and less than three years and 75 days have passed.</p></details>
+      <details><summary>Is the 0.9% additional Medicare tax avoided too?</summary><p>On the distribution, yes; on the salary, no. The 0.9% applies to wages and to self-employment income above $200,000 for a single filer and $250,000 for a joint return, and the thresholds are not indexed. An S-corp whose salary sits below the threshold converts the excess into distributions that carry no additional Medicare tax, which is why the saving per dollar is 15.3% below the wage base and up to 3.8% above it.</p></details>
+      <details><summary>What happens above the Social Security wage base?</summary><p>The 12.4% Social Security part stops at $184,500 of wages in 2026 and $192,300 in 2027, in both structures. Above that line the only payroll tax left is the 2.9% Medicare tax plus the 0.9% additional tax, so the S-corp's maximum saving per dollar of profit falls to 3.8% and the fixed costs take much longer to recover. The calculator applies the cap, including the case where a spouse's W-2 wages have already used it up.</p></details>
+      <details><summary>Is this a tax return?</summary><p>No. It is an estimate built from published 2026 and 2027 federal figures, one state entity tax at a time and a simplified business. It does not model state income tax on the owner's return, the qualified business income of a rental, the self-employed health insurance deduction, retirement contributions, the additional Medicare tax withheld elsewhere, or the corpus of state rules that differ for S-corps. Use it to decide whether to pay a CPA for a real projection, not to file.</p></details>
+    </div>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Social Security Administration, <a href="https://www.ssa.gov/oact/COLA/cbb.html" rel="noopener nofollow">Contribution and Benefit Base</a>: $184,500 for 2026 and $192,300 for 2027, OASDI 12.4% for the self-employed, Medicare 2.9% with no wage limit.</li>
+      <li>SSA, <a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="noopener nofollow">2026 COLA fact sheet</a> and <a href="https://www.ssa.gov/news/en/mip/2026-10-01-f.html" rel="noopener nofollow">the 2027 announcement</a>: the additional 0.9% Medicare tax above $200,000 and $250,000, and the new taxable maximum.</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener nofollow">Rev. Proc. 2025-32</a>: 2026 brackets, standard deduction, section 199A thresholds of $201,750 and $403,500 with the $75,000 and $150,000 phase-in ranges and the $400 minimum deduction.</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener nofollow">Rev. Proc. 2026-35</a> and <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="noopener nofollow">IR-2026-133</a>: 2027 brackets, standard deduction, section 199A thresholds of $208,300 and $416,600, $415 minimum deduction.</li>
+      <li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues" rel="noopener nofollow">S corporation compensation and medical insurance issues</a> and <a href="https://www.irs.gov/pub/irs-news/fs-08-25.pdf" rel="noopener nofollow">FS-2008-25</a>: reasonable compensation, the factors and the reclassification authority.</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-pdf/i2553.pdf" rel="noopener nofollow">Instructions for Form 2553</a> and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/late-election-relief" rel="noopener nofollow">late election relief</a> under Rev. Proc. 2013-30.</li>
+      <li>California Franchise Tax Board, <a href="https://taxes.ca.gov/s-corporations/" rel="noopener nofollow">S corporations</a>: the greater of 1.5% of net income or the $800 minimum franchise tax.</li>
+      <li>New York Department of Taxation and Finance, <a href="https://www.tax.ny.gov/bus/ct/s_corporations_post.htm" rel="noopener nofollow">Article 9-A franchise tax on S corporations</a> and the CT-3-S fixed dollar minimum schedule.</li>
+      <li>Massachusetts Department of Revenue, <a href="https://www.mass.gov/info-details/massachusetts-tax-rates" rel="noopener nofollow">tax rates</a> and <a href="https://www.mass.gov/info-details/s-corporations" rel="noopener nofollow">S corporations</a>: the $456 minimum excise.</li>
+      <li>New Jersey Division of Taxation, <a href="https://www.nj.gov/treasury/taxation/pdf/current/cbt/cbt100sins.pdf" rel="noopener nofollow">CBT-100S instructions</a>: the S-corp minimum tax by New Jersey gross receipts.</li>
+      <li>Texas Comptroller, <a href="https://comptroller.texas.gov/taxes/franchise/" rel="noopener nofollow">Franchise tax</a>: the $2,650,000 no-tax-due threshold for 2026 and 2027 reports.</li>
+      <li>Illinois personal property replacement tax at 1.5% of S-corp net income: confirm the current figure with the <a href="https://tax.illinois.gov/" rel="noopener nofollow">Illinois Department of Revenue</a> before relying on it.</li>
+    </ul>
+    <p class="note">Rates checked 4 December 2026. Federal tax law and state franchise rules change; check the revenue procedure for the year you are projecting and your own state's instructions before you elect.</p>
+  </section>
+
+  <section class="section" id="disclosure">
+    <div class="cta-card">
+      <div>
+        <h3>Keep the paperwork from eating the saving</h3>
+        <p>An S-corp adds a payroll every month and a Form 1120-S every year, and the mistake that costs most is a missed filing rather than the tax itself. A Make scenario can watch the calendar, pull the quarter's figures from your accounting sheet and drop a reminder and a draft payroll summary where you will see it, so the salary that justifies the election is actually paid and reported on time.</p>
+        <p class="disclosure">Affiliate link: if you subscribe to Make through this link, B2B Calc Lab may earn a commission at no extra cost to you. The calculator above is free and works without it.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" rel="sponsored noopener" target="_blank" data-aff="make">Automate it with Make &rarr;</a>
+        <a class="btn btn-ghost" href="#calc">Back to the calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Related</h2>
+    <div class="related-links">
+      <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+      <a href="no-tax-tips-overtime-calculator.html">No tax on tips &amp; overtime</a>
+      <a href="global-hire-cost-calculator.html">Global hiring cost</a>
+      <a href="index.html">All B2B calculators</a>
+    </div>
+  </nav>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More B2B tools</h4>
+      <div class="mt-links">
+        <a href="s-corp-tax-savings-calculator.html" class="is-current">S-corp tax savings</a>
+        <a href="snowflake-cost-calculator.html">Snowflake auto-suspend cost</a>
+        <a href="security-deposit-damages-calculator.html">Security deposit damages</a>
+        <a href="property-tax-appeal-calculator.html">Property tax appeal</a>
+        <a href="no-tax-tips-overtime-calculator.html">No tax on tips &amp; overtime</a>
+        <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
+        <a href="global-hire-cost-calculator.html">Global hiring cost</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All B2B calculators</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--text)">B2B Calc Lab</strong>
+      <p style="margin-top:6px">Free cost and tax calculators for the people who price the work and run the payroll. Every number runs in your browser, and every rate is dated and sourced.</p>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <div class="footer-links">
+        <a href="#calc">S-corp savings calculator</a>
+        <a href="index.html#method">How we build these</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="index.html#disclosure">Advertising &amp; disclosure</a>
+        <a href="https://jwrkh0943-ctrl.github.io/">All free tools</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Federal figures from Rev. Proc. 2025-32 and 2026-35; state rules from each state's revenue department. An estimate, not tax advice.</div>
+</footer>
+</main>
+<script>/* S-Corp vs sole proprietor tax engine.
+   2026 and 2027 federal rules: OASDI wage base, Medicare + additional Medicare,
+   SE tax (92.35% base, half deductible), section 199A QBI with wage limits,
+   state entity-level S-corporation taxes. Browser-only, no network. */
+(function (root) {
+  'use strict';
+
+  var YEARS = {
+    2026: {
+      label: '2026',
+      wageBase: 184500,
+      addlMedicare: { single: 200000, mfj: 250000 },
+      stdDed: { single: 16100, mfj: 32200 },
+      brackets: {
+        single: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+        mfj: [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]]
+      },
+      qbiThreshold: { single: 201750, mfj: 403500 },
+      qbiPhase: { single: 75000, mfj: 150000 },
+      qbiMinDeduction: 400,
+      qbiMinIncome: 1000
+    },
+    2027: {
+      label: '2027',
+      wageBase: 192300,
+      addlMedicare: { single: 200000, mfj: 250000 },
+      stdDed: { single: 16600, mfj: 33200 },
+      brackets: {
+        single: [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [Infinity, 0.37]],
+        mfj: [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [Infinity, 0.37]]
+      },
+      qbiThreshold: { single: 208300, mfj: 416600 },
+      qbiPhase: { single: 75000, mfj: 150000 },
+      qbiMinDeduction: 415,
+      qbiMinIncome: 1030
+    }
+  };
+
+  var STATES = [
+    { id: 'none', name: 'Other state or no entity-level S-corp tax', kind: 'none', short: 'Other' },
+    { id: 'CA', name: 'California', kind: 'ca', short: 'CA' },
+    { id: 'IL', name: 'Illinois', kind: 'il', short: 'IL' },
+    { id: 'NY', name: 'New York (outside NYC)', kind: 'ny', short: 'NY' },
+    { id: 'NJ', name: 'New Jersey', kind: 'nj', short: 'NJ' },
+    { id: 'MA', name: 'Massachusetts', kind: 'ma', short: 'MA' },
+    { id: 'TX', name: 'Texas', kind: 'tx', short: 'TX' },
+    { id: 'FL', name: 'Florida', kind: 'fl', short: 'FL' },
+    { id: 'WA', name: 'Washington', kind: 'wa', short: 'WA' },
+    { id: 'DC', name: 'District of Columbia', kind: 'dc', short: 'DC' }
+  ];
+
+  function yearOf(code) { return YEARS[code] || YEARS[2026]; }
+
+  function bracketTax(taxable, table) {
+    var tax = 0, prev = 0, i, cap, amt;
+    for (i = 0; i < table.length; i++) {
+      cap = table[i][0];
+      amt = Math.min(taxable, cap) - prev;
+      if (amt > 0) { tax += amt * table[i][1]; }
+      prev = cap;
+      if (taxable <= cap) { break; }
+    }
+    return tax;
+  }
+
+  /* Section 199A deduction. qbi = qualified business income, w2 = W-2 wages paid by
+     the business, ubia = unadjusted basis of qualified property (0 here). */
+  function qbiDeduction(qbi, taxableBefore, w2, ubia, sstb, filing, Y) {
+    if (!(qbi > 0) || !(taxableBefore > 0)) { return 0; }
+    var cap = 0.2 * taxableBefore;
+    var threshold = Y.qbiThreshold[filing];
+    var phase = Y.qbiPhase[filing];
+    var full = 0.2 * qbi;
+    var wageLimit = Math.max(0.5 * w2, 0.25 * w2 + 0.025 * ubia);
+    var ded;
+    if (taxableBefore <= threshold) {
+      ded = full;
+    } else if (taxableBefore >= threshold + phase) {
+      ded = sstb ? 0 : Math.min(full, wageLimit);
+    } else {
+      var ratio = (taxableBefore - threshold) / phase;
+      if (sstb) {
+        ded = full * (1 - ratio);
+      } else {
+        ded = full - (full - Math.min(full, wageLimit)) * ratio;
+      }
+    }
+    if (qbi >= Y.qbiMinIncome && taxableBefore <= threshold + phase) {
+      ded = Math.max(ded, Math.min(Y.qbiMinDeduction, cap));
+    }
+    return Math.max(0, Math.min(ded, cap));
+  }
+
+  function receiptsOf(i) {
+    var r = +i.receipts;
+    if (r > 0) { return r; }
+    return Math.max(0, +i.profit || 0) * 2;
+  }
+
+  function stateLevy(code, netIncome, receipts) {
+    var s = null, i;
+    for (i = 0; i < STATES.length; i++) { if (STATES[i].id === code) { s = STATES[i]; } }
+    if (!s) { return 0; }
+    switch (s.kind) {
+      case 'ca': return Math.max(800, 0.015 * netIncome);
+      case 'il': return 0.015 * netIncome;
+      case 'ny':
+        if (receipts <= 100000) { return 25; }
+        if (receipts <= 250000) { return 50; }
+        if (receipts <= 500000) { return 175; }
+        if (receipts <= 1000000) { return 300; }
+        if (receipts <= 5000000) { return 1000; }
+        if (receipts <= 25000000) { return 3000; }
+        return 4500;
+      case 'nj':
+        if (receipts < 100000) { return 375; }
+        if (receipts < 250000) { return 562; }
+        if (receipts < 500000) { return 750; }
+        if (receipts < 1000000) { return 1125; }
+        return 1500;
+      case 'ma': return 456;
+      default: return 0;
+    }
+  }
+
+  function compute(input) {
+    var Y = yearOf(input.year);
+    var filing = input.filing === 'mfj' ? 'mfj' : 'single';
+    var profit = Math.max(0, +input.profit || 0);
+    var salary = Math.min(Math.max(0, +input.salary || 0), profit);
+    var otherWages = Math.max(0, +input.otherWages || 0);
+    var extraCost = Math.max(0, +input.extraCost || 0);
+    var override = (input.stateOverride === '' || input.stateOverride === null || input.stateOverride === undefined)
+      ? null : Math.max(0, +input.stateOverride);
+    var sstb = !!input.sstb;
+    var wageBase = Y.wageBase;
+    var addlThreshold = Y.addlMedicare[filing];
+    var state = input.state || 'none';
+
+    /* ---- sole proprietor, Schedule C ---- */
+    var seBase = profit * 0.9235;
+    var soleOasdi = 0.124 * Math.min(seBase, Math.max(0, wageBase - otherWages));
+    var soleMedicareCore = 0.029 * seBase;
+    var soleAddl = 0.009 * Math.max(0, seBase + otherWages - addlThreshold);
+    var seTax = soleOasdi + soleMedicareCore + soleAddl;
+    var halfSE = (soleOasdi + soleMedicareCore) / 2;
+    var soleAgi = profit - halfSE + otherWages;
+    var soleQbi = Math.max(0, profit - halfSE);
+    var soleTaxableBefore = Math.max(0, soleAgi - Y.stdDed[filing]);
+    var soleQbiDed = qbiDeduction(soleQbi, soleTaxableBefore, 0, 0, sstb, filing, Y);
+    var soleTaxable = Math.max(0, soleTaxableBefore - soleQbiDed);
+    var soleIncomeTax = bracketTax(soleTaxable, Y.brackets[filing]);
+    var soleTotal = seTax + soleIncomeTax;
+
+    /* ---- S corporation ---- */
+    var employerOasdi = 0.062 * Math.min(salary, wageBase);
+    var employerMedicare = 0.0145 * salary;
+    var employerFica = employerOasdi + employerMedicare;
+    var employeeOasdi = 0.062 * Math.min(salary, Math.max(0, wageBase - otherWages));
+    var employeeMedicare = 0.0145 * salary;
+    var employeeAddl = 0.009 * Math.max(0, salary + otherWages - addlThreshold);
+    var employeeFica = employeeOasdi + employeeMedicare + employeeAddl;
+    var futa = 0.006 * Math.min(salary, 7000);
+    var receipts = receiptsOf(input);
+    var sNetIncome = Math.max(0, profit - salary - employerFica - futa);
+    var stateTax = override === null ? stateLevy(state, sNetIncome, receipts) : override;
+    var k1 = profit - salary - employerFica - futa - extraCost - stateTax;
+    var scAgi = salary + k1 + otherWages;
+    var scQbi = Math.max(0, k1);
+    var scTaxableBefore = Math.max(0, scAgi - Y.stdDed[filing]);
+    var scQbiDed = qbiDeduction(scQbi, scTaxableBefore, salary, 0, sstb, filing, Y);
+    var scTaxable = Math.max(0, scTaxableBefore - scQbiDed);
+    var scIncomeTax = bracketTax(scTaxable, Y.brackets[filing]);
+    var payrollTax = employeeFica + employerFica;
+    var scTotal = payrollTax + futa + extraCost + stateTax + scIncomeTax;
+
+    return {
+      year: Y.label,
+      filing: filing,
+      profit: profit,
+      salary: salary,
+      salaryShare: profit > 0 ? salary / profit : 0,
+      otherWages: otherWages,
+      extraCost: extraCost,
+      state: state,
+      stateTax: stateTax,
+      stateOverridden: override !== null,
+      sstb: sstb,
+      allowance: Math.max(0, wageBase - otherWages),
+      sole: {
+        seBase: seBase,
+        oasdi: soleOasdi,
+        medicare: soleMedicareCore,
+        additionalMedicare: soleAddl,
+        seTax: seTax,
+        halfSE: halfSE,
+        agi: soleAgi,
+        qbi: soleQbi,
+        taxableBefore: soleTaxableBefore,
+        qbiDeduction: soleQbiDed,
+        taxable: soleTaxable,
+        incomeTax: soleIncomeTax,
+        total: soleTotal,
+        afterTax: profit + otherWages - soleTotal
+      },
+      scorp: {
+        employeeFica: employeeFica,
+        employeeOasdi: employeeOasdi,
+        employeeMedicare: employeeMedicare,
+        employeeAdditional: employeeAddl,
+        employerFica: employerFica,
+        futa: futa,
+        payrollTax: payrollTax,
+        stateTax: stateTax,
+        extraCost: extraCost,
+        k1: k1,
+        agi: scAgi,
+        qbi: scQbi,
+        taxableBefore: scTaxableBefore,
+        qbiDeduction: scQbiDed,
+        taxable: scTaxable,
+        incomeTax: scIncomeTax,
+        total: scTotal,
+        afterTax: profit + otherWages - scTotal
+      },
+      payrollSaved: seTax - (payrollTax + futa),
+      incomeTaxDelta: scIncomeTax - soleIncomeTax,
+      netSavings: soleTotal - scTotal,
+      receipts: receipts
+    };
+  }
+
+  function savingsAt(input, profit, salaryRatio) {
+    var copy = {};
+    for (var k in input) { if (Object.prototype.hasOwnProperty.call(input, k)) { copy[k] = input[k]; } }
+    copy.profit = profit;
+    copy.salary = Math.min(Math.max(0, salaryRatio) * profit, profit);
+    return compute(copy).netSavings;
+  }
+
+  /* Profit at which the S-corp's total burden equals the sole proprietor's,
+     holding the salary ratio of the current input. */
+  function breakEven(input) {
+    var profit = Math.max(0, +input.profit || 0);
+    var ratio = input.salaryRatio != null ? input.salaryRatio
+      : (profit > 0 ? Math.min(1, Math.max(0, +input.salary || 0) / profit) : 0.4);
+    if (savingsAt(input, 0, ratio) >= 0) { return 0; }
+    var lo = 0, hi = Math.max(150000, profit * 2), guard = 0;
+    while (savingsAt(input, hi, ratio) < 0 && hi < 50000000 && guard < 40) { hi *= 2; guard++; }
+    if (savingsAt(input, hi, ratio) < 0) { return null; }
+    for (var i = 0; i < 70; i++) {
+      var mid = (lo + hi) / 2;
+      if (savingsAt(input, mid, ratio) < 0) { lo = mid; } else { hi = mid; }
+    }
+    return (lo + hi) / 2;
+  }
+
+  root.SCorpEngine = {
+    YEARS: YEARS,
+    STATES: STATES,
+    compute: compute,
+    breakEven: breakEven,
+    savingsAt: savingsAt,
+    stateLevy: stateLevy,
+    qbiDeduction: qbiDeduction,
+    bracketTax: bracketTax,
+    receiptsOf: receiptsOf
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = window.SCorpEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  var YEARN = {
+    2026: '2026: Social Security wage base $184,500, QBI threshold $201,750 single and $403,500 joint.',
+    2027: '2027: Social Security wage base $192,300, QBI threshold $208,300 single and $416,600 joint.'
+  };
+  var STATE_NOTE = {
+    none: 'No entity-level tax. Most states charge the S-corp only a small annual report fee.',
+    CA: 'California: the greater of $800 or 1.5% of net income. The $800 minimum is waived in the first year.',
+    IL: 'Illinois: 1.5% personal property replacement tax on the S-corp net income.',
+    NY: 'New York: fixed dollar minimum of $25 to $4,500 by New York receipts. New York City taxes the corporation separately.',
+    NJ: 'New Jersey: S-corp minimum of $375 to $1,500 by New Jersey gross receipts.',
+    MA: 'Massachusetts: $456 minimum excise, plus $2.60 per $1,000 of tangible property or net worth.',
+    TX: 'Texas: no franchise tax below $2,650,000 of total revenue for 2026 and 2027 reports.',
+    FL: 'Florida: no entity-level income or franchise tax; the annual report is $138.75.',
+    WA: 'Washington: no income tax; the B&O tax applies to gross receipts in either structure.',
+    DC: 'The District of Columbia does not recognise the S election: the corporation files Form D-20 and is taxed as a C corporation.'
+  };
+  var STATE_ROWS = [
+    { id: 'CA', name: 'California', pay: 'Greater of $800 or 1.5% of net income' },
+    { id: 'IL', name: 'Illinois', pay: '1.5% personal property replacement tax' },
+    { id: 'NY', name: 'New York (state)', pay: 'Fixed dollar minimum $25 to $4,500 by receipts' },
+    { id: 'NJ', name: 'New Jersey', pay: 'Minimum $375 to $1,500 by receipts' },
+    { id: 'MA', name: 'Massachusetts', pay: '$456 minimum excise' },
+    { id: 'TX', name: 'Texas', pay: 'No franchise tax below $2.65M of revenue' },
+    { id: 'FL', name: 'Florida', pay: 'No entity-level tax' },
+    { id: 'WA', name: 'Washington', pay: 'No income tax; B&amp;O on gross receipts' }
+  ];
+
+  function money(n) {
+    var v = Math.round(n);
+    return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US');
+  }
+  function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function pct(n) { return (n * 100).toFixed(1) + '%'; }
+  function signed(n) { return (n < 0 ? '-' : '+') + money(Math.abs(n)); }
+
+  var chipPressed = function (v) {
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) { chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-pct') === v ? 'true' : 'false'); }
+  };
+
+  function readInput() {
+    return {
+      year: +$('c-year').value,
+      filing: $('c-filing').value,
+      profit: +$('c-profit').value || 0,
+      salary: +$('c-salary').value || 0,
+      otherWages: +$('c-other').value || 0,
+      extraCost: +$('c-extra').value || 0,
+      state: $('c-state').value,
+      receipts: +$('c-receipts').value || 0,
+      stateOverride: $('c-override').value,
+      sstb: $('c-sstb').value === '1'
+    };
+  }
+
+  var last = null;
+  var salaryDirty = false;
+  var lastRatio = 0.4;
+
+  function renderSensitivity(base) {
+    var body = $('sens-body'), html = '';
+    var share = base.profit > 0 ? Math.min(1, Math.max(0, (base.salary || 0) / base.profit)) : 0.4;
+    var rows = [0.2, 0.3, 0.4, 0.5, 0.6];
+    if (rows.indexOf(Math.round(share * 100) / 100) === -1 && share > 0) { rows.push(Math.round(share * 100) / 100); rows.sort(function (a, b) { return a - b; }); }
+    rows.forEach(function (r) {
+      var s = E.compute(Object.assign({}, base, { salary: base.profit * r }));
+      var cls = Math.abs(r - share) < 0.005 ? ' class="is-active"' : '';
+      html += '<tr' + cls + '><td class="rowlabel">' + Math.round(r * 100) + '%' + (Math.abs(r - share) < 0.005 ? ' <small>yours</small>' : '') + '</td>' +
+        '<td class="n">' + money(s.salary) + '</td>' +
+        '<td class="n">' + money(s.scorp.payrollTax + s.scorp.futa) + '</td>' +
+        '<td class="n">' + money(s.scorp.incomeTax) + '</td>' +
+        '<td class="n">' + money(s.scorp.total) + '</td>' +
+        '<td class="n">' + (s.netSavings >= 0 ? money(s.netSavings) : '-' + money(-s.netSavings)) + '</td></tr>';
+    });
+    body.innerHTML = html;
+  }
+
+  function renderStates(base) {
+    var body = $('state-body'), html = '', Y = E.YEARS[base.year];
+    var receipts = base.receipts > 0 ? base.receipts : base.profit * 2;
+    var proxy = E.compute(Object.assign({}, base, { state: 'none', stateOverride: '' }));
+    var netIncome = Math.max(0, base.profit - base.salary - proxy.scorp.employerFica - proxy.scorp.futa);
+    STATE_ROWS.forEach(function (row) {
+      var fee = E.stateLevy(row.id, netIncome, receipts);
+      var shown = row.id === 'TX' && receipts > 2650000 ? 'above the threshold' : money(fee);
+      html += '<tr><td class="rowlabel">' + row.name + '</td><td>' + row.pay + '</td><td class="n">' + shown + '</td></tr>';
+    });
+    body.innerHTML = html;
+  }
+
+  function renderChart(base) {
+    var W = 640, H = 210, padL = 54, padR = 16, padT = 16, padB = 28;
+    var current = base.profit;
+    var maxX = Math.max(200000, current * 2);
+    if (last && last.breakEven) { maxX = Math.max(maxX, last.breakEven * 2.2); }
+    var samples = [], i, p, v;
+    var ratio = current > 0 ? Math.min(1, base.salary / current) : 0.4;
+    var minV = 0, maxV = 0;
+    for (i = 0; i <= 60; i++) {
+      p = maxX * i / 60;
+      v = E.savingsAt(Object.assign({}, base, { stateOverride: base.stateOverride }), p, ratio);
+      samples.push([p, v]);
+      minV = Math.min(minV, v); maxV = Math.max(maxV, v);
+    }
+    var span = Math.max(1, maxV - minV);
+    var y = function (v) { return padT + (maxV - v) / span * (H - padT - padB); };
+    var x = function (p) { return padL + p / maxX * (W - padL - padR); };
+    var line = samples.map(function (s, idx) { return (idx ? 'L' : 'M') + x(s[0]).toFixed(1) + ' ' + y(s[1]).toFixed(1); }).join(' ');
+    var zeroY = y(0).toFixed(1);
+
+    var svg = '';
+    /* grid */
+    svg += '<line x1="' + padL + '" y1="' + zeroY + '" x2="' + (W - padR) + '" y2="' + zeroY + '" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="4 4"/>';
+    /* area to zero */
+    var area = line + ' L' + x(maxX).toFixed(1) + ' ' + zeroY + ' L' + padL + ' ' + zeroY + ' Z';
+    svg += '<path d="' + area + '" fill="color-mix(in srgb, var(--brand) 8%, transparent)"/>';
+    svg += '<path d="' + line + '" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linejoin="round"/>';
+    /* break-even marker */
+    if (last && last.breakEven && last.breakEven > 0 && last.breakEven < maxX) {
+      var bx = x(last.breakEven).toFixed(1);
+      svg += '<line x1="' + bx + '" y1="' + padT + '" x2="' + bx + '" y2="' + (H - padB) + '" stroke="var(--line-strong)" stroke-width="1"/>';
+      svg += '<circle cx="' + bx + '" cy="' + zeroY + '" r="4" fill="var(--text)"/>';
+      svg += '<text x="' + (Number(bx) + 7) + '" y="' + (Number(zeroY) - 8) + '" font-size="11" fill="var(--muted)">break-even ' + money(last.breakEven) + '</text>';
+    }
+    /* current marker */
+    var cx = x(current).toFixed(1), cy = y(E.savingsAt(Object.assign({}, base), current, ratio)).toFixed(1);
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="var(--mint)"/>';
+    svg += '<text x="' + Math.min(Number(cx) + 8, W - padR - 70) + '" y="' + (Number(cy) - 10) + '" font-size="11" font-weight="700" fill="var(--text)">you</text>';
+    /* axes labels */
+    svg += '<text x="' + padL + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">$0</text>';
+    svg += '<text x="' + (x(maxX) - 46).toFixed(1) + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">' + money(maxX) + '</text>';
+    svg += '<text x="4" y="' + (padT + 8) + '" font-size="11" fill="var(--muted)">' + money(maxV) + '</text>';
+    svg += '<text x="4" y="' + (H - padB) + '" font-size="11" fill="var(--muted)">' + money(minV) + '</text>';
+    $('chart-body').innerHTML = svg;
+  }
+
+  function compute() {
+    var input = readInput();
+    var r = E.compute(input);
+    var be = E.breakEven(Object.assign({}, input, { salaryRatio: r.profit > 0 ? Math.min(1, r.salary / r.profit) : 0.4 }));
+    last = { breakEven: be, result: r };
+
+    var saving = r.netSavings;
+    var label = $('rh-label'), value = $('rh-value'), sub = $('rh-sub'), pill = $('rh-pill');
+    label.textContent = saving >= 0 ? 'Net saving with an S-corp' : 'Net cost of an S-corp';
+    value.textContent = money(saving);
+    value.style.color = saving >= 0 ? '' : 'var(--coral)';
+    sub.textContent = money(r.profit) + ' profit \u00b7 ' + money(r.salary) + ' salary (' + Math.round(r.salaryShare * 100) + '%) \u00b7 ' +
+      (r.filing === 'mfj' ? 'joint return' : 'single filer') + ' \u00b7 ' + (r.state === 'none' ? 'no state entity tax' : 'state entity tax ' + money(r.stateTax)) + '.';
+    if (saving > 1) { pill.className = 'pill good'; pill.textContent = pct(saving / Math.max(1, r.profit)) + ' of profit'; }
+    else if (saving < -1) { pill.className = 'pill bad'; pill.textContent = 'costs ' + money(-saving); }
+    else { pill.className = 'pill warn'; pill.textContent = 'break-even'; }
+
+    $('v-se-sole').textContent = money(r.sole.seTax);
+    $('v-se-sc').textContent = money(r.scorp.payrollTax + r.scorp.futa);
+    $('v-itax-sole').textContent = money(r.sole.incomeTax);
+    $('v-itax-sc').textContent = money(r.scorp.incomeTax);
+    $('v-qbi-sole').textContent = money(r.sole.qbiDeduction);
+    $('v-qbi-sc').textContent = money(r.scorp.qbiDeduction);
+    $('v-state-sole').textContent = '\u2014';
+    $('v-state-sc').textContent = r.stateTax > 0 ? money(r.stateTax) : '\u2014';
+    $('v-extra-sole').textContent = '\u2014';
+    $('v-extra-sc').textContent = money(r.extraCost);
+    $('v-total-sole').textContent = money(r.sole.total);
+    $('v-total-sc').textContent = money(r.scorp.total);
+    $('v-rate-sole').textContent = pct(r.profit > 0 ? r.sole.total / r.profit : 0);
+    $('v-rate-sc').textContent = pct(r.profit > 0 ? r.scorp.total / r.profit : 0);
+    var diffRow = $('v-diff-row');
+    diffRow.className = 'diff' + (saving < 0 ? ' neg' : '');
+    $('v-diff').textContent = signed(saving);
+
+    $('k-even').innerHTML = be === null ? 'never <small>at this salary ratio</small>' : money(be) + ' <small>salary kept at ' + Math.round(r.salaryShare * 100) + '%</small>';
+    $('k-payroll').innerHTML = money(r.payrollSaved) + ' <small>a year</small>';
+    var qbiDelta = r.scorp.qbiDeduction - r.sole.qbiDeduction;
+    $('k-qbi').innerHTML = (qbiDelta < 0 ? '\u2212' : '+') + money(Math.abs(qbiDelta)) + ' <small>' + (qbiDelta < 0 ? 'smaller deduction' : 'larger deduction') + '</small>';
+
+    /* verdict */
+    var vt = $('verdict-title'), vx = $('verdict-text'), box = $('c-verdict');
+    var drivers = 'The salary removes ' + money(r.payrollSaved) + ' of payroll tax. Federal income tax ' +
+      (r.incomeTaxDelta >= 0 ? 'rises by ' + money(r.incomeTaxDelta) : 'falls by ' + money(-r.incomeTaxDelta)) +
+      ' because of the QBI deduction and the deductible payroll taxes, and the state fee plus compliance cost adds ' + money(r.stateTax + r.extraCost) + '.';
+    if (saving > 1) {
+      vt.textContent = 'The election pays at this profit.';
+      vx.textContent = drivers + ' Break-even sits at ' + (be === null ? 'no reachable profit' : money(be)) + ' with the salary held at ' + Math.round(r.salaryShare * 100) + '% of profit.';
+      box.className = 'callout info';
+    } else if (saving < -1) {
+      vt.textContent = 'At this profit the S-corp costs more than it saves.';
+      vx.textContent = drivers + ' You would need about ' + (be === null ? 'a profit this salary ratio never reaches' : money(be)) + ' of profit for the election to pay for itself, or a lower salary with the audit risk that carries.';
+      box.className = 'callout bad';
+    } else {
+      vt.textContent = 'This is the break-even point.';
+      vx.textContent = drivers;
+      box.className = 'callout watch';
+    }
+    if (r.salary <= 0) {
+      vt.textContent = 'A salary of zero is not an option.';
+      vx.textContent = 'An S-corp that pays its working owner no wages has no reasonable compensation to defend, and the IRS can reclassify the whole distribution as wages with the employment tax and penalties. Enter the wage the role would command.';
+      box.className = 'callout bad';
+    }
+    if (r.state === 'DC') {
+      vx.textContent += ' The District of Columbia does not recognise the S election, so the federal comparison does not apply there.';
+    }
+    if (r.sstb && r.sole.taxableBefore > E.YEARS[r.year].qbiThreshold[r.filing] + E.YEARS[r.year].qbiPhase[r.filing]) {
+      vx.textContent += ' As a specified service business above the phase-in range, neither structure keeps a QBI deduction.';
+    }
+
+    /* notes */
+    $('year-note').textContent = YEARN[input.year] || YEARN[2026];
+    $('state-note').textContent = STATE_NOTE[r.state] || STATE_NOTE.none;
+    $('v-state-name').textContent = r.state === 'none' ? 'no entity-level tax' : (r.stateOverridden ? 'your override' : 'state entity tax');
+    $('salary-note').textContent = (r.profit > 0 ? Math.round(r.salaryShare * 100) + '% of profit. ' : '') +
+      'The IRS has no formula: the wage must stand up as reasonable for your duties, hours and market, and distributions cannot replace it.';
+    $('foot-note').textContent = 'Federal rates for ' + r.year + ' \u00b7 state income tax on the owner not modelled';
+    /* chips */
+    chipPressed(r.profit > 0 ? String(Math.round(r.salaryShare * 100)) : '');
+    if (r.profit > 0) { lastRatio = r.salaryShare; }
+
+    renderSensitivity(input);
+    renderStates(input);
+    renderChart(input);
+  }
+
+  $('c-form').addEventListener('input', compute);
+  $('c-form').addEventListener('change', compute);
+  $('c-salary').addEventListener('input', function () { salaryDirty = true; });
+  $('c-profit').addEventListener('input', function () {
+    if (salaryDirty) { return; }
+    var p = +$('c-profit').value || 0;
+    $('c-salary').value = Math.round(p * lastRatio);
+    compute();
+  });
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-pct');
+      salaryDirty = false;
+      lastRatio = +p / 100;
+      $('c-salary').value = Math.round((+$('c-profit').value || 0) * lastRatio);
+      chipPressed(p);
+      compute();
+    });
+  });
+  $('c-reset').addEventListener('click', function () {
+    salaryDirty = false;
+    lastRatio = 0.4;
+    $('c-year').value = '2026'; $('c-filing').value = 'single'; $('c-profit').value = 180000;
+    $('c-salary').value = 72000; $('c-other').value = 0; $('c-state').value = 'none';
+    $('c-extra').value = 2400; $('c-receipts').value = 0; $('c-override').value = ''; $('c-sstb').value = '0';
+    compute();
+  });
+  $('c-copy').addEventListener('click', function () {
+    var r = last.result, be = last.breakEven;
+    var txt = 'S-corp vs sole prop: ' + money(r.profit) + ' profit, ' + money(r.salary) + ' salary, ' + (r.filing === 'mfj' ? 'joint' : 'single') +
+      ', ' + r.year + '. Sole prop ' + money(r.sole.total) + ' total tax, S-corp ' + money(r.scorp.total) +
+      ', net ' + (r.netSavings >= 0 ? 'saving ' : 'cost ') + money(Math.abs(r.netSavings)) + ' a year. Break-even ' +
+      (be === null ? 'not reached' : money(be)) + '. ' + window.location.href;
+    var btn = this;
+    function done() { var o = 'Copy result'; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+    else {
+      var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e) { }
+      document.body.removeChild(t); done();
+    }
+  });
+
+  /* theme toggle */
+  (function () {
+    var b = document.querySelector('.theme-toggle');
+    if (!b) { return; }
+    function sync() {
+      var d = document.documentElement.getAttribute('data-theme') === 'dark';
+      b.textContent = d ? 'Light' : 'Dark';
+      b.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('b2b-theme', next); } catch (e) { }
+      sync();
+    });
+  })();
+
+  window.__scorpcalc = { compute: E.compute, breakEven: E.breakEven, stateLevy: E.stateLevy };
+  compute();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-cta-href="https://www.make.com/en/register?pc=rkh0943" data-cta-label="Start on Make" data-cta-note="Affiliate partner"></script>
+</body>
+</html>
