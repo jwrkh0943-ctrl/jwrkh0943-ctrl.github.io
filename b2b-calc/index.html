@@ -299,7 +299,14 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
 @media print{
   .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
   .result-card{box-shadow:none;border-color:#bbb}
-}</style>
+}
+  /* nav fit: keep one row, scroll instead of wrapping */
+  .brand-name{white-space:nowrap}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap;flex:0 0 auto}
+  @media(max-width:1200px){ .nav a{font-size:13px;padding:6px 8px} }
+</style>
   <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
 </head><body>
 <a class="skip-link" href="#calc">Skip to the calculator</a>
@@ -310,6 +317,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <span class="brand-name">B2B <span>Calc</span></span>
     </a>
     <nav class="nav" aria-label="Calculators">
+      <a href="us-overtime-pay-calculator.html">US overtime by state</a>
       <a href="california-overtime-calculator.html">California overtime</a>
       <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
       <a href="payroll-overtime-calculator.html">Payroll &amp; overtime</a>
@@ -404,6 +412,12 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
         <h3>Global hire cost</h3>
         <p>Salary plus employer statutory cost plus EOR fee, for seven hiring countries, against the fixed cost of a local entity. Shows the headcount where an entity starts to win.</p>
         <div class="tc-foot"><span class="tc-tag">EOR vs entity</span><span class="tc-go">Open &rarr;</span></div>
+      </a>
+      <a class="card tool-card" href="us-overtime-pay-calculator.html">
+        <span class="tc-icon" aria-hidden="true">&#127482;&#127480;</span>
+        <h3>US overtime pay by state</h3>
+        <p>California's daily 8/12 rule next to the weekly 40-hour rule in New York, Texas, Florida, Illinois and Washington &mdash; the same hours priced in each state, with the 2026 minimum wage, the exempt salary level and an estimated take-home after federal, FICA and state tax.</p>
+        <div class="tc-foot"><span class="tc-tag">US &middot; 6 states &middot; 2026</span><span class="tc-go">Open &rarr;</span></div>
       </a>
       <a class="card tool-card" href="california-overtime-calculator.html">
         <span class="tc-icon" aria-hidden="true">&#128336;</span>
