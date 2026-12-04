@@ -34,6 +34,7 @@ Global calculators for creators and operators.
 
 - [AI Calc Lab — AI cost calculators](aicalc/): English. Voice, avatar video, shorts clipping, video generation and LLM token costs from each vendor's own price list.
 - [llms.txt generator and AI crawler checker](aicalc/llms-txt-generator.html): English. Writes a compliant llms.txt, audits an existing one, and reports which AI crawlers a robots.txt blocks.
+- [AI API token and prompt caching cost calculator](aicalc/ai-api-token-cost-calculator.html): English. Monthly requests, tokens per request, cacheable prefix, cache hit rate and batch pricing turned into the monthly bill for 19 OpenAI, Anthropic and Google models, plus the cache hit rate at which caching breaks even.
 - [MicroCalc — creator payout calculators](microcalc/): English. Etsy fees, print-on-demand margins, Twitch payouts, TikTok diamonds and YouTube RPM.
 - [B2B Calc Lab](b2b-calc/): English. Payroll and overtime, global hiring cost, field-service margin, EU AI Act Article 50 and crypto 1099-DA tools.
 - [2026 No Tax on Tips and Overtime calculator](b2b-calc/no-tax-tips-overtime-calculator.html): English. IRC 224 and 225: the $25,000 tips cap, the $12,500 overtime cap ($25,000 joint), the FLSA half-premium rule, the $100-per-$1,000 phaseout above $150,000 MAGI, the IRS tipped-occupation list and the FICA and state tax that still applies.
