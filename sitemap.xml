@@ -283,6 +283,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://jwrkh0943-ctrl.github.io/es-calc/autonomo-cuota-real-2026.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://jwrkh0943-ctrl.github.io/jp-calc/furusato-nozei-calculator.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -299,12 +305,6 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jwrkh0943-ctrl.github.io/taxcheck-kr/real-estate-tax-calculator.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://jwrkh0943-ctrl.github.io/b2b-calc/security-deposit-damages-calculator.html</loc>
