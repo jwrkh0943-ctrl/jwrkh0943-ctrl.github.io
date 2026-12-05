@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): publish .well-known so Android App Links / TWA assetlinks.json is served
+include:
+  - .well-known
+  
