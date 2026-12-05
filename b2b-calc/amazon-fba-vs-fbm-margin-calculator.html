@@ -286,6 +286,12 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
 .grid>*{min-width:0}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .grid3>*{min-width:0}
+@media(max-width:640px){
+  .tbl-fit{min-width:0}
+  .tbl-fit th,.tbl-fit td{padding-left:6px;padding-right:6px;font-size:11.5px}
+  .tbl-fit td:first-child,.tbl-fit th:first-child{white-space:normal}
+  .tbl-fit th.r,.tbl-fit td.r{white-space:nowrap}
+}
 </style>
 </head>
 
@@ -466,7 +472,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
           <li class="kpi"><dt>FBM a year</dt><dd id="kFbmAnnual" class="kpi-val">—</dd></li>
         </ul>
         <div class="tbl-wrap" style="margin-top:12px">
-          <table class="tbl">
+          <table class="tbl tbl-fit">
             <thead><tr><th>Per unit</th><th class="r">FBA</th><th class="r">FBM</th></tr></thead>
             <tbody id="breakBody"></tbody>
           </table>
@@ -493,7 +499,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
       <div>
         <h3 style="font-size:15px;margin-bottom:8px">Units per month</h3>
         <div class="tbl-wrap">
-          <table class="tbl">
+          <table class="tbl tbl-fit">
             <thead><tr><th>Scenario</th><th class="r">FBA a month</th><th class="r">FBM a month</th><th>Winner</th></tr></thead>
             <tbody id="unitsBody"></tbody>
           </table>
@@ -502,7 +508,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
       <div>
         <h3 style="font-size:15px;margin-bottom:8px">Return rate</h3>
         <div class="tbl-wrap">
-          <table class="tbl">
+          <table class="tbl tbl-fit">
             <thead><tr><th>Return rate</th><th class="r">FBA a month</th><th class="r">FBM a month</th><th>Winner</th></tr></thead>
             <tbody id="returnsBody"></tbody>
           </table>
