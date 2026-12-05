@@ -278,7 +278,12 @@
     {h:'/b2b-calc/payment-fee-calculator.html', i:'💳', l:'en', T:'Payment fee and reverse pricing', D:'Stripe, PayPal and marketplace fees, or the price to charge for a target payout.'},
     {h:'/b2b-calc/s-corp-tax-savings-calculator.html', i:'🏢', l:'en', T:'S-Corp tax savings (US)', D:'Reasonable salary against distributions, with the break-even point.'},
     {h:'/b2b-calc/uk-mtd-2027-checker.html', i:'🇬🇧', l:'en', T:'UK Making Tax Digital 2027', D:'Whether MTD for Income Tax applies to you from April 2027 and what it costs.'},
+    {h:'/b2b-calc/social-security-break-even-calculator.html', i:'⏳', l:'en', T:'Social Security 62 vs 67 vs 70 break-even', D:'Monthly benefit at each claiming age, the age your cumulative total flips, and the 2027 earnings test.'},
+    {h:'/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html', i:'🛒', l:'en', T:'FBA vs FBM margin 2026', D:'Referral fees, seasonal FBA fees, storage, aged-inventory surcharge and the 3.5% fuel surcharge, side by side with self-fulfilment.'},
+    {h:'/b2b-calc/payment-processor-comparison-2026.html', i:'⚖️', l:'en', T:'Payment processor comparison 2026', D:'Stripe, Gumroad, Paddle and Lemon Squeezy on one sale, with the merchant-of-record premium.'},
     {h:'/microcalc/', i:'🎬', l:'en', T:'MicroCalc — creator income', D:'Etsy, Twitch, TikTok, POD and YouTube RPM take-home pay.'},
+    {h:'/microcalc/youtube-shorts-payout-calculator.html', i:'💵', l:'en', T:'YouTube Shorts payout to bank', D:'Views → 45% share → US withholding → wire fee → FX → the won that lands, with the $100 threshold and break-even views.'},
+    {h:'/finds-en/', i:'🇺🇸', l:'en', T:'1Min Finds Lab — English product hub', D:'English write-ups of 10 products from the 1Min Finds Lab shorts channel: full spec, the drawback owners repeat and who should skip it.'},
     {h:'/shortsafe/', i:'📱', l:'en', T:'ShortSafe — shorts safe zones', D:'Check captions and hooks against the Reels, TikTok, Shorts and Clip safe zones.'},
     {h:'/au-calc/payday-super-calculator.html', i:'🇦🇺', l:'en', T:'Payday Super (Australia)', D:'Super guarantee deadlines and penalties from July 2026.'},
     {h:'/ca-calc/', i:'🇨🇦', l:'en', T:'Canada short-term rental rules', D:'Airbnb licence rules and the risk of losing expense deductions.'},
@@ -305,7 +310,7 @@
     {h:'/eu-trade-calc/', i:'🇪🇺', l:'en', T:'EU trade compliance', D:'CBAM, EUDR, battery passport, CRA SBOM and packaging checks.'}
   ];
   var REGIONS = {
-    kr:{f:'🇰🇷', n:'대한민국', l:'ko', t:['/taxcheck-kr/','/taxcheck-kr/annual-salary-net-pay-calculator.html','/taxcheck-kr/real-estate-tax-calculator.html','/taxcheck-kr/inheritance-gift-tax-calculator.html']},
+    kr:{f:'🇰🇷', n:'대한민국', l:'ko', t:['/taxcheck-kr/','/taxcheck-kr/annual-salary-net-pay-calculator.html','/taxcheck-kr/real-estate-tax-calculator.html','/taxcheck-kr/inheritance-gift-tax-calculator.html','/b2b-calc/payment-processor-comparison-2026.html','/microcalc/youtube-shorts-payout-calculator.html']},
     jp:{f:'🇯🇵', n:'日本', l:'ja', t:['/jp-calc/','/jp-calc/furusato-nozei-calculator.html','/jp-calc/shin-nisa-simulator.html','/jp-calc/nenshu-no-kabe-calculator.html']},
     de:{f:'🇩🇪', n:'Deutschland', l:'de', t:['/de-rechner/','/de-rechner/kleinunternehmer-rechner.html','/de-rechner/xrechnung-checker.html','/de-rechner/minijob-603-rechner.html']},
     at:{f:'🇦🇹', n:'Österreich', l:'de', t:['/at-calc/','/de-rechner/','/de-rechner/xrechnung-checker.html']},
@@ -314,10 +319,10 @@
     mx:{f:'🇲🇽', n:'México', l:'es', t:['/es-calc/aguinaldo-finiquito-mexico.html','/es-calc/','/es-calc/calculadora-iva-margen.html']},
     fr:{f:'🇫🇷', n:'France', l:'fr', t:['/fr-calc/','/fr-calc/calculateur-tjm-freelance.html','/fr-calc/factur-x-checker.html','/fr-calc/dpe-renovation-roi.html']},
     be:{f:'🇧🇪', n:'Belgique', l:'fr', t:['/be-calc/','/fr-calc/','/fr-calc/factur-x-checker.html']},
-    us:{f:'🇺🇸', n:'United States', l:'en', t:['/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/us-overtime-pay-calculator.html','/b2b-calc/payment-fee-calculator.html','/b2b-calc/s-corp-tax-savings-calculator.html']},
-    gb:{f:'🇬🇧', n:'United Kingdom', l:'en', t:['/b2b-calc/uk-mtd-2027-checker.html','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    au:{f:'🇦🇺', n:'Australia', l:'en', t:['/au-calc/payday-super-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    ca:{f:'🇨🇦', n:'Canada', l:'en', t:['/ca-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    us:{f:'🇺🇸', n:'United States', l:'en', t:['/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/us-overtime-pay-calculator.html','/b2b-calc/payment-fee-calculator.html','/b2b-calc/s-corp-tax-savings-calculator.html','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
+    gb:{f:'🇬🇧', n:'United Kingdom', l:'en', t:['/b2b-calc/uk-mtd-2027-checker.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
+    au:{f:'🇦🇺', n:'Australia', l:'en', t:['/au-calc/payday-super-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
+    ca:{f:'🇨🇦', n:'Canada', l:'en', t:['/ca-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
     nz:{f:'🇳🇿', n:'New Zealand', l:'en', t:['/nz-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
     sg:{f:'🇸🇬', n:'Singapore', l:'en', t:['/sg-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
     ph:{f:'🇵🇭', n:'Philippines', l:'en', t:['/ph-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
@@ -607,6 +612,14 @@
         <h3>MicroCalc</h3>
         <p>Etsy 수수료와 프린트온디맨드 마진, 트위치 비트·구독 정산, 틱톡 코인, 유튜브 RPM(쇼츠 vs 롱폼)까지 — 온라인에서 팔고 만드는 사람을 위한 계산기 5종. 영어로 제공되며 모든 수치는 페이지에서 직접 바꿔 볼 수 있습니다.</p>
         <span class="go">YouTube RPM 계산하기 →</span>
+      </a>
+
+      <a class="card" href="/microcalc/youtube-shorts-payout-calculator.html" data-keywords="쇼츠 수익, Shorts, YouTube, 유튜브, 정산, 원천징수, 송금 수수료, 환전">
+        <div class="ico" aria-hidden="true">💵</div>
+        <span class="tag">신규 · 크리에이터 · 쇼츠 정산</span>
+        <h3>쇼츠 수익 → 은행 입금액 계산기</h3>
+        <p>월 조회수를 넣으면 45% 크리에이터 배분, 미국 원천징수, 송금 수수료, 환전 스프레드를 차례로 빼고 실제로 입금되는 원화를 계산합니다. $100 지급 기준선과, 송금 수수료를 건지기 위해 필요한 최소 조회수까지 함께 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">입금액 계산 →</span>
       </a>
 
       <a class="card" href="/aicalc/ai-voice-cost-calculator.html">
@@ -1017,6 +1030,14 @@
         <p>미니가습기, 전기방석, 손난로, 에그쿠커, 텀블러까지. 영상에 나온 번호(#12)를 검색창에 넣으면 그 상품의 쿠팡 링크로 바로 이동합니다. 영상 공개 당시 가격과 리뷰 수도 함께 정리했습니다.</p>
         <span class="go">꿀템 링크 모음 보기 →</span>
       </a>
+
+      <a class="card" href="/finds-en/" data-keywords="finds-en, 1Min Finds Lab, 영어, English, 아마존, Amazon, 상품 리뷰, 데스크">
+        <div class="ico" aria-hidden="true">🇺🇸</div>
+        <span class="tag">신규 · 영어 · 유튜브 · 상품 리뷰</span>
+        <h3>1Min Finds Lab — 영어 상품 허브</h3>
+        <p>영어 쇼츠 채널 1Min Finds Lab에서 소개한 상품 10종을 영어로 다시 쓴 페이지입니다. 영상 60초에 담지 못한 전체 스펙, 구매자가 반복해서 말하는 단점, "사지 말아야 할 사람"까지 적었습니다. 좁은 원룸과 데스크 셋업용 아이템 위주입니다.</p>
+        <span class="go">영어 리뷰 보기 →</span>
+      </a>
     </div>
   </section>
 
@@ -1135,6 +1156,30 @@
         <h3>영국 Making Tax Digital 2027 판정기</h3>
         <p>2027년 4월 6일부터 2025/26년 매출 3만 파운드 초과 개인사업자·집주인은 디지털 장부와 분기 4회 신고가 의무입니다. 3개년 소득을 넣으면 시작일과 남은 날짜, 4개 분기 마감일(8/7·11/7·2/7·5/7), 2027년 4월에 끝나는 면제 사유, 첫해 벌점 유예까지 한 번에 확인합니다.</p>
         <span class="go">대상 여부 확인하기 →</span>
+      </a>
+
+      <a class="card" href="/b2b-calc/social-security-break-even-calculator.html" data-keywords="사회보장, 사회보장연금, social security, 수령나이, 62세, 67세, 70세, 은퇴, 연금, earnings test">
+        <div class="ico" aria-hidden="true">⏳</div>
+        <span class="tag">신규 · 미국 · 사회보장 · 수령 나이</span>
+        <h3>미국 사회보장 62·67·70세 손익분기 계산기</h3>
+        <p>완전 은퇴 연령(FRA) 수령액을 넣으면 62세·67세·70세의 월 수령액과, 두 나이의 누적 수령액이 역전되는 시점(62 vs 67은 78년 8개월)을 월 단위로 계산합니다. 예상 수명까지 받는 총액, 수령 중 일할 때 소득이 깎이는 2027년 소득 시험까지 함께 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">손익분기 확인 →</span>
+      </a>
+
+      <a class="card" href="/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html" data-keywords="FBA, FBM, 아마존, Amazon, 셀러, 마진, 물류비, 보관료, referral fee">
+        <div class="ico" aria-hidden="true">🛒</div>
+        <span class="tag">신규 · 미국 · 아마존 · 2026 요금표</span>
+        <h3>Amazon FBA vs FBM 마진 계산기 (2026)</h3>
+        <p>2026년 미국 요금표로 추천 수수료(referral fee), 성수기·비수기 처리비와 3.5% 연료 할증, 월 보관료, 장기 재고 할증, 반품, ACOS에 $0.99 개인 판매 플랜까지 넣어 개당 순마진과 월·연 이익을 계산합니다. 아마존 물류(FBA)와 직접 배송(FBM) 중 어느 쪽이 유리한지, 손익분기 판매가까지 나란히 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">FBA·FBM 비교 →</span>
+      </a>
+
+      <a class="card" href="/b2b-calc/payment-processor-comparison-2026.html" data-keywords="Stripe, Gumroad, Paddle, Lemon Squeezy, 결제 수수료, MoR, merchant of record, 실효 요율">
+        <div class="ico" aria-hidden="true">⚖️</div>
+        <span class="tag">신규 · 결제 수수료 · 2026 요율</span>
+        <h3>결제 대행사 비교 2026 — Stripe·Gumroad·Paddle·Lemon Squeezy</h3>
+        <p>같은 한 건의 판매를 네 결제 대행사에 넣어 센트 단위 수수료와 실효 요율을 나란히 비교합니다. Gumroad의 10% + 50¢에 카드 처리비, Paddle의 세금 포함 금액 기준 과금, Lemon Squeezy 정리(wind-down) 일정까지 2026년 공개 요율로 반영하고, 판매자 대신 세금을 신고하는 MoR 프리미엄이 얼마인지 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">수수료 비교 →</span>
       </a>
 
       <a class="card" href="/eu-trade-calc/">
@@ -1550,7 +1595,8 @@
     ['/voiceready/', '보이스 voice tts 대본'],
     ['/thumbcheck/', '썸네일 thumbnail'],
     ['/quickcalc/', '크롬 확장 chrome extension'],
-    ['/finds/', '쇼츠 꿀템 finds']
+    ['/finds/', '쇼츠 꿀템 finds'],
+    ['/finds-en/', '영어 english en 미국 usa 상품 허브 finds-en']
   ];
   function langFor(href) {
     for (var i = 0; i < PATHS.length; i++) {
