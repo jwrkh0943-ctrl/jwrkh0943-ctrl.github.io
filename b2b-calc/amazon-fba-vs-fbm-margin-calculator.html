@@ -262,6 +262,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
 .legal a{color:var(--ink-2)}
 
 .kpi-val{font-variant-numeric:tabular-nums}
+@media(min-width:561px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pos-main{color:var(--good)}.neg-main{color:var(--bad)}
 .answer .big .pos-main,.answer .big .neg-main{display:inline}
 .tbl tr.hl{background:color-mix(in srgb,var(--brand) 7%,transparent)}
@@ -477,7 +478,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
             <tbody id="breakBody"></tbody>
           </table>
         </div>
-        <ul class="kpis" style="margin-top:10px">
+        <ul class="kpis k3" style="margin-top:10px">
           <li class="kpi"><dt>Monthly revenue</dt><dd id="kRevenue">—</dd></li>
           <li class="kpi"><dt>Break-even price, FBA</dt><dd id="kFbaBE">—</dd></li>
           <li class="kpi"><dt>Break-even price, FBM</dt><dd id="kFbmBE">—</dd></li>
