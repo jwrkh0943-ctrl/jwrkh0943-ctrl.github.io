@@ -203,6 +203,19 @@
   footer .fnote{margin-top:12px;max-width:78ch;line-height:1.6}
   .totop{display:inline-block;margin-top:14px;color:#7f89a8;text-decoration:none;font-size:12.5px}
   .totop:hover{color:#fff}
+
+  /* buying guides */
+  .guides{margin:34px 0 0}
+  .guides h2{font-family:Outfit,Inter,sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:800}
+  .guidesub{color:#9aa3c0;font-size:13.5px;margin:0 0 14px}
+  .guidegrid{display:grid;gap:12px}
+  @media(min-width:720px){.guidegrid{grid-template-columns:1fr 1fr}}
+  .guidecard{display:block;text-decoration:none;background:linear-gradient(160deg,#1e2440,#161a2c 70%);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .guidecard:hover{border-color:#46507f;background:linear-gradient(160deg,#232a4b,#181d31 70%)}
+  .gk{display:inline-block;font-family:Outfit,Inter,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
+  .guidecard h3{font-family:Outfit,Inter,sans-serif;font-size:17px;line-height:1.32;letter-spacing:-.01em;margin:0 0 7px;font-weight:800;color:#fff}
+  .guidecard p{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:#bfc7dd}
+  .guidecard .go{font-size:13px;font-weight:800;color:var(--coral2)}
 </style>
 <script async src="../ga4.js"></script>
 </head>
@@ -218,10 +231,11 @@
     </a>
     <nav aria-label="Sections">
       <a href="#episodes">Episodes</a>
+      <a href="#guides">Guides</a>
       <a href="#method">How we pick</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="#privacy">Privacy</a>
+      <a href="privacy.html">Privacy</a>
       <a href="https://www.youtube.com/@1min_finds_lab" target="_blank" rel="noopener">YouTube&nbsp;↗</a>
     </nav>
   </header>
@@ -239,7 +253,27 @@
     </div>
   </section>
 
-  <p class="disclosure"><b>Affiliate disclosure.</b> As an Amazon Associate, 1Min Finds Lab earns from qualifying purchases. Links to Amazon on this page are affiliate links once our Associates account is active; they cost you nothing extra and never change which products we cover or what we say about them.</p>
+  <p class="disclosure"><b>Affiliate disclosure.</b> As an Amazon Associate, 1Min Finds Lab earns from qualifying purchases. Links to Amazon on this page are affiliate links once our Associates account is active; they cost you nothing extra and never change which products we cover or what we say about them. Prices and stock change constantly, so the current price is always the one shown on Amazon, not here.</p>
+
+  <section class="guides" id="guides" aria-labelledby="guides-h">
+    <h2 id="guides-h">Buying guides</h2>
+    <p class="guidesub">Two longer reads that put the episodes in context: one room at a time, one problem at a time.</p>
+    <div class="guidegrid">
+      <a class="guidecard" href="desk-setup-guide.html">
+        <span class="gk">Guide 01 · Desk</span>
+        <h3>The small-apartment desk setup, in the order that actually matters</h3>
+        <p>What to buy first when your desk is also the dining table, which purchases are a waste of a small room, and how light, warmth and cable clutter fit into about a square metre.</p>
+        <span class="go">Read the desk guide &rarr;</span>
+      </a>
+      <a class="guidecard" href="humidity-guide.html">
+        <span class="gk">Guide 02 · Indoor air</span>
+        <h3>Why small apartments get humid &mdash; and what actually helps</h3>
+        <p>Winter dryness, steamy bathrooms, fogged windows and the damp that shows up in a studio flat. What a humidifier can and cannot do, and the cheaper fixes to try first.</p>
+        <span class="go">Read the humidity guide &rarr;</span>
+      </a>
+    </div>
+  </section>
+
 
   <nav class="toc" id="episodes" aria-label="Episode list">
     <h2>All episodes</h2>
@@ -274,12 +308,12 @@
     </div>
     <div class="epbody">
       <p>Indoor humidity in winter can fall below 20%, and the first sign is usually a raw throat at three in the morning. A cool-mist humidifier addresses that without heating the room: it pushes a fine mist of room-temperature water, which is why it is the type paediatricians tend to recommend around beds and desks. This AquaOasis model keeps the feature list short — a 2.2-litre tank, a 360° nozzle you can aim away from the wall, automatic shut-off when the tank empties, and no filter to buy. Owners describe it as quiet enough for a bedroom, and the no-filter design means running it costs nothing beyond water and electricity.</p>
-      <p>The catch is capacity. A 2.2-litre tank is on the small side for a dry room, so expect to top it up most nights, and plan on a weekly rinse so the tank does not start to smell. It suits a bedroom or a small study; it is not the machine for a whole flat.</p>
+      <p>The catch is capacity. AquaOasis quotes more than 26 hours on a single fill, which is optimistic at the higher mist settings: owners in a dry bedroom report topping it up about once a night. Plan on a weekly rinse too, so the tank does not start to smell. It suits a bedroom or a small study; it is not the machine for a whole flat.</p>
       <div class="notes">
-        <div class="note catch"><span class="k">The catch</span><span class="v">A 2.2 L tank empties fast — plan on one refill every night, plus a weekly clean.</span></div>
+        <div class="note catch"><span class="k">The catch</span><span class="v">Runtime depends on the mist setting — high output empties the 2.2 L tank overnight. Weekly rinse needed.</span></div>
         <div class="note"><span class="k">Best for</span><span class="v">Bedrooms and small rooms that get dry in winter, especially where a heater runs overnight.</span></div>
         <div class="note"><span class="k">Skip it if</span><span class="v">You want to humidify an open-plan living area, or you would rather not refill something daily.</span></div>
-        <div class="note"><span class="k">Checked</span><span class="v">5 December 2026 · listing details only. The full Amazon detail page could not be opened for this episode, so only values stated in the listing are shown.</span></div>
+        <div class="note"><span class="k">Checked</span><span class="v">5 December 2026 · listing specifications and review themes. Runtime and room size are the manufacturer's claims.</span></div>
       </div>
       <table class="spec">
         <caption>Specifications</caption>
@@ -289,11 +323,12 @@
           <tr><th>Nozzle</th><td>360° rotating mist outlet</td></tr>
           <tr><th>Filter</th><td>None required</td></tr>
           <tr><th>Safety</th><td>Automatic shut-off when the tank runs dry</td></tr>
+          <tr><th>Runtime</th><td>Up to 26 hours per fill (manufacturer claim)</td></tr>
           <tr><th>Noise</th><td>Described as quiet operation for bedrooms</td></tr>
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="aqua-oasis-22l-cool-mist-humidifier">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B08FKYJHCF" target="_blank" rel="noopener" data-amz="aqua-oasis-22l-cool-mist-humidifier">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/QtRBoVvyla0" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -336,7 +371,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="astroai-27in-snow-brush-ice-scraper">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B07VGR4611" target="_blank" rel="noopener" data-amz="astroai-27in-snow-brush-ice-scraper">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/E7SDbz2aXlA" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -378,7 +413,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="fullstar-4in1-vegetable-chopper">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B0764HS4SL" target="_blank" rel="noopener" data-amz="fullstar-4in1-vegetable-chopper">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/odzVTnJj6XU" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -422,7 +457,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="tulpock-heated-desk-pad">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B0DC7TRL94" target="_blank" rel="noopener" data-amz="tulpock-heated-desk-pad">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/QC7DW-umU9s" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -466,7 +501,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="jobsite-boot-dryer">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B07P33FT7F" target="_blank" rel="noopener" data-amz="jobsite-boot-dryer">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/iasWE3CuU88" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -509,7 +544,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="cobbe-filtered-shower-head">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B0BJDPJNN3" target="_blank" rel="noopener" data-amz="cobbe-filtered-shower-head">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/wp9FwBH7qPg" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -552,7 +587,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="zulay-milk-frother-wand">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B074ZL35DH" target="_blank" rel="noopener" data-amz="zulay-milk-frother-wand">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/98NrE_yLxuU" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -596,7 +631,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="leebein-electric-spin-scrubber">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B09P51V2LH" target="_blank" rel="noopener" data-amz="leebein-electric-spin-scrubber">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/TdRr34ZHYII" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -639,7 +674,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="philips-fabric-shaver-gc026">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B00E3862DE" target="_blank" rel="noopener" data-amz="philips-fabric-shaver-gc026">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/RI0IlzuzNK8" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -683,7 +718,7 @@
         </tbody>
       </table>
       <div class="actions">
-        <a class="btn btn-amz" href="#" data-amz="quntis-screenlinear-pro-light-bar">Check current price on Amazon</a>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B08DKQ3JG1" target="_blank" rel="noopener" data-amz="quntis-screenlinear-pro-light-bar">View on Amazon</a>
         <a class="btn btn-yt" href="https://youtube.com/shorts/4tpQDfXaY8c" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg>
           Watch the 60-second review
@@ -743,7 +778,7 @@
   <div class="panel" id="privacy" style="margin-top:18px">
     <h2>Privacy</h2>
     <p>This page is a static site. It sets no cookies of its own, asks for no account and collects no form data. It loads two third-party resources: Google Fonts for typography, and Google Analytics 4 with IP anonymisation to count page views. Clicking an Amazon or YouTube link takes you to that service, where its own privacy policy applies — and, once our Associates account is active, the Amazon link carries an affiliate tag that tells Amazon the visit came from here.</p>
-    <p>Nothing on this page identifies you to us. The fuller site policy for the wider tool lab is at <a class="link" href="../privacy.html">jwrkh0943-ctrl.github.io/privacy.html</a>.</p>
+    <p>Nothing on this page identifies you to us. The full policy &mdash; what Google Analytics 4 records, how Amazon links work, cookies and how to reach us &mdash; is on the <a class="link" href="privacy.html">Privacy page</a>.</p>
   </div>
 
   <footer>
@@ -754,10 +789,11 @@
       </div>
       <nav aria-label="Footer">
         <a href="#episodes">Episodes</a>
+        <a href="#guides">Guides</a>
         <a href="#method">How we pick</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="#privacy">Privacy</a>
+        <a href="privacy.html">Privacy</a>
         <a href="https://www.youtube.com/@1min_finds_lab" target="_blank" rel="noopener">YouTube</a>
       </nav>
     </div>
