@@ -136,6 +136,7 @@
   }
   /* ── 허브 검색 ─────────────────────────────────────────────── */
   section[id]{scroll-margin-top:82px}
+  .card[hidden]{display:none}
   .hsearch{position:sticky;top:0;z-index:40;margin:0 -20px 4px;padding:10px 20px 10px;
     background:rgba(15,18,32,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     border-bottom:1px solid transparent;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
@@ -1562,14 +1563,22 @@
   }
 
   /* ── 카드 색인 ─────────────────────────────────────────────────────────── */
-  var recs = [];
+  var recs = [], extras = [], boxes = [];
+  function boxFor(el) {
+    for (var i = 0; i < boxes.length; i++) { if (boxes[i].el === el) { return boxes[i]; } }
+    var b = { el: el, nodes: [] };
+    boxes.push(b);
+    return b;
+  }
   (function collect() {
     var all = document.querySelectorAll('a.card[href]');
     for (var i = 0; i < all.length; i++) {
       var a = all[i];
-      if (a.closest('#region-rec')) { continue; }         /* 로케일 추천 카드는 같은 도구의 사본이라 색인하지 않는다 */
+      var sec = a.closest('section');
+      if (!sec || SEARCHABLE.indexOf(sec.id) < 0) { continue; }   /* 결과를 보여 줄 섹션의 카드만 다룬다 */
       var href = a.getAttribute('href') || '';
-      if (!href || href.charAt(0) === '#') { continue; }
+      boxFor(a.parentNode).nodes.push(a);
+      if (!href || href.charAt(0) === '#') { extras.push(a); continue; }   /* 소개 카드처럼 검색 대상이 아닌 카드 */
       var h3 = a.querySelector('h3');
       var tag = a.querySelector('.tag');
       var p = a.querySelector('p');
@@ -1581,7 +1590,6 @@
       recs.push({
         el: a,
         box: a.parentNode,
-        sec: a.closest('section'),
         h3: h3, tag: tag, p: p,
         orig: i,
         title: title,
@@ -1608,7 +1616,7 @@
           t: choWords(title),
           g: choWords(tagText),
           d: choWords(desc + ' ' + kw)
-        },
+        }
       });
     }
   }());
@@ -1694,7 +1702,7 @@
   }
 
   /* ── 상태 ─────────────────────────────────────────────────────────────── */
-  var idle = [], visible = [], lastKey = '', tracking = 0, filterTimer = 0, gaTimer = 0, boxList = [];
+  var idle = [], visible = [], lastKey = '', tracking = 0, filterTimer = 0, gaTimer = 0, boxList = [], secNotes = [];
 
   (function snapshot() {
     for (var i = 0; i < IDLE_HIDDEN.length; i++) {
@@ -1703,7 +1711,10 @@
     }
     for (var j = 0; j < SEARCHABLE.length; j++) {
       var sec = document.getElementById(SEARCHABLE[j]);
-      if (sec) { boxList.push(sec); }
+      if (!sec) { continue; }
+      boxList.push(sec);
+      var notes = sec.querySelectorAll('.sub, .note');
+      for (var k = 0; k < notes.length; k++) { secNotes.push(notes[k]); }
     }
   }());
 
@@ -1734,20 +1745,13 @@
 
     var i, rec;
     if (!active) {
-      for (i = 0; i < recs.length; i++) { rec = recs[i]; resetCard(rec); rec.el.hidden = false; rec.el.classList.remove('is-kb'); }
-      var byBox = {};
-      for (i = 0; i < recs.length; i++) {
-        rec = recs[i];
-        var key = rec.box;
-        if (!byBox[key]) { byBox[key] = []; }
-        byBox[key].push(rec);
-      }
-      for (var b in byBox) {
-        if (!Object.prototype.hasOwnProperty.call(byBox, b)) { continue; }
-        var list = byBox[b].sort(function (x, y) { return x.orig - y.orig; });
-        for (i = 0; i < list.length; i++) { list[i].box.appendChild(list[i].el); }
+      for (i = 0; i < recs.length; i++) { resetCard(recs[i]); recs[i].el.hidden = false; recs[i].el.classList.remove('is-kb'); }
+      for (i = 0; i < extras.length; i++) { extras[i].hidden = false; extras[i].classList.remove('is-kb'); }
+      for (i = 0; i < boxes.length; i++) {
+        for (var bq = 0; bq < boxes[i].nodes.length; bq++) { boxes[i].el.appendChild(boxes[i].nodes[bq]); }
       }
       for (i = 0; i < boxList.length; i++) { boxList[i].hidden = false; }
+      for (i = 0; i < secNotes.length; i++) { secNotes[i].hidden = false; }
       for (i = 0; i < idle.length; i++) { idle[i].el.hidden = idle[i].hidden; }
       countEl.textContent = '';
       keyEl.hidden = false;
@@ -1756,6 +1760,8 @@
       setUrl('');
       return;
     }
+
+    for (i = 0; i < extras.length; i++) { extras[i].hidden = true; extras[i].classList.remove('is-kb'); }
 
     var tokens = trimmed.split(/\s+/).filter(function (t) { return norm(t).length > 0; });
     var toks = tokens.map(norm);
@@ -1802,6 +1808,7 @@
       sec.hidden = !any;
     }
     for (i = 0; i < idle.length; i++) { idle[i].el.hidden = true; }
+    for (i = 0; i < secNotes.length; i++) { secNotes[i].hidden = true; }
 
     countEl.textContent = '계산기 ' + hits.length + '개';
     keyEl.hidden = true;
