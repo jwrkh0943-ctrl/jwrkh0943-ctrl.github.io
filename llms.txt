@@ -78,6 +78,7 @@ Localised calculators built on each country's rules.
 
 Shopping and browser tools.
 
+- [2026 Freelance Tax & Compliance Index](2026-freelance-tax-index.html): 2026 tax, social-contribution and e-invoicing rules for the US, Korea, Japan, Germany, Spain and France, plus EU AI Act and EAA duties, with official sources and calculator links. (English)
 - [Shorts product link hub](finds/): One card per product featured in a video, with the current store link.
 - [ThumbCheck](thumbcheck/): Chrome extension landing page: checks a YouTube thumbnail at feed size and measures text contrast.
 - [QuickCalc](quickcalc/): Chrome extension landing page: time zones for freelance calls and fee-adjusted hourly rates.

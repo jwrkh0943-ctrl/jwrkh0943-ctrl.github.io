@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 Freelance Tax &amp; Compliance Index — US, Korea, Japan, Germany, Spain, France compared</title>
+<meta name="description" content="What a freelancer actually owes in 2026: 1099 and S-corp rules in the US, Korea's 3.3% withholding and May settlement, Japan's 20%→30% invoice rules, Germany's €25,000 Kleinunternehmer line, Spain's Verifactu move to 2028, France's September 2026 e-invoicing start, plus EU AI Act and EAA duties. Every figure sourced, every calculator linked.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/2026-freelance-tax-index.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="2026 Freelance Tax &amp; Compliance Index — seven systems on one page">
+<meta property="og:description" content="US 1099 and S-corp, Korea 3.3% and the May settlement, Japan's 20%→30% invoice specials, Germany's €25,000 VAT line, Spain's Verifactu shift to 2028, France's September 2026 e-invoicing start, EU AI Act and EAA. Verified figures with official sources.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/2026-freelance-tax-index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "2026 Freelance Tax & Compliance Index",
+      "description": "A sourced comparison of the 2026 freelance tax, social contribution and e-invoicing rules in the United States, South Korea, Japan, Germany, Spain and France, plus the EU AI Act and European Accessibility Act.",
+      "url": "https://jwrkh0943-ctrl.github.io/2026-freelance-tax-index.html",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "Tools Lab", "url": "https://jwrkh0943-ctrl.github.io/" },
+      "publisher": { "@type": "Organization", "name": "Tools Lab", "url": "https://jwrkh0943-ctrl.github.io/" },
+      "isAccessibleForFree": true,
+      "about": ["freelance tax", "self-employment tax", "e-invoicing", "social security contributions", "VAT"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Tools Lab", "item": "https://jwrkh0943-ctrl.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "2026 Freelance Tax & Compliance Index", "item": "https://jwrkh0943-ctrl.github.io/2026-freelance-tax-index.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Korea's 3.3% withholding the final tax on freelance income?", "acceptedAnswer": { "@type": "Answer", "text": "No. The 3.3% taken at payment (3.0% income tax plus 0.3% local income tax) is a prepayment. Your actual liability is settled on the comprehensive income tax return filed 1–31 May of the following year, at progressive rates from 6% to 45% plus a 10% local surtax, after deducting business expenses. If your expenses are high, the 3.3% is usually refunded in part; if your other income pushes you into a higher bracket, you pay more." } },
+        { "@type": "Question", "name": "Does Japan's 20% invoice special rule still apply in 2027?", "acceptedAnswer": { "@type": "Answer", "text": "No. The 20% special (nwari tokurei) applies to consumption tax periods containing 30 September 2026, so for a calendar-year individual business 2026 is the last year. For 2027 and 2028 individual businesses may use the new 30% special (sanwari tokurei) instead, which does not exist for companies. From 2029 the choice is simplified taxation by industry or the standard input-tax method." } },
+        { "@type": "Question", "name": "When does Spain's Verifactu obligation start?", "acceptedAnswer": { "@type": "Answer", "text": "Before 6 October 2028 for every taxpayer affected. Real Decreto-ley 43/2026 of 24 November 2026 removed the earlier split dates of 1 January and 1 July 2027 and tied the deadline to the B2B e-invoicing calendar of Real Decreto 238/2026: 6 October 2027 for businesses above €8 million of turnover and 6 October 2028 for everyone else. The AEAT confirmed 6 October 2028 as the date by which invoicing systems must be adapted." } },
+        { "@type": "Question", "name": "Do I need to issue e-invoices in Germany as a Kleinunternehmer?", "acceptedAnswer": { "@type": "Answer", "text": "You must be able to receive them, but you are exempt from issuing them. Since 1 January 2025 every domestic business must be able to receive a structured e-invoice, with an email inbox sufficient for receipt. Under §34a UStDV, invoices for services by small businesses under §19 UStG may still be issued as other invoices. If you leave the Kleinunternehmer regime, the issuing duty starts from that point." } },
+        { "@type": "Question", "name": "Which of these countries taxes a freelancer the least in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "There is no single cheapest country, because a headline rate hides what it buys. Germany lets you invoice without VAT up to €25,000 of prior-year turnover but income tax and trade tax still apply; Korea withholds only 3.3% at source but that is an instalment against progressive tax and health-insurance contributions follow the income; the United States charges 15.3% self-employment tax on 92.35% of profit with no automatic health cover. Compare total burden — tax plus contributions plus what the contribution buys — at your own profit level, which is what the linked calculators do." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0f1220; --panel:#171b2e; --panel2:#1d2238; --line:#2a3050;
+    --text:#e8ebf5; --muted:#9aa3c0; --accent:#6c8bff; --accent2:#41d8b0;
+    --warn:#ffb454;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -8%, #23306b55, transparent 60%),
+      radial-gradient(700px 420px at 92% 0%, #1c5e5266, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;text-decoration:none;color:var(--text);white-space:nowrap}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{color:var(--muted);font-weight:600;font-size:13px}
+  nav.top{display:flex;gap:16px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  .hero{padding:52px 0 28px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(27px,4.2vw,42px);line-height:1.22;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.6vw,17.5px);color:#c3cae0;max-width:720px;margin:0}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--muted);font-size:13px}
+  .meta-row span{display:inline-flex;align-items:center;gap:6px}
+  .meta-row b{color:#dfe4f3;font-weight:700}
+
+  .stats{display:grid;gap:12px;grid-template-columns:1fr;margin:26px 0 8px}
+  @media(min-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;min-width:0}
+  .stat b{display:block;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.02em;line-height:1.15;color:#fff}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+
+  h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em;margin:52px 0 6px}
+  h3{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .jump a{display:inline-block;font-size:13px;font-weight:600;text-decoration:none;color:#cfd6ea;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+  .jump a:hover{border-color:#3b4778;color:#fff}
+
+  /* table */
+  .table-wrap{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  table{border-collapse:collapse;width:100%;min-width:880px;table-layout:fixed;font-size:13.5px}
+  caption{text-align:left;padding:16px 18px 0;color:var(--muted);font-size:12.5px}
+  th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid #232a45}
+  thead th{position:sticky;top:0;background:#1b2036;color:#cfd6ea;font-size:12px;text-transform:uppercase;letter-spacing:.04em;z-index:1}
+  tbody th{font-size:14px;white-space:nowrap;background:#171b2e;position:sticky;left:0;z-index:2;box-shadow:1px 0 0 #232a45}
+  tbody th a{text-decoration:none;color:#fff;border-bottom:1px solid #3b4778}
+  thead th:first-child{left:0;z-index:3;box-shadow:1px 0 0 #232a45}
+  tbody tr:hover th{background:#1b2136}
+  tbody tr:hover{background:#1b2136}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td b{color:#fff}
+  td .muted{color:var(--muted)}
+  .swipe{display:block;padding:9px 18px 12px;color:var(--muted);font-size:12px}
+  @media(min-width:900px){.swipe{display:none}}
+
+  /* small screens: the table becomes one card per country, no sideways scrolling */
+  @media(max-width:700px){
+    .table-wrap{border:0;background:transparent;border-radius:0;overflow:visible}
+    .table-scroll{overflow:visible}
+    table,thead,tbody,tr,th,td{display:block}
+    table{min-width:0;table-layout:auto;font-size:14px}
+    caption{padding:0 2px 12px}
+    thead{display:none}
+    tbody tr{background:#131728;border:1px solid #262d49;border-radius:14px;padding:8px 0 10px;margin:0 0 10px}
+    tbody tr:hover{background:#131728}
+    tbody th{position:static;background:transparent;box-shadow:none;border:0;padding:8px 14px 6px;font-size:16px;white-space:normal}
+    tbody td{border:0;padding:7px 14px;color:#c3cae0}
+    tbody td::before{display:block;content:attr(data-l);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin-bottom:2px}
+    .swipe{display:none}
+  }
+
+  /* country cards */
+  .country{margin:26px 0 0;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;scroll-margin-top:16px}
+  .country-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:4px}
+  .country-head h3{font-size:clamp(19px,2.4vw,23px);font-weight:800;letter-spacing:-.02em;margin:0}
+  .country-head .code{font-size:12px;font-weight:700;color:var(--accent2);background:#41d8b014;border:1px solid #41d8b02e;border-radius:6px;padding:2px 7px;letter-spacing:.06em}
+  .verdict{color:#cdd4e7;font-size:14.8px;margin:6px 0 18px}
+  .figures{display:grid;gap:10px;grid-template-columns:1fr;margin:0 0 18px}
+  @media(min-width:640px){.figures{grid-template-columns:repeat(3,1fr)}}
+  .figure{background:#131728;border:1px solid #262d49;border-radius:12px;padding:12px 13px;min-width:0}
+  .figure b{display:block;font-size:19px;letter-spacing:-.02em;color:#fff;line-height:1.25}
+  .figure span{display:block;font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+  .cols{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+  .country h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin:0 0 8px}
+  .country ul,.country ol{margin:0 0 14px;padding-left:20px;color:#c3cae0;font-size:14.2px}
+  .country li{margin:6px 0}
+  .country li b{color:#fff}
+  .sources{font-size:13px;color:var(--muted);border-top:1px solid #262d49;padding-top:12px;margin-top:4px}
+  .sources a{color:#9fb3ff;text-decoration:none;border-bottom:1px solid #2f3a63}
+  .sources a:hover{color:#fff}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;padding:9px 14px;min-height:40px;text-decoration:none;border:1px solid var(--line);background:#20263d;color:#dfe4f3}
+  .btn:hover{border-color:#3b4778;color:#fff}
+  .btn.primary{background:#2f6bff;border-color:#2f6bff;color:#fff}
+  .btn.primary:hover{background:#265ae0}
+  .btn[data-done="1"]{background:#123a2c;border-color:#1d6b4f;color:#8ff0c8}
+
+  .eu{display:grid;gap:16px;grid-template-columns:1fr;margin-top:18px}
+  @media(min-width:760px){.eu{grid-template-columns:1fr 1fr}}
+  .eu .country{margin:0}
+
+  .method{background:#141830;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:18px}
+  .method p,.method li{color:#c3cae0;font-size:14.4px}
+  .method ul{padding-left:20px;margin:8px 0 0}
+
+  .tools{display:grid;gap:10px;grid-template-columns:1fr;margin-top:16px}
+  @media(min-width:640px){.tools{grid-template-columns:1fr 1fr}}
+  .tools a{display:block;text-decoration:none;color:var(--text);background:#131728;border:1px solid #262d49;border-radius:12px;padding:13px 15px;font-size:14px}
+  .tools a:hover{border-color:#3b4778}
+  .tools span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+
+  details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  details.faq summary{cursor:pointer;font-weight:700;font-size:15px}
+  details.faq p{margin:10px 0 0;color:#b9c1d9;font-size:14.3px}
+
+  .cite-box{background:#101526;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+  .cite-box textarea{width:100%;min-height:96px;margin-top:10px;resize:vertical;background:#0c1020;color:#cfd6ea;border:1px solid #262d49;border-radius:10px;padding:11px 12px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text);text-decoration:underline}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .copied-note{font-size:12.5px;color:var(--accent2);min-height:1em}
+  @media print{body{background:#fff;color:#111} .table-scroll{overflow:visible} table{min-width:0} .jump,.actions,footer{display:none}}
+</style>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#index">Skip to the comparison</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>툴랩</small></a>
+    <nav class="top" aria-label="On this page">
+      <a href="#index">The table</a>
+      <a href="#us">Countries</a>
+      <a href="#eu">EU rules</a>
+      <a href="#method">Method</a>
+      <a href="#tools">Calculators</a>
+      <a href="/">All tools</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Updated 5 December 2026 · 7 systems · every figure linked to its statute</span>
+      <h1>What a freelancer <em>actually owes</em> in 2026 — seven tax systems on one page</h1>
+      <p class="lead">Headline rates lie by omission. Korea's 3.3% is an instalment, not a tax. Germany's €25,000 line buys VAT freedom, not income-tax freedom. Japan's 20% invoice special dies with the 2026 tax year. This page lines up the 2026 rules for the United States, Korea, Japan, Germany, Spain, France and the EU-wide digital duties, with the exact date that bites next — and a free calculator for each.</p>
+      <div class="meta-row">
+        <span>🗓️ <b>Cut-off:</b> statutes in force on 5 Dec 2026</span>
+        <span>🧾 <b>19 official sources</b> linked</span>
+        <span>🧮 <b>15 free calculators</b> linked</span>
+        <span>✍️ <b>Not tax advice</b></span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Four numbers that decide 2026">
+      <div class="stat"><b>15.3%</b><span>US self-employment tax on 92.35% of net profit — the Social Security part stops at $184,500</span></div>
+      <div class="stat"><b>3.3%</b><span>Korea withholds this on freelance payments; the real bill arrives in the May return</span></div>
+      <div class="stat"><b>20% → 30%</b><span>Japan's invoice special: 20% through the 2026 tax year, 30% for individual businesses in 2027–2028</span></div>
+      <div class="stat"><b>€25,000</b><span>Germany's prior-year turnover ceiling for VAT-free invoicing under §19 UStG</span></div>
+    </section>
+
+    <section id="index">
+      <h2>The table: 2026 in five columns</h2>
+      <p class="sub">Sorted by who pays at source. The last column is the date you cannot move — not the one you will hear about most.</p>
+      <div class="jump" aria-label="Jump to a jurisdiction">
+        <a href="#us">🇺🇸 United States</a>
+        <a href="#kr">🇰🇷 Korea</a>
+        <a href="#jp">🇯🇵 Japan</a>
+        <a href="#de">🇩🇪 Germany</a>
+        <a href="#es">🇪🇸 Spain</a>
+        <a href="#fr">🇫🇷 France</a>
+        <a href="#eu">🇪🇺 EU-wide</a>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table of freelance tax rules by country, scrollable horizontally">
+          <table>
+            <colgroup>
+              <col style="width:138px">
+              <col style="width:168px">
+              <col style="width:268px">
+              <col style="width:172px">
+              <col style="width:134px">
+            </colgroup>
+            <caption>2026 freelance tax, contribution and e-invoicing rules. Figures are statutory values in force on 5 December 2026; local surtaxes and credits are not included.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Jurisdiction</th>
+                <th scope="col">Regime in 2026</th>
+                <th scope="col">Tax you pay</th>
+                <th scope="col">Social contributions</th>
+                <th scope="col">Next fixed date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#us">🇺🇸 United States</a></th>
+                <td data-l="Regime in 2026">Sole proprietor on 1099-NEC; S-corp optional</td>
+                <td data-l="Tax you pay"><b>15.3%</b> self-employment tax on 92.35% of profit + federal income tax after the <b>$16,100</b> standard deduction; 20% QBI deduction below $201,750 (single)</td>
+                <td data-l="Social contributions">None beyond SE tax; health cover is bought privately</td>
+                <td data-l="Next fixed date"><b>15 Jan 2027</b> — Q4 estimated payment</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#kr">🇰🇷 Korea</a></th>
+                <td data-l="Regime in 2026">Business income of an individual; simplified or general VAT taxpayer</td>
+                <td data-l="Tax you pay"><b>3.3%</b> withheld at payment (3.0% + 0.3% local) as a prepayment; final progressive 6–45% + 10% local surtax after expenses</td>
+                <td data-l="Social contributions">Health insurance <b>7.19%</b> total in 2026; wage earners pay extra premium above ₩20M of side income</td>
+                <td data-l="Next fixed date"><b>1–31 May 2027</b> — comprehensive income tax return</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#jp">🇯🇵 Japan</a></th>
+                <td data-l="Regime in 2026">Individual business; invoice-registered or exempt</td>
+                <td data-l="Tax you pay"><b>10.21%</b> withheld on manuscript, design, lecture and translation fees; consumption tax via <b>20%</b> invoice special (last year 2026)</td>
+                <td data-l="Social contributions">National pension and national health insurance, income-assessed; the ¥1.06M wage test ended <b>1 Oct 2026</b></td>
+                <td data-l="Next fixed date"><b>2027</b> — 30% invoice special begins, individuals only</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#de">🇩🇪 Germany</a></th>
+                <td data-l="Regime in 2026">Kleinunternehmer (§19 UStG) or standard VAT</td>
+                <td data-l="Tax you pay">VAT-free if prior-year turnover <b>≤ €25,000</b> and current year <b>≤ €100,000</b>; income tax on profit; trade tax only for non-liberal professions</td>
+                <td data-l="Social contributions">Private or voluntary statutory health insurance; no fixed freelance rate</td>
+                <td data-l="Next fixed date"><b>1 Jan 2027</b> — e-invoicing required above €800,000 turnover</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#es">🇪🇸 Spain</a></th>
+                <td data-l="Regime in 2026">Autónomo in RETA, taxed by income brackets</td>
+                <td data-l="Tax you pay"><b>20%</b> quarterly prepayment (modelo 130) on profit; IRPF progressive, top marginal around 47%</td>
+                <td data-l="Social contributions"><b>31.5%</b> of your chosen base in 2026; flat €88.56/month for the first 12 months</td>
+                <td data-l="Next fixed date"><b>6 Oct 2027</b> — B2B e-invoicing above €8M turnover</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#fr">🇫🇷 France</a></th>
+                <td data-l="Regime in 2026">Micro-entrepreneur or régime réel</td>
+                <td data-l="Tax you pay"><b>12.3–25.6%</b> of turnover in cotisations, but income tax is separate: 0% to €11,600, 11% to €29,579, 30% to €84,577</td>
+                <td data-l="Social contributions">Included in the cotisation rate (12.3% goods, 21.2% services BIC, 25.6% BNC, 23.2% CIPAV)</td>
+                <td data-l="Next fixed date"><b>1 Sep 2027</b> — SMEs and micro-enterprises must issue e-invoices</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#eu">🇪🇺 EU-wide</a></th>
+                <td data-l="Regime in 2026">Digital duties that sit on top of any national regime</td>
+                <td data-l="Tax you pay">No tax — fines and market access</td>
+                <td data-l="Social contributions">—</td>
+                <td data-l="Next fixed date"><b>2 Dec 2026</b> — AI Act Article 50 grace ends</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <span class="swipe" aria-hidden="true">Swipe the table sideways →</span>
+      </div>
+    </section>
+
+    <h2 id="countries">Country by country</h2>
+    <p class="sub">Three figures that matter, what changed this year, and the official source behind each number. Copy the citation if you are writing about it.</p>
+
+    <article class="country" id="us">
+      <div class="country-head"><h3>🇺🇸 United States</h3><span class="code">USD · IRS</span></div>
+      <p class="verdict">The 15.3% is unavoidable on profit, but it is not 15.3% of everything: it applies to 92.35% of net earnings, and the 12.4% Social Security half stops at the wage base.</p>
+      <div class="figures">
+        <div class="figure"><b>$184,500</b><span>Social Security wage base for 2026 — the 12.4% part stops here</span></div>
+        <div class="figure"><b>$16,100</b><span>2026 standard deduction, single ($32,200 joint)</span></div>
+        <div class="figure"><b>$201,750</b><span>2026 199A threshold, single ($403,500 joint) for the 20% QBI deduction</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>What changed for 2026</h4>
+          <ul>
+            <li>The wage base rose to <b>$184,500</b> from $176,100, so high earners pay the 12.4% part on more profit.</li>
+            <li>Standard deduction <b>$16,100</b> single / <b>$32,200</b> joint; the 20% qualified business income deduction continues.</li>
+            <li>Estimated payments: <b>15 Apr, 15 Jun, 15 Sep 2026 and 15 Jan 2027</b>. Safe harbour is 90% of this year or 100% of last year (110% if AGI above $150,000).</li>
+            <li>An S-corp only saves the 15.3% on the salary you do <em>not</em> pay yourself — and reasonable compensation is the whole argument. Form 2553 is due by 15 March for a calendar year.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before your next invoice</h4>
+          <ol>
+            <li>Set aside <b>25–30%</b> of each 1099 payment until the quarterly date, not until April.</li>
+            <li>Deduct the employer half of SE tax and self-employed health premiums above the line.</li>
+            <li>If you are near $184,500 of profit, model salary vs distribution before electing S-corp status — payroll, filing and state fees eat small savings.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn primary" href="/b2b-calc/quarterly-estimated-tax-calculator.html">Quarterly estimate calculator →</a>
+            <a class="btn" href="/b2b-calc/s-corp-tax-savings-calculator.html">S-corp savings →</a>
+          </div>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener" target="_blank">IRS — self-employment tax</a> · <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener" target="_blank">IRS — estimated taxes</a> · <a href="https://www.irs.gov/instructions/i1099mec" rel="noopener" target="_blank">IRS — 1099-MISC/NEC instructions</a> · <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener" target="_blank">SSA — contribution and benefit base</a></p>
+      <div class="actions"><button class="btn" type="button" data-cite data-country="the United States" data-anchor="us">Copy citation</button></div>
+      <p class="copied-note" role="status" aria-live="polite"></p>
+    </article>
+
+    <article class="country" id="kr">
+      <div class="country-head"><h3>🇰🇷 Korea</h3><span class="code">KRW · NTS</span></div>
+      <p class="verdict">3.3% is the most misunderstood number in Korean freelancing: it is a prepayment collected by the client, and the year is settled in May at progressive rates — with health insurance following the income.</p>
+      <div class="figures">
+        <div class="figure"><b>3.3%</b><span>withheld at payment: 3.0% income tax + 0.3% local income tax</span></div>
+        <div class="figure"><b>6–45%</b><span>final progressive rate, plus a 10% local surtax on the tax</span></div>
+        <div class="figure"><b>₩20M</b><span>side-income threshold above which a wage earner pays extra health premium</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>What changed for 2026</h4>
+          <ul>
+            <li>Health insurance rate is <b>7.19%</b> of the contribution base (long-term care 0.9448% on top), up from 7.09% in 2025 — your side income is assessed at 100%, other employment income at 50%.</li>
+            <li>The comprehensive income tax return for 2026 income runs <b>1–31 May 2027</b>; the 3.3% already paid is credited.</li>
+            <li>Business expenses can be claimed by bookkeeping or by the statutory expense rate (simple or standard), which decides whether the withheld 3.3% comes back.</li>
+            <li>Registering as a simplified VAT taxpayer changes filing to once a year; general taxpayers file in January and July.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before your next invoice</h4>
+          <ol>
+            <li>Keep receipts for equipment, software and workspace — they are the difference between a refund and a bill in May.</li>
+            <li>If a day job pays your health insurance, watch the <b>₩20M</b> side-income line; above it the extra premium is charged on the excess.</li>
+            <li>Check which income type your payment is reported under — 사업소득 at 3.3% or 기타소득 at 8.8% — because it changes both the withholding and what you may deduct.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn primary" href="/taxcheck-kr/side-job.html">3.3% &amp; May settlement calculator →</a>
+            <a class="btn" href="/taxcheck-kr/annual-salary-net-pay-calculator.html">Net pay 2026 →</a>
+          </div>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://www.nts.go.kr/" rel="noopener" target="_blank">National Tax Service</a> · <a href="https://www.hometax.go.kr" rel="noopener" target="_blank">Hometax</a> · <a href="https://www.nhis.or.kr/" rel="noopener" target="_blank">National Health Insurance Service</a></p>
+      <div class="actions"><button class="btn" type="button" data-cite data-country="Korea" data-anchor="kr">Copy citation</button></div>
+      <p class="copied-note" role="status" aria-live="polite"></p>
+    </article>
+
+    <article class="country" id="jp">
+      <div class="country-head"><h3>🇯🇵 Japan</h3><span class="code">JPY · NTA</span></div>
+      <p class="verdict">Two clocks run at once: the invoice special that shrinks from 20% to 30% of sales tax, and the income wall that moved from ¥1.03M to ¥1.78M — the old advice is now wrong in both directions.</p>
+      <div class="figures">
+        <div class="figure"><b>20%</b><span>of sales tax under the invoice special — last tax year is 2026</span></div>
+        <div class="figure"><b>10.21%</b><span>withheld on manuscript, design, lecture and translation fees</span></div>
+        <div class="figure"><b>¥1.78M</b><span>2026 income-tax wall (salary deduction ¥740k + basic deduction ¥1.04M)</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>What changed for 2026</h4>
+          <ul>
+            <li>The <b>20% special</b> ends with the consumption-tax period containing <b>30 September 2026</b> — for a calendar-year individual, 2026 is the final year. It is not extended.</li>
+            <li><b>30% special</b> replaces it for individual businesses only, for the 2027 and 2028 tax years; companies cannot use it. From 2029 it is simplified taxation by industry or the standard method.</li>
+            <li>The income-tax wall moved from ¥1.03M to <b>¥1.78M</b>; resident tax becomes taxable around <b>¥1.19M</b> from fiscal 2027.</li>
+            <li>The <b>¥1.06M social-insurance wall</b> (¥88,000 monthly wage test) was abolished on <b>1 October 2026</b>; the 20-hour week, two-month employment and non-student tests remain.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before your next invoice</h4>
+          <ol>
+            <li>If you registered for invoices, compute 2026 at 20%, then re-run 2027 at 30% before you set next year's prices.</li>
+            <li>If you are a dependent, recompute the household's take-home under the ¥1.78M wall — working more can now pay.</li>
+            <li>Keep the withholding slips: 10.21% is credited in the annual return like any other prepayment.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn primary" href="/jp-calc/invoice-3wari-tokurei.html">20%→30% invoice comparison →</a>
+            <a class="btn" href="/jp-calc/nenshu-no-kabe-calculator.html">Income wall simulator →</a>
+          </div>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/2023/0023008-001.htm" rel="noopener" target="_blank">NTA — invoice system</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm" rel="noopener" target="_blank">NTA — 20% special</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm" rel="noopener" target="_blank">NTA — basic deduction</a></p>
+      <div class="actions"><button class="btn" type="button" data-cite data-country="Japan" data-anchor="jp">Copy citation</button></div>
+      <p class="copied-note" role="status" aria-live="polite"></p>
+    </article>
+
+    <article class="country" id="de">
+      <div class="country-head"><h3>🇩🇪 Germany</h3><span class="code">EUR · UStG</span></div>
+      <p class="verdict">The Kleinunternehmer line is the most attractive number in this table and the easiest to misread: no VAT on your invoices, no input VAT back, and income tax untouched.</p>
+      <div class="figures">
+        <div class="figure"><b>€25,000</b><span>prior-year turnover ceiling for VAT-free invoicing (§19 UStG)</span></div>
+        <div class="figure"><b>€100,000</b><span>current-year ceiling — breach it and VAT applies from that month</span></div>
+        <div class="figure"><b>2028</b><span>year e-invoicing becomes mandatory for every domestic business</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>What changed for 2026</h4>
+          <ul>
+            <li>The two-ceiling test has applied by law since 1 January 2025: <b>€25,000</b> in the previous calendar year and <b>€100,000</b> in the current one, turnover excluding VAT.</li>
+            <li><b>E-Rechnung</b>: every domestic business must be able to <em>receive</em> a structured e-invoice since 1 January 2025 (an email inbox is enough). Paper and PDF remain allowed until the end of 2026, and until the end of 2027 if prior-year turnover is up to €800,000.</li>
+            <li><b>Issuing</b> becomes mandatory on <b>1 January 2027</b> above €800,000 of 2026 turnover, and on <b>1 January 2028</b> for everyone else.</li>
+            <li>Kleinunternehmer are exempt from <em>issuing</em> e-invoices (§34a UStDV) but not from receiving them.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before your next invoice</h4>
+          <ol>
+            <li>Test the €25,000 line on the <em>prior</em> year, not this one — one good year puts you into standard VAT the next.</li>
+            <li>Voluntarily opting into VAT binds you for five calendar years; model it before you do.</li>
+            <li>If you bill businesses abroad, get the §19a UStG small-business VAT ID.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn primary" href="/de-rechner/kleinunternehmer-rechner.html">Kleinunternehmer check →</a>
+            <a class="btn" href="/de-rechner/xrechnung-checker.html">XRechnung / ZUGFeRD checker →</a>
+          </div>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html" rel="noopener" target="_blank">BMF — E-Rechnung FAQ</a> · <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile" rel="noopener" target="_blank">BMF letter, 15 Oct 2026</a></p>
+      <div class="actions"><button class="btn" type="button" data-cite data-country="Germany" data-anchor="de">Copy citation</button></div>
+      <p class="copied-note" role="status" aria-live="polite"></p>
+    </article>
+
+    <article class="country" id="es">
+      <div class="country-head"><h3>🇪🇸 Spain</h3><span class="code">EUR · AEAT</span></div>
+      <p class="verdict">Spain moved twice in 2026 and both moves postponed the bill: Verifactu and B2B e-invoicing now land together on 6 October 2028 for most autónomos.</p>
+      <div class="figures">
+        <div class="figure"><b>31.5%</b><span>of your contribution base in 2026 (28.30% common + 1.30% professional + 0.90% MEI + 1.0% other)</span></div>
+        <div class="figure"><b>€88.56</b><span>flat monthly quota for the first 12 months (€80 + €8.56 MEI)</span></div>
+        <div class="figure"><b>6 Oct 2028</b><span>Verifactu adaptation deadline for every taxpayer</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>What changed for 2026</h4>
+          <ul>
+            <li>The MEI rose from 0.80% to <b>0.90%</b>, so the total rate is 31.5%; the 15 income brackets are unchanged and the maximum base is <b>€5,101.20</b> a month.</li>
+            <li>Real Decreto 238/2026 and Orden HAC/1028/2026 (in force <b>6 October 2026</b>) set the B2B e-invoicing calendar: <b>6 October 2027</b> above €8M of turnover, <b>6 October 2028</b> for the rest.</li>
+            <li>Real Decreto-ley 43/2026 of <b>24 November 2026</b> deleted the 2027 Verifactu dates and tied adaptation to that same calendar: systems must be compliant <b>before 6 October 2028</b>.</li>
+            <li>Quarterly IRPF prepayment (modelo 130) stays at 20% of net profit; the annual RETA regularisation compares what you paid with your real income.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before your next invoice</h4>
+          <ol>
+            <li>Re-run the RETA regularisation: paying on a low provisional base now means a single large bill at the end of the year.</li>
+            <li>Keep a verifiable invoice chain now — hash, QR and sequential numbering — before the 2028 deadline makes it mandatory.</li>
+            <li>If you invoice other businesses, check whether your software already issues Facturae or Verifactu-compatible files.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn primary" href="/es-calc/autonomo-cuota-real-2026.html">2026 quota settlement →</a>
+            <a class="btn" href="/es-calc/verifactu-checker.html">Verifactu date checker →</a>
+          </div>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html" rel="noopener" target="_blank">AEAT — e-invoicing calendar</a> · <a href="https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html" rel="noopener" target="_blank">AEAT note, 25 Nov 2026</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295" rel="noopener" target="_blank">BOE — Real Decreto 238/2026</a></p>
+      <div class="actions"><button class="btn" type="button" data-cite data-country="Spain" data-anchor="es">Copy citation</button></div>
+      <p class="copied-note" role="status" aria-live="polite"></p>
+    </article>
+
+    <article class="country" id="fr">
+      <div class="country-head"><h3>🇫🇷 France</h3><span class="code">EUR · DGFiP</span></div>
+      <p class="verdict">The micro-entrepreneur rate looks like a tax and is not one: 12.3–25.6% of turnover pays social contributions, while income tax is computed separately on the profit after the 50%, 34% or 71% allowance.</p>
+      <div class="figures">
+        <div class="figure"><b>€203,100</b><span>2026–2028 turnover ceiling for sales (€83,600 for services)</span></div>
+        <div class="figure"><b>12.3–25.6%</b><span>cotisations by activity: sales 12.3%, services BIC 21.2%, BNC 25.6%, CIPAV 23.2%</span></div>
+        <div class="figure"><b>1 Sep 2026</b><span>all businesses must be able to receive e-invoices from this date</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>What changed for 2026</h4>
+          <ul>
+            <li>E-invoicing started on <b>1 September 2026</b>: every VAT-registered business, micro-entrepreneurs included, must be able to <b>receive</b> invoices through an approved platform.</li>
+            <li><b>Issuing</b> is mandatory for large and mid-sized companies since the same date, and for SMEs and micro-enterprises from <b>1 September 2027</b>.</li>
+            <li><b>Factur-X</b> remains the hybrid format French clients expect: a readable PDF with an embedded CII or UBL XML.</li>
+            <li>Since <b>15 February 2025</b>, LMNP amortisation is added back when the property is sold, so the rental regime's advantage is a deferral, not an exemption.</li>
+            <li>2026 income tax brackets: 0% to €11,600, 11% to €29,579, 30% to €84,577, 41% to €181,917, 45% above.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Before your next invoice</h4>
+          <ol>
+            <li>Choose an approved platform now if you invoice companies — receiving without one becomes a practical problem, not a theoretical one.</li>
+            <li>Keep turnover under the ceiling for the <em>whole</em> calendar year; exceeding it twice in a row moves you to the real regime.</li>
+            <li>If you rent furnished property, run the amortisation add-back before planning a sale.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn primary" href="/fr-calc/calculateur-auto-entrepreneur.html">Micro-entrepreneur calculator →</a>
+            <a class="btn" href="/fr-calc/factur-x-checker.html">Factur-X checker →</a>
+          </div>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation" rel="noopener" target="_blank">impots.gouv.fr — when the reform applies</a> · <a href="https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-2_mon-entreprise-sera-t-elle-obligee-de-facturer-electroniquement.pdf" rel="noopener" target="_blank">DGFiP — fiche 2 (Oct 2026)</a></p>
+      <div class="actions"><button class="btn" type="button" data-cite data-country="France" data-anchor="fr">Copy citation</button></div>
+      <p class="copied-note" role="status" aria-live="polite"></p>
+    </article>
+
+    <h2 id="eu">EU-wide duties that land on freelancers</h2>
+    <p class="sub">These apply whatever your national tax regime is, and they are checked by market surveillance rather than by a tax office.</p>
+    <div class="eu">
+      <article class="country" id="ai-act">
+        <div class="country-head"><h3>🤖 EU AI Act</h3><span class="code">Art. 50 · Art. 4</span></div>
+        <p class="verdict">If you sell a chatbot, a voice agent or AI-generated images to EU customers, disclosure is a product feature now, not marketing copy.</p>
+        <ul>
+          <li>Transparency duties under <b>Article 50</b> apply from <b>2 August 2026</b>; systems already on the market get until <b>2 December 2026</b> to carry the required markings.</li>
+          <li>Annex III high-risk rules now apply from <b>2 December 2027</b> and Annex I embedded systems from <b>2 August 2028</b>, after the Digital Omnibus.</li>
+          <li><b>Article 4</b> AI literacy: staff who use AI need training, and a record of it.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="/b2b-calc/eu-ai-act-checker.html">Article 50 checker →</a>
+        </div>
+        <p class="sources">Source: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">Regulation (EU) 2024/1689</a></p>
+        <div class="actions"><button class="btn" type="button" data-cite data-country="the EU AI Act" data-anchor="ai-act">Copy citation</button></div>
+        <p class="copied-note" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="country" id="eaa">
+        <div class="country-head"><h3>♿ European Accessibility Act</h3><span class="code">Dir. 2019/882</span></div>
+        <p class="verdict">Your shop, booking page or e-book has had to be usable since 28 June 2025 — and an overlay widget is not a defence.</p>
+        <ul>
+          <li>In force since <b>28 June 2025</b> for consumer-facing digital services: online shops, banking, e-books, transport, telecoms.</li>
+          <li>Germany fines up to <b>€100,000</b>; in the US the FTC's separate consumer-protection route produced a <b>$1 million</b> order against an overlay vendor in January 2025.</li>
+          <li>The cheap fixes are concrete: contrast, labels, keyboard focus, alt text, an accessibility statement.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="/b2b-calc/eaa-ada-accessibility-checker.html">Accessibility scanner →</a>
+        </div>
+        <p class="sources">Source: <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" rel="noopener" target="_blank">Directive (EU) 2019/882</a></p>
+        <div class="actions"><button class="btn" type="button" data-cite data-country="the European Accessibility Act" data-anchor="eaa">Copy citation</button></div>
+        <p class="copied-note" role="status" aria-live="polite"></p>
+      </article>
+    </div>
+
+    <h2 id="method">How these numbers were checked</h2>
+    <div class="method">
+      <p>Every figure on this page was taken from a statute, a tax authority page or a published rate table that was live on <b>5 December 2026</b>, and each country block links the source we read. Where a rule changed during 2026, the page states the date it changed rather than the older rule — that is why Spain shows 2028 for Verifactu and France shows 2026 for receiving e-invoices.</p>
+      <ul>
+        <li><b>Rates are statutory, not personal.</b> No local surtaxes, credits, allowances or treaty relief are modelled in the table.</li>
+        <li><b>Currencies are not converted.</b> Comparing a dollar threshold with a euro threshold needs a rate and a purchasing-power adjustment, which would be a different article.</li>
+        <li><b>Withholding is labelled as withholding.</b> Korea's 3.3%, Japan's 10.21% and a US employer's withholding are prepayments, not final tax.</li>
+        <li><b>Calculators linked here are free and local-first</b>: they run in your browser and do not send your numbers anywhere.</li>
+      </ul>
+      <p style="margin-bottom:0"><b>Not tax advice.</b> Rules change and national implementations differ. Confirm with a local accountant before you file, register or invoice on the strength of this page.</p>
+    </div>
+
+    <h2 id="tools">Run the numbers for your own country</h2>
+    <p class="sub">Fifteen free calculators, no sign-up, no upload.</p>
+    <div class="tools">
+      <a href="/b2b-calc/quarterly-estimated-tax-calculator.html">🇺🇸 Quarterly estimated tax<span>1099 safe harbour, 2026 brackets, penalty</span></a>
+      <a href="/b2b-calc/s-corp-tax-savings-calculator.html">🇺🇸 S-corp vs sole proprietor<span>Reasonable salary, payroll tax, QBI change</span></a>
+      <a href="/taxcheck-kr/side-job.html">🇰🇷 3.3% and the May return<span>Salary plus side income, expense rate, VAT type</span></a>
+      <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">🇰🇷 2026 net pay<span>National pension 4.75%, health 3.595%, withholding table</span></a>
+      <a href="/jp-calc/invoice-3wari-tokurei.html">🇯🇵 Invoice 20%→30%<span>Four methods side by side, 2026 to 2029</span></a>
+      <a href="/jp-calc/freelance-tax-invoice-calculator.html">🇯🇵 Fee, withholding and consumption tax<span>10.21% withholding, net payout</span></a>
+      <a href="/jp-calc/nenshu-no-kabe-calculator.html">🇯🇵 Income wall 2026<span>¥1.78M, ¥1.19M and the abolished ¥1.06M test</span></a>
+      <a href="/de-rechner/kleinunternehmer-rechner.html">🇩🇪 Kleinunternehmer §19<span>€25,000 / €100,000 two-year test</span></a>
+      <a href="/de-rechner/xrechnung-checker.html">🇩🇪 E-Rechnung checker<span>XRechnung and ZUGFeRD validity, 2027/2028 dates</span></a>
+      <a href="/es-calc/autonomo-cuota-real-2026.html">🇪🇸 Autónomo quota settlement<span>31.5% rate, 15 brackets, refund or bill</span></a>
+      <a href="/es-calc/verifactu-checker.html">🇪🇸 Verifactu checker<span>Hash, QR and your 2027–2029 date</span></a>
+      <a href="/fr-calc/calculateur-auto-entrepreneur.html">🇫🇷 Micro-entrepreneur<span>Cotisations, allowance, remaining turnover</span></a>
+      <a href="/fr-calc/factur-x-checker.html">🇫🇷 Factur-X checker<span>XML and mandatory mentions before your client does</span></a>
+      <a href="/b2b-calc/eu-ai-act-checker.html">🇪🇺 AI Act Article 50<span>Eight questions, a ready disclosure notice</span></a>
+      <a href="/b2b-calc/eaa-ada-accessibility-checker.html">♿ EAA / ADA scanner<span>Contrast, labels, focus, statement</span></a>
+    </div>
+
+    <h2>Questions this page gets asked</h2>
+    <details class="faq"><summary>Is Korea's 3.3% withholding the final tax on freelance income?</summary><p>No. The 3.3% taken at payment (3.0% income tax plus 0.3% local income tax) is a prepayment. Your actual liability is settled on the comprehensive income tax return filed 1–31 May of the following year, at progressive rates from 6% to 45% plus a 10% local surtax, after deducting business expenses. If your expenses are high, the 3.3% is usually refunded in part; if your other income pushes you into a higher bracket, you pay more.</p></details>
+    <details class="faq"><summary>Does Japan's 20% invoice special rule still apply in 2027?</summary><p>No. The 20% special applies to consumption tax periods containing 30 September 2026, so for a calendar-year individual business 2026 is the last year. For 2027 and 2028 individual businesses may use the new 30% special instead, which does not exist for companies. From 2029 the choice is simplified taxation by industry or the standard input-tax method.</p></details>
+    <details class="faq"><summary>When does Spain's Verifactu obligation start?</summary><p>Before 6 October 2028 for every taxpayer affected. Real Decreto-ley 43/2026 of 24 November 2026 removed the earlier split dates of 1 January and 1 July 2027 and tied the deadline to the B2B e-invoicing calendar of Real Decreto 238/2026: 6 October 2027 for businesses above €8 million of turnover and 6 October 2028 for everyone else. The AEAT confirmed 6 October 2028 as the date by which invoicing systems must be adapted.</p></details>
+    <details class="faq"><summary>Do I need to issue e-invoices in Germany as a Kleinunternehmer?</summary><p>You must be able to receive them, but you are exempt from issuing them. Since 1 January 2025 every domestic business must be able to receive a structured e-invoice, with an email inbox sufficient for receipt. Under §34a UStDV, invoices for services by small businesses under §19 UStG may still be issued as other invoices. If you leave the Kleinunternehmer regime, the issuing duty starts from that point.</p></details>
+    <details class="faq"><summary>Which of these countries taxes a freelancer the least in 2026?</summary><p>There is no single cheapest country, because a headline rate hides what it buys. Germany lets you invoice without VAT up to €25,000 of prior-year turnover but income tax and trade tax still apply; Korea withholds only 3.3% at source but that is an instalment against progressive tax and health-insurance contributions follow the income; the United States charges 15.3% self-employment tax on 92.35% of profit with no automatic health cover. Compare total burden — tax plus contributions plus what the contribution buys — at your own profit level, which is what the calculators above do.</p></details>
+
+    <h2>Cite this page</h2>
+    <div class="cite-box">
+      <p style="margin:0;color:#c3cae0;font-size:14.4px">Copy a citation for an article, a report or a client memo. The link points at this page; each country block has its own citation button.</p>
+      <textarea id="cite-all" readonly spellcheck="false">Tools Lab, "2026 Freelance Tax &amp; Compliance Index: US, Korea, Japan, Germany, Spain and France compared", Tools Lab, 5 December 2026, https://jwrkh0943-ctrl.github.io/2026-freelance-tax-index.html (accessed 5 December 2026).</textarea>
+      <div class="actions">
+        <button class="btn primary" type="button" id="copy-all">Copy full citation</button>
+        <a class="btn" href="https://twitter.com/intent/tweet?text=2026%20Freelance%20Tax%20%26%20Compliance%20Index&url=https%3A%2F%2Fjwrkh0943-ctrl.github.io%2F2026-freelance-tax-index.html" target="_blank" rel="noopener">Share on X</a>
+      </div>
+      <p class="copied-note" role="status" aria-live="polite" id="cite-status"></p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Tools Lab · figures checked 5 December 2026 · not tax advice</span>
+    <span><a href="/">All free tools</a> · <a href="/privacy.html">Privacy</a> · <a href="/llms.txt">llms.txt</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var PAGE = 'https://jwrkh0943-ctrl.github.io/2026-freelance-tax-index.html';
+  function copy(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy') ? res() : rej(new Error('copy failed'));
+        document.body.removeChild(ta);
+      }catch(e){ rej(e); }
+    });
+  }
+  function flash(btn, note){
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = 'Copied ✓';
+    btn.setAttribute('data-done','1');
+    if (note){ note.textContent = 'Citation copied to your clipboard.'; }
+    setTimeout(function(){ btn.textContent = old; btn.removeAttribute('data-done'); if (note) note.textContent=''; }, 2200);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cite]'), function(btn){
+    btn.addEventListener('click', function(){
+      var country = btn.getAttribute('data-country');
+      var anchor = btn.getAttribute('data-anchor');
+      var text = 'Tools Lab, "2026 Freelance Tax & Compliance Index — ' + country + '", Tools Lab, 5 December 2026, ' + PAGE + '#' + anchor + ' (accessed 5 December 2026).';
+      var note = btn.parentNode.parentNode.querySelector('.copied-note');
+      copy(text).then(function(){ flash(btn, note); }, function(){ if(note) note.textContent = 'Copy failed — select the text manually.'; });
+    });
+  });
+  var all = document.getElementById('copy-all');
+  var status = document.getElementById('cite-status');
+  if (all){
+    all.addEventListener('click', function(){
+      copy(document.getElementById('cite-all').value).then(function(){ flash(all, status); }, function(){ status.textContent = 'Copy failed — select the text manually.'; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
