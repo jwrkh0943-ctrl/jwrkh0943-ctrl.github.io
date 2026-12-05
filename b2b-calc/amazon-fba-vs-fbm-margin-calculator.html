@@ -268,7 +268,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
 .tbl tr.tot td{font-weight:800;border-top:1px solid var(--line-2)}
 .tbl td .pos,.tbl td .neg{font-weight:800}
 .tbl th.r,.tbl td.r{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr !important}.tbl{font-size:12.5px}}
+@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl{font-size:12.5px}}
 .two-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
 @media(max-width:900px){.two-col{grid-template-columns:minmax(0,1fr) !important}}
 .print-only{display:none}
@@ -284,6 +284,8 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
   .print-head{font-size:11px;color:#333;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px}
 }
 .grid>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid3>*{min-width:0}
 </style>
 </head>
 
@@ -371,7 +373,7 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
           <label for="weightLb">Unit weight <span class="hint">packaged</span></label>
           <div class="input-row"><input id="weightLb" type="number" inputmode="decimal" min="0.01" step="0.01" value="1.2"><span class="unit">lb</span></div>
         </div>
-        <div class="grid3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div class="grid3">
           <div class="field"><label for="dimL">Length</label><div class="input-row"><input id="dimL" type="number" inputmode="decimal" min="0" step="0.1" value="10"><span class="unit">in</span></div></div>
           <div class="field"><label for="dimW">Width</label><div class="input-row"><input id="dimW" type="number" inputmode="decimal" min="0" step="0.1" value="7"><span class="unit">in</span></div></div>
           <div class="field"><label for="dimH">Height</label><div class="input-row"><input id="dimH" type="number" inputmode="decimal" min="0" step="0.1" value="3"><span class="unit">in</span></div></div>
