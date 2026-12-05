@@ -271,6 +271,18 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
 @media(max-width:520px){.grid3{grid-template-columns:1fr 1fr !important}.tbl{font-size:12.5px}}
 .two-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
 @media(max-width:900px){.two-col{grid-template-columns:minmax(0,1fr) !important}}
+.print-only{display:none}
+@media print{
+  body{background:#fff}
+  .site-header,.site-footer,.cta-card,#sensitivity,#method,#rates,.faq,.rs-inline,#printBtn{display:none !important}
+  #calc .grid{display:block}
+  #calc .calc-card:first-child{display:none}
+  #marginReport{border:0;padding:0}
+  .tbl{min-width:0;font-size:10.5px}
+  .answer{break-inside:avoid}
+  .print-only{display:block}
+  .print-head{font-size:11px;color:#333;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px}
+}
 .grid>*{min-width:0}
 </style>
 </head>
@@ -436,6 +448,9 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
       </div>
 
       <div class="card calc-card" id="marginReport">
+        <div class="print-only print-head">
+          <b>Amazon FBA vs FBM margin</b> — 2026 US fee card, checked 5 December 2026 · b2b-calc
+        </div>
         <ul class="kpis">
           <li class="kpi"><dt>FBA net per unit</dt><dd id="kFbaNet" class="kpi-val">—</dd></li>
           <li class="kpi"><dt>FBA margin</dt><dd id="kFbaMargin">—</dd></li>
@@ -462,6 +477,9 @@ p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
         <div class="callout" id="logNote"><span id="ffNote">FBA fulfillment at the 2026 peak rate card plus the 3.5% surcharge.</span></div>
         <div class="callout"><span id="noteTier">Tier and shipping weight appear here.</span></div>
         <div class="callout"><span id="planNote">Selling plan cost appears here.</span></div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="printBtn" type="button">Print / save as PDF</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1050,7 +1068,7 @@ Break-even price = the price where net per unit is exactly zero</div>
 
     $('noteTier').textContent = 'Tier: ' + TIER_LABEL[ctx.tier] + ' · shipping weight '
       + ctx.shipWeight.toFixed(2) + ' lb' + (ctx.tier === 'smallStandard' || ctx.tier === 'xl150p'
-        ? ' (unit weight)' : ' (the greater of unit weight and ' + dimWeight(ctx.tier, ctx.dims).toFixed(2) + ' lb dimensional weight)')
+        ? ' (unit weight)' : ' (the greater of ' + ctx.weightLb.toFixed(2) + ' lb unit weight and ' + dimWeight(ctx.tier, ctx.dims).toFixed(2) + ' lb dimensional weight)')
       + ' · volume ' + ctx.volume.toFixed(4) + ' cu ft per unit';
 
     /* sensitivity */
@@ -1122,6 +1140,9 @@ Break-even price = the price where net per unit is exactly zero</div>
     $('ffOverride').value = '';
     autodetect(); render();
   });
+
+  var pb = $('printBtn');
+  if (pb) { pb.addEventListener('click', function () { window.print(); }); }
 
   /* theme */
   var tb = document.querySelector('.theme-toggle');
