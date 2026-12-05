@@ -134,6 +134,49 @@
     .rrec-switch-top{flex-wrap:wrap}
     .rrec-select{max-width:100%}
   }
+  /* ── 허브 검색 ─────────────────────────────────────────────── */
+  section[id]{scroll-margin-top:82px}
+  .hsearch{position:sticky;top:0;z-index:40;margin:0 -20px 4px;padding:10px 20px 10px;
+    background:rgba(15,18,32,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+  .hsearch.is-stuck{border-bottom-color:var(--line);box-shadow:0 14px 26px -22px #000;background:rgba(15,18,32,.95)}
+  .hsearch-field{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 8px 0 14px;
+    background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;
+    transition:border-color .15s ease,box-shadow .15s ease}
+  .hsearch-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #6c8bff2b}
+  .hsearch-field .hsearch-ico{flex:0 0 auto;width:19px;height:19px;color:var(--muted)}
+  .hsearch-field:focus-within .hsearch-ico{color:var(--accent)}
+  .hsearch-field input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);
+    font:inherit;font-size:16px;font-weight:700;letter-spacing:-.01em;padding:15px 0;margin:0;appearance:none;-webkit-appearance:none}
+  .hsearch-field input:focus{outline:none}
+  .hsearch-field input::placeholder{color:#7d87a8;font-weight:600;letter-spacing:0}
+  .hsearch-field input::-webkit-search-cancel-button,.hsearch-field input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .hsearch-x{flex:0 0 auto;display:none;place-items:center;width:38px;height:38px;padding:0;border-radius:999px;
+    border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:14px;line-height:1;cursor:pointer}
+  .hsearch-x:hover{color:var(--text);border-color:#3b4778}
+  .hsearch-x:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .hsearch.has-q .hsearch-x{display:grid}
+  .hsearch-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 2px 0;font-size:12.5px;color:var(--muted);min-height:17px;line-height:1.5}
+  .hsearch-count{font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums}
+  .hsearch-count:empty{display:none}
+  .hsearch-key{font-size:12px;color:#7d87a8}
+  .hsearch-key kbd{display:inline-block;min-width:18px;padding:0 5px;border:1px solid var(--line);border-radius:5px;
+    background:var(--panel);color:#c3cae0;font-family:inherit;font-size:11.5px;font-weight:700;text-align:center;line-height:17px}
+  .hsearch-empty{margin:14px 0 0;padding:16px 16px 14px;border:1px dashed #3b4778;border-radius:14px;background:#141828}
+  .hsearch-empty p{margin:0;font-size:14.5px;color:#c3cae0;line-height:1.6}
+  .hsearch-empty .hsearch-empty-title{font-size:15.5px;color:var(--text)}
+  .hsearch-empty .hsearch-empty-sub{margin-top:5px;font-size:13px;color:var(--muted)}
+  .hsearch-empty .hsearch-empty-label{margin:12px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .hsearch-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .hsearch-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);
+    font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
+  .hsearch-chip:hover{border-color:var(--accent);background:#6c8bff1f}
+  .hsearch-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .hsearch-empty[hidden]{display:none}
+  mark{background:#6c8bff33;color:#fff;border-radius:4px;padding:0 1px;box-shadow:inset 0 -2px 0 #41d8b059}
+  .card:focus{outline:none}
+  .card.is-kb{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent);transform:translateY(-2px)}
+
 </style>
   <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
 </head>
@@ -164,6 +207,35 @@
     </p>
   </section>
 
+
+  <section class="hsearch" id="hub-search" role="search" aria-label="계산기 검색">
+    <div class="hsearch-field">
+      <svg class="hsearch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+      <input id="hub-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="계산기 검색 — 예: 연봉, 부가세, VAT, 1099" aria-label="계산기 검색" aria-describedby="hub-count">
+      <button type="button" class="hsearch-x" id="hub-clear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="hsearch-meta">
+      <span class="hsearch-count" id="hub-count" role="status" aria-live="polite"></span>
+      <span class="hsearch-key" id="hub-key"><kbd>/</kbd> 검색 열기 · <kbd>Esc</kbd> 초기화 · 초성(ㅅㄱ)도 됩니다</span>
+    </div>
+  </section>
+
+  <div class="hsearch-empty" id="hub-empty" hidden>
+    <p class="hsearch-empty-title">‘<span id="hub-empty-term"></span>’ 검색 결과가 없어요.</p>
+    <p class="hsearch-empty-sub">계산기 이름이나 분야(연봉·부가세·수수료), 국가 이름(독일·일본)으로 다시 찾아보세요. 초성 검색(예: ㅅㄱ)도 됩니다.</p>
+    <p class="hsearch-empty-label">인기 검색어</p>
+    <div class="hsearch-chips" id="hub-chips">
+      <button type="button" class="hsearch-chip" data-q="연봉">연봉</button>
+      <button type="button" class="hsearch-chip" data-q="부가세">부가세</button>
+      <button type="button" class="hsearch-chip" data-q="수수료">수수료</button>
+      <button type="button" class="hsearch-chip" data-q="VAT">VAT</button>
+      <button type="button" class="hsearch-chip" data-q="1099">1099</button>
+      <button type="button" class="hsearch-chip" data-q="연말정산">연말정산</button>
+      <button type="button" class="hsearch-chip" data-q="퇴직금">퇴직금</button>
+      <button type="button" class="hsearch-chip" data-q="독일">독일</button>
+    </div>
+  </div>
 
   <div id="region-rec" hidden></div>
   <script>
@@ -456,7 +528,7 @@
     <p class="sub">카드를 누르면 해당 도구로 바로 이동합니다. 위쪽 카드는 한국어, 나머지는 영어·일본어·독일어·스페인어·프랑스어·네덜란드어·포르투갈어·스웨덴어·덴마크어로 되어 있습니다.</p>
 
     <div class="cards">
-      <a class="card" href="/taxcheck-kr/annual-salary-net-pay-calculator.html">
+      <a class="card" href="/taxcheck-kr/annual-salary-net-pay-calculator.html" data-keywords="연봉, 월급, 실수령액, 4대보험, salary, net pay, 手取り, 給与">
         <div class="ico" aria-hidden="true">💰</div>
         <span class="tag">한국어 · 급여 · 4대보험</span>
         <h3>연봉 실수령액 계산기 (2026)</h3>
@@ -472,7 +544,7 @@
         <span class="go">주별 오버타임 계산 →</span>
       </a>
 
-      <a class="card" href="/taxcheck-kr/">
+      <a class="card" href="/taxcheck-kr/" data-keywords="연말정산, 환급, 종합소득세, 원천징수, year-end tax refund, 年末調整, 소득세">
         <div class="ico" aria-hidden="true">🧾</div>
         <span class="tag">세금 · 계산기</span>
         <h3>세금체크 KR</h3>
@@ -1326,6 +1398,557 @@
   });
   ['qc-rate','qc-week','qc-a','qc-b','qc-cost','qc-price'].forEach(function(id){ bond(el(id)); });
   render();
+})();
+</script>
+<script>
+/* ── 허브 계산기 검색 ─────────────────────────────────────────────────────────
+   이 페이지에 있는 계산기 카드를 제목·태그·설명·언어/지역·경로로 찾는다.
+   카드는 화면의 DOM에서 그대로 색인하므로, 카드를 새로 추가하면 따로 손대지 않아도 검색된다.
+   특정 카드에 동의어를 더 붙이고 싶으면 그 카드에 data-keywords="연봉, salary, 手取り" 처럼 적으면 된다.
+   외부 라이브러리·네트워크 요청 없음. 문서 파싱이 끝난 뒤 한 번만 실행된다. */
+(function () {
+  'use strict';
+
+  var bar = document.getElementById('hub-search');
+  var input = document.getElementById('hub-q');
+  if (!bar || !input) { return; }
+  var clearBtn = document.getElementById('hub-clear');
+  var countEl = document.getElementById('hub-count');
+  var keyEl = document.getElementById('hub-key');
+  var emptyEl = document.getElementById('hub-empty');
+  var emptyTermEl = document.getElementById('hub-empty-term');
+  var chipsEl = document.getElementById('hub-chips');
+
+  var SEARCHABLE = ['tools', 'b2b', 'finds'];          /* 카드가 있는 섹션 */
+  var IDLE_HIDDEN = ['region-rec', 'quick', 'report', 'guides', 'about', 'more', 'faq'];  /* 검색 중에는 접어 두는 블록 */
+
+  /* ── 문자열 정리 ───────────────────────────────────────────────────────── */
+  var PUNCT = /[·・,.;:!?\/\\|_'"`~^*+=<>()\[\]{}@#$%&—–\-]+/g;
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[\s\u00a0\u3000]+/g, '').replace(PUNCT, '');
+  }
+  function words(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(PUNCT, ' ').replace(/[\s\u00a0\u3000]+/g, ' ').trim();
+  }
+  var ASCII = /^[a-z0-9]+$/;
+  /* 라틴 문자는 단어 경계에서만 맞춘다 — 'vat'이 renovation 안에서 걸리는 식의 오탐 방지.
+     2자 이하는 단어 전체가 같아야 하고, 3자 이상은 단어의 앞부분이면 된다(fee → fees). */
+  function hasWord(str, alt) {
+    var whole = alt.length <= 2, i = str.indexOf(alt);
+    while (i >= 0) {
+      var before = i === 0 ? ' ' : str.charAt(i - 1);
+      var after = str.charAt(i + alt.length);
+      if (!/[a-z0-9]/.test(before) && (!whole || after === '' || !/[a-z0-9]/.test(after))) { return true; }
+      i = str.indexOf(alt, i + 1);
+    }
+    return false;
+  }
+
+  /* ── 동의어 사전: 한 줄에 있는 말들은 서로 같은 뜻으로 본다 ─────────────── */
+  var GROUPS = [
+    ['tax', '세금', '세액', 'taxes', '税金', 'impuesto', 'impuestos', 'steuer', 'impot', 'impôt', 'tasse', 'tribut'],
+    ['vat', '부가세', '부가가치세', '소비세', '消費税', 'iva', 'ust', 'mwst', 'tva', 'gst', 'salestax', 'umsatzsteuer'],
+    ['incometax', '소득세', '所得税', 'incometax', 'irpf', 'irs', 'einkommensteuer', 'impotsurlesrevenus'],
+    ['salary', '연봉', '급여', '월급', '임금', '봉급', '급료', 'salary', 'wage', 'wages', 'payroll', '給与', '年収', 'sueldo', 'salario', 'gehalt', 'salaire', 'brutto', 'gross', 'nómina', 'nomina'],
+    ['netpay', '실수령', '실수령액', '수령액', 'netpay', 'neto', 'netto', 'nettolohn', '手取り', 'takehome'],
+    ['withholding', '원천징수', '源泉徴収', 'withholding', 'retencion', 'retención'],
+    ['insurance', '사대보험', '4대보험', '국민연금', '건강보험', '고용보험', 'socialsecurity', 'socialinsurance', '社会保険', 'cotizacion', 'cotización'],
+    ['yearend', '연말정산', '환급', '환급액', 'year-end', 'yearend', 'refund', '年末調整'],
+    ['severance', '퇴직금', '퇴직', 'severance', '退職', 'finiquito', 'liquidacion', 'liquidación', 'abfindung'],
+    ['overtime', '오버타임', '초과근무', '잔업', 'overtime', '残業', 'horasextra', 'überstunden', 'uberstunden'],
+    ['fee', '수수료', '수수', 'fee', 'fees', 'commission', '手数料', 'comision', 'comisión', 'gebühr', 'gebuhr', 'frais', 'charge', 'charges'],
+    ['invoice', '인보이스', '세금계산서', '계산서', '증빙', 'invoice', 'einvoice', 'efactura', 'factura', 'facture', 'rechnung', '請求書', 'faktur', 'xrechnung', 'factur-x', 'verifactu', 'ksef'],
+    ['freelance', '프리랜서', '자영업', '자영', '개인사업', 'freelance', 'freelancer', 'self-employed', 'autónomo', 'autonomo', 'selbständig', 'selbstandig', 'micro-entrepreneur', 'microentrepreneur', 'forfettario', 'tjm'],
+    ['pension', '연금', '노후', '은퇴', 'pension', '年金', 'retirement', '401k', 'nisa', 'kiwisaver', 'cpf', 'isk', 'säule3a', 'saule3a', 'säule', 'myfuturefund', 'aktivpension'],
+    ['property', '부동산', '양도세', '양도', '취득세', '집값', 'property', 'realestate', '不動産', '譲渡', 'inmueble', 'immobilier', 'immobile', 'woning', 'lmnp', 'dpe', '재산세'],
+    ['inheritance', '상속', '증여', '상속세', '증여세', 'inheritance', 'gifttax', '相続', '贈与', 'herencia', 'succession', 'erbschaft', 'souzoku'],
+    ['margin', '원가', '마진', '마크업', '견적', 'cost', 'margin', 'markup', '原価', '利益', 'costo', 'kosten', 'marge', 'prix', 'quote'],
+    ['currency', '환율', '환전', 'convert', 'exchange', 'currency', '為替', 'divisa', 'devises', 'währung', 'wahrung', 'conversion'],
+    ['customs', '관세', '통관', '수출', '수입', 'customs', 'tariff', 'zoll', 'douane', 'aduana', 'cbam', 'trade'],
+    ['bonus', '보너스', '상여', '상여금', 'bonus', '賞与', 'aguinaldo', 'prima', '보너스'],
+    ['revenue', '수익', '매출', '정산금', 'revenue', 'earnings', 'rpm', 'royalty', 'payout', 'creator', '크리에이터', 'youtube', '유튜브'],
+    ['ai', 'ai', '인공지능', 'gpt', 'llm', '토큰', 'token', 'elevenlabs', 'voice', '보이스'],
+    ['safe', '세이프존', 'safezone', '쇼츠', 'shorts', '릴스', 'reels', '틱톡', 'tiktok', '클립', '숏폼'],
+    ['accessibility', '접근성', 'accessibility', 'eaa', 'ada', 'wcag', '배리어프리'],
+    ['tip', '팁', 'tip', 'tips', '봉사료', 'gratuity'],
+    ['deposit', '보증금', 'deposit', '임대', '전세', '월세', 'rent'],
+    ['payday', 'payday', 'super', '퇴직연금', 'sgc', '연금보험'],
+    ['eori', 'eor', '해외채용', '채용', 'hire', 'hiring', '인건비', 'employer'],
+    ['ppwr', '포장', 'packaging', 'ppwr', 'epr', '배터리', 'battery', 'sbom', 'cra']
+  ];
+
+  var SYN = {};
+  (function () {
+    for (var i = 0; i < GROUPS.length; i++) {
+      var g = GROUPS[i], keys = [];
+      for (var j = 0; j < g.length; j++) { var k = norm(g[j]); if (k && keys.indexOf(k) < 0) { keys.push(k); } }
+      for (var m = 0; m < keys.length; m++) {
+        if (!SYN[keys[m]]) { SYN[keys[m]] = []; }
+        for (var n = 0; n < keys.length; n++) { if (n !== m) { SYN[keys[m]].push(keys[n]); } }
+      }
+    }
+  }());
+
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var JAMO = /^[ㄱ-ㅎ]+$/;
+  function chosung(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      out += (c >= 0xAC00 && c <= 0xD7A3) ? CHO.charAt(Math.floor((c - 0xAC00) / 588)) : ' ';
+    }
+    return out;
+  }
+  function choWords(text) {
+    var words = String(text).split(/[^가-힣]+/), out = [];
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (!w) { continue; }
+      var c = chosung(w);
+      if (c && out.indexOf(c) < 0) { out.push(c); }
+    }
+    return out;
+  }
+
+  /* ── 언어·지역 라벨 (카드 태그에 없을 때를 채운다) ─────────────────────── */
+  var PATHS = [
+    ['/taxcheck-kr/', '한국 한국어 korea korean kr'],
+    ['/b2b-calc/', '영어 english en 미국 america us b2b 사업'],
+    ['/jp-calc/', '일본 일본어 日本語 japan japanese ja 日本'],
+    ['/de-rechner/', '독일 독일어 독어 deutsch germany german de ドイツ'],
+    ['/es-calc/', '스페인 스페인어 español espanol spain spanish es スペイン'],
+    ['/fr-calc/', '프랑스 프랑스어 français francais france french fr'],
+    ['/id-calc/', '인도네시아 인도네시아어 indonesia bahasa id'],
+    ['/pl-ksef/', '폴란드 폴란드어 polska poland pl'],
+    ['/au-calc/', '호주 오스트레일리아 australia au'],
+    ['/in-calc/', '인도 india in'],
+    ['/ca-calc/', '캐나다 canada ca'],
+    ['/ie-calc/', '아일랜드 ireland ie'],
+    ['/fi-calc/', '핀란드 finland fi'],
+    ['/ro-calc/', '루마니아 romania ro'],
+    ['/nz-calc/', '뉴질랜드 newzealand nz'],
+    ['/my-calc/', '말레이시아 malaysia my'],
+    ['/tw-calc/', '대만 taiwan tw'],
+    ['/be-calc/', '벨기에 belgium be'],
+    ['/pt-calc/', '포르투갈 portugal pt'],
+    ['/it-calc/', '이탈리아 italy it'],
+    ['/nl-calc/', '네덜란드 netherlands nl'],
+    ['/br-calc/', '브라질 brazil br'],
+    ['/se-calc/', '스웨덴 sweden se'],
+    ['/sg-calc/', '싱가포르 singapore sg'],
+    ['/dk-calc/', '덴마크 denmark dk'],
+    ['/no-calc/', '노르웨이 norway no'],
+    ['/at-calc/', '오스트리아 austria at'],
+    ['/ph-calc/', '필리핀 philippines ph'],
+    ['/sa-calc/', '사우디 사우디아라비아 saudi arabia sa'],
+    ['/ae-calc/', 'uae 아랍에미리트 두바이 emirates ae'],
+    ['/eu-trade-calc/', 'eu 유럽 유럽연합 europe'],
+    ['/aicalc/', 'ai 인공지능'],
+    ['/microcalc/', '크리에이터 creator'],
+    ['/shortsafe/', '쇼츠 shorts'],
+    ['/voiceready/', '보이스 voice tts 대본'],
+    ['/thumbcheck/', '썸네일 thumbnail'],
+    ['/quickcalc/', '크롬 확장 chrome extension'],
+    ['/finds/', '쇼츠 꿀템 finds']
+  ];
+  function langFor(href) {
+    for (var i = 0; i < PATHS.length; i++) {
+      if (href.indexOf(PATHS[i][0]) === 0) { return PATHS[i][1]; }
+    }
+    return '';
+  }
+  function pathWords(href) {
+    return href.replace(/^\/+/, '').replace(/\.html?$/i, '').replace(/[\/\-_.]+/g, ' ');
+  }
+
+  /* ── 카드 색인 ─────────────────────────────────────────────────────────── */
+  var recs = [];
+  (function collect() {
+    var all = document.querySelectorAll('a.card[href]');
+    for (var i = 0; i < all.length; i++) {
+      var a = all[i];
+      if (a.closest('#region-rec')) { continue; }         /* 로케일 추천 카드는 같은 도구의 사본이라 색인하지 않는다 */
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') { continue; }
+      var h3 = a.querySelector('h3');
+      var tag = a.querySelector('.tag');
+      var p = a.querySelector('p');
+      var go = a.querySelector('.go');
+      var title = h3 ? h3.textContent : '';
+      var tagText = tag ? tag.textContent : '';
+      var desc = p ? p.textContent : '';
+      var kw = a.getAttribute('data-keywords') || '';
+      recs.push({
+        el: a,
+        box: a.parentNode,
+        sec: a.closest('section'),
+        h3: h3, tag: tag, p: p,
+        orig: i,
+        title: title,
+        html: {
+          h3: h3 ? h3.innerHTML : '',
+          tag: tag ? tag.innerHTML : '',
+          p: p ? p.innerHTML : ''
+        },
+        hay: {
+          t: norm(title),
+          g: norm(tagText),
+          d: norm(desc),
+          k: norm([kw, go ? go.textContent : '', pathWords(href)].join(' ')),
+          l: norm(langFor(href) + ' ' + href)
+        },
+        wrd: {
+          t: words(title),
+          g: words(tagText),
+          d: words(desc),
+          k: words([kw, go ? go.textContent : '', pathWords(href)].join(' ')),
+          l: words(langFor(href) + ' ' + href)
+        },
+        cho: {
+          t: choWords(title),
+          g: choWords(tagText),
+          d: choWords(desc + ' ' + kw)
+        },
+      });
+    }
+  }());
+
+  /* ── 점수 ─────────────────────────────────────────────────────────────── */
+  var W = { t: 100, k: 70, g: 62, d: 32, l: 14 };
+  var FIELDS = ['t', 'k', 'g', 'd', 'l'];
+  function fieldHit(rec, f, alt) {
+    if (ASCII.test(alt)) { return hasWord(rec.wrd[f], alt); }
+    return rec.hay[f].indexOf(alt) >= 0;
+  }
+  function score(rec, toks) {
+    var total = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var tok = toks[i], best = 0;
+      if (JAMO.test(tok)) {
+        var tiers = [['t', 96], ['g', 60], ['d', 30]];
+        for (var q = 0; q < tiers.length && !best; q++) {
+          var list = rec.cho[tiers[q][0]];
+          for (var c = 0; c < list.length; c++) {
+            if (list[c].indexOf(tok) === 0) { best = tiers[q][1]; break; }
+          }
+        }
+      } else {
+        var alts = [tok].concat(SYN[tok] || []);
+        for (var a = 0; a < alts.length; a++) {
+          var alt = alts[a];
+          if (!alt || (alt.length < 2 && !/\d/.test(alt))) { continue; }
+          var exact = (alt === tok ? 10 : 0);          /* 사용자가 친 말 그대로면 살짝 우선 */
+          for (var f = 0; f < FIELDS.length; f++) {
+            if (f > 0 && best >= W[FIELDS[f]]) { continue; }
+            if (!fieldHit(rec, FIELDS[f], alt)) { continue; }
+            var bonus = (FIELDS[f] === 't' && rec.hay.t.indexOf(alt) === 0) ? 12 : 0;
+            best = Math.max(best, W[FIELDS[f]] + exact + bonus);
+          }
+        }
+      }
+      if (!best) { return 0; }
+      total += best;
+    }
+    return total;
+  }
+
+  /* ── 하이라이트 ───────────────────────────────────────────────────────── */
+  function tokenRe(tok) {
+    var parts = [];
+    for (var i = 0; i < tok.length; i++) {
+      var ch = tok.charAt(i);
+      if (/\s/.test(ch)) { continue; }
+      if (ch === 'ㄱ' || ch === 'ㄲ') { parts.push('[ㄱㄲ]'); continue; }
+      parts.push(ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    }
+    if (!parts.length) { return null; }
+    return new RegExp(parts.join('\\s*'), 'gi');
+  }
+  function markTree(node, re) {
+    if (!node || !re) { return; }
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) { nodes.push(n); }
+    for (var i = 0; i < nodes.length; i++) {
+      var tn = nodes[i], text = tn.nodeValue, frag = null, last = 0, m;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (!m[0].length) { re.lastIndex++; continue; }
+        if (!frag) { frag = document.createDocumentFragment(); }
+        if (m.index > last) { frag.appendChild(document.createTextNode(text.slice(last, m.index))); }
+        var mk = document.createElement('mark');
+        mk.textContent = m[0];
+        frag.appendChild(mk);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        if (last < text.length) { frag.appendChild(document.createTextNode(text.slice(last))); }
+        tn.parentNode.replaceChild(frag, tn);
+      }
+    }
+  }
+  function resetCard(rec) {
+    if (rec.h3) { rec.h3.innerHTML = rec.html.h3; }
+    if (rec.tag) { rec.tag.innerHTML = rec.html.tag; }
+    if (rec.p) { rec.p.innerHTML = rec.html.p; }
+  }
+
+  /* ── 상태 ─────────────────────────────────────────────────────────────── */
+  var idle = [], visible = [], lastKey = '', tracking = 0, filterTimer = 0, gaTimer = 0, boxList = [];
+
+  (function snapshot() {
+    for (var i = 0; i < IDLE_HIDDEN.length; i++) {
+      var el = document.getElementById(IDLE_HIDDEN[i]);
+      if (el) { idle.push({ el: el, hidden: el.hidden }); }
+    }
+    for (var j = 0; j < SEARCHABLE.length; j++) {
+      var sec = document.getElementById(SEARCHABLE[j]);
+      if (sec) { boxList.push(sec); }
+    }
+  }());
+
+  function setUrl(q) {
+    try {
+      var u = new URL(location.href);
+      if (q) { u.searchParams.set('q', q); } else { u.searchParams.delete('q'); }
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function track(q, n) {
+    var term = String(q || '').trim();
+    var key = term + '|' + n;
+    if (key === lastKey) { return; }
+    lastKey = key;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'hub_search', { search_term: term, results: n, search_length: term.length });
+    }
+  }
+
+  function apply(q, opts) {
+    opts = opts || {};
+    var raw = String(q == null ? input.value : q);
+    var trimmed = raw.trim();
+    var active = trimmed.length > 0;
+    bar.classList.toggle('has-q', active);
+
+    var i, rec;
+    if (!active) {
+      for (i = 0; i < recs.length; i++) { rec = recs[i]; resetCard(rec); rec.el.hidden = false; rec.el.classList.remove('is-kb'); }
+      var byBox = {};
+      for (i = 0; i < recs.length; i++) {
+        rec = recs[i];
+        var key = rec.box;
+        if (!byBox[key]) { byBox[key] = []; }
+        byBox[key].push(rec);
+      }
+      for (var b in byBox) {
+        if (!Object.prototype.hasOwnProperty.call(byBox, b)) { continue; }
+        var list = byBox[b].sort(function (x, y) { return x.orig - y.orig; });
+        for (i = 0; i < list.length; i++) { list[i].box.appendChild(list[i].el); }
+      }
+      for (i = 0; i < boxList.length; i++) { boxList[i].hidden = false; }
+      for (i = 0; i < idle.length; i++) { idle[i].el.hidden = idle[i].hidden; }
+      countEl.textContent = '';
+      keyEl.hidden = false;
+      emptyEl.hidden = true;
+      visible = [];
+      setUrl('');
+      return;
+    }
+
+    var tokens = trimmed.split(/\s+/).filter(function (t) { return norm(t).length > 0; });
+    var toks = tokens.map(norm);
+    var hits = [];
+    for (i = 0; i < recs.length; i++) {
+      rec = recs[i];
+      var s = score(rec, toks);
+      if (s > 0) { hits.push({ rec: rec, s: s }); }
+    }
+    hits.sort(function (x, y) { return y.s - x.s || x.rec.orig - y.rec.orig; });
+
+    var hitMap = {};
+    for (i = 0; i < hits.length; i++) { hitMap[hits[i].rec.orig] = hits[i].s; }
+
+    var res = tokens.map(tokenRe).filter(Boolean);
+
+    for (i = 0; i < recs.length; i++) {
+      rec = recs[i];
+      var on = Object.prototype.hasOwnProperty.call(hitMap, rec.orig);
+      resetCard(rec);
+      if (on) {
+        for (var r = 0; r < res.length; r++) { markTree(rec.h3, res[r]); markTree(rec.tag, res[r]); markTree(rec.p, res[r]); }
+      }
+      rec.el.hidden = !on;
+      rec.el.classList.remove('is-kb');
+    }
+
+    /* 관련도 순으로 카드 재배치 (섹션 안에서만) */
+    var groups = {};
+    for (i = 0; i < hits.length; i++) {
+      var bx = hits[i].rec.box;
+      if (!groups[bx.id || (bx.id = 'hsbox' + i)]) { groups[bx.id] = { box: bx, items: [] }; }
+      groups[bx.id].items.push(hits[i].rec);
+    }
+    for (var gk in groups) {
+      if (!Object.prototype.hasOwnProperty.call(groups, gk)) { continue; }
+      for (i = 0; i < groups[gk].items.length; i++) { groups[gk].box.appendChild(groups[gk].items[i].el); }
+    }
+
+    /* 섹션: 맞는 카드가 없으면 접는다 */
+    for (i = 0; i < boxList.length; i++) {
+      var sec = boxList[i];
+      var any = sec.querySelector('a.card:not([hidden])') !== null;
+      sec.hidden = !any;
+    }
+    for (i = 0; i < idle.length; i++) { idle[i].el.hidden = true; }
+
+    countEl.textContent = '계산기 ' + hits.length + '개';
+    keyEl.hidden = true;
+    if (hits.length === 0) {
+      emptyTermEl.textContent = trimmed;
+      emptyEl.hidden = false;
+    } else {
+      emptyEl.hidden = true;
+    }
+    visible = hits.map(function (h) { return h.rec.el; });
+    setUrl(trimmed);
+
+    if (!opts.silent) { scheduleTrack(trimmed, hits.length); }
+  }
+
+  function scheduleTrack(q, n) {
+    clearTimeout(gaTimer);
+    gaTimer = setTimeout(function () { track(q, n); }, 900);
+  }
+
+  /* ── 입력 이벤트 ──────────────────────────────────────────────────────── */
+  input.addEventListener('input', function () {
+    var v = input.value;
+    bar.classList.toggle('has-q', v.trim().length > 0);
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(function () { apply(v); }, 100);
+  });
+  input.addEventListener('compositionend', function () {
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(function () { apply(input.value); }, 60);
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      if (visible.length) {
+        e.preventDefault();
+        window.location.href = visible[0].href;
+      }
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      if (visible.length) { e.preventDefault(); focusCard(0); }
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      resetAndBlur();
+    }
+  });
+
+  function resetAndBlur() {
+    input.value = '';
+    apply('');
+    input.blur();
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      resetAndBlur();
+      track('', 0);
+      input.focus();
+    });
+  }
+
+  if (chipsEl) {
+    chipsEl.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.hsearch-chip') : null;
+      if (!btn) { return; }
+      var q = btn.getAttribute('data-q') || '';
+      input.value = q;
+      apply(q);
+      track(q, visible.length);
+      input.focus();
+    });
+  }
+
+  /* ── 키보드 이동 ──────────────────────────────────────────────────────── */
+  function focusCard(i) {
+    var el = visible[i];
+    if (!el) { return; }
+    for (var k = 0; k < visible.length; k++) { visible[k].classList.remove('is-kb'); }
+    el.classList.add('is-kb');
+    el.focus();
+    if (el.scrollIntoView) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+  function cardIndex(node) { return visible.indexOf(node); }
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    var typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    var idx = cardIndex(t);
+
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (typing && t === input) { return; }     /* 인풋은 자체 핸들러가 처리 */
+      if (idx >= 0) {
+        e.preventDefault();
+        input.focus();
+        return;
+      }
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!visible.length) { return; }
+      if (idx >= 0) {
+        e.preventDefault();
+        var next = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
+        if (next < 0) { input.focus(); return; }
+        focusCard(Math.min(next, visible.length - 1));
+        return;
+      }
+      if (t === input && e.key === 'ArrowDown') { e.preventDefault(); focusCard(0); }
+    }
+  });
+
+  /* ── sticky 그림자 ────────────────────────────────────────────────────── */
+  (function stickyShadow() {
+    var onScroll = function () {
+      var top = bar.getBoundingClientRect().top;
+      bar.classList.toggle('is-stuck', top <= 0 && window.pageYOffset > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }());
+
+  /* ── URL 진입 (?q=연봉) ──────────────────────────────────────────────── */
+  function urlQuery() {
+    try {
+      return new URLSearchParams(location.search).get('q') || '';
+    } catch (e) { return ''; }
+  }
+  window.addEventListener('popstate', function () {
+    var q = urlQuery();
+    input.value = q;
+    apply(q, { silent: true });
+  });
+
+  var initial = urlQuery();
+  if (initial) {
+    input.value = initial;
+    apply(initial);
+    scheduleTrack(initial.trim(), visible.length);
+  }
 })();
 </script>
 </body>
