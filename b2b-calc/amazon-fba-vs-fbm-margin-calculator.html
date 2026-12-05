@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amazon FBA vs FBM margin calculator 2026 — real fees, break-even price</title>
+<meta name="description" content="Compare FBA and FBM on the 2026 US rate card: referral fee, fulfillment at the peak or non-peak card with the 3.5% fuel surcharge, monthly storage, the aged inventory surcharge, returns, ACOS and the $0.99 or $39.99 selling plan. Get the net margin per unit, monthly and annual profit, the break-even price and which route wins.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="Amazon FBA vs FBM margin calculator 2026">
+<meta property="og:description" content="FBA's 2026 rate card against your own shipping: referral fee, peak or non-peak fulfillment with the 3.5% fuel surcharge, storage, aged inventory surcharge, returns, ACOS and the selling plan — down to the break-even price.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='bold' fill='white' text-anchor='middle'%3EFBA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<!-- GA4 G-W654E98LBV, loaded from /ga4.js for every tool page -->
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Amazon FBA vs FBM margin calculator (2026 US fees)",
+ "url": "https://jwrkh0943-ctrl.github.io/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any browser",
+ "browserRequirements": "Requires JavaScript",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "description": "Compares Fulfillment by Amazon and merchant fulfillment on the 2026 US fee schedule: category referral fee with its per-item minimum, FBA fulfillment fee by size tier, shipping weight and price band at the peak or non-peak card with the 3.5% fuel and logistics surcharge, monthly storage at the January-September and October-December rates, the aged inventory surcharge from day 181, returns, advertising at a given ACOS and the Individual $0.99 or Professional $39.99 plan. Returns net margin per unit, margin rate, monthly and annual profit, the break-even sale price for each route and sensitivity to volume and return rate.",
+ "featureList": [
+  "FBA vs FBM net margin per unit on the 2026 rate card",
+  "Peak (15 Oct 2026 - 14 Jan 2027) and non-peak fulfillment fees",
+  "The 3.5% fuel and logistics surcharge applied on top",
+  "Referral fee by category with tiered rates and the $0.30 minimum",
+  "Size tier detected from dimensions, unit weight and dimensional weight",
+  "Monthly storage at $0.78/$2.40 standard and $0.56/$1.40 oversize",
+  "Aged inventory surcharge from day 181 including the 366-day per-unit minimum",
+  "Break-even sale price solved for each fulfillment route",
+  "Sensitivity to units per month and to the return rate"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":2,"name":"Amazon FBA vs FBM margin calculator","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is FBA cheaper than FBM?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always, and not by a fixed amount. In 2026 a large-standard item of 1.5 to 1.75 lb priced $10 to $50 costs $5.89 in FBA fulfillment before the 3.5% fuel surcharge and another $0.39 to $0.84 a unit in storage over two months. Once your own pick-pack and postage is genuinely below that, FBM wins — but it also carries the return handling and the shipping you pay on every order, not only the returned ones."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which FBA fees does this calculator include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Referral fee, FBA fulfillment fee at the 2026 rate card (with the 3.5% fuel and logistics surcharge), monthly storage, the aged inventory surcharge, returns, advertising at your ACOS and the selling-plan fee. It does not include the inbound placement service fee, the low-inventory-level fee, category return-processing fees, removal, disposal or liquidation fees, prep and labelling, or the storage utilization surcharge — add those on top if they apply to you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it start on the peak rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Holiday peak fulfillment fees apply to every unit shipped from 15 October 2026 to 14 January 2027, even when the order was placed earlier. Today falls inside that window, so peak is the honest default; turn it off to price the rest of the year at the non-peak card."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the 3.5% fuel and logistics surcharge?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Since 17 April 2026 Amazon adds 3.5% to every US FBA fulfillment fee, calculated on the fee and not on the sale price — about $0.17 a unit on average. It applies to the peak card as well, and Amazon has published no end date. The rate tables below are printed without it, so the calculator adds it unless you uncheck the box."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the referral fee calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On the total sales price — item price plus any shipping and gift-wrap charges, excluding sales tax — at the percentage for your fee category, or the per-item minimum, whichever is greater. Most categories have a $0.30 minimum; media adds a $1.80 closing fee; some categories switch rate at a price threshold, for example clothing at 17% above $20 and electronics accessories at 8% above $100."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are returns costed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Return rate times the unit cost plus the fulfillment fee, which assumes the returned unit comes back unsellable and the fulfillment fee is not refunded. That is the conservative reading. If you resell returns through Amazon's grading or as used, lower the rate or treat the recovered value separately."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is storage calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Packaged volume in cubic feet (length x width x height / 1,728) times the monthly rate for each month you hold the unit, starting from the month you choose: $0.78 per cubic foot for standard-size and $0.56 for oversize from January to September, and $2.40 and $1.40 from October to December. It is a per-unit view of a fee Amazon charges on your average daily volume."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the aged inventory surcharge work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From day 181 in the fulfillment network a unit pays a sliding surcharge on top of storage: $0.50 per cubic foot at 181 to 210 days, $1.50 at 241 to 270 days and then a cliff to $5.45 at 271 to 300 days, rising to $5.90 by day 365. At 366 to 455 days it is $6.90 per cubic foot or $0.30 a unit, whichever is greater, and at 456 days or more $7.90 or $0.35 a unit. Amazon takes the snapshot on the 15th of the month, and a removal order placed by 11:59 p.m. Pacific on the 14th keeps those units out of that month's charge."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the break-even price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The sale price at which the unit nets exactly zero after every cost in the model, found by solving the fee stack rather than adding a fixed markup. Below it, each sale loses money, so the gap between your price and the break-even price is the room you have to discount or to absorb a cost increase."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do these rates hold in 2027?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. New FBA fulfillment fees take effect on 15 January 2027 — small-standard items in the $10 to $50 band rise by about $0.40 and large-standard by about $0.12 — and from 1 February 2027 the monthly storage fee and the aged inventory surcharge are merged into a single age-based rate. Use the override field to price a unit at a fee you already know."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this financial advice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is a margin model built from Amazon's published 2026 fee schedule as checked on 5 December 2026. Amazon decides every fee under its own terms, and your account may carry costs this model does not know about."
+   }
+  }
+ ]
+}
+</script>
+<style>:root {
+  --bg:#f6f7fb; --card:#ffffff; --card-2:#f2f4fa; --ink:#0f172a; --ink-2:#334155; --sub:#64748b;
+  --line:#e2e8f0; --line-2:#cbd5e1; --brand:#3355ff; --brand-2:#1d3ad6; --brand-soft:#eef1ff;
+  --good:#0a7d5c; --good-soft:#e6f6ef; --warn:#b45309; --warn-soft:#fff4e5; --bad:#b91c1c; --bad-soft:#fdecec;
+  --radius:16px; --max:1120px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --num:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{--bg:#0b1020;--card:#121a2e;--card-2:#17203a;--ink:#eef2ff;--ink-2:#c7d2ea;--sub:#93a3c4;
+  --line:#22304f;--line-2:#31426b;--brand:#8fa4ff;--brand-2:#b6c3ff;--brand-soft:#17203a;
+  --good:#4fd6ad;--good-soft:#10281f;--warn:#fbbf24;--warn-soft:#2a2110;--bad:#f87171;--bad-soft:#2a1414;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.22;letter-spacing:-.02em;font-weight:780}
+p{margin:0}ul,ol{margin:0;padding-left:1.2em}li{margin:.3em 0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+.site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head-inner{max-width:var(--max);margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800}
+.brand-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#3355ff,#7c3aed);color:#fff;font-size:11px;font-weight:800}
+.nav{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13.5px}
+.nav a{color:var(--sub);font-weight:650}.nav a:hover{color:var(--ink)}
+.theme-toggle{border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+@media(max-width:780px){.nav a.opt{display:none}.brand .full{display:none}}
+.hero{padding:32px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:750;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4.4vw,38px);max-width:26ch}
+.hero h1 .hl{color:var(--brand)}
+.lede{color:var(--sub);font-size:16px;margin-top:12px;max-width:70ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:var(--sub)}
+.answer{margin:20px 0 4px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:14px;padding:15px 18px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.answer .big{font-size:clamp(22px,3.4vw,29px);font-weight:820;letter-spacing:-.03em}
+.answer .big small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:2px}
+.answer .txt{flex:1 1 320px;font-size:14px;color:var(--sub)}
+.section{margin:32px 0}
+.section>h2{font-size:clamp(19px,2.6vw,23px);margin-bottom:6px}
+.section>.sub{color:var(--sub);font-size:14.5px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.calc-card{padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.field{margin-bottom:12px}
+.field>label{display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.field label .hint{font-weight:500;color:var(--sub);font-size:11.5px}
+.input-row{display:flex;border:1px solid var(--line-2);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:650;padding:10px 12px;font-variant-numeric:tabular-nums;appearance:none}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:flex;align-items:center;padding:0 10px;background:var(--card);color:var(--sub);font-size:12px;font-weight:650;white-space:nowrap;border-left:1px solid var(--line)}
+.field-note{font-size:12px;color:var(--sub);margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-weight:750;font-size:13.5px;padding:10px 14px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-2)}
+.btn-ghost{background:var(--card);color:var(--ink-2);border-color:var(--line-2)}
+.btn-sm{padding:6px 10px;font-size:12.5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;padding:0;margin:0 0 14px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi dt{font-size:11.5px;color:var(--sub);font-weight:650}
+.kpi dd{margin:3px 0 0;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi dd.pos{color:var(--good)}.kpi dd.neg{color:var(--bad)}
+.log{width:100%;border-collapse:collapse;font-size:13.5px}
+.log th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);padding:7px 6px;border-bottom:1px solid var(--line)}
+.log td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.log td.r,.log th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log small{display:block;color:var(--sub);font-size:11.5px}
+.badge{display:inline-block;font-size:11px;font-weight:750;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.b-open{background:var(--good-soft);color:var(--good)}
+.b-urgent{background:var(--warn-soft);color:var(--warn)}
+.b-expired{background:var(--bad-soft);color:var(--bad)}
+.b-wait{background:var(--brand-soft);color:var(--brand)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:560px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--card-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+.tbl tr:last-child td{border-bottom:0}
+.prose{max-width:76ch}
+.prose h3{font-size:16px;margin:20px 0 6px}
+.prose p{color:var(--ink-2);font-size:14.8px;margin-bottom:10px}
+.prose ul,.prose ol{color:var(--ink-2);font-size:14.8px;margin:6px 0 10px}
+.small{font-size:13px;color:var(--sub)}
+.formula{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:11px 14px;font-family:var(--num);font-size:13px;color:var(--ink-2);margin:8px 0 14px;white-space:pre-wrap}
+.callout{display:flex;gap:10px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--ink-2);margin-top:12px}
+.callout.warn{background:var(--warn-soft)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--brand);font-weight:800}
+.faq details[open] summary::before{content:"–"}
+.faq p{margin-top:8px;font-size:14px;color:var(--ink-2)}
+.cta-card{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.site-footer{margin-top:40px;border-top:1px solid var(--line);background:var(--card);padding:24px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.site-footer h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin-bottom:8px}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:13.5px}
+.legal{font-size:12px;color:var(--sub);margin-top:8px}
+.legal a{color:var(--ink-2)}
+
+.kpi-val{font-variant-numeric:tabular-nums}
+.pos-main{color:var(--good)}.neg-main{color:var(--bad)}
+.answer .big .pos-main,.answer .big .neg-main{display:inline}
+.tbl tr.hl{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.tbl tr.tot td{font-weight:800;border-top:1px solid var(--line-2)}
+.tbl td .pos,.tbl td .neg{font-weight:800}
+.tbl th.r,.tbl td.r{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr !important}}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="https://jwrkh0943-ctrl.github.io/b2b-calc/"><span class="brand-mark">B2B</span><span class="full">B2B Calc Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#calc">Margin calculator</a>
+      <a href="#rates" class="opt">2026 rates</a>
+      <a href="#method" class="opt">Method</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All tools</a>
+      <button class="theme-toggle" type="button">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Amazon FBA · FBM · 2026 US rate card</span>
+    <h1>FBA or FBM? The number that decides is the one <span class="hl">after</span> every fee.</h1>
+    <p class="lede">A referral fee, a fulfillment fee that changes with weight and the price band, Q4 storage at three times the summer rate, an aged-inventory cliff at day 271 and 3.5% on top of every fulfillment fee since April. Put your unit in and see which route actually keeps more — per unit, per month and per year, with the price where the unit stops making money.</p>
+    <div class="hero-meta">
+      <span>✅ 2026 fee schedule checked 5 December 2026</span>
+      <span>🔒 Browser-only, nothing uploaded</span>
+      <span>Peak card on by default (to 14 Jan 2027)</span>
+    </div>
+  </section>
+
+  <div class="answer" id="answer" aria-live="polite">
+    <div class="big"><small id="ansLabel">Per unit, after every Amazon fee</small><span id="ansMain">—</span></div>
+    <div class="txt" id="ansText">Enter your unit on the left. Nothing is sent to a server.</div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>Your unit, side by side</h2>
+    <p class="sub">One product, two fulfillment routes. Every field is editable; the result updates as you type.</p>
+
+    <div class="grid">
+      <div class="card calc-card">
+        <h3 style="font-size:16px;margin-bottom:10px">Product and price</h3>
+        <div class="field">
+          <label for="price">Sale price (item price) <span class="hint">the buyer pays</span></label>
+          <div class="input-row"><input id="price" type="number" inputmode="decimal" min="0.01" step="0.01" value="29.99"><span class="unit">$</span></div>
+        </div>
+        <div class="field">
+          <label for="cogs">Cost of goods (COGS)</label>
+          <div class="input-row"><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="6.50"><span class="unit">$/unit</span></div>
+        </div>
+        <div class="field">
+          <label for="freight">Inbound freight to the US</label>
+          <div class="input-row"><input id="freight" type="number" inputmode="decimal" min="0" step="0.01" value="1.20"><span class="unit">$/unit</span></div>
+          <p class="field-note">Sea or air freight, duty and prep per unit. Add it here, not to COGS, so the landed cost stays visible.</p>
+        </div>
+        <div class="field">
+          <label for="cat">Fee category <span class="hint">decides the referral fee</span></label>
+          <div class="input-row"><select id="cat">
+            <option value="home" selected>Home and Kitchen — 15%</option>
+            <option value="toys">Toys and Games — 15%</option>
+            <option value="sports">Sports and Outdoors — 15%</option>
+            <option value="tools">Tools and Home Improvement — 15%</option>
+            <option value="office">Office Products — 15%</option>
+            <option value="pet">Pet Products — 15% (22% veterinary diets)</option>
+            <option value="beauty">Beauty, Health and Personal Care — 8% up to $10, 15% above</option>
+            <option value="baby">Baby Products — 8% up to $10, 15% above</option>
+            <option value="grocery">Grocery and Gourmet — 8% up to $15, 15% above</option>
+            <option value="clothing">Clothing and Accessories — 5% / 10% / 17%</option>
+            <option value="elecacc">Electronics Accessories — 15% to $100, 8% above</option>
+            <option value="consumer">Consumer Electronics — 8%</option>
+            <option value="computers">Computers — 8%</option>
+            <option value="auto">Automotive and Powersports — 12%</option>
+            <option value="business">Business, Industrial and Scientific — 12%</option>
+            <option value="furniture">Furniture — 15% to $200, 10% above</option>
+            <option value="jewelry">Jewelry — 20% to $250, 5% above</option>
+            <option value="watches">Watches — 16% to $1,500, 3% above</option>
+            <option value="media">Media — 15% plus $1.80 closing fee</option>
+            <option value="other">Everything Else — 15%</option>
+          </select></div>
+        </div>
+
+        <h3 style="font-size:16px;margin:16px 0 10px">Size, weight and storage</h3>
+        <div class="field">
+          <label for="weightLb">Unit weight <span class="hint">packaged</span></label>
+          <div class="input-row"><input id="weightLb" type="number" inputmode="decimal" min="0.01" step="0.01" value="1.2"><span class="unit">lb</span></div>
+        </div>
+        <div class="grid3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="field"><label for="dimL">Length</label><div class="input-row"><input id="dimL" type="number" inputmode="decimal" min="0" step="0.1" value="10"><span class="unit">in</span></div></div>
+          <div class="field"><label for="dimW">Width</label><div class="input-row"><input id="dimW" type="number" inputmode="decimal" min="0" step="0.1" value="7"><span class="unit">in</span></div></div>
+          <div class="field"><label for="dimH">Height</label><div class="input-row"><input id="dimH" type="number" inputmode="decimal" min="0" step="0.1" value="3"><span class="unit">in</span></div></div>
+        </div>
+        <div class="field">
+          <label for="tier">Size tier <span class="hint">auto-detected from the dimensions</span></label>
+          <div class="input-row"><select id="tier">
+            <option value="smallStandard">Small standard — 15×12×0.75 in, 16 oz</option>
+            <option value="largeStandard" selected>Large standard — 18×14×8 in, 20 lb</option>
+            <option value="smallBulky">Small bulky — 37×28×20 in, 50 lb</option>
+            <option value="largeBulky">Large bulky — 59×33×33 in, 50 lb</option>
+            <option value="xl50">Extra-large — 0 to 50 lb</option>
+            <option value="xl70">Extra-large — 50 to 70 lb</option>
+            <option value="xl150">Extra-large — 70 to 150 lb</option>
+            <option value="xl150p">Extra-large — 150 lb and above</option>
+          </select></div>
+          <p class="field-note" id="tierHint">Detected from your dimensions.</p>
+        </div>
+        <div class="field">
+          <label for="storageMonths">Months in a fulfillment centre</label>
+          <div class="input-row"><input id="storageMonths" type="number" inputmode="numeric" min="0" max="24" step="1" value="2"><span class="unit">months</span></div>
+        </div>
+        <div class="field">
+          <label for="startMonth">First month held</label>
+          <div class="input-row"><select id="startMonth">
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+            <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+            <option value="10">October</option><option value="11">November</option><option value="12" selected>December</option>
+          </select></div>
+          <p class="field-note" id="monthHint">Q4 months (Oct–Dec) bill $2.40 a cu ft standard, $1.40 oversize. Starting in December.</p>
+        </div>
+
+        <h3 style="font-size:16px;margin:16px 0 10px">Volume and operating costs</h3>
+        <div class="field">
+          <label for="units">Units sold per month</label>
+          <div class="input-row"><input id="units" type="number" inputmode="numeric" min="1" step="1" value="300"><span class="unit">units</span></div>
+        </div>
+        <div class="field">
+          <label for="retPct">Return rate</label>
+          <div class="input-row"><input id="retPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="8"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label for="acosPct">Advertising cost of sales (ACOS)</label>
+          <div class="input-row"><input id="acosPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="15"><span class="unit">% of sales</span></div>
+        </div>
+        <div class="field">
+          <label for="fbmCost">FBM fulfillment cost <span class="hint">your pick, pack and postage</span></label>
+          <div class="input-row"><input id="fbmCost" type="number" inputmode="decimal" min="0" step="0.01" value="7.00"><span class="unit">$/order</span></div>
+          <p class="field-note">Include the 3PL or your own storage and handling here, plus the label and the carrier rate for this zone.</p>
+        </div>
+        <div class="field">
+          <label for="plan">Selling plan</label>
+          <div class="input-row"><select id="plan">
+            <option value="professional" selected>Professional — $39.99 a month</option>
+            <option value="individual">Individual — $0.99 an item</option>
+          </select></div>
+        </div>
+        <div class="field">
+          <label for="ffOverride">Override the FBA fulfillment fee <span class="hint">optional</span></label>
+          <div class="input-row"><input id="ffOverride" type="number" inputmode="decimal" min="0" step="0.01" placeholder="blank = 2026 rate card"><span class="unit">$</span></div>
+          <p class="field-note">Use it for apparel, dangerous goods, a 2027 fee you already know, or a SIPP discount. The fuel surcharge still applies if the box is ticked.</p>
+        </div>
+        <div class="field">
+          <label style="cursor:pointer"><input id="peakChk" type="checkbox" checked style="width:18px;height:18px"> Peak fulfillment card (15 Oct 2026 – 14 Jan 2027)</label>
+        </div>
+        <div class="field">
+          <label style="cursor:pointer"><input id="fuelChk" type="checkbox" checked style="width:18px;height:18px"> Add the 3.5% fuel and logistics surcharge</label>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="calcBtn" type="button" onclick="document.getElementById('marginReport').scrollIntoView({block:'start'})">See the result</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="card calc-card" id="marginReport">
+        <ul class="kpis">
+          <li class="kpi"><dt>FBA net per unit</dt><dd id="kFbaNet" class="kpi-val">—</dd></li>
+          <li class="kpi"><dt>FBA margin</dt><dd id="kFbaMargin">—</dd></li>
+          <li class="kpi"><dt>FBM net per unit</dt><dd id="kFbmNet" class="kpi-val">—</dd></li>
+          <li class="kpi"><dt>FBM margin</dt><dd id="kFbmMargin">—</dd></li>
+        </ul>
+        <ul class="kpis" style="margin-top:10px">
+          <li class="kpi"><dt>FBA a month</dt><dd id="kFbaMonthly" class="kpi-val">—</dd></li>
+          <li class="kpi"><dt>FBM a month</dt><dd id="kFbmMonthly" class="kpi-val">—</dd></li>
+          <li class="kpi"><dt>FBA a year</dt><dd id="kFbaAnnual" class="kpi-val">—</dd></li>
+          <li class="kpi"><dt>FBM a year</dt><dd id="kFbmAnnual" class="kpi-val">—</dd></li>
+        </ul>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>Per unit</th><th class="r">FBA</th><th class="r">FBM</th></tr></thead>
+            <tbody id="breakBody"></tbody>
+          </table>
+        </div>
+        <ul class="kpis" style="margin-top:10px">
+          <li class="kpi"><dt>Monthly revenue</dt><dd id="kRevenue">—</dd></li>
+          <li class="kpi"><dt>Break-even price, FBA</dt><dd id="kFbaBE">—</dd></li>
+          <li class="kpi"><dt>Break-even price, FBM</dt><dd id="kFbmBE">—</dd></li>
+        </ul>
+        <div class="callout" id="logNote"><span id="ffNote">FBA fulfillment at the 2026 peak rate card plus the 3.5% surcharge.</span></div>
+        <div class="callout"><span id="noteTier">Tier and shipping weight appear here.</span></div>
+        <div class="callout"><span id="planNote">Selling plan cost appears here.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sensitivity">
+    <h2>If volume or returns move</h2>
+    <p class="sub">The same unit, re-priced at the card each time. The plan fee per unit moves with volume, which is why the FBA and FBM lines are not perfectly parallel.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <h3 style="font-size:15px;margin-bottom:8px">Units per month</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Scenario</th><th class="r">FBA a month</th><th class="r">FBM a month</th><th>Winner</th></tr></thead>
+            <tbody id="unitsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin-bottom:8px">Return rate</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Return rate</th><th class="r">FBA a month</th><th class="r">FBM a month</th><th>Winner</th></tr></thead>
+            <tbody id="returnsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="prose">
+      <h2>How the model works</h2>
+      <p>Every route is costed on the same unit, so the only thing that changes is fulfillment, storage and the return handling that follows from them.</p>
+      <div class="formula">Net per unit = price − COGS − inbound freight − referral fee − fulfillment fee − storage − aged surcharge − returns − advertising − selling plan
+Referral fee     = max(category % of price, per-item minimum) [+ $1.80 closing fee on media]
+FBA fulfillment  = 2026 rate card (tier, shipping weight, price band) × 1.035 fuel surcharge
+Storage          = packaged cu ft × rate(month) for each month held, from the month you choose
+Aged surcharge   = from day 181, per-cubic-foot band each month, with the $0.30 / $0.35 unit minimum from day 366
+Returns          = return rate × (COGS + fulfillment fee)
+Advertising      = price × ACOS
+Selling plan     = $0.99 a unit (Individual) or $39.99 ÷ units (Professional)
+Break-even price = the price where net per unit is exactly zero</div>
+      <p><b>What is deliberately conservative.</b> A returned unit is assumed to come back unsellable and its fulfillment fee is not refunded. Storage is charged on the whole holding period rather than an average daily balance. The aged surcharge is charged on the same holding period, so a unit that sits nine months pays the 241-to-270-day band in month nine.</p>
+      <p><b>What is not in the model.</b> The inbound placement service fee, the low-inventory-level fee, category return-processing fees (automotive, electronics, clothing and a few others charge one), removal, disposal and liquidation fees, prep and labelling, and the storage utilization surcharge above 22 weeks of cover. If any of those apply, they belong on top — the override field is the place to fold in a fee you already know.</p>
+      <p><b>Shipping weight, not unit weight.</b> Small standard and extra-large 150 lb+ bill on unit weight; every other tier bills the greater of unit weight and dimensional weight (length × width × height ÷ 139, with a 2-inch minimum width and height for bulky and oversize). A light box that is 24 × 16 × 10 bills as a different tier from the same product in a 12 × 9 × 6 box, which is often the cheapest fee change available.</p>
+      <p><b>The peak card is on by default.</b> It applies to units shipped from 15 October 2026 to 14 January 2027, and Amazon charges by ship date, not order date. The 3.5% fuel and logistics surcharge has applied to every FBA fulfillment fee since 17 April 2026 and applies to peak rates as well.</p>
+    </div>
+  </section>
+
+  <section class="section" id="rates">
+    <h2>The 2026 rates behind the result</h2>
+    <p class="sub">Printed rates as Amazon publishes them, excluding apparel and dangerous goods, and <b>before</b> the 3.5% fuel and logistics surcharge. Checked 5 December 2026.</p>
+    <h3 style="font-size:16px;margin:14px 0 8px">Standard-size fulfillment fee</h3>
+    <div class="tbl-wrap"><table class="tbl">
+<thead><tr><th rowspan="2">Tier</th><th rowspan="2">Shipping weight</th><th colspan="3">Non-peak, 15 Jan – 14 Oct 2026</th><th colspan="3">Peak, 15 Oct 2026 – 14 Jan 2027</th></tr><tr><th class="r">Under $10</th><th class="r">$10–$50</th><th class="r">&gt;$50</th><th class="r">Under $10</th><th class="r">$10–$50</th><th class="r">&gt;$50</th></tr></thead><tbody>
+<tr><td><b>Small standard</b></td><td>2 oz or less</td><td class="r">2.43</td><td class="r">3.32</td><td class="r">3.58</td><td class="r">2.62</td><td class="r">3.51</td><td class="r">3.77</td></tr>
+<tr><td><b></b></td><td>2+ to 4 oz</td><td class="r">2.49</td><td class="r">3.42</td><td class="r">3.68</td><td class="r">2.68</td><td class="r">3.61</td><td class="r">3.87</td></tr>
+<tr><td><b></b></td><td>4+ to 6 oz</td><td class="r">2.56</td><td class="r">3.45</td><td class="r">3.71</td><td class="r">2.76</td><td class="r">3.65</td><td class="r">3.91</td></tr>
+<tr><td><b></b></td><td>6+ to 8 oz</td><td class="r">2.66</td><td class="r">3.54</td><td class="r">3.80</td><td class="r">2.86</td><td class="r">3.74</td><td class="r">4.00</td></tr>
+<tr><td><b></b></td><td>8+ to 10 oz</td><td class="r">2.77</td><td class="r">3.68</td><td class="r">3.94</td><td class="r">2.98</td><td class="r">3.89</td><td class="r">4.15</td></tr>
+<tr><td><b></b></td><td>10+ to 12 oz</td><td class="r">2.82</td><td class="r">3.78</td><td class="r">4.04</td><td class="r">3.03</td><td class="r">3.99</td><td class="r">4.25</td></tr>
+<tr><td><b></b></td><td>12+ to 14 oz</td><td class="r">2.92</td><td class="r">3.91</td><td class="r">4.17</td><td class="r">3.14</td><td class="r">4.13</td><td class="r">4.39</td></tr>
+<tr><td><b></b></td><td>14+ to 16 oz</td><td class="r">2.95</td><td class="r">3.96</td><td class="r">4.22</td><td class="r">3.17</td><td class="r">4.18</td><td class="r">4.44</td></tr>
+<tr><td><b>Large standard</b></td><td>4 oz or less</td><td class="r">2.91</td><td class="r">3.73</td><td class="r">3.99</td><td class="r">3.15</td><td class="r">3.97</td><td class="r">4.23</td></tr>
+<tr><td><b></b></td><td>4+ to 8 oz</td><td class="r">3.13</td><td class="r">3.95</td><td class="r">4.21</td><td class="r">3.39</td><td class="r">4.21</td><td class="r">4.47</td></tr>
+<tr><td><b></b></td><td>8+ to 12 oz</td><td class="r">3.38</td><td class="r">4.20</td><td class="r">4.46</td><td class="r">3.66</td><td class="r">4.48</td><td class="r">4.74</td></tr>
+<tr><td><b></b></td><td>12+ to 16 oz</td><td class="r">3.78</td><td class="r">4.60</td><td class="r">4.86</td><td class="r">4.07</td><td class="r">4.89</td><td class="r">5.15</td></tr>
+<tr><td><b></b></td><td>1+ to 1.25 lb</td><td class="r">4.22</td><td class="r">5.04</td><td class="r">5.30</td><td class="r">4.52</td><td class="r">5.34</td><td class="r">5.60</td></tr>
+<tr><td><b></b></td><td>1.25+ to 1.5 lb</td><td class="r">4.60</td><td class="r">5.42</td><td class="r">5.68</td><td class="r">4.91</td><td class="r">5.73</td><td class="r">5.99</td></tr>
+<tr><td><b></b></td><td>1.5+ to 1.75 lb</td><td class="r">4.75</td><td class="r">5.57</td><td class="r">5.83</td><td class="r">5.07</td><td class="r">5.89</td><td class="r">6.15</td></tr>
+<tr><td><b></b></td><td>1.75+ to 2 lb</td><td class="r">5.00</td><td class="r">5.82</td><td class="r">6.08</td><td class="r">5.33</td><td class="r">6.15</td><td class="r">6.41</td></tr>
+<tr><td><b></b></td><td>2+ to 2.25 lb</td><td class="r">5.10</td><td class="r">5.92</td><td class="r">6.18</td><td class="r">5.47</td><td class="r">6.29</td><td class="r">6.55</td></tr>
+<tr><td><b></b></td><td>2.25+ to 2.5 lb</td><td class="r">5.28</td><td class="r">6.10</td><td class="r">6.36</td><td class="r">5.67</td><td class="r">6.49</td><td class="r">6.75</td></tr>
+<tr><td><b></b></td><td>2.5+ to 2.75 lb</td><td class="r">5.44</td><td class="r">6.26</td><td class="r">6.52</td><td class="r">5.84</td><td class="r">6.66</td><td class="r">6.92</td></tr>
+<tr><td><b></b></td><td>2.75+ to 3 lb</td><td class="r">5.85</td><td class="r">6.67</td><td class="r">6.93</td><td class="r">6.26</td><td class="r">7.08</td><td class="r">7.34</td></tr>
+<tr><td><b></b></td><td>3+ to 20 lb</td><td class="r">6.15 + $0.08 per 4 oz</td><td class="r">6.97 + $0.08 per 4 oz</td><td class="r">7.23 + $0.08 per 4 oz</td><td class="r">6.69 + $0.08 per 4 oz</td><td class="r">7.51 + $0.08 per 4 oz</td><td class="r">7.77 + $0.08 per 4 oz</td></tr>
+</tbody></table></div>
+    <h3 style="font-size:16px;margin:18px 0 8px">Bulky and extra-large fulfillment fee</h3>
+    <div class="tbl-wrap"><table class="tbl">
+<thead><tr><th rowspan="2">Tier</th><th colspan="3">Non-peak 2026</th><th colspan="3">Peak 2026</th><th rowspan="2">Extra per lb</th></tr><tr><th class="r">&lt;$10</th><th class="r">$10–$50</th><th class="r">&gt;$50</th><th class="r">&lt;$10</th><th class="r">$10–$50</th><th class="r">&gt;$50</th></tr></thead><tbody>
+<tr><td><b>Small bulky (0 to 50 lb)</b></td><td class="r">6.78</td><td class="r">7.55</td><td class="r">7.55</td><td class="r">7.82</td><td class="r">8.59</td><td class="r">8.59</td><td class="small">+$0.38/lb above the first lb</td></tr>
+<tr><td><b>Large bulky (0 to 50 lb)</b></td><td class="r">8.58</td><td class="r">9.35</td><td class="r">9.35</td><td class="r">9.62</td><td class="r">10.39</td><td class="r">10.39</td><td class="small">+$0.38/lb above the first lb</td></tr>
+<tr><td><b>Extra-large 0 to 50 lb</b></td><td class="r">25.56</td><td class="r">26.33</td><td class="r">26.33</td><td class="r">28.29</td><td class="r">29.06</td><td class="r">29.06</td><td class="small">+$0.38/lb above the first lb</td></tr>
+<tr><td><b>Extra-large 50+ to 70 lb</b></td><td class="r">36.55</td><td class="r">37.32</td><td class="r">37.32</td><td class="r">39.36</td><td class="r">40.13</td><td class="r">40.13</td><td class="small">+$0.75/lb above 51 lb</td></tr>
+<tr><td><b>Extra-large 70+ to 150 lb</b></td><td class="r">50.55</td><td class="r">51.32</td><td class="r">51.32</td><td class="r">54.97</td><td class="r">55.74</td><td class="r">55.74</td><td class="small">+$0.75/lb above 71 lb</td></tr>
+<tr><td><b>Extra-large 150+ lb</b></td><td class="r">194.18</td><td class="r">194.95</td><td class="r">194.95</td><td class="r">202.69</td><td class="r">203.46</td><td class="r">203.46</td><td class="small">+$0.19/lb above 151 lb</td></tr>
+</tbody></table></div>
+    <h3 style="font-size:16px;margin:18px 0 8px">Referral fee by category</h3>
+    <div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>Fee category</th><th>Referral fee</th><th class="r">Minimum</th></tr></thead><tbody>
+<tr><td>Most categories: Home and Kitchen, Toys and Games, Sports and Outdoors, Tools and Home Improvement, Office Products, Pet Products (15%; 22% for veterinary diets)</td><td>15%</td><td class="r">$0.30</td></tr>
+<tr><td>Beauty, Health and Personal Care; Baby Products</td><td>8% up to $10, 15% above $10</td><td class="r">$0.30</td></tr>
+<tr><td>Grocery and Gourmet</td><td>8% up to $15, 15% above $15</td><td class="r">None</td></tr>
+<tr><td>Clothing and Accessories</td><td>5% up to $15, 10% to $20, 17% above $20</td><td class="r">$0.30</td></tr>
+<tr><td>Electronics Accessories</td><td>15% up to $100, 8% above $100</td><td class="r">$0.30</td></tr>
+<tr><td>Consumer Electronics; Computers</td><td>8%</td><td class="r">$0.30</td></tr>
+<tr><td>Automotive and Powersports; Business, Industrial and Scientific Supplies</td><td>12%</td><td class="r">$0.30</td></tr>
+<tr><td>Furniture</td><td>15% up to $200, 10% above $200</td><td class="r">$0.30</td></tr>
+<tr><td>Jewelry</td><td>20% up to $250, 5% above $250</td><td class="r">$0.30</td></tr>
+<tr><td>Watches</td><td>16% up to $1,500, 3% above $1,500</td><td class="r">$0.30</td></tr>
+<tr><td>Media: books, DVD, music, software, video</td><td>15% plus a $1.80 closing fee</td><td class="r">None</td></tr>
+<tr><td>Everything Else</td><td>15%</td><td class="r">$0.30</td></tr>
+</tbody></table></div>
+    <h3 style="font-size:16px;margin:18px 0 8px">Monthly storage and the aged inventory surcharge</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Monthly storage, per cubic foot</th><th class="r">Jan – Sep</th><th class="r">Oct – Dec</th></tr></thead>
+        <tbody>
+          <tr><td>Standard-size, non-dangerous</td><td class="r">$0.78</td><td class="r">$2.40</td></tr>
+          <tr><td>Oversize, non-dangerous</td><td class="r">$0.56</td><td class="r">$1.40</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap" style="margin-top:10px">
+      <table class="tbl">
+        <thead><tr><th>Age on the 15th of the month</th><th class="r">Aged surcharge per cu ft</th><th class="r">Per-unit minimum</th></tr></thead>
+        <tbody>
+          <tr><td>181 – 210 days</td><td class="r">$0.50</td><td class="r">—</td></tr>
+          <tr><td>211 – 240 days</td><td class="r">$1.00</td><td class="r">—</td></tr>
+          <tr><td>241 – 270 days</td><td class="r">$1.50</td><td class="r">—</td></tr>
+          <tr><td>271 – 300 days</td><td class="r">$5.45</td><td class="r">—</td></tr>
+          <tr><td>301 – 330 days</td><td class="r">$5.70</td><td class="r">—</td></tr>
+          <tr><td>331 – 365 days</td><td class="r">$5.90</td><td class="r">—</td></tr>
+          <tr><td>366 – 455 days</td><td class="r">$6.90</td><td class="r">$0.30</td></tr>
+          <tr><td>456 days or more</td><td class="r">$7.90</td><td class="r">$0.35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>The cliff is at day 271.</b> The surcharge goes from $1.50 to $5.45 a cubic foot between the 241–270 and 271–300 day bands. A unit of 0.12 cubic feet pays about $0.18 a month at 250 days and about $0.65 a month at 280 days. A removal order placed by 11:59 p.m. Pacific on the 14th keeps the units out of that month's snapshot.</div>
+  </section>
+
+  <section class="section faq" id="faq">
+  <h2>Questions sellers ask</h2>
+  <details><summary>Is FBA cheaper than FBM?</summary><p>Not always, and not by a fixed amount. In 2026 a large-standard item of 1.5 to 1.75 lb priced $10 to $50 costs $5.89 in FBA fulfillment before the 3.5% fuel surcharge and another $0.39 to $0.84 a unit in storage over two months. Once your own pick-pack and postage is genuinely below that, FBM wins — but it also carries the return handling and the shipping you pay on every order, not only the returned ones.</p></details>
+  <details><summary>Which FBA fees does this calculator include?</summary><p>Referral fee, FBA fulfillment fee at the 2026 rate card (with the 3.5% fuel and logistics surcharge), monthly storage, the aged inventory surcharge, returns, advertising at your ACOS and the selling-plan fee. It does not include the inbound placement service fee, the low-inventory-level fee, category return-processing fees, removal, disposal or liquidation fees, prep and labelling, or the storage utilization surcharge — add those on top if they apply to you.</p></details>
+  <details><summary>Why does it start on the peak rate?</summary><p>Holiday peak fulfillment fees apply to every unit shipped from 15 October 2026 to 14 January 2027, even when the order was placed earlier. Today falls inside that window, so peak is the honest default; turn it off to price the rest of the year at the non-peak card.</p></details>
+  <details><summary>What is the 3.5% fuel and logistics surcharge?</summary><p>Since 17 April 2026 Amazon adds 3.5% to every US FBA fulfillment fee, calculated on the fee and not on the sale price — about $0.17 a unit on average. It applies to the peak card as well, and Amazon has published no end date. The rate tables below are printed without it, so the calculator adds it unless you uncheck the box.</p></details>
+  <details><summary>How is the referral fee calculated?</summary><p>On the total sales price — item price plus any shipping and gift-wrap charges, excluding sales tax — at the percentage for your fee category, or the per-item minimum, whichever is greater. Most categories have a $0.30 minimum; media adds a $1.80 closing fee; some categories switch rate at a price threshold, for example clothing at 17% above $20 and electronics accessories at 8% above $100.</p></details>
+  <details><summary>How are returns costed?</summary><p>Return rate times the unit cost plus the fulfillment fee, which assumes the returned unit comes back unsellable and the fulfillment fee is not refunded. That is the conservative reading. If you resell returns through Amazon's grading or as used, lower the rate or treat the recovered value separately.</p></details>
+  <details><summary>How is storage calculated?</summary><p>Packaged volume in cubic feet (length x width x height / 1,728) times the monthly rate for each month you hold the unit, starting from the month you choose: $0.78 per cubic foot for standard-size and $0.56 for oversize from January to September, and $2.40 and $1.40 from October to December. It is a per-unit view of a fee Amazon charges on your average daily volume.</p></details>
+  <details><summary>How does the aged inventory surcharge work?</summary><p>From day 181 in the fulfillment network a unit pays a sliding surcharge on top of storage: $0.50 per cubic foot at 181 to 210 days, $1.50 at 241 to 270 days and then a cliff to $5.45 at 271 to 300 days, rising to $5.90 by day 365. At 366 to 455 days it is $6.90 per cubic foot or $0.30 a unit, whichever is greater, and at 456 days or more $7.90 or $0.35 a unit. Amazon takes the snapshot on the 15th of the month, and a removal order placed by 11:59 p.m. Pacific on the 14th keeps those units out of that month's charge.</p></details>
+  <details><summary>What is the break-even price?</summary><p>The sale price at which the unit nets exactly zero after every cost in the model, found by solving the fee stack rather than adding a fixed markup. Below it, each sale loses money, so the gap between your price and the break-even price is the room you have to discount or to absorb a cost increase.</p></details>
+  <details><summary>Do these rates hold in 2027?</summary><p>No. New FBA fulfillment fees take effect on 15 January 2027 — small-standard items in the $10 to $50 band rise by about $0.40 and large-standard by about $0.12 — and from 1 February 2027 the monthly storage fee and the aged inventory surcharge are merged into a single age-based rate. Use the override field to price a unit at a fee you already know.</p></details>
+  <details><summary>Is this financial advice?</summary><p>No. It is a margin model built from Amazon's published 2026 fee schedule as checked on 5 December 2026. Amazon decides every fee under its own terms, and your account may carry costs this model does not know about.</p></details>
+</section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>A fee you think was wrong?</h2>
+      <p>Margin models assume the fee was charged correctly. If a unit was measured wrongly and billed as a heavier tier, or a warehouse loss never came back, that is a separate pot of money with its own clock: 90 days for a fee overcharge, 60 days for a warehouse loss, 60 to 120 days for a return. <a href="fba-carrier-claim-calculator.html">Price the claim first, then file it</a> — the deadline calculator keeps the windows and the $5,000 a-unit cap in one place.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Sources and check date</h2>
+      <p class="small">Checked on <b>5 December 2026</b> against Amazon Seller Central and Amazon's own fee announcement.</p>
+      <ul class="small">
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/GTG4BAWSY39Z98Z3" rel="noopener">Referral fees</a> — category percentages, tiered bands and per-item minimums; media closing fee.</li>
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW" rel="noopener">2027 US FBA fulfillment fee changes</a> — carries the official 2026 non-peak and 2026 peak rate cards by size tier, shipping weight and price band used here.</li>
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/GPDC3KPYAGDTVDJP" rel="noopener">FBA fulfillment fee</a> — the fee that applies, its size tiers and shipping-weight basis.</li>
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/G3EDYEF6KUCFQTNM" rel="noopener">Monthly inventory storage fees</a> — $0.78 / $2.40 standard and $0.56 / $1.40 oversize, plus the storage utilization surcharge thresholds.</li>
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/GJQNPA23YWVA4SBD" rel="noopener">Aged inventory surcharge</a> — the 181-day start, the bands and the 366-day and 456-day per-unit minimums.</li>
+        <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/G8TPCFJRDFPKAZ6M" rel="noopener">Per-item selling fees</a> and <a href="https://sell.amazon.com/pricing" rel="noopener">Amazon's selling plans and referral fee page</a> — $0.99 an item and $39.99 a month.</li>
+        <li><a href="https://sellercentral.amazon.com/seller-forums/discussions/t/7cbc0233-ee5b-4359-978a-dee7cad5c6f4" rel="noopener">Fuel and logistics-related surcharge</a> — 3.5% on FBA fulfillment fees from 17 April 2026, applied to peak rates as well.</li>
+        <li><a href="https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026" rel="noopener">Amazon's 2026 fee update</a> — the average $0.08 a unit increase and the 15 January 2026 effective date.</li>
+      </ul>
+      <p class="small">This is an estimate for planning, not accounting, tax or legal advice. Amazon decides every fee under its own terms, and a category or measurement decision can move a unit into another band.</p>
+    </div>
+  </section>
+
+  <div class="cta-card">
+    <h3>More free B2B calculators</h3>
+    <div class="cta-actions">
+      <a class="btn btn-ghost" href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab</a>
+      <a class="btn btn-ghost" href="fba-carrier-claim-calculator.html">FBA &amp; carrier claims</a>
+      <a class="btn btn-ghost" href="payment-fee-calculator.html">Payment fees</a>
+      <a class="btn btn-ghost" href="field-service-margin-calculator.html">Job margin</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>B2B Calc Lab</h4>
+        <p class="small">Free, browser-only calculators for operators, sellers and finance teams.</p>
+      </div>
+      <div>
+        <h4>On this page</h4>
+        <ul>
+          <li><a href="#calc">FBA vs FBM calculator</a></li>
+          <li><a href="#sensitivity">Sensitivity</a></li>
+          <li><a href="#rates">2026 rates</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">All tools</a></li>
+          <li><a href="fba-carrier-claim-calculator.html">FBA claim deadlines</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All B2B tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 B2B Calc Lab. General information only — not accounting, tax or legal advice. Fees checked 5 December 2026. <a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-report-target="#marginReport" data-report-title="Amazon FBA vs FBM margin" data-cta-href="https://jwrkh0943-ctrl.github.io/b2b-calc/fba-carrier-claim-calculator.html" data-cta-label="Claim back a wrong FBA fee" data-cta-note="Deadlines and the $5,000 cap"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     2026 US FBA fee schedule, checked 5 December 2026.
+     Referral fees   sellercentral GTG4BAWSY39Z98Z3
+     FBA fees        sellercentral GABBX6GZPA8MSZGW
+     Storage         sellercentral G3EDYEF6KUCFQTNM
+     Aged surcharge  sellercentral GJQNPA23YWVA4SBD
+     Individual plan sellercentral G8TPCFJRDFPKAZ6M
+     Fuel surcharge  sellercentral seller-forums 7cbc0233 (from 17 Apr 2026)
+     ============================================================ */
+  var R = {
+    referral: {
+    home:      { label: "Home and Kitchen", rate: [[1e9, 0.15]], min: 0.30 },
+    toys:      { label: "Toys and Games", rate: [[1e9, 0.15]], min: 0.30 },
+    sports:    { label: "Sports and Outdoors", rate: [[1e9, 0.15]], min: 0.30 },
+    tools:     { label: "Tools and Home Improvement", rate: [[1e9, 0.15]], min: 0.30 },
+    office:    { label: "Office Products", rate: [[1e9, 0.15]], min: 0.30 },
+    pet:       { label: "Pet Products", rate: [[1e9, 0.15]], min: 0.30 },
+    beauty:    { label: "Beauty, Health and Personal Care", rate: [[10, 0.08], [1e9, 0.15]], min: 0.30 },
+    baby:      { label: "Baby Products", rate: [[10, 0.08], [1e9, 0.15]], min: 0.30 },
+    grocery:   { label: "Grocery and Gourmet", rate: [[15, 0.08], [1e9, 0.15]], min: 0 },
+    clothing:  { label: "Clothing and Accessories", rate: [[15, 0.05], [20, 0.10], [1e9, 0.17]], min: 0.30 },
+    elecacc:   { label: "Electronics Accessories", rate: [[100, 0.15], [1e9, 0.08]], min: 0.30 },
+    consumer:  { label: "Consumer Electronics", rate: [[1e9, 0.08]], min: 0.30 },
+    computers: { label: "Computers", rate: [[1e9, 0.08]], min: 0.30 },
+    auto:      { label: "Automotive and Powersports", rate: [[1e9, 0.12]], min: 0.30 },
+    business:  { label: "Business, Industrial and Scientific Supplies", rate: [[1e9, 0.12]], min: 0.30 },
+    furniture: { label: "Furniture", rate: [[200, 0.15], [1e9, 0.10]], min: 0.30 },
+    jewelry:   { label: "Jewelry", rate: [[250, 0.20], [1e9, 0.05]], min: 0.30 },
+    watches:   { label: "Watches", rate: [[1500, 0.16], [1e9, 0.03]], min: 0.30 },
+    media:     { label: "Media - books, DVD, music, software, video", rate: [[1e9, 0.15]], min: 0, closing: 1.80 },
+    other:     { label: "Everything Else", rate: [[1e9, 0.15]], min: 0.30 }
+  },
+    smallStd: [
+      [2,  [2.43, 3.32, 3.58], [2.62, 3.51, 3.77]],
+      [4,  [2.49, 3.42, 3.68], [2.68, 3.61, 3.87]],
+      [6,  [2.56, 3.45, 3.71], [2.76, 3.65, 3.91]],
+      [8,  [2.66, 3.54, 3.80], [2.86, 3.74, 4.00]],
+      [10, [2.77, 3.68, 3.94], [2.98, 3.89, 4.15]],
+      [12, [2.82, 3.78, 4.04], [3.03, 3.99, 4.25]],
+      [14, [2.92, 3.91, 4.17], [3.14, 4.13, 4.39]],
+      [16, [2.95, 3.96, 4.22], [3.17, 4.18, 4.44]]
+    ],
+    largeStd: [
+      [0.25, [2.91, 3.73, 3.99], [3.15, 3.97, 4.23]],
+      [0.5,  [3.13, 3.95, 4.21], [3.39, 4.21, 4.47]],
+      [0.75, [3.38, 4.20, 4.46], [3.66, 4.48, 4.74]],
+      [1,    [3.78, 4.60, 4.86], [4.07, 4.89, 5.15]],
+      [1.25, [4.22, 5.04, 5.30], [4.52, 5.34, 5.60]],
+      [1.5,  [4.60, 5.42, 5.68], [4.91, 5.73, 5.99]],
+      [1.75, [4.75, 5.57, 5.83], [5.07, 5.89, 6.15]],
+      [2,    [5.00, 5.82, 6.08], [5.33, 6.15, 6.41]],
+      [2.25, [5.10, 5.92, 6.18], [5.47, 6.29, 6.55]],
+      [2.5,  [5.28, 6.10, 6.36], [5.67, 6.49, 6.75]],
+      [2.75, [5.44, 6.26, 6.52], [5.84, 6.66, 6.92]],
+      [3,    [5.85, 6.67, 6.93], [6.26, 7.08, 7.34]]
+    ],
+    largeStd3: { nonpeak: [6.15, 6.97, 7.23], peak: [6.69, 7.51, 7.77] },
+    bulky: {
+      smallBulky: { nonpeak: [6.78, 7.55, 7.55], peak: [7.82, 8.59, 8.59], perLb: 0.38, above: 1 },
+      largeBulky: { nonpeak: [8.58, 9.35, 9.35], peak: [9.62, 10.39, 10.39], perLb: 0.38, above: 1 },
+      xl50:       { nonpeak: [25.56, 26.33, 26.33], peak: [28.29, 29.06, 29.06], perLb: 0.38, above: 1 },
+      xl70:       { nonpeak: [36.55, 37.32, 37.32], peak: [39.36, 40.13, 40.13], perLb: 0.75, above: 51 },
+      xl150:      { nonpeak: [50.55, 51.32, 51.32], peak: [54.97, 55.74, 55.74], perLb: 0.75, above: 71 },
+      xl150p:     { nonpeak: [194.18, 194.95, 194.95], peak: [202.69, 203.46, 203.46], perLb: 0.19, above: 151 }
+    },
+    storage: { standard: { off: 0.78, q4: 2.40 }, oversize: { off: 0.56, q4: 1.40 } },
+    aged: [
+      [181, 210, 0.50, 0], [211, 240, 1.00, 0], [241, 270, 1.50, 0],
+      [271, 300, 5.45, 0], [301, 330, 5.70, 0], [331, 365, 5.90, 0],
+      [366, 455, 6.90, 0.30], [456, 1e9, 7.90, 0.35]
+    ],
+    fuel: 0.035,
+    proMonthly: 39.99,
+    individual: 0.99,
+    oversize: { smallBulky: 1, largeBulky: 1, xl50: 1, xl70: 1, xl150: 1, xl150p: 1 }
+  };
+
+  var TIER_LABEL = {
+    smallStandard: 'Small standard', largeStandard: 'Large standard',
+    smallBulky: 'Small bulky', largeBulky: 'Large bulky',
+    xl50: 'Extra-large 0-50 lb', xl70: 'Extra-large 50-70 lb',
+    xl150: 'Extra-large 70-150 lb', xl150p: 'Extra-large 150+ lb'
+  };
+
+  function r4(x) { return Math.round((x + 1e-9) * 10000) / 10000; }
+  function band(price) { return price < 10 ? 0 : (price <= 50 ? 1 : 2); }
+
+  function referralFee(price, cat) {
+    var c = R.referral[cat] || R.referral.other;
+    var fee = 0, prev = 0, i, upto;
+    for (i = 0; i < c.rate.length; i++) {
+      upto = c.rate[i][0];
+      if (price > prev) { fee += (Math.min(price, upto) - prev) * c.rate[i][1]; }
+      prev = upto;
+    }
+    fee = Math.max(fee, c.min || 0);
+    if (c.closing) { fee += c.closing; }
+    return r4(fee);
+  }
+
+  function detectTier(unitLb, dims) {
+    if (!dims) { return null; }
+    var s = [dims.L, dims.W, dims.H].sort(function (a, b) { return b - a; });
+    var L = s[0], W = s[1], H = s[2], girth = L + 2 * (W + H);
+    if (unitLb <= 1 && L <= 15 && W <= 12 && H <= 0.75) { return 'smallStandard'; }
+    if (unitLb <= 20 && L <= 18 && W <= 14 && H <= 8) { return 'largeStandard'; }
+    if (unitLb <= 50 && L <= 37 && W <= 28 && H <= 20 && girth <= 130) { return 'smallBulky'; }
+    if (unitLb <= 50 && L <= 59 && W <= 33 && H <= 33 && girth <= 130) { return 'largeBulky'; }
+    if (unitLb <= 50) { return 'xl50'; }
+    if (unitLb <= 70) { return 'xl70'; }
+    if (unitLb <= 150) { return 'xl150'; }
+    return 'xl150p';
+  }
+
+  function dimWeight(tier, dims) {
+    if (!dims) { return 0; }
+    var W = dims.W, H = dims.H;
+    if (R.oversize[tier]) { W = Math.max(W, 2); H = Math.max(H, 2); }
+    return (dims.L * W * H) / 139;
+  }
+
+  function shippingWeight(unitLb, tier, dims) {
+    if (tier === 'smallStandard' || tier === 'xl150p') { return unitLb; }
+    return Math.max(unitLb, dimWeight(tier, dims));
+  }
+
+  function fbaFee(tier, weightLb, price, peak, withFuel) {
+    var b = band(price), fee = 0, i, row, base, intervals;
+    if (tier === 'smallStandard') {
+      var oz = weightLb * 16;
+      row = R.smallStd[R.smallStd.length - 1];
+      for (i = 0; i < R.smallStd.length; i++) {
+        if (oz <= R.smallStd[i][0] + 1e-9) { row = R.smallStd[i]; break; }
+      }
+      fee = row[peak ? 2 : 1][b];
+    } else if (tier === 'largeStandard') {
+      var hit = null;
+      for (i = 0; i < R.largeStd.length; i++) {
+        if (weightLb <= R.largeStd[i][0] + 1e-9) { hit = R.largeStd[i]; break; }
+      }
+      if (hit) { fee = hit[peak ? 2 : 1][b]; }
+      else {
+        base = R.largeStd3[peak ? 'peak' : 'nonpeak'][b];
+        intervals = Math.ceil((weightLb - 3) / 0.25 - 1e-9);
+        fee = base + 0.08 * Math.max(0, intervals);
+      }
+    } else {
+      row = R.bulky[tier];
+      base = row[peak ? 'peak' : 'nonpeak'][b];
+      intervals = Math.max(0, Math.ceil(weightLb - row.above - 1e-9));
+      fee = base + row.perLb * intervals;
+    }
+    if (withFuel) { fee *= 1 + R.fuel; }
+    return r4(fee);
+  }
+
+  function monthlyRate(tier, month) {
+    var cls = R.oversize[tier] ? 'oversize' : 'standard';
+    var q4 = (month === 10 || month === 11 || month === 12);
+    return R.storage[cls][q4 ? 'q4' : 'off'];
+  }
+
+  function storageCost(tier, volume, months, startMonth) {
+    var total = 0, i, m;
+    for (i = 0; i < months; i++) {
+      m = ((startMonth - 1 + i) % 12) + 1;
+      total += volume * monthlyRate(tier, m);
+    }
+    return r4(total);
+  }
+
+  function agedCost(volume, months) {
+    var total = 0, i, j, age, b, charge;
+    for (i = 1; i <= months; i++) {
+      age = 30.4 * i;
+      for (j = 0; j < R.aged.length; j++) {
+        b = R.aged[j];
+        if (age >= b[0] && age <= b[1]) {
+          charge = volume * b[2];
+          if (b[3]) { charge = Math.max(charge, b[3]); }
+          total += charge;
+          break;
+        }
+      }
+    }
+    return r4(total);
+  }
+
+  function perUnit(ctx, model, price) {
+    var p = (price === undefined) ? ctx.price : price;
+    var ref = referralFee(p, ctx.category), ff, storage = 0, aged = 0, ret, ads, plan, total, net;
+    if (model === 'fba') {
+      if (ctx.ffOverride !== null && ctx.ffOverride !== '' && !isNaN(ctx.ffOverride)) {
+        ff = ctx.ffOverride * (ctx.fuel ? 1 + R.fuel : 1);
+      } else {
+        ff = fbaFee(ctx.tier, ctx.shipWeight, p, ctx.peak, ctx.fuel);
+      }
+      storage = storageCost(ctx.tier, ctx.volume, ctx.storageMonths, ctx.startMonth);
+      aged = agedCost(ctx.volume, ctx.storageMonths);
+    } else {
+      ff = ctx.fbmCost;
+    }
+    ret = ctx.returnRate * (ctx.cogs + ff);
+    ads = p * ctx.acos;
+    plan = ctx.plan === 'individual' ? R.individual : R.proMonthly / ctx.units;
+    total = ctx.cogs + ctx.freight + ref + ff + storage + aged + ret + ads + plan;
+    net = p - total;
+    return {
+      price: p, referral: ref, fulfillment: ff, storage: storage, aged: aged,
+      returns: ret, ads: ads, plan: plan, total: total, net: net,
+      margin: p > 0 ? net / p : 0
+    };
+  }
+
+  function breakEven(ctx, model) {
+    var lo = 0.01, hi = 20000, i, mid;
+    if (perUnit(ctx, model, lo).net > 0) { return 0; }
+    if (perUnit(ctx, model, hi).net < 0) { return null; }
+    for (i = 0; i < 200; i++) {
+      mid = (lo + hi) / 2;
+      if (perUnit(ctx, model, mid).net < 0) { lo = mid; } else { hi = mid; }
+    }
+    return Math.round(((lo + hi) / 2) * 100) / 100;
+  }
+
+  function compute(ctx) {
+    var fba = perUnit(ctx, 'fba'), fbm = perUnit(ctx, 'fbm');
+    return {
+      fba: fba, fbm: fbm,
+      fbaMonthly: fba.net * ctx.units, fbmMonthly: fbm.net * ctx.units,
+      fbaAnnual: fba.net * ctx.units * 12, fbmAnnual: fbm.net * ctx.units * 12,
+      fbaBE: breakEven(ctx, 'fba'), fbmBE: breakEven(ctx, 'fbm'),
+      winner: fba.net >= fbm.net ? 'fba' : 'fbm',
+      diff: Math.abs(fba.net - fbm.net)
+    };
+  }
+
+  window.MarginCalc = {
+    R: R, referralFee: referralFee, detectTier: detectTier, shippingWeight: shippingWeight,
+    dimWeight: dimWeight, fbaFee: fbaFee, storageCost: storageCost, agedCost: agedCost,
+    monthlyRate: monthlyRate, perUnit: perUnit, breakEven: breakEven, compute: compute,
+    band: band, TIER_LABEL: TIER_LABEL
+  };
+
+  /* ---------- UI ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('marginReport')) { return; }
+
+  function num(id, fallback) {
+    var v = parseFloat(String($(id).value).replace(/[^0-9.\-]/g, ''));
+    if (isNaN(v)) { return fallback; }
+    return v;
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function money(n) {
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (n < 0 ? '-$' : '$') + s;
+  }
+  function money0(n) {
+    var s = Math.abs(Math.round(n)).toLocaleString('en-US');
+    return (n < 0 ? '-$' : '$') + s;
+  }
+  function pct(n) { return (n * 100).toFixed(1) + '%'; }
+
+  function readDims() {
+    var L = num('dimL', 0), W = num('dimW', 0), H = num('dimH', 0);
+    if (L > 0 && W > 0 && H > 0) { return { L: L, W: W, H: H }; }
+    return null;
+  }
+
+  function readCtx() {
+    var price = clamp(num('price', 29.99), 0.01, 100000);
+    var units = Math.max(1, Math.round(clamp(num('units', 300), 1, 1000000)));
+    var dims = readDims();
+    var unitLb = Math.max(0.01, num('weightLb', 1.2));
+    var tier = $('tier').value;
+    var vol = dims ? (dims.L * dims.W * dims.H) / 1728 : 0.05;
+    var overrideRaw = String($('ffOverride').value).trim();
+    return {
+      price: price, cogs: Math.max(0, num('cogs', 6.50)), freight: Math.max(0, num('freight', 1.20)),
+      units: units, category: $('cat').value, tier: tier, weightLb: unitLb, dims: dims,
+      volume: vol, shipWeight: shippingWeight(unitLb, tier, dims),
+      storageMonths: clamp(Math.round(num('storageMonths', 2)), 0, 24),
+      startMonth: parseInt($('startMonth').value, 10) || 12,
+      returnRate: clamp(num('retPct', 8), 0, 100) / 100,
+      acos: clamp(num('acosPct', 15), 0, 100) / 100,
+      fbmCost: Math.max(0, num('fbmCost', 7.00)), plan: $('plan').value,
+      peak: $('peakChk').checked, fuel: $('fuelChk').checked,
+      ffOverride: overrideRaw === '' ? null : Math.max(0, parseFloat(overrideRaw))
+    };
+  }
+
+  var LAST = null;
+
+  function fillBreakEven(id, be)  {
+    $(id).textContent = (be === null) ? 'none' : (be === 0 ? '$0.00' : money(be));
+  }
+
+  function render() {
+    var ctx = readCtx();
+    var res = compute(ctx);
+    LAST = { ctx: ctx, res: res };
+
+    var w = res.winner === 'fba' ? res.fba : res.fbm;
+    var l = res.winner === 'fba' ? res.fbm : res.fba;
+    var wName = res.winner === 'fba' ? 'FBA' : 'FBM';
+    var lName = res.winner === 'fba' ? 'FBM' : 'FBA';
+
+    $('ansLabel').textContent = 'Per unit, after every Amazon fee — ' + wName + ' wins';
+    $('ansMain').textContent = money(w.net) + ' ' + (w.net >= 0 ? 'profit' : 'loss');
+    $('ansMain').className = w.net >= 0 ? 'pos-main' : 'neg-main';
+
+    var txt;
+    if (res.fba.net < 0 && res.fbm.net < 0) {
+      txt = 'Both routes lose money at ' + money(ctx.price) + '. ' + wName + ' loses less — '
+        + money(Math.abs(w.net)) + ' a unit against ' + money(Math.abs(l.net)) + '. Break-even is '
+        + (res[res.winner === 'fba' ? 'fbaBE' : 'fbmBE'] === null ? 'not reachable at any price'
+          : money(res[res.winner === 'fba' ? 'fbaBE' : 'fbmBE'])) + '.';
+    } else {
+      txt = wName + ' keeps ' + money(w.net) + ' a unit (' + pct(w.margin) + ') against '
+        + lName + "'s " + money(l.net) + ' (' + pct(l.margin) + ') — '
+        + money(res.diff) + ' a unit more, or ' + money(res.diff * ctx.units) + ' a month at ' + ctx.units + ' units.';
+    }
+    $('ansText').textContent = txt;
+
+    $('kFbaNet').textContent = money(res.fba.net);
+    $('kFbaNet').className = 'kpi-val ' + (res.fba.net >= 0 ? 'pos' : 'neg');
+    $('kFbaMargin').textContent = pct(res.fba.margin);
+    $('kFbmNet').textContent = money(res.fbm.net);
+    $('kFbmNet').className = 'kpi-val ' + (res.fbm.net >= 0 ? 'pos' : 'neg');
+    $('kFbmMargin').textContent = pct(res.fbm.margin);
+    $('kFbaMonthly').textContent = money(res.fbaMonthly);
+    $('kFbaMonthly').className = 'kpi-val ' + (res.fbaMonthly >= 0 ? 'pos' : 'neg');
+    $('kFbmMonthly').textContent = money(res.fbmMonthly);
+    $('kFbmMonthly').className = 'kpi-val ' + (res.fbmMonthly >= 0 ? 'pos' : 'neg');
+    $('kFbaAnnual').textContent = money0(res.fbaAnnual);
+    $('kFbaAnnual').className = 'kpi-val ' + (res.fbaAnnual >= 0 ? 'pos' : 'neg');
+    $('kFbmAnnual').textContent = money0(res.fbmAnnual);
+    $('kFbmAnnual').className = 'kpi-val ' + (res.fbmAnnual >= 0 ? 'pos' : 'neg');
+    fillBreakEven('kFbaBE', res.fbaBE);
+    fillBreakEven('kFbmBE', res.fbmBE);
+    $('kRevenue').textContent = money0(ctx.price * ctx.units);
+
+    var rows = [
+      ['Sale price', ctx.price, ctx.price, 'total'],
+      ['Cost of goods (COGS)', -ctx.cogs, -ctx.cogs, ''],
+      ['Inbound freight to the US', -ctx.freight, -ctx.freight, ''],
+      ['Referral fee', -res.fba.referral, -res.fbm.referral, ''],
+      ['Fulfillment fee', -res.fba.fulfillment, -res.fbm.fulfillment, ''],
+      ['Monthly storage', -res.fba.storage, 0, ''],
+      ['Aged inventory surcharge', -res.fba.aged, 0, ''],
+      ['Returns (' + (ctx.returnRate * 100).toFixed(1) + '%)', -res.fba.returns, -res.fbm.returns, ''],
+      ['Advertising (ACOS ' + (ctx.acos * 100).toFixed(1) + '%)', -res.fba.ads, -res.fbm.ads, ''],
+      [ctx.plan === 'individual' ? 'Per-item fee ($0.99)' : 'Pro plan ($39.99/mo)', -res.fba.plan, -res.fbm.plan, '']
+    ];
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<tr' + (r[3] ? ' class="hl"' : '') + '><td>' + r[0] + '</td><td class="r">'
+        + (r[3] ? money(r[1]) : (r[1] === 0 ? '$0.00' : money(r[1]))) + '</td><td class="r">'
+        + money(r[2] === 0 ? 0 : r[2]) + '</td></tr>';
+      });
+    html += '<tr class="tot"><td>Total cost</td><td class="r">' + money(res.fba.total) + '</td><td class="r">' + money(res.fbm.total) + '</td></tr>';
+    html += '<tr class="tot"><td>Net margin per unit</td><td class="r ' + (res.fba.net >= 0 ? 'pos' : 'neg') + '">'
+      + money(res.fba.net) + '</td><td class="r ' + (res.fbm.net >= 0 ? 'pos' : 'neg') + '">' + money(res.fbm.net) + '</td></tr>';
+    html += '<tr class="tot"><td>Margin rate</td><td class="r">' + pct(res.fba.margin) + '</td><td class="r">' + pct(res.fbm.margin) + '</td></tr>';
+    $('breakBody').innerHTML = html;
+
+    $('noteTier').textContent = 'Tier: ' + TIER_LABEL[ctx.tier] + ' · shipping weight '
+      + ctx.shipWeight.toFixed(2) + ' lb' + (ctx.tier === 'smallStandard' || ctx.tier === 'xl150p'
+        ? ' (unit weight)' : ' (the greater of unit weight and ' + dimWeight(ctx.tier, ctx.dims).toFixed(2) + ' lb dimensional weight)')
+      + ' · volume ' + ctx.volume.toFixed(4) + ' cu ft per unit';
+
+    /* sensitivity */
+    var uRows = [0.8, 0.9, 1, 1.1, 1.2], uHtml = '';
+    uRows.forEach(function (f) {
+      var c2 = Object.assign({}, ctx, { units: Math.max(1, Math.round(ctx.units * f)) });
+      var r2 = compute(c2);
+      var better = r2.winner === 'fba' ? 'FBA' : 'FBM';
+      uHtml += '<tr' + (f === 1 ? ' class="hl"' : '') + '><td>' + (f === 1 ? 'Base' : (f > 1 ? '+' : '') + Math.round((f - 1) * 100) + '%')
+        + ' · ' + c2.units.toLocaleString('en-US') + ' units</td><td class="r">' + money(r2.fbaMonthly)
+        + '</td><td class="r">' + money(r2.fbmMonthly) + '</td><td>' + better + '</td></tr>';
+    });
+    $('unitsBody').innerHTML = uHtml;
+
+    var rRows = [-4, -2, 0, 2, 4], rHtml = '';
+    rRows.forEach(function (d) {
+      var rr = clamp(ctx.returnRate * 100 + d, 0, 100) / 100;
+      var c2 = Object.assign({}, ctx, { returnRate: rr });
+      var r2 = compute(c2);
+      var better = r2.winner === 'fba' ? 'FBA' : 'FBM';
+      rHtml += '<tr' + (d === 0 ? ' class="hl"' : '') + '><td>' + (rr * 100).toFixed(1) + '%'
+        + ' (' + (d === 0 ? 'base' : (d > 0 ? '+' : '') + d + ' pp') + ')</td><td class="r">' + money(r2.fbaMonthly)
+        + '</td><td class="r">' + money(r2.fbmMonthly) + '</td><td>' + better + '</td></tr>';
+    });
+    $('returnsBody').innerHTML = rHtml;
+
+    $('planNote').textContent = ctx.plan === 'individual'
+      ? 'Individual plan: $0.99 a unit at ' + ctx.units + ' units = ' + money(res.fba.plan) + ' a unit. Above about 40 units a month the $39.99 Pro plan is cheaper.'
+      : 'Pro plan: $39.99 a month spread over ' + ctx.units + ' units = ' + money(res.fba.plan) + ' a unit.';
+
+    $('ffNote').textContent = (ctx.ffOverride !== null && !isNaN(ctx.ffOverride))
+      ? 'FBA fulfillment uses your override of ' + money(ctx.ffOverride) + (ctx.fuel ? ' plus the 3.5% fuel surcharge (' + money(res.fba.fulfillment) + ' total)' : '')
+      : 'FBA fulfillment at the ' + (ctx.peak ? '2026 peak' : '2026 non-peak') + ' rate card'
+        + (ctx.fuel ? ' plus the 3.5% fuel and logistics surcharge' : ' without the fuel surcharge')
+        + ' — ' + money(res.fba.fulfillment) + ' a unit.';
+
+    if (window.__rsRefresh) { window.__rsRefresh(); }
+  }
+
+  function autodetect() {
+    var dims = readDims();
+    var lb = Math.max(0.01, num('weightLb', 1.2));
+    if (!dims) { $('tierHint').textContent = 'Add all three dimensions and the tier is detected for you.'; return; }
+    var t = detectTier(lb, dims);
+    $('tier').value = t;
+    $('tierHint').textContent = 'Detected from ' + dims.L + ' × ' + dims.W + ' × ' + dims.H + ' in and '
+      + lb.toFixed(2) + ' lb: ' + TIER_LABEL[t] + '. Amazon\'s own measurement decides.';
+  }
+
+  var fields = ['price', 'cogs', 'freight', 'units', 'cat', 'tier', 'weightLb', 'dimL', 'dimW', 'dimH',
+    'storageMonths', 'startMonth', 'retPct', 'acosPct', 'fbmCost', 'plan', 'peakChk', 'fuelChk', 'ffOverride'];
+  fields.forEach(function (id) {
+    var el = $(id);
+    if (!el) { return; }
+    el.addEventListener('input', function () { render(); });
+    el.addEventListener('change', function () { render(); });
+  });
+  ['weightLb', 'dimL', 'dimW', 'dimH'].forEach(function (id) {
+    $(id).addEventListener('change', function () { autodetect(); render(); });
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    $('price').value = '29.99'; $('cogs').value = '6.50'; $('freight').value = '1.20';
+    $('units').value = '300'; $('cat').value = 'home'; $('weightLb').value = '1.2';
+    $('dimL').value = '10'; $('dimW').value = '7'; $('dimH').value = '3';
+    $('storageMonths').value = '2'; $('startMonth').value = '12';
+    $('retPct').value = '8'; $('acosPct').value = '15'; $('fbmCost').value = '7.00';
+    $('plan').value = 'professional'; $('peakChk').checked = true; $('fuelChk').checked = true;
+    $('ffOverride').value = '';
+    autodetect(); render();
+  });
+
+  /* theme */
+  var tb = document.querySelector('.theme-toggle');
+  if (tb) {
+    var cur = document.documentElement.getAttribute('data-theme');
+    tb.textContent = cur === 'dark' ? 'Light' : 'Dark';
+    tb.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      tb.textContent = next === 'dark' ? 'Light' : 'Dark';
+      try { localStorage.setItem('b2b-theme', next); } catch (e) {}
+    });
+  }
+
+  /* month names for the start-month note */
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var sm = $('startMonth');
+  sm.addEventListener('change', function () {
+    $('monthHint').textContent = 'Q4 months (Oct–Dec) bill $2.40 a cu ft standard, $1.40 oversize. Starting in ' + MN[parseInt(sm.value, 10) - 1] + '.';
+  });
+
+  autodetect();
+  render();
+})();
+</script>
+
+</body>
+</html>
