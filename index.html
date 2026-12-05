@@ -1818,7 +1818,13 @@
     } else {
       emptyEl.hidden = true;
     }
-    visible = hits.map(function (h) { return h.rec.el; });
+    /* ←·→ 이동은 화면에 보이는 순서를 따른다 (섹션 순서 그대로, 섹션 안은 관련도 순) */
+    var walk = document.querySelectorAll('#tools, #b2b, #finds'), vis = [];
+    for (i = 0; i < walk.length; i++) {
+      var inSec = walk[i].querySelectorAll('a.card');
+      for (var w = 0; w < inSec.length; w++) { if (!inSec[w].hidden) { vis.push(inSec[w]); } }
+    }
+    visible = vis;
     setUrl(trimmed);
 
     if (!opts.silent) { scheduleTrack(trimmed, hits.length); }
