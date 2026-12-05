@@ -112,6 +112,11 @@ Shopping and browser tools.
 - [KiwiSaver Pay Lab (nz-calc)](nz-calc/): English (en-NZ). New Zealand's KiwiSaver from 1 April 2026: the default employee and employer rate rises from 3% to 3.5%, then to 4% on 1 April 2028; the government contribution is 25 cents per dollar up to 260.72 NZD for ages 16-65 with taxable income of 180,000 NZD or less; ESCT tiers from 10.5% to 39%; PAYE 2026-27 brackets, the ACC earners' levy at 1.75% up to 156,641 NZD, and student loan repayments at 12% above 24,128 NZD.
 - [MyInvois Desk (my-calc)](my-calc/): English (en-MY) with a Bahasa Melayu summary. Malaysia's e-Invoice rollout: phases from 1 August 2024 to 1 July 2026; the exemption raised from RM1 million to RM3 million on 1 September 2026; group, holding-company and related-company carve-outs; new-business rules; the section 120(1)(d) penalty of RM200-20,000 per non-compliance; the 7-calendar-day consolidated e-Invoice deadline; and the interim relaxation to 31 December 2027.
 
+## UAE and Poland tools (5 December 2026)
+
+- [Ghaf Tax Lab (ae-calc)](ae-calc/): English and Arabic. UAE corporate tax: Small Business Relief for a resident person whose revenue is AED 3,000,000 or less in every period, for periods ending on or before 31 December 2029, priced against 0% up to AED 375,000 and 9% above, the loss forfeited by electing in a loss year, and the free zone de minimis test (the lower of 5% of revenue and AED 5,000,000).
+- [Faktura Lab (pl-ksef)](pl-ksef/): Polish. KSeF 2.0 from 1 January 2027 for every business, micro firms and VAT-exempt taxpayers included: the obligation start date from three questions, the monthly 10,000 PLN limit that runs until 31 December 2026, the penalty ceiling under art. 106ni, and a browser FA(3) XML validator for structure, NIP, totals and annotations. B2B payments need the KSeF number in the transfer title from the same date.
+
 ## Policies
 
 - [Privacy](privacy.html): What the browser stores (a theme choice) and what the analytics script records.
