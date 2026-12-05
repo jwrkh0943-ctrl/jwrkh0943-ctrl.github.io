@@ -106,6 +106,34 @@
   .qc-out strong{display:block;margin-top:3px;font-size:19px;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .qc-note{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
   .qc-note a{color:var(--accent)}
+  /* region recommendation */
+  .rrec{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;background:linear-gradient(160deg,#1b2140,#141828)}
+  .rrec h2{font-size:19px;margin:0 0 6px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .rrec-badge{max-width:100%;overflow-wrap:anywhere;font-size:11.5px;font-weight:800;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:3px 9px;border-radius:999px;letter-spacing:.01em;text-transform:none}
+  .rrec .sub{margin:0 0 14px;font-size:13.5px;line-height:1.6}
+  .rrec .cards{gap:12px}
+  .rrec .card{padding:16px 16px 14px;border-radius:14px;background:linear-gradient(160deg,#202640,#171c2e)}
+  .rrec .card .ico{font-size:19px;margin-bottom:5px}
+  .rrec .card h3{font-size:16px;margin-bottom:4px}
+  .rrec .card p{font-size:13.5px;margin:6px 0 10px}
+  .rrec .card .go{font-size:13px}
+  .rrec-switch{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .rrec-switch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .rrec-switch-label{display:block;font-size:11.5px;color:var(--muted);font-weight:800;letter-spacing:.03em;text-transform:uppercase;margin:0}
+  .rrec-chips{display:flex;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;max-width:100%}
+  .rrec-chips::-webkit-scrollbar{display:none}
+  .rrec-chip,.rrec-select{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap;line-height:1.2}
+  .rrec-chip:hover{border-color:#3b4778;color:var(--text)}
+  .rrec-chip.is-on{background:#6c8bff26;border-color:var(--accent);color:var(--text)}
+  .rrec-select{background:var(--bg);color:var(--text);max-width:190px;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 15px,calc(100% - 11px) 15px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+  .rrec-select:focus,.rrec-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  @media(max-width:560px){
+    .rrec{padding:16px 14px 12px}
+    .rrec h2{display:block;font-size:18px;line-height:1.35}
+    .rrec-badge{display:inline-block;margin-top:8px}
+    .rrec-switch-top{flex-wrap:wrap}
+    .rrec-select{max-width:100%}
+  }
 </style>
   <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
 </head>
@@ -135,6 +163,211 @@
     </p>
   </section>
 
+
+  <div id="region-rec" hidden></div>
+  <script>
+  /* Region-tailored calculator cards. Built only in the browser: the static HTML above stays
+     exactly as crawled (empty, hidden div), no redirects, no storage, no href changes. */
+  (function(){
+  'use strict';
+  var TOOLS = [
+    {h:'/taxcheck-kr/', i:'🧾', l:'ko', t:'연말정산 환급액 계산기', d:'총급여·기납부세액·신용카드·월세·연금저축으로 2026년 귀속 예상 환급액을 계산합니다.', T:'Year-end tax refund calculator (Korea)', D:'Gross salary, withholding, card, rent and pension inputs for an estimated 2026 Korean refund.'},
+    {h:'/taxcheck-kr/annual-salary-net-pay-calculator.html', i:'💰', l:'ko', t:'연봉 실수령액 계산기', d:'2026년 4대보험 요율과 근로소득 간이세액표로 연봉별 월 실수령액을 계산합니다.', T:'Annual salary net pay (Korea)', D:'Monthly take-home pay from the 2026 Korean social insurance rates and withholding table.'},
+    {h:'/taxcheck-kr/real-estate-tax-calculator.html', i:'🏠', l:'ko', t:'부동산 양도·취득세 계산기', d:'2026년 양도소득세·취득세·중개보수를 한 화면에서 계산합니다.', T:'Korean property gains and acquisition tax', D:'2026 capital gains tax, acquisition tax and broker fee for a Korean property sale in one screen.'},
+    {h:'/taxcheck-kr/inheritance-gift-tax-calculator.html', i:'📜', l:'ko', t:'상속세·증여세 계산기', d:'2026년 상속·증여세 공제와 세율로 예상 세액을 계산합니다.', T:'Korean inheritance and gift tax', D:'Estimated tax from the 2026 Korean inheritance and gift tax deductions and rates.'},
+    {h:'/jp-calc/', i:'🧮', l:'ja', t:'手取り計算ラボ', d:'額面の給与から社会保険料と所得税・住民税を引いた手取りを計算します。', T:'Take-home pay calculator (Japan)', D:'Take-home pay after Japanese social insurance, income tax and resident tax.'},
+    {h:'/jp-calc/furusato-nozei-calculator.html', i:'🎁', l:'ja', t:'ふるさと納税 控除上限額', d:'2026年の給与収入から、ふるさと納税の控除上限額の目安を計算します。', T:'Furusato Nozei donation limit (Japan)', D:'The 2026 deductible limit for furusato nozei donations based on salary income.'},
+    {h:'/jp-calc/shin-nisa-simulator.html', i:'📈', l:'ja', t:'新NISA 積立・複利シミュレーター', d:'毎月の積立額と想定利回りから、20年後の資産を試算します。', T:'New NISA growth simulator (Japan)', D:'Project 20-year New NISA assets from a monthly contribution and an assumed return.'},
+    {h:'/jp-calc/nenshu-no-kabe-calculator.html', i:'🚧', l:'ja', t:'年収の壁 2026 手取り', d:'106万・130万円の壁を超えたときの手取りの変化を計算します。', T:'The income wall in 2026 (Japan)', D:'How take-home pay changes when you cross the 1.06 and 1.3 million yen thresholds.'},
+    {h:'/jp-calc/souzoku-touki-checker.html', i:'🗂️', l:'ja', t:'相続登記 期限チェッカー', d:'相続登記の申請期限と過料のリスクを確認します。', T:'Inheritance registration deadline (Japan)', D:'Check the Japanese inheritance registration deadline and the penalty risk.'},
+    {h:'/de-rechner/', i:'🧮', l:'de', t:'Rechenwerk — Brutto-Netto', d:'Bruttogehalt, Steuerklasse und Sozialabgaben eingeben und das Netto für 2026 sehen.', T:'German gross-to-net calculator', D:'Enter gross salary, tax class and social contributions to see the 2026 net pay.'},
+    {h:'/de-rechner/kleinunternehmer-rechner.html', i:'🧾', l:'de', t:'Kleinunternehmer §19 UStG', d:'Umsatzgrenzen 2026 (25.000 € / 100.000 €) und Umsatzsteuerpflicht prüfen.', T:'Small business VAT rule §19 (Germany)', D:'Check the 2026 thresholds (EUR 25,000 / 100,000) for the German small-business VAT exemption.'},
+    {h:'/de-rechner/xrechnung-checker.html', i:'📄', l:'de', t:'XRechnung / ZUGFeRD Checker', d:'E-Rechnungen auf Pflichtfelder und Formate prüfen — direkt im Browser.', T:'XRechnung / ZUGFeRD e-invoice checker', D:'Validate German e-invoices against the mandatory fields and formats, in the browser.'},
+    {h:'/de-rechner/minijob-603-rechner.html', i:'⏱️', l:'de', t:'Minijob 603 € · Midijob 2.000 €', d:'Verdienstgrenzen 2026 und Abgaben für Minijob und Übergangsbereich.', T:'Minijob 603 EUR / Midijob 2,000 EUR (Germany)', D:'2026 earnings limits and contributions for minijobs and the transition range.'},
+    {h:'/de-rechner/saeule-3a-nachzahlung-ch.html', i:'🏦', l:'de', t:'Säule 3a Nachzahlung 2026', d:'Nachzahlung in die Säule 3a und die Steuerersparnis für 2026 berechnen.', T:'Swiss pillar 3a catch-up 2026', D:'Calculate a pillar 3a catch-up contribution and the resulting Swiss tax saving.'},
+    {h:'/at-calc/', i:'🇦🇹', l:'de', t:'Überstunden & Aktivpension', d:'Überstunden, Zuschläge und Aktivpension nach österreichischen Regeln.', T:'Austrian overtime and Aktivpension', D:'Overtime, surcharges and Aktivpension under Austrian rules.'},
+    {h:'/es-calc/', i:'🧮', l:'es', t:'Cifra Lab — nómina neta', d:'Sueldo bruto, IRPF y cotizaciones: el neto mensual y anual para 2026.', T:'Spanish net pay calculator', D:'Gross salary, IRPF and social security to monthly and annual net pay for 2026.'},
+    {h:'/es-calc/autonomo-cuota-real-2026.html', i:'📊', l:'es', t:'Autónomo: cuota real', d:'Cuota por tramos de ingresos y regularización anual del autónomo.', T:'Autónomo contributions and settlement (Spain)', D:'Spanish self-employed contributions by income bracket and the annual settlement.'},
+    {h:'/es-calc/verifactu-checker.html', i:'📄', l:'es', t:'Verificador Verifactu', d:'Comprueba si tu facturación cumple Verifactu y Facturae.', T:'Verifactu invoice checker (Spain)', D:'Check whether your invoicing complies with the Spanish Verifactu and Facturae rules.'},
+    {h:'/es-calc/calculadora-iva-margen.html', i:'🏷️', l:'es', t:'IVA y margen', d:'Precio sin IVA, IVA y margen comercial en una pantalla.', T:'VAT and margin calculator (Spain)', D:'Price before VAT, the VAT amount and the trading margin in one screen.'},
+    {h:'/es-calc/aguinaldo-finiquito-mexico.html', i:'💵', l:'es', t:'Aguinaldo y finiquito (México)', d:'Aguinaldo proporcional, prima vacacional y finiquito con ISR.', T:'Mexican aguinaldo and severance', D:'Proportional aguinaldo, vacation premium and severance with Mexican income tax.'},
+    {h:'/es-calc/prima-servicios-2026-colombia.html', i:'🇨🇴', l:'es', t:'Prima de servicios 2026', d:'Prima proporcional y la jornada de 42 horas en Colombia.', T:'Colombian prima de servicios 2026', D:'Proportional prima de servicios and the 42-hour week in Colombia.'},
+    {h:'/es-calc/boleta-honorarios-chile.html', i:'🇨🇱', l:'es', t:'Boleta de honorarios', d:'Retención de boletas de honorarios 2026-2028 en Chile.', T:'Chilean honorarios withholding', D:'Withholding on Chilean honorarios invoices for 2026 to 2028.'},
+    {h:'/fr-calc/', i:'🧮', l:'fr', t:'Chiffre Lab — micro-entrepreneur', d:'Cotisations URSSAF 2026, ACRE et revenu net après impôt.', T:'French micro-entrepreneur contributions', D:'URSSAF 2026 contributions, ACRE and net income after tax.'},
+    {h:'/fr-calc/calculateur-tjm-freelance.html', i:'📆', l:'fr', t:'Calculateur de TJM freelance', d:'Du net visé au tarif journalier HT et TTC.', T:'Freelance day rate (France)', D:'Work back from a target net income to a day rate excluding and including VAT.'},
+    {h:'/fr-calc/factur-x-checker.html', i:'📄', l:'fr', t:'Vérificateur Factur-X', d:'Contrôle des factures électroniques Factur-X pour la réforme 2026.', T:'Factur-X e-invoice checker (France)', D:'Check French Factur-X electronic invoices for the 2026 reform.'},
+    {h:'/fr-calc/dpe-renovation-roi.html', i:'🏠', l:'fr', t:'DPE : louer ou rénover', d:'Calendrier d’interdiction G/F/E, MaPrimeRénov’ 2026 et retour sur investissement.', T:'DPE rental ban and renovation payback (France)', D:'The G/F/E ban calendar, MaPrimeRenov 2026 and the payback period.'},
+    {h:'/fr-calc/calculateur-plus-value-lmnp.html', i:'🏘️', l:'fr', t:'Plus-value LMNP', d:'Réintégration des amortissements dans la plus-value depuis février 2025.', T:'LMNP capital gains (France)', D:'Amortisation added back into the capital gain for sales from 15 February 2025.'},
+    {h:'/be-calc/', i:'🇧🇪', l:'fr', t:'Meerwaardebelasting 2026', d:'Taxe de 10 % sur les plus-values et abattement, en NL et FR.', T:'Belgian capital gains tax 2026', D:'The new 10 per cent capital gains tax with the allowance, in Dutch and French.'},
+    {h:'/b2b-calc/quarterly-estimated-tax-calculator.html', i:'📅', l:'en', T:'1099 quarterly estimated tax (US)', D:'Form 1040-ES safe harbour for 2026-2027 self-employment income, with state top-ups.'},
+    {h:'/b2b-calc/us-overtime-pay-calculator.html', i:'🇺🇸', l:'en', T:'US overtime pay by state', D:'California daily overtime against the 40-hour states, with FICA and state income tax.'},
+    {h:'/b2b-calc/payment-fee-calculator.html', i:'💳', l:'en', T:'Payment fee and reverse pricing', D:'Stripe, PayPal and marketplace fees, or the price to charge for a target payout.'},
+    {h:'/b2b-calc/s-corp-tax-savings-calculator.html', i:'🏢', l:'en', T:'S-Corp tax savings (US)', D:'Reasonable salary against distributions, with the break-even point.'},
+    {h:'/b2b-calc/uk-mtd-2027-checker.html', i:'🇬🇧', l:'en', T:'UK Making Tax Digital 2027', D:'Whether MTD for Income Tax applies to you from April 2027 and what it costs.'},
+    {h:'/microcalc/', i:'🎬', l:'en', T:'MicroCalc — creator income', D:'Etsy, Twitch, TikTok, POD and YouTube RPM take-home pay.'},
+    {h:'/shortsafe/', i:'📱', l:'en', T:'ShortSafe — shorts safe zones', D:'Check captions and hooks against the Reels, TikTok, Shorts and Clip safe zones.'},
+    {h:'/au-calc/payday-super-calculator.html', i:'🇦🇺', l:'en', T:'Payday Super (Australia)', D:'Super guarantee deadlines and penalties from July 2026.'},
+    {h:'/ca-calc/', i:'🇨🇦', l:'en', T:'Canada short-term rental rules', D:'Airbnb licence rules and the risk of losing expense deductions.'},
+    {h:'/nz-calc/', i:'🇳🇿', l:'en', T:'KiwiSaver at 3.5% (New Zealand)', D:'Take-home pay and KiwiSaver balances for 2026-27.'},
+    {h:'/sg-calc/', i:'🇸🇬', l:'en', T:'Singapore CPF $8,000 ceiling', D:'CPF contributions on the higher salary ceiling from January 2026.'},
+    {h:'/ph-calc/', i:'🇵🇭', l:'en', T:'Philippines stock transaction tax', D:'The 0.1 per cent PSE stock transaction tax inside the cost of a trade.'},
+    {h:'/in-calc/', i:'🇮🇳', l:'en', T:'India old vs new tax regime', D:'Which regime costs less under the 2026 income tax rules.'},
+    {h:'/ie-calc/', i:'🇮🇪', l:'en', T:'Ireland MyFutureFund', D:'Auto-enrolment contributions and the retirement balance from 2026.'},
+    {h:'/ae-calc/', i:'🇦🇪', l:'en', T:'UAE corporate tax: SBR vs 9%', D:'Small Business Relief against the 9 per cent rate, with the 2029 extension.'},
+    {h:'/sa-calc/', i:'🇸🇦', l:'en', T:'Saudi GOSI and ZATCA phase 2', D:'Contribution shares and e-invoicing readiness.'},
+    {h:'/my-calc/', i:'🇲🇾', l:'en', T:'Malaysia MyInvois e-invoice', D:'The RM 3 million threshold, deadlines and penalties.'},
+    {h:'/pt-calc/', i:'🇵🇹', l:'en', T:'Portugal IRS Jovem 2026', D:'The ten-year youth exemption and net pay after the 55 IAS cap.'},
+    {h:'/br-calc/', i:'🇧🇷', l:'en', T:'Brazil CBS/IBS reform', D:'The tax burden in the 2027 transition to CBS and IBS.'},
+    {h:'/it-calc/', i:'🇮🇹', l:'en', T:'Italy Forfettario 2027', D:'Flat-rate regime thresholds, ATECO coefficients and INPS contributions.'},
+    {h:'/nl-calc/', i:'🇳🇱', l:'en', T:'Netherlands Wet DBA check', D:'The sham self-employment test before enforcement in 2027.'},
+    {h:'/se-calc/', i:'🇸🇪', l:'en', T:'Sweden ISK allowance', D:'The tax-free ISK allowance for 2026 to 2027.'},
+    {h:'/dk-calc/', i:'🇩🇰', l:'en', T:'Denmark three-bracket income tax', D:'Net pay under the 2026 three-bracket system.'},
+    {h:'/no-calc/', i:'🇳🇴', l:'en', T:'Norway Norgespris vs stromstotte', D:'Which electricity support scheme costs less in 2026.'},
+    {h:'/fi-calc/', i:'🇫🇮', l:'en', T:'Finland net pay 2026', D:'Take-home pay with the 2026 tax changes.'},
+    {h:'/pl-ksef/', i:'🇵🇱', l:'en', T:'Poland KSeF 2.0', D:'When KSeF applies to you, with FA(3) XML validation.'},
+    {h:'/ro-calc/', i:'🇷🇴', l:'en', T:'Romania micro-enterprise 1%', D:'Micro-enterprise tax and e-Factura for B2C sales.'},
+    {h:'/id-calc/', i:'🇮🇩', l:'en', T:'Indonesia seller fees', D:'Shopee and TikTok GOX fees at the December 2025 rates.'},
+    {h:'/tw-calc/', i:'🇹🇼', l:'en', T:'Taiwan year-end bonus', D:'Bonus withholding and the second-generation NHI supplement.'},
+    {h:'/eu-trade-calc/', i:'🇪🇺', l:'en', T:'EU trade compliance', D:'CBAM, EUDR, battery passport, CRA SBOM and packaging checks.'}
+  ];
+  var REGIONS = {
+    kr:{f:'🇰🇷', n:'대한민국', l:'ko', t:['/taxcheck-kr/','/taxcheck-kr/annual-salary-net-pay-calculator.html','/taxcheck-kr/real-estate-tax-calculator.html','/taxcheck-kr/inheritance-gift-tax-calculator.html']},
+    jp:{f:'🇯🇵', n:'日本', l:'ja', t:['/jp-calc/','/jp-calc/furusato-nozei-calculator.html','/jp-calc/shin-nisa-simulator.html','/jp-calc/nenshu-no-kabe-calculator.html']},
+    de:{f:'🇩🇪', n:'Deutschland', l:'de', t:['/de-rechner/','/de-rechner/kleinunternehmer-rechner.html','/de-rechner/xrechnung-checker.html','/de-rechner/minijob-603-rechner.html']},
+    at:{f:'🇦🇹', n:'Österreich', l:'de', t:['/at-calc/','/de-rechner/','/de-rechner/xrechnung-checker.html']},
+    ch:{f:'🇨🇭', n:'Schweiz', l:'de', t:['/de-rechner/saeule-3a-nachzahlung-ch.html','/de-rechner/','/de-rechner/xrechnung-checker.html']},
+    es:{f:'🇪🇸', n:'España', l:'es', t:['/es-calc/','/es-calc/autonomo-cuota-real-2026.html','/es-calc/verifactu-checker.html','/es-calc/calculadora-iva-margen.html']},
+    mx:{f:'🇲🇽', n:'México', l:'es', t:['/es-calc/aguinaldo-finiquito-mexico.html','/es-calc/','/es-calc/calculadora-iva-margen.html']},
+    fr:{f:'🇫🇷', n:'France', l:'fr', t:['/fr-calc/','/fr-calc/calculateur-tjm-freelance.html','/fr-calc/factur-x-checker.html','/fr-calc/dpe-renovation-roi.html']},
+    be:{f:'🇧🇪', n:'Belgique', l:'fr', t:['/be-calc/','/fr-calc/','/fr-calc/factur-x-checker.html']},
+    us:{f:'🇺🇸', n:'United States', l:'en', t:['/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/us-overtime-pay-calculator.html','/b2b-calc/payment-fee-calculator.html','/b2b-calc/s-corp-tax-savings-calculator.html']},
+    gb:{f:'🇬🇧', n:'United Kingdom', l:'en', t:['/b2b-calc/uk-mtd-2027-checker.html','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    au:{f:'🇦🇺', n:'Australia', l:'en', t:['/au-calc/payday-super-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    ca:{f:'🇨🇦', n:'Canada', l:'en', t:['/ca-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    nz:{f:'🇳🇿', n:'New Zealand', l:'en', t:['/nz-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    sg:{f:'🇸🇬', n:'Singapore', l:'en', t:['/sg-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    ph:{f:'🇵🇭', n:'Philippines', l:'en', t:['/ph-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    'in':{f:'🇮🇳', n:'India', l:'en', t:['/in-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    ie:{f:'🇮🇪', n:'Ireland', l:'en', t:['/ie-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    ae:{f:'🇦🇪', n:'UAE', l:'en', t:['/ae-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    sa:{f:'🇸🇦', n:'Saudi Arabia', l:'en', t:['/sa-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    my:{f:'🇲🇾', n:'Malaysia', l:'en', t:['/my-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    pt:{f:'🇵🇹', n:'Portugal', l:'en', t:['/pt-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    br:{f:'🇧🇷', n:'Brasil', l:'en', t:['/br-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    it:{f:'🇮🇹', n:'Italia', l:'en', t:['/it-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    nl:{f:'🇳🇱', n:'Nederland', l:'en', t:['/nl-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    se:{f:'🇸🇪', n:'Sverige', l:'en', t:['/se-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    dk:{f:'🇩🇰', n:'Danmark', l:'en', t:['/dk-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    no:{f:'🇳🇴', n:'Norge', l:'en', t:['/no-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    fi:{f:'🇫🇮', n:'Suomi', l:'en', t:['/fi-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    pl:{f:'🇵🇱', n:'Polska', l:'en', t:['/pl-ksef/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    ro:{f:'🇷🇴', n:'România', l:'en', t:['/ro-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    id:{f:'🇮🇩', n:'Indonesia', l:'en', t:['/id-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    tw:{f:'🇹🇼', n:'台灣', l:'en', t:['/tw-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
+    global:{f:'🌐', n:'Global', l:'en', t:['/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/shortsafe/']}
+  };
+  var ORDER = ['kr','jp','de','at','ch','es','mx','fr','be','us','gb','au','ca','nz','sg','ph','in','ie','ae','sa','my','pt','br','it','nl','se','dk','no','fi','pl','ro','id','tw','global'];
+  var CORE = ['kr','jp','de','es','fr','us','gb','au'];
+  var L10N = {
+    ko:{title:'내 지역 맞춤 계산기', badge:'자동 감지', sub:'브라우저 언어와 시간대를 이 기기에서만 읽어 {r} 계산기를 먼저 골라 두었습니다. 페이지 이동도, 저장도 없습니다.', other:'다른 지역 계산기', more:'더 많은 지역', go:'바로 계산 →'},
+    en:{title:'Calculators for your region', badge:'Auto-detected', sub:'We read your browser language and time zone on this device only and put {r} calculators first. Nothing is redirected or stored.', other:'Other regions', more:'More regions', go:'Open calculator →'},
+    ja:{title:'お住まいの地域の計算機', badge:'自動判定', sub:'ブラウザの言語とタイムゾーンをこの端末内だけで読み取り、{r}の計算機を先に表示しています。転送や保存はありません。', other:'他の地域の計算機', more:'その他の地域', go:'計算する →'},
+    de:{title:'Rechner für Ihre Region', badge:'Automatisch erkannt', sub:'Sprache und Zeitzone Ihres Browsers werden nur auf diesem Gerät gelesen; Rechner für {r} stehen zuerst. Keine Weiterleitung, keine Speicherung.', other:'Andere Regionen', more:'Weitere Regionen', go:'Rechner öffnen →'},
+    es:{title:'Calculadoras de tu región', badge:'Detección automática', sub:'Leemos el idioma y la zona horaria de tu navegador solo en este dispositivo y mostramos primero las calculadoras de {r}. Sin redirecciones ni almacenamiento.', other:'Otras regiones', more:'Más regiones', go:'Abrir calculadora →'},
+    fr:{title:'Calculateurs de votre région', badge:'Détection automatique', sub:'La langue et le fuseau horaire de votre navigateur sont lus uniquement sur cet appareil ; les calculateurs pour {r} passent en premier. Aucune redirection, aucun stockage.', other:'Autres régions', more:'Plus de régions', go:'Ouvrir le calculateur →'}
+  };
+  var TZ = {
+    'Asia/Seoul':'kr','Asia/Pyongyang':'kr','Asia/Tokyo':'jp','Asia/Taipei':'tw','Asia/Singapore':'sg','Asia/Manila':'ph','Asia/Kolkata':'in','Asia/Calcutta':'in','Asia/Dubai':'ae','Asia/Muscat':'ae','Asia/Riyadh':'sa','Asia/Kuala_Lumpur':'my','Asia/Jakarta':'id','Asia/Pontianak':'id','Asia/Makassar':'id','Asia/Jayapura':'id',
+    'Europe/Berlin':'de','Europe/Vienna':'at','Europe/Zurich':'ch','Europe/Vaduz':'ch','Europe/Luxembourg':'de','Europe/Paris':'fr','Europe/Monaco':'fr','Europe/Brussels':'be','Europe/Madrid':'es','Atlantic/Canary':'es','Europe/Lisbon':'pt','Atlantic/Madeira':'pt','Atlantic/Azores':'pt','Europe/London':'gb','Europe/Dublin':'ie','Europe/Rome':'it','Europe/Amsterdam':'nl','Europe/Stockholm':'se','Europe/Copenhagen':'dk','Europe/Oslo':'no','Europe/Helsinki':'fi','Europe/Warsaw':'pl','Europe/Bucharest':'ro',
+    'America/New_York':'us','America/Detroit':'us','America/Chicago':'us','America/Denver':'us','America/Phoenix':'us','America/Los_Angeles':'us','America/Anchorage':'us','Pacific/Honolulu':'us','America/Boise':'us','America/Juneau':'us','America/Indiana/Indianapolis':'us','America/Kentucky/Louisville':'us',
+    'America/Toronto':'ca','America/Vancouver':'ca','America/Edmonton':'ca','America/Winnipeg':'ca','America/Halifax':'ca','America/St_Johns':'ca','America/Regina':'ca','America/Montreal':'ca','America/Whitehorse':'ca','America/Yellowknife':'ca',
+    'Australia/Sydney':'au','Australia/Melbourne':'au','Australia/Brisbane':'au','Australia/Perth':'au','Australia/Adelaide':'au','Australia/Hobart':'au','Australia/Darwin':'au','Australia/Canberra':'au','Pacific/Auckland':'nz',
+    'America/Mexico_City':'mx','America/Monterrey':'mx','America/Tijuana':'mx','America/Cancun':'mx','America/Mazatlan':'mx','America/Chihuahua':'mx','America/Hermosillo':'mx','America/Merida':'mx',
+    'America/Sao_Paulo':'br','America/Bahia':'br','America/Fortaleza':'br','America/Manaus':'br','America/Recife':'br','America/Belem':'br','America/Cuiaba':'br','America/Campo_Grande':'br','America/Porto_Velho':'br','America/Boa_Vista':'br','America/Rio_Branco':'br',
+    'America/Bogota':'es','America/Lima':'es','America/Santiago':'es','America/Argentina/Buenos_Aires':'es','America/Caracas':'es','America/Guayaquil':'es','America/La_Paz':'es','America/Montevideo':'es','America/Asuncion':'es','America/Panama':'es','America/Guatemala':'es','America/El_Salvador':'es','America/Tegucigalpa':'es','America/Managua':'es','America/Costa_Rica':'es','America/Havana':'es','America/Santo_Domingo':'es','America/Puerto_Rico':'es'
+  };
+  var SUBTAG = {US:'us',GB:'gb',AU:'au',CA:'ca',NZ:'nz',SG:'sg',PH:'ph',IN:'in',IE:'ie',AE:'ae',SA:'sa',MY:'my',KR:'kr',JP:'jp',DE:'de',AT:'at',CH:'ch',ES:'es',MX:'mx',FR:'fr',BE:'be',BR:'br',PT:'pt',IT:'it',NL:'nl',SE:'se',DK:'dk',NO:'no',FI:'fi',PL:'pl',RO:'ro',ID:'id',TW:'tw'};
+  var LANGRI = {ko:'kr',ja:'jp',de:'de',es:'es',fr:'fr',pt:'pt',it:'it',nl:'nl',sv:'se',da:'dk',nb:'no',no:'no',fi:'fi',pl:'pl',ro:'ro',id:'id',zh:'global'};
+  var CORELANG = {ko:1,ja:1,de:1,es:1,fr:1};
+
+  function hostEl(){ return document.getElementById('region-rec'); }
+  function browserLang(){
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    return String(l).toLowerCase();
+  }
+  function tzName(){
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){ return ''; }
+  }
+  function detect(){
+    var tag = browserLang(), lang = tag.split('-')[0], cc = (tag.split('-')[1] || '').toUpperCase(), tz = tzName();
+    var byTz = TZ[tz] || null;
+    var langR = LANGRI[lang] || null;
+    if (CORELANG[lang] && REGIONS[langR]) {
+      if (byTz && REGIONS[byTz] && REGIONS[byTz].l === lang) return byTz;
+      return langR;
+    }
+    if (byTz && REGIONS[byTz]) return byTz;
+    if (SUBTAG[cc] && REGIONS[SUBTAG[cc]]) return SUBTAG[cc];
+    if (langR && REGIONS[langR]) return langR;
+    return 'global';
+  }
+  function forced(){
+    var m = /[?&]r=([a-zA-Z]{2,8})(?:&|$)/.exec(location.search || '');
+    if (m) { var k = m[1].toLowerCase(); if (REGIONS[k]) return k; }
+    return null;
+  }
+
+  function cardHTML(tool, ui, go){
+    if (!tool) return '';
+    var native = tool.l === ui && tool.t;
+    var title = native ? tool.t : (tool.T || tool.t);
+    var desc = native ? (tool.d || tool.D) : (tool.D || tool.d);
+    return '<a class="card" href="' + tool.h + '">' +
+      '<div class="ico" aria-hidden="true">' + (tool.i || '📊') + '</div>' +
+      '<h3>' + title + '</h3>' +
+      '<p>' + desc + '</p>' +
+      '<span class="go">' + go + '</span></a>';
+  }
+
+  function render(regionKey){
+    var el = hostEl(); if (!el) return;
+    var R = REGIONS[regionKey] || REGIONS.global;
+    var ui = L10N[browserLang().split('-')[0]] ? browserLang().split('-')[0] : 'en';
+    var L = L10N[ui];
+    var byHref = {};
+    TOOLS.forEach(function(t){ byHref[t.h] = t; });
+    var cards = R.t.map(function(h){ return cardHTML(byHref[h], ui, L.go); }).join('');
+    var chipKeys = CORE.slice();
+    if (chipKeys.indexOf(regionKey) < 0) chipKeys.unshift(regionKey);
+    var chips = chipKeys.map(function(k){
+      var C = REGIONS[k];
+      return '<button type="button" class="rrec-chip' + (k === regionKey ? ' is-on' : '') + '" data-r="' + k + '" aria-pressed="' + (k === regionKey ? 'true' : 'false') + '">' + C.f + ' ' + C.n + '</button>';
+    }).join('');
+    var opts = ORDER.map(function(k){
+      var C = REGIONS[k];
+      return '<option value="' + k + '"' + (k === regionKey ? ' selected' : '') + '>' + C.f + ' ' + C.n + '</option>';
+    }).join('');
+    el.innerHTML =
+      '<h2>' + L.title + ' <span class="rrec-badge">' + L.badge + ' · ' + R.f + ' ' + R.n + '</span></h2>' +
+      '<p class="sub">' + L.sub.replace('{r}', R.n) + '</p>' +
+      '<div class="cards">' + cards + '</div>' +
+      '<div class="rrec-switch"><div class="rrec-switch-top"><span class="rrec-switch-label">' + L.other + '</span>' +
+      '<select class="rrec-select" aria-label="' + L.more + '">' + opts + '</select></div>' +
+      '<div class="rrec-chips">' + chips + '</div></div>';
+    el.hidden = false;
+    Array.prototype.forEach.call(el.querySelectorAll('.rrec-chip'), function(b){
+      b.addEventListener('click', function(){ render(b.getAttribute('data-r')); });
+    });
+    var sel = el.querySelector('.rrec-select');
+    if (sel) sel.addEventListener('change', function(){ if (sel.value) render(sel.value); });
+  }
+
+  try {
+    var el = hostEl(); if (!el) return;
+    render(forced() || detect());
+  } catch (err) { /* keep the static hub untouched on any failure */ }
+  })();
+  </script>
 
   <section id="quick" aria-labelledby="quick-title">
     <h2 id="quick-title" style="margin-top:34px">바로 계산해 보기</h2>
