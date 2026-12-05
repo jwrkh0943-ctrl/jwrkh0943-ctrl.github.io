@@ -295,7 +295,7 @@ td strong{font-weight:780}
     <div class="hero-meta">
       <span><span class="dot-live" aria-hidden="true"></span>Rates checked 5 December 2026</span>
       <span>USD pricing &middot; worldwide buyers</span>
-      <span>Runs offline in your browser</span>
+      <span>No upload &mdash; every number stays in your browser</span>
     </div>
   </section>
 
@@ -396,7 +396,7 @@ td strong{font-weight:780}
                 <th scope="col">Processor</th>
                 <th scope="col">Fee / sale</th>
                 <th scope="col">You keep</th>
-                <th scope="col">Effective rate</th>
+                <th scope="col">All-in rate</th>
                 <th scope="col">Per month</th>
                 <th scope="col">Per year</th>
                 <th scope="col">MoR</th>
@@ -692,8 +692,10 @@ td strong{font-weight:780}
     var dRate = A.slope - B.slope;
     if (Math.abs(dRate) < 1e-9) { return { price: null, cheaperBelow: null, cheaperAbove: null }; }
     var price = (B.intercept - A.intercept) / dRate;
-    if (!(price > 0)) { return { price: null, cheaperBelow: null, cheaperAbove: null }; }
-    return { price: price, cheaperBelow: A.slope < B.slope ? pa.id : pb.id, cheaperAbove: A.slope > B.slope ? pa.id : pb.id };
+    if (!(price > 0.01)) { return { price: null, cheaperBelow: null, cheaperAbove: null }; }
+    /* The higher-slope processor is cheaper below the crossover (it had the lower
+       fixed cost) and more expensive above it; the lower-slope one wins above. */
+    return { price: price, cheaperBelow: A.slope > B.slope ? pa.id : pb.id, cheaperAbove: A.slope < B.slope ? pa.id : pb.id };
   }
 
   root.__PPC = {
@@ -754,7 +756,7 @@ td strong{font-weight:780}
       if (r.id === best.id) { tags += '<span class="tag best">Lowest fee</span>'; }
       c.appendChild(el('div', 'pc-top', '<span class="pc-name">' + esc(r.name) + '<small>' + esc(p.sub) + '</small></span><span style="display:flex;gap:4px;flex-wrap:wrap">' + tags + '</span>'));
       c.appendChild(el('div', 'fee', money(r.fee) + '<small>' + p.headline + '</small>'));
-      c.appendChild(el('div', 'rate', pct(r.effective) + ' of your price'));
+      c.appendChild(el('div', 'rate', pct(r.effective) + ' all-in, payout included'));
       var dl = el('dl', null,
         '<dt>You keep / sale</dt><dd>' + money(r.net) + '</dd>' +
         '<dt>Per month</dt><dd>' + fmt0.format(r.netMonth) + '</dd>' +
@@ -782,7 +784,7 @@ td strong{font-weight:780}
     var cheapest = rows.slice().sort(function (a, b) { return a.fee - b.fee; })[0];
     var worst = rows.slice().sort(function (a, b) { return b.fee - a.fee; })[0];
     var spread = (worst.fee - cheapest.fee) * o.sales * 12;
-    var mor = rows.filter(function (r) { return r.mor && !r.closing; });
+    var mor = rows.filter(function (r) { return r.mor && !r.closing; }).sort(function (a, b) { return a.fee - b.fee; });
     var vtxt = 'At ' + money(o.price) + ' a sale, <strong>' + esc(cheapest.name) + '</strong> takes the least (' + money(cheapest.fee) + ') and <strong>' + esc(worst.name) + '</strong> the most (' + money(worst.fee) + '). ' +
       'The spread is ' + fmt0.format(spread) + ' a year at ' + o.sales + ' sales a month. ';
     if (mor.length) {
