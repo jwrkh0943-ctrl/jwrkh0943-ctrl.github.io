@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social Security Break-Even Calculator 2027: Claim at 62, 67 or 70 | B2B Calc Lab</title>
+<meta name="description" content="Claim Social Security at 62, 67 or 70? Enter your full retirement age benefit to get the monthly amount at each age, the break-even age to the month (78 yr 8 mo for 62 vs 67), the total by the age you expect to live to, and what working while collecting withholds.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/social-security-break-even-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="Social Security break-even: 62 vs 67 vs 70, to the month">
+<meta property="og:description" content="The 2027 SSA rules in one screen: the reduction at 62, the 8% a year credit to 70, the break-even age for each pair, and the total you collect by the age you actually live to.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/social-security-break-even-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Social Security Break-Even Calculator (62 vs 67 vs 70)",
+  "url":"https://jwrkh0943-ctrl.github.io/b2b-calc/social-security-break-even-calculator.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any browser",
+  "browserRequirements":"Requires JavaScript",
+  "inLanguage":"en",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Calculates a US worker's Social Security retirement benefit at 62, at full retirement age and at 70 from the 2027 SSA rules: the 5/9 and 5/12 of 1% early reduction, the 8% a year delayed retirement credit, the full retirement age for each birth year from 1937 to 1960, the monthly break-even age for each pair of claiming ages, and the total collected by an assumed age of death, with an optional real return.",
+  "featureList":["Monthly benefit at 62, at full retirement age and at 70","Break-even age to the month for 62 vs FRA, 62 vs 70 and FRA vs 70","Total collected by an assumed age of death","PIA estimated from average earnings, 2027 bend points","Delayed retirement credits to 70","Retirement earnings test for 2027","Present value at an optional real return","Birth years 1943-1975 with their own full retirement age"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":2,"name":"Social Security break-even calculator","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/social-security-break-even-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"At what age do I break even claiming at 62 instead of 67?",
+     "acceptedAnswer":{"@type":"Answer","text":"With a full retirement age of 67 and a $2,000 full retirement benefit, claiming at 62 pays $1,400 a month and claiming at 67 pays $2,000. The 62 claim is ahead until age 78 years 8 months. After that the 67 claim has collected more, and it pulls away by $600 every month. Comparing 62 with 70 the crossing is 80 years 5 months, and comparing 67 with 70 it is 82 years 6 months."}},
+    {"@type":"Question","name":"How much is the reduction for claiming at 62?",
+     "acceptedAnswer":{"@type":"Answer","text":"The benefit is cut 5/9 of 1% for each of the first 36 months before full retirement age and 5/12 of 1% for each month beyond that. With a full retirement age of 67 that is 60 months early: 20% for the first 36 months and 10% for the remaining 24, a 30% cut, so $700 on a $2,000 benefit. With a full retirement age of 66, for people born 1943 through 1954, the cut at 62 is 25%."}},
+    {"@type":"Question","name":"How much does waiting to 70 add?",
+     "acceptedAnswer":{"@type":"Answer","text":"Delayed retirement credits add 8% a year, which is 2/3 of 1% a month, for each month from full retirement age to age 70. Someone born in 1960 or later, with a full retirement age of 67, gets 124% of the full benefit at 70: $2,480 on $2,000. Someone with a full retirement age of 66 reaches 132%. There are no further credits after 70, so waiting past 70 raises nothing."}},
+    {"@type":"Question","name":"Is the 8% a year increase a good deal?",
+     "acceptedAnswer":{"@type":"Answer","text":"It is one of the best guaranteed rates a household can buy. Delaying from 67 to 70 gives up 36 monthly checks to raise every later check by 24%; the raise repays those 36 checks after 150 months, 12 years and 6 months, and every month after that is gain. Money that would have been invested instead changes the answer: at a 3% real return the 67-versus-70 crossing moves from 82 years 6 months to 86 years 7 months."}},
+    {"@type":"Question","name":"Can I collect at 62 and keep working?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes, but the retirement earnings test withholds part of the benefit. In 2027, $1 is withheld for every $2 of earnings above $25,560 in a year before the year you reach full retirement age, and $1 for every $3 above $67,920 in the year you reach it, counting only the months before that month. Nothing is withheld from the month you reach full retirement age. The withheld money is not lost: SSA recalculates the benefit at full retirement age to credit the months it held back."}},
+    {"@type":"Question","name":"Does this calculator include a spouse's or survivor's benefit?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. A spouse can receive up to 50% of the worker's full retirement benefit and a survivor up to 100% of what the deceased was receiving, each with its own reduction for early claiming and its own full retirement age. Those rules can reverse the answer: for a married couple the higher earner usually delays, because the survivor benefit is built on that higher amount and can last for decades after the first death."}},
+    {"@type":"Question","name":"Are Social Security benefits taxable?",
+     "acceptedAnswer":{"@type":"Answer","text":"Up to 85% of a benefit can be subject to federal income tax. The share depends on provisional income, which is adjusted gross income plus tax-exempt interest plus half the benefit: no benefit is taxed below $25,000 single or $32,000 joint, up to 50% is taxed between those figures and $34,000 or $44,000, and up to 85% above them. A larger benefit can also raise Medicare Part B and Part D premiums through IRMAA. A few states tax benefits as well."}},
+    {"@type":"Question","name":"What if I claim early and change my mind?",
+     "acceptedAnswer":{"@type":"Answer","text":"Within 12 months of becoming entitled you can withdraw the application once, using Form SSA-521, repay everything you and your family received, and claim later as if you had never filed. After that window there is a second lever: at full retirement age you can voluntarily suspend your own benefit, so the checks stop, delayed retirement credits accrue up to 70, and the higher amount restarts when you resume."}},
+    {"@type":"Question","name":"Which birth years have a full retirement age between 66 and 67?",
+     "acceptedAnswer":{"@type":"Answer","text":"1955 is 66 years and 2 months, 1956 is 66 and 4 months, 1957 is 66 and 6 months, 1958 is 66 and 8 months, 1959 is 66 and 10 months, and 1960 or later is 67. Birth years 1943 through 1954 are 66. Someone born on 1 January uses the previous year, and a birthday on the 1st of a month is treated as falling in the previous month."}},
+    {"@type":"Question","name":"Does the cost-of-living adjustment change the break-even age?",
+     "acceptedAnswer":{"@type":"Answer","text":"Only a little. A COLA raises every benefit by the same percentage whichever age it started, so it scales both sides of the comparison. The 2027 COLA is 3.6% and the 2026 COLA was 2.8%. This page keeps everything in today's dollars, which is also why the return field is a real return: the growth that matters is what your money earns above inflation."}}
+  ]
+}
+</script>
+<style>
+:root {
+  --bg:#f4f6fb; --bg-soft:#eaeef7; --card:#ffffff; --card-2:#f8fafd;
+  --line:#e3e8f2; --line-strong:#ccd5e6;
+  --text:#0c1424; --text-2:#2f3d55; --muted:#66748c;
+  --brand:#3355ff; --brand-dark:#1f3ad1; --brand-soft:#eaf0ff;
+  --mint:#0b8f70; --mint-soft:#e3f7f0;
+  --coral:#d94a2f; --coral-soft:#fdeeea;
+  --amber:#a86a00; --amber-soft:#fff4dd;
+  --violet:#6b3fd4;
+  --shadow:0 1px 2px rgba(12,20,36,.04), 0 14px 34px -20px rgba(12,20,36,.28);
+  --shadow-lg:0 2px 8px rgba(12,20,36,.05), 0 36px 70px -36px rgba(12,20,36,.34);
+  --radius:18px; --radius-sm:12px;
+  --font:"Inter","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --max:1140px;
+}
+html[data-theme="dark"]{
+  --bg:#080c15; --bg-soft:#0e1523; --card:#111a2b; --card-2:#162034;
+  --line:#22304a; --line-strong:#31425f;
+  --text:#eef3fb; --text-2:#c5d0e3; --muted:#93a1bb;
+  --brand:#7c98ff; --brand-dark:#5f80ff; --brand-soft:#182647;
+  --mint:#38d6b2; --mint-soft:#0f2f2a;
+  --coral:#ff8f77; --coral-soft:#3a1c17;
+  --amber:#f2b44c; --amber-soft:#3a2b0d;
+  --violet:#b79bff;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 40px -26px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.45), 0 44px 84px -44px #000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.03em;font-weight:780}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.15em}
+li{margin:.3em 0}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.skip-link:focus{top:12px}
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--brand),var(--violet));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.brand-name{font-weight:780;letter-spacing:-.03em;font-size:17px}
+.brand-name span{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--text-2);font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.nav a:hover{background:var(--bg-soft);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
+.theme-toggle{min-width:52px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.theme-toggle:hover{border-color:var(--line-strong)}
+.page{max-width:var(--max);margin:0 auto;padding:0 20px 72px}
+.hero{padding:40px 0 6px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.045em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--brand),var(--violet) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:14px;font-size:clamp(15px,1.7vw,17.5px);color:var(--text-2);max-width:680px}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.section{margin:48px 0 0}
+.section-head{max-width:760px;margin-bottom:18px}
+.section-head h2{font-size:clamp(21px,2.8vw,28px)}
+.section-head p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.calc-wrap{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.calc-card{position:sticky;top:78px}
+.calc-card h2{font-size:18px}
+.calc-card .calc-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.field{margin-top:16px}
+.field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--text-2)}
+.field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+.input-row{display:flex;align-items:stretch;margin-top:7px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font-size:16px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;font-family:inherit}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:grid;place-items:center;padding:0 12px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--bg-soft);border-left:1px solid var(--line);white-space:nowrap}
+input[type="range"]{width:100%;margin-top:10px;accent-color:var(--brand)}
+.seg{display:flex;gap:4px;margin-top:7px;padding:4px;background:var(--bg-soft);border-radius:11px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:transparent;color:var(--text-2);font-weight:650;font-size:12.5px;padding:8px 6px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.field-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.calc-actions{display:flex;gap:8px;margin-top:18px}
+.calc-actions .btn{flex:1}
+details.adv{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:0 14px}
+details.adv summary{cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:700;color:var(--text-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";color:var(--muted);font-weight:700}
+details.adv[open] summary::after{content:"\2212"}
+details.adv .field:first-of-type{margin-top:4px}
+details.adv .field:last-of-type{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.result-card{padding:0;overflow:hidden}
+.result-head{padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-2),var(--card));display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.rh-label{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rh-value{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.rh-sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:420px}
+.result-body{padding:8px 22px 20px}
+.result-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.result-tbl th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 8px 8px;border-bottom:1px solid var(--line)}
+.result-tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.result-tbl tr:last-child td{border-bottom:0}
+.result-tbl .v-name{font-weight:650}
+.result-tbl .v-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.result-tbl .v-cost{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.result-tbl tr.is-total td{background:var(--card-2);font-weight:800}
+.result-tbl tr.is-total .v-name small{font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi dt{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi dd{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi dd small{font-size:12px;font-weight:600;color:var(--muted)}
+.result-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--card-2);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.good{background:var(--mint-soft);color:var(--mint)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.bad{background:var(--coral-soft);color:var(--coral)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin-top:18px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.data th,table.data td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data thead th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;background:var(--card-2)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data .rowlabel{font-weight:700}
+table.data small{color:var(--muted);font-size:11.5px}
+table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+.callout{border-radius:var(--radius-sm);padding:16px 18px;border:1px solid var(--line);background:var(--card-2);display:flex;gap:12px;margin-top:16px;font-size:14px;color:var(--text-2)}
+.callout .ci{font-size:18px;line-height:1.3}
+.callout strong{color:var(--text)}
+.callout.watch{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:color-mix(in srgb,var(--amber-soft) 60%,var(--card))}
+.callout.info{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.callout.bad{border-color:color-mix(in srgb,var(--coral) 35%,var(--line));background:color-mix(in srgb,var(--coral-soft) 60%,var(--card))}
+.cta-card{margin-top:18px;border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta-card h3{font-size:18px}
+.cta-card p{color:var(--text-2);font-size:14px;margin-top:6px;max-width:560px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.disclosure{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.prose{max-width:780px}
+.prose h2{font-size:clamp(21px,2.6vw,26px);margin-top:34px}
+.prose h3{font-size:17.5px;margin-top:24px}
+.prose p{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose ul,.prose ol{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose li strong{color:var(--text)}
+.prose .note{color:var(--muted);font-size:13.5px}
+.prose code{font-family:var(--mono);font-size:13.5px;background:var(--bg-soft);padding:1px 5px;border-radius:5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 18px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:700;font-size:18px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;color:var(--text-2);font-size:14.5px}
+.sources{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.sources li{margin:.4em 0}
+.sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card{display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong);text-decoration:none}
+.tool-card .tc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;color:var(--text)}
+.tool-card p{color:var(--muted);font-size:14px}
+.tool-card .tc-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.tool-card .tc-tag{color:var(--muted)}
+.tool-card .tc-go{color:var(--brand);font-weight:700}
+.related{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.related h2{font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.related-links a{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:13.5px;font-weight:650}
+.related-links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.site-footer{border-top:1px solid var(--line);background:var(--card);margin-top:64px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:26px 20px 38px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);font-size:13.5px;color:var(--muted)}
+.footer-inner h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:8px}
+.footer-inner a{color:var(--text-2)}
+.footer-links{display:grid;gap:6px}
+.footer-inner .more-tools{grid-column:1 / -1;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);padding:16px 18px}
+.more-tools h4{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.mt-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.mt-links a{font-size:13.5px;color:var(--text-2);padding:2px 0;border-bottom:1px solid transparent}
+.mt-links a:hover{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.mt-links a.is-current{color:var(--brand);font-weight:700}
+.footer-legal{border-top:1px solid var(--line);padding:14px 20px 26px;max-width:var(--max);margin:0 auto;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.nowrap{white-space:nowrap}
+@media(max-width:980px){
+  .calc-wrap{grid-template-columns:1fr}
+  .calc-card{position:static}
+  .grid-3{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .header-inner{flex-wrap:wrap;gap:10px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}
+  .nav a{padding:6px 8px}
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .page{padding:0 14px 56px}
+  .card{padding:18px}
+  .result-head{padding:18px}
+  .result-body{padding:4px 14px 16px}
+  .result-tbl thead{display:none}
+  .result-tbl,.result-tbl tbody,.result-tbl tr,.result-tbl td{display:block;width:100%}
+  .result-tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .result-tbl td{border:0;padding:2px 0}
+  .result-tbl .v-cost{text-align:left;margin-top:4px}
+  .footer-inner{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+  table.data{min-width:480px}
+}
+.check{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.check li{margin:.6em 0}
+.check strong{color:var(--text)}
+@media(max-width:720px){table.data{min-width:0;font-size:12.5px}table.data th,table.data td{padding:8px 6px}table.data .rowlabel small{display:block}table.data th.n,table.data td.n{white-space:normal}}
+@media(max-width:720px){.nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav a{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
+  .result-card{box-shadow:none;border-color:#bbb}
+}
+
+/* page-level hardening: keep long selects and the grid inside the viewport */
+.calc-wrap{grid-template-columns:minmax(0,390px) minmax(0,1fr)}
+.field,.input-row{min-width:0}
+.callout>div{min-width:0}
+.callout code{overflow-wrap:anywhere}
+
+.as-row{min-width:0}
+.as-row .input-row{flex:1 1 0;min-width:0}
+.as-row select{width:100%}
+@media(max-width:520px){.as-row{display:grid!important;grid-template-columns:1fr}}
+.input-row select,.input-row input{min-width:0;max-width:100%}
+textarea{max-width:100%}
+@media(max-width:980px){.calc-wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Payment calendar */
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;box-shadow:var(--shadow);position:relative}
+.qcard.is-next{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent),var(--shadow)}
+.qcard.is-past{background:var(--card-2)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.qq{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.qtag{font-size:10.5px;font-weight:750;padding:2px 7px;border-radius:999px;background:var(--bg-soft);color:var(--muted);white-space:nowrap}
+.qtag.next{background:var(--brand-soft);color:var(--brand)}
+.qtag.past{background:var(--amber-soft);color:var(--amber)}
+.qdate{font-size:13px;font-weight:700;margin-top:8px;line-height:1.35}
+.qperiod{font-size:11.5px;color:var(--muted);margin-top:2px}
+.qamt{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.qsafe{font-size:11.5px;color:var(--muted);margin-top:3px}
+.qfoot{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.deadline{margin-top:18px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:color-mix(in srgb,var(--brand-soft) 55%,var(--card));border-radius:var(--radius);padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--text-2)}
+.deadline strong{color:var(--text)}
+.deadline .dl-count{font-weight:800;color:var(--brand);white-space:nowrap}
+.chart-card{margin-top:16px;padding:18px 20px}
+.chart-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.chart-head h3{font-size:15.5px}
+.chart-head span{font-size:12px;color:var(--muted)}
+.chart-svg{width:100%;height:auto;margin-top:10px;display:block;overflow:visible}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.kpi dd small{display:block;margin-top:2px}
+
+@media (max-width:760px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.qgrid{grid-template-columns:1fr}}
+
+/* ---- this page ---- */
+#resultCard{scroll-margin-top:86px}
+section[id]{scroll-margin-top:74px}
+.barbox{display:grid;gap:8px;margin:16px 0 2px}
+.brow{display:grid;grid-template-columns:58px minmax(0,1fr) 94px;align-items:center;gap:8px;font-size:13px;min-width:0}
+.blabel{font-weight:750;color:var(--text-2);white-space:nowrap}
+.btrack{height:12px;border-radius:999px;background:var(--bg-soft);overflow:hidden;min-width:0}
+.btrack i{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .25s ease}
+.brow.b62 .btrack i{background:var(--coral)}
+.brow.bfra .btrack i{background:var(--mint)}
+.brow.b70 .btrack i{background:var(--violet)}
+.bval{text-align:right;font-variant-numeric:tabular-nums;font-weight:750;white-space:nowrap;font-size:12.5px}
+@media(max-width:430px){.brow{grid-template-columns:44px minmax(0,1fr) 82px;font-size:12px}.bval{font-size:11.5px}}
+.begrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.becard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;min-width:0}
+.becard .be-pair{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+.becard .be-age{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:5px;color:var(--text)}
+.becard .be-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+.becard.is-open{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 12%,transparent)}
+@media(max-width:600px){.begrid{grid-template-columns:1fr}}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.res-actions .btn{flex:0 1 auto}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:640px){.split{grid-template-columns:1fr}}
+.mini-stat{background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;min-width:0}
+.mini-stat .ms-l{font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mini-stat .ms-v{font-size:17px;font-weight:780;margin-top:3px;letter-spacing:-.02em}
+.mini-stat .ms-s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.rule-tbl td small{color:var(--muted);font-size:11.5px}
+@media(max-width:460px){
+  .rule-tbl{table-layout:fixed;width:100%;font-size:11.5px}
+  .rule-tbl th,.rule-tbl td{padding:8px 5px}
+  .rule-tbl th:nth-child(1),.rule-tbl td:nth-child(1){width:31%}
+  .rule-tbl th:nth-child(2),.rule-tbl td:nth-child(2){width:21%}
+  .rule-tbl th:nth-child(4),.rule-tbl td:nth-child(4){width:24%}
+  .rule-tbl th:nth-child(5),.rule-tbl td:nth-child(5){width:24%}
+  .rule-tbl th:nth-child(3),.rule-tbl td:nth-child(3){display:none}
+  .rule-tbl td{overflow-wrap:anywhere}
+  .rule-tbl td small{font-size:10px}
+}
+</style>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="B2B Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">B2B</span>
+      <span class="brand-name">B2B <span>Calc</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="social-security-break-even-calculator.html" aria-current="page">Social Security</a>
+      <a href="quarterly-estimated-tax-calculator.html">Estimated tax</a>
+      <a href="s-corp-tax-savings-calculator.html">S-corp savings</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
+      <a href="https://jwrkh0943-ctrl.github.io/">All tools</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+<main class="page" id="main">
+  <section class="hero">
+    <span class="eyebrow">US Social Security &middot; OASI retirement benefit &middot; 2027 rules</span>
+    <h1>The checks run for life. <span class="hl">At some age, 62 and 70 have paid you the same.</span></h1>
+    <p class="hero-sub">Claim at 62 and the check is 30% smaller; claim at 70 and it is 24% bigger, but three years of checks are gone. Enter the benefit you would receive at full retirement age and this page gives the monthly amount at every claiming age, the month each pair of choices crosses over, and what each one pays if you live to 80, 85 or 90.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>2027 SSA figures, checked 5 December 2026</span>
+      <span>Break-even to the month</span>
+      <span>Runs offline in your browser</span>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="c-form" onsubmit="return false">
+        <h2>Your numbers</h2>
+        <p class="calc-sub">Defaults: born 1963, a $2,000 benefit at full retirement age, living to 85, no return on the money, no earnings after claiming.</p>
+
+        <div class="field">
+          <label for="c-birth">Year you were born <span class="hint">sets your full retirement age</span></label>
+          <div class="input-row">
+            <input id="c-birth" type="number" min="1943" max="1975" step="1" value="1963" inputmode="numeric" aria-label="Year of birth">
+            <span class="unit">year</span>
+          </div>
+          <p class="field-note" id="fra-note">Full retirement age 67. The earliest you can claim is 62, which is 60 months early.</p>
+        </div>
+
+        <div class="field">
+          <label id="basis-label">What do you know? <span class="hint">pick one</span></label>
+          <div class="seg" role="group" aria-labelledby="basis-label">
+            <button type="button" data-basis="pia" aria-pressed="true">My benefit at full retirement age</button>
+            <button type="button" data-basis="wage" aria-pressed="false">Estimate from my earnings</button>
+          </div>
+        </div>
+
+        <div class="field" id="f-pia">
+          <label for="c-pia">Monthly benefit at full retirement age <span class="hint">your PIA</span></label>
+          <div class="input-row">
+            <input id="c-pia" type="number" min="0" max="6000" step="10" value="2000" inputmode="numeric" aria-label="Monthly Social Security benefit at full retirement age, in US dollars">
+            <span class="unit">$ / month</span>
+          </div>
+          <p class="field-note">SSA calls this the primary insurance amount: the figure on your <a href="https://www.ssa.gov/myaccount/" rel="noopener nofollow" target="_blank">my Social Security</a> statement at full retirement age, before any reduction or credit.</p>
+        </div>
+
+        <div class="field" id="f-wage" hidden>
+          <label for="c-wage">Average yearly earnings <span class="hint">your 35 highest years</span></label>
+          <div class="input-row">
+            <input id="c-wage" type="number" min="0" max="400000" step="1000" value="75000" inputmode="numeric" aria-label="Average indexed yearly earnings in US dollars">
+            <span class="unit">$ / year</span>
+          </div>
+          <p class="field-note" id="wage-note">Estimated benefit at full retirement age: $2,777 a month, from average indexed monthly earnings of $6,250 on the 2027 bend points of $1,340 and $8,077.</p>
+        </div>
+
+        <div class="field">
+          <label for="c-death">Age you expect to live to <span class="hint">for the totals</span></label>
+          <div class="chips" role="group" aria-label="Life expectancy shortcuts">
+            <button type="button" class="chip" data-death="75" aria-pressed="false">75</button>
+            <button type="button" class="chip" data-death="80" aria-pressed="false">80</button>
+            <button type="button" class="chip" data-death="85" aria-pressed="true">85</button>
+            <button type="button" class="chip" data-death="90" aria-pressed="false">90</button>
+          </div>
+          <div class="input-row" style="margin-top:8px">
+            <input id="c-death" type="number" min="63" max="105" step="1" value="85" inputmode="numeric" aria-label="Assumed age at death">
+            <span class="unit">years old</span>
+          </div>
+          <p class="field-note">The SSA 2023 period life table gives a 62-year-old man another 20.3 years and a woman another 23.1. Use your own health and family history, not the average.</p>
+        </div>
+
+        <details class="adv">
+          <summary>More: return on the money, and earnings after you claim</summary>
+
+          <div class="field">
+            <label for="c-rate">Real return on money you would otherwise spend <span class="hint">% a year</span></label>
+            <div class="input-row">
+              <input id="c-rate" type="number" min="0" max="12" step="0.25" value="0" inputmode="decimal" aria-label="Real annual return, in percent">
+              <span class="unit">% / year</span>
+            </div>
+            <p class="field-note">0% compares plain dollars. A positive figure discounts later checks, so an early claim looks better and the break-even age moves later. 3% to 4% is a reasonable real return for a balanced portfolio.</p>
+          </div>
+
+          <div class="field">
+            <label for="c-earn">Earned income after you start collecting <span class="hint">$ a year, before FRA</span></label>
+            <div class="input-row">
+              <input id="c-earn" type="number" min="0" max="500000" step="1000" value="0" inputmode="numeric" aria-label="Earned income per year while collecting before full retirement age">
+              <span class="unit">$ / year</span>
+            </div>
+            <p class="field-note">Only matters if you claim before full retirement age. The retirement earnings test withholds $1 of benefit for every $2 of earnings above $25,560 in 2027.</p>
+          </div>
+        </details>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="button" id="btn-calc">Calculate</button>
+          <button class="btn btn-ghost" type="button" id="btn-reset">Reset</button>
+        </div>
+      </form>
+
+      <div class="calc-out">
+        <div class="card result-card" id="resultCard">
+          <div class="result-head">
+            <div>
+              <div class="rh-label" id="rh-label">Highest total if you live to 85</div>
+              <div class="rh-value" id="rh-value">$446,400</div>
+              <div class="rh-sub" id="rh-sub">Claiming at 70: $2,480 a month, $14,400 more than at 67.</div>
+            </div>
+            <div><span class="pill good" id="rh-pill">Claim at 70</span></div>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt>At 62</dt><dd id="k62">$1,400<small>70.0% of the full benefit</small></dd></div>
+              <div class="kpi"><dt>At full retirement age</dt><dd id="kfra">$2,000<small>your full benefit</small></dd></div>
+              <div class="kpi"><dt>At 70</dt><dd id="k70">$2,480<small>124.0% of the full benefit</small></dd></div>
+            </dl>
+
+            <div class="barbox" id="barbox" aria-label="Total collected by the assumed age"></div>
+
+            <div class="begrid" id="begrid"></div>
+
+            <div class="res-actions">
+              <button class="btn btn-primary btn-sm" type="button" id="btn-copy">Copy result</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btn-print">Print / save as PDF</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btn-share">Share link</button>
+            </div>
+
+            <div class="tbl-wrap" style="margin-top:18px">
+              <table class="data rule-tbl">
+                <thead>
+                  <tr><th>Claim at</th><th class="n">Monthly</th><th class="n">Share of full</th><th class="n">Total by <span id="th-death">85</span></th><th class="n">Vs the best</th></tr>
+                </thead>
+                <tbody id="claim-body"></tbody>
+              </table>
+            </div>
+
+            <div class="result-foot">
+              <span id="foot-note">2027 SSA rules &middot; full retirement age 67 &middot; figures checked 5 December 2026</span>
+              <span>Estimate, not advice</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>What you have collected by each age</h3>
+            <span id="chart-note">Born 1963 &middot; $2,000 at full retirement age &middot; plain dollars</span>
+          </div>
+          <svg class="chart-svg" id="chart" viewBox="0 0 720 330" role="img" aria-labelledby="chart-title">
+            <title id="chart-title">Cumulative Social Security benefits by age for claiming at 62, at full retirement age and at 70</title>
+            <g id="chart-body"></g>
+          </svg>
+          <div class="chart-legend" id="chart-legend">
+            <span><i class="legend-dot" style="background:var(--coral)"></i>Claim at 62</span>
+            <span><i class="legend-dot" style="background:var(--mint)"></i>Claim at full retirement age</span>
+            <span><i class="legend-dot" style="background:var(--violet)"></i>Claim at 70</span>
+            <span id="legend-marker">Dashed line: the age you live to</span>
+          </div>
+        </div>
+
+        <div id="eet-card"></div>
+
+        <div class="callout watch" id="tax-card">
+          <span class="ci" aria-hidden="true">&#9878;</span>
+          <div>
+            <strong>Tax is the one thing the break-even ignores.</strong> Up to 85% of a benefit can be federally taxable once provisional income passes $25,000 single or $32,000 joint, and a bigger benefit can also lift Medicare Part B and D premiums through IRMAA. With $2,000 at full retirement age the difference between 62 and 70 is $1,080 a month gross; how much of it survives the tax return is a separate calculation.
+          </div>
+        </div>
+
+        <div class="callout info" id="scope-card">
+          <span class="ci" aria-hidden="true">&#9432;</span>
+          <div>
+            <strong>Out of scope on purpose:</strong> the spousal benefit (up to 50% of the worker's full benefit), the survivor benefit (up to 100%), disability, the family maximum, WEP and GPO, state income tax, and any change in the law. A survivor benefit alone can justify delaying to 70 even when this arithmetic says 62.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Two percentages decide everything</h2>
+    <p>Social Security does not ask when you would like to retire. It asks when you would like the checks to start, between 62 and 70, and applies two fixed formulas to the benefit you have earned by full retirement age.</p>
+    <p><strong>Before full retirement age</strong> the benefit is cut <strong>5/9 of 1% a month for the first 36 months</strong> and <strong>5/12 of 1% for each month beyond that</strong>. Sixty months early, which is 62 for someone whose full retirement age is 67, is 20% plus 10%, a 30% cut. Fifty-four months early, which is 62 for someone born in 1957, is 20% plus 7.5%, a 27.5% cut.</p>
+    <p><strong>After full retirement age</strong> it grows <strong>2/3 of 1% a month</strong>, 8% a year, until 70. Those are delayed retirement credits, and they stop at 70: a check that starts at 70 is 24% larger than the full benefit if your full retirement age is 67, and 32% larger if it is 66.</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Born</th><th>Full retirement age</th><th class="n">Benefit at 62</th><th class="n">Benefit at 70</th><th class="n">Months from 62 to full</th></tr></thead>
+        <tbody id="fra-table"></tbody>
+      </table>
+    </div>
+    <p class="field-note" style="margin-top:8px">Percentages of the benefit at full retirement age, on the SSA table at <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html" rel="noopener nofollow" target="_blank">Retirement Age and Benefit Reduction</a>. Someone born on 1 January uses the previous year's age, and a birthday on the 1st of a month is treated as falling in the previous month.</p>
+
+    <h2>How the break-even is computed</h2>
+    <p>Each claim is a stream of monthly payments starting on a different date. The break-even age is the month in which the later stream has collected as much as the earlier one, so the two lines cross on the chart above. On a $2,000 full benefit with a full retirement age of 67 the three crossings are fixed:</p>
+    <ul>
+      <li><strong>62 vs 67:</strong> 78 years 8 months. Sixty months of $1,400 is $84,000 in hand; from 67 the $2,000 catches up after 140 months.</li>
+      <li><strong>62 vs 70:</strong> 80 years 5 months. Ninety-six months of $1,400 is $134,400; the $2,480 closes that gap at 124 months of collecting.</li>
+      <li><strong>67 vs 70:</strong> 82 years 6 months. Thirty-six months of $2,000 is $72,000; the extra $480 a month repays it after 150 months.</li>
+    </ul>
+    <p>The number moves with the size of the benefit, because the gaps are proportional. It also moves with the return you enter: at a 3% real return the 62-versus-67 crossing slides from 78 years 8 months to 82 years 9 months, and 67-versus-70 from 82 years 6 months to 86 years 7 months. That is the whole argument between the two camps, and it is an argument about the discount rate, not about arithmetic.</p>
+
+    <h2>What the crossing age does not tell you</h2>
+    <p>A break-even age is a fact about a formula. Whether to claim early is a decision about a person, and four things sit outside the formula.</p>
+    <p><strong>Health and family history.</strong> The average is not you. A man who reaches 62 can expect about 20 more years and a woman about 23, so the average man lands near the 67-versus-70 crossing at 82 years 9 months and the average woman passes it, and either average hides the wide spread around it. That is why the same table gives different advice to two people with the same benefit.</p>
+    <p><strong>Who survives whom.</strong> A survivor keeps the larger of the two benefits, so the higher earner's delay is not only about the higher earner's lifetime. For a married couple, one of the two is likely to live well past the crossing age, which is the strongest case for the higher earner waiting.</p>
+    <p><strong>Cash and sequence risk.</strong> Claiming at 62 is often a withdrawal-rate decision in disguise: the checks replace portfolio withdrawals in the years when a bad market does the most damage. A slightly worse total can be worth a portfolio that is not sold at the bottom.</p>
+    <p><strong>It is insurance, not an investment.</strong> Delaying buys a larger inflation-adjusted, government-backed income for as long as you live, with no market risk and no counterparty risk. Priced as an annuity, an 8% annual increase is cheap. If you are in good health and have other money to live on, the arithmetic of the crossing age is not the binding constraint.</p>
+
+    <h2>Working while you collect</h2>
+    <p>The retirement earnings test applies only before full retirement age. In 2027 SSA withholds <strong>$1 of benefit for every $2</strong> you earn above <strong>$25,560</strong> in a year before the year you reach full retirement age, and <strong>$1 for every $3</strong> above <strong>$67,920</strong> in the year you reach it, counting earnings only up to that month. From the month you reach full retirement age there is no limit at all, whatever you earn.</p>
+    <p>The withheld money is not forfeited. At full retirement age SSA recalculates the benefit to credit the months in which benefits were withheld, which usually restores most of the reduction. The cash-flow effect while it lasts is real, though: claim at 62 on a $1,400 benefit and earn $60,000, and 2027 withholds about $17,220, which is more than a full year of checks.</p>
+
+    <h2>What this page does not model</h2>
+    <ul>
+      <li><strong>Spousal and survivor benefits.</strong> Up to 50% of the worker's full benefit for a spouse, up to 100% for a survivor, with their own reduction and their own full retirement age.</li>
+      <li><strong>WEP and GPO.</strong> Repealed by the Social Security Fairness Act, signed on 5 January 2025, for benefits payable from January 2024, so a pension from non-covered work no longer reduces a benefit; this page assumes that is settled.</li>
+      <li><strong>Taxes and Medicare.</strong> Federal tax on up to 85% of benefits, IRMAA surcharges, and state tax in the states that still levy it.</li>
+      <li><strong>Future law and future COLAs.</strong> Everything here is in today's dollars. A COLA raises every claiming age's benefit by the same percentage, which moves both sides of a comparison and leaves the break-even age roughly where it was.</li>
+      <li><strong>The exact month rules.</strong> Benefits are paid the month after entitlement, you must be 62 for the whole month to be paid for it, and a birthday on the 1st is treated as the previous month. None of that shifts a break-even by more than a month or two.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>SSA, <a href="https://www.ssa.gov/oact/quickcalc/early_late.html" rel="noopener nofollow" target="_blank">Early or Late Retirement</a>: the 5/9 and 5/12 of 1% monthly reduction, the 30% cut at 62 for a full retirement age of 67, and the delayed retirement credit of 2/3 of 1% a month from 1943.</li>
+      <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html" rel="noopener nofollow" target="_blank">Retirement Age and Benefit Reduction</a>: the full retirement age for every birth year, the months between 62 and full retirement age, and the benefit at 62 as a share of the full benefit for 1943 through 1960.</li>
+      <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html" rel="noopener nofollow" target="_blank">Delayed Retirement Credits</a>: 8% a year, 2/3 of 1% a month, for anyone born in 1943 or later, and the stop at 70.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/piaformula.html" rel="noopener nofollow" target="_blank">Primary Insurance Amount</a>: the 2027 bend points of $1,340 and $8,077, used when the benefit is estimated from earnings.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/cbb.html" rel="noopener nofollow" target="_blank">Contribution and Benefit Base</a>: $192,300 for 2027 and $184,500 for 2026.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/rtea.html" rel="noopener nofollow" target="_blank">Exempt Amounts Under the Earnings Test</a>: $25,560 and $67,920 for 2027, $24,480 and $65,160 for 2026, and the $1-for-$2 and $1-for-$3 withholding.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/colasummary.html" rel="noopener nofollow" target="_blank">Cost-Of-Living Adjustment</a>: the 3.6% COLA determined on 14 October 2026 for 2027, after 2.8% for 2026.</li>
+      <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/taxes.html" rel="noopener nofollow" target="_blank">Request to withhold taxes</a> and Publication 05-10003: the $25,000 and $32,000 combined-income thresholds and the 7%, 10%, 12% and 22% withholding options.</li>
+      <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/withdrawal.html" rel="noopener nofollow" target="_blank">Cancel your benefits application</a>: Form SSA-521, the 12-month window, the repayment, and the once-only rule.</li>
+      <li>SSA Office of the Chief Actuary, <a href="https://www.ssa.gov/oact/STATS/table4c6.html" rel="noopener nofollow" target="_blank">Actuarial Life Table</a> (2023 period table, 2026 Trustees Report): 20.29 further years for a 62-year-old man, 23.08 for a woman.</li>
+    </ul>
+    <p class="field-note">Every figure on this page was checked against these SSA pages on 5 December 2026. The 2026 and 2027 amounts are the ones SSA has published; the 2027 figures take effect on 1 January 2027.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>At what age do I break even claiming at 62 instead of 67?</summary><p>With a full retirement age of 67 and a $2,000 full retirement benefit, claiming at 62 pays $1,400 a month and claiming at 67 pays $2,000. The 62 claim is ahead until age 78 years 8 months. After that the 67 claim has collected more, and it pulls away by $600 every month. Comparing 62 with 70 the crossing is 80 years 5 months, and comparing 67 with 70 it is 82 years 6 months.</p></details>
+      <details><summary>How much is the reduction for claiming at 62?</summary><p>The benefit is cut 5/9 of 1% for each of the first 36 months before full retirement age and 5/12 of 1% for each month beyond that. With a full retirement age of 67 that is 60 months early: 20% for the first 36 months and 10% for the remaining 24, a 30% cut, so $700 on a $2,000 benefit. With a full retirement age of 66, for people born 1943 through 1954, the cut at 62 is 25%.</p></details>
+      <details><summary>How much does waiting to 70 add?</summary><p>Delayed retirement credits add 8% a year, which is 2/3 of 1% a month, for each month from full retirement age to age 70. Someone born in 1960 or later, with a full retirement age of 67, gets 124% of the full benefit at 70: $2,480 on $2,000. Someone with a full retirement age of 66 reaches 132%. There are no further credits after 70, so waiting past 70 raises nothing.</p></details>
+      <details><summary>Is the 8% a year increase a good deal?</summary><p>It is one of the best guaranteed rates a household can buy. Delaying from 67 to 70 gives up 36 monthly checks to raise every later check by 24%; the raise repays those 36 checks after 150 months, 12 years and 6 months, and every month after that is gain. Money that would have been invested instead changes the answer: at a 3% real return the 67-versus-70 crossing moves from 82 years 6 months to 86 years 7 months.</p></details>
+      <details><summary>Can I collect at 62 and keep working?</summary><p>Yes, but the retirement earnings test withholds part of the benefit. In 2027, $1 is withheld for every $2 of earnings above $25,560 in a year before the year you reach full retirement age, and $1 for every $3 above $67,920 in the year you reach it, counting only the months before that month. Nothing is withheld from the month you reach full retirement age. The withheld money is not lost: SSA recalculates the benefit at full retirement age to credit the months it held back.</p></details>
+      <details><summary>Does this calculator include a spouse's or survivor's benefit?</summary><p>No. A spouse can receive up to 50% of the worker's full retirement benefit and a survivor up to 100% of what the deceased was receiving, each with its own reduction for early claiming and its own full retirement age. Those rules can reverse the answer: for a married couple the higher earner usually delays, because the survivor benefit is built on that higher amount and can last for decades after the first death.</p></details>
+      <details><summary>Are Social Security benefits taxable?</summary><p>Up to 85% of a benefit can be subject to federal income tax. The share depends on provisional income, which is adjusted gross income plus tax-exempt interest plus half the benefit: no benefit is taxed below $25,000 single or $32,000 joint, up to 50% is taxed between those figures and $34,000 or $44,000, and up to 85% above them. A larger benefit can also raise Medicare Part B and Part D premiums through IRMAA. A few states tax benefits as well.</p></details>
+      <details><summary>What if I claim early and change my mind?</summary><p>Within 12 months of becoming entitled you can withdraw the application once, using Form SSA-521, repay everything you and your family received, and claim later as if you had never filed. After that window there is a second lever: at full retirement age you can voluntarily suspend your own benefit, so the checks stop, delayed retirement credits accrue up to 70, and the higher amount restarts when you resume.</p></details>
+      <details><summary>Which birth years have a full retirement age between 66 and 67?</summary><p>1955 is 66 years and 2 months, 1956 is 66 and 4 months, 1957 is 66 and 6 months, 1958 is 66 and 8 months, 1959 is 66 and 10 months, and 1960 or later is 67. Birth years 1943 through 1954 are 66. Someone born on 1 January uses the previous year, and a birthday on the 1st of a month is treated as falling in the previous month.</p></details>
+      <details><summary>Does the cost-of-living adjustment change the break-even age?</summary><p>Only a little. A COLA raises every benefit by the same percentage whichever age it started, so it scales both sides of the comparison. The 2027 COLA is 3.6% and the 2026 COLA was 2.8%. This page keeps everything in today's dollars, which is also why the return field is a real return: the growth that matters is what your money earns above inflation.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="disclosure">
+    <div class="cta-card">
+      <div>
+        <h3>Get your real number from SSA, not from a default</h3>
+        <p>Two minutes on your my Social Security account gives the benefit you have actually earned, the earnings record behind it, and the estimate at 62, at full retirement age and at 70. This page is a model of the rules; that account is your record.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.ssa.gov/myaccount/" rel="noopener nofollow" target="_blank">Open my Social Security &rarr;</a>
+        <a class="btn btn-ghost" href="quarterly-estimated-tax-calculator.html">What the tax on it looks like</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Related</h2>
+    <div class="related-links">
+      <a href="quarterly-estimated-tax-calculator.html">Quarterly estimated tax</a>
+      <a href="s-corp-tax-savings-calculator.html">S-corp tax savings</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+      <a href="property-tax-appeal-calculator.html">Property tax appeal</a>
+      <a href="index.html">All B2B calculators</a>
+    </div>
+  </nav>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More tools</h4>
+      <div class="mt-links">
+        <a href="social-security-break-even-calculator.html" class="is-current">Social Security break-even</a>
+        <a href="quarterly-estimated-tax-calculator.html">Quarterly estimated tax</a>
+        <a href="s-corp-tax-savings-calculator.html">S-corp tax savings</a>
+        <a href="crypto-1099da-calculator.html">1099-DA crypto cost basis</a>
+        <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+        <a href="no-tax-tips-overtime-calculator.html">No tax on tips &amp; overtime</a>
+        <a href="property-tax-appeal-calculator.html">Property tax appeal</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All B2B calculators</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--text)">B2B Calc Lab</strong>
+      <p style="margin-top:6px">Free cost and tax calculators for the people who price the work and run the payroll. Every number runs in your browser, and every rate is dated and sourced.</p>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <div class="footer-links">
+        <a href="#calc">Social Security calculator</a>
+        <a href="index.html#method">How we build these</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="index.html#disclosure">Advertising &amp; disclosure</a>
+        <a href="https://jwrkh0943-ctrl.github.io/">All free tools</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Social Security rules and 2027 amounts from ssa.gov, including the Office of the Chief Actuary's PIA formula, benefit base, earnings test and COLA releases. An estimate, not financial or tax advice.</div>
+</footer>
+</main>
+
+<script>
+/* Social Security claiming-age engine (US, OASI retirement benefit).
+   Rules as published by SSA, figures checked 5 December 2026:
+     - full retirement age by birth year (1937-1960 schedule)
+     - early reduction 5/9 of 1% for the first 36 months, 5/12 of 1% after
+     - delayed retirement credit 2/3 of 1% per month (8% a year) to age 70
+     - 2027 PIA bend points $1,340 / $8,077, 2027 contribution and benefit base $192,300
+     - 2027 retirement earnings test $25,560 / $67,920 (2026: $24,480 / $65,160)
+   Browser only, no network. */
+(function (root) {
+  'use strict';
+
+  var RULES = {
+    asOf: '2026-12-05',
+    year: 2027,
+    bend1: 1340,
+    bend2: 8077,
+    wageBase2027: 192300,
+    wageBase2026: 184500,
+    cola2026: 2.8,
+    cola2027: 3.6,
+    ret2027: { lower: 25560, higher: 67920 },
+    ret2026: { lower: 24480, higher: 65160 },
+    maxClaimAge: 70,
+    minClaimAge: 62
+  };
+
+  /* Full retirement age in months of age. */
+  function fraMonths(birthYear) {
+    var y = Math.round(birthYear);
+    if (y <= 1937) { return 780; }                    /* 65 yr 0 mo */
+    if (y <= 1942) { return 780 + 2 * (y - 1937); }   /* 65 + 2 mo a year */
+    if (y <= 1954) { return 792; }                    /* 66 yr 0 mo */
+    if (y <= 1959) { return 792 + 2 * (y - 1954); }   /* 66 + 2 mo a year */
+    return 804;                                       /* 67 yr 0 mo */
+  }
+
+  function yearsMonths(months) {
+    var m = Math.max(0, Math.round(months));
+    return { y: Math.floor(m / 12), m: m % 12 };
+  }
+
+  function ageLabel(months) {
+    var p = yearsMonths(months);
+    if (p.m === 0) { return String(p.y); }
+    return p.y + ' yr ' + p.m + ' mo';
+  }
+
+  /* Always with the unit, for a figure that stands alone. */
+  function ageLong(months) {
+    var p = yearsMonths(months);
+    return p.y + ' yr' + (p.m ? ' ' + p.m + ' mo' : '');
+  }
+
+  function fraLabel(birthYear) {
+    var f = fraMonths(birthYear);
+    if (f % 12 === 0) { return (f / 12) + ' (full retirement age)'; }
+    var p = yearsMonths(f);
+    return p.y + ' yr ' + p.m + ' mo';
+  }
+
+  /* Benefit as a share of PIA for a given claim age in months. */
+  function factorAt(birthYear, claimMonths) {
+    var f = fraMonths(birthYear);
+    if (claimMonths < f) {
+      var early = f - claimMonths;
+      var reduction = Math.min(early, 36) * (5 / 9) + Math.max(0, early - 36) * (5 / 12);
+      return (100 - reduction) / 100;
+    }
+    var late = Math.max(0, Math.min(claimMonths, RULES.maxClaimAge * 12) - f);
+    return 1 + (2 / 3) * late / 100;
+  }
+
+  /* Monthly benefit, rounded down to the whole dollar the way SSA pays it. */
+  function benefitAt(pia, birthYear, claimMonths) {
+    if (claimMonths < RULES.minClaimAge * 12) { return 0; }
+    if (claimMonths > RULES.maxClaimAge * 12) { claimMonths = RULES.maxClaimAge * 12; }
+    return Math.floor(pia * factorAt(birthYear, claimMonths) + 1e-9);
+  }
+
+  /* PIA from average indexed monthly earnings, 2027 bend points. */
+  function piaFromAime(aime) {
+    var a = Math.max(0, aime);
+    var pia = 0.90 * Math.min(a, RULES.bend1) +
+              0.32 * Math.max(0, Math.min(a, RULES.bend2) - RULES.bend1) +
+              0.15 * Math.max(0, a - RULES.bend2);
+    return Math.floor(pia * 10 + 1e-9) / 10;
+  }
+
+  /* Rough PIA from an average yearly wage: AIME = wage / 12. */
+  function piaFromWage(annualWage) {
+    return piaFromAime(Math.max(0, annualWage) / 12);
+  }
+
+  /* Present value of one dollar received t months from the claim date. */
+  function discount(rate, t) {
+    if (!rate) { return 1; }
+    return Math.pow(1 + rate, -t / 12);
+  }
+
+  /* First age (in months) at which the later claim has collected at least as much
+     as the earlier claim, both discounted to the earlier claim date.
+     Null when it never happens before 110. */
+  function breakEven(pia, birthYear, claimEarly, claimLate, rate) {
+    var bE = benefitAt(pia, birthYear, claimEarly);
+    var bL = benefitAt(pia, birthYear, claimLate);
+    if (bL <= bE || claimLate <= claimEarly) { return null; }
+    var cumE = 0, cumL = 0, a;
+    for (a = claimEarly; a <= 110 * 12; a++) {
+      cumE += bE * discount(rate, a - claimEarly);
+      if (a >= claimLate) { cumL += bL * discount(rate, a - claimEarly); }
+      /* a + 1: the age at the end of the month in which the later claim catches up,
+         which is the age the usual "break-even age" figure names. */
+      if (a >= claimLate && cumL >= cumE - 1e-6) { return a + 1; }
+    }
+    return null;
+  }
+
+  /* Total collected from the claim month up to (not including) the age of death,
+     discounted to age 62 so that every claim age is compared on the same date. */
+  var REF = RULES.minClaimAge * 12;
+  function totalTo(pia, birthYear, claim, deathMonths, rate, ref) {
+    var b = benefitAt(pia, birthYear, claim);
+    var n = Math.max(0, deathMonths - claim);
+    if (!rate) { return b * n; }
+    var base = (ref === undefined ? REF : ref), pv = 0, t;
+    for (t = 0; t < n; t++) { pv += b * discount(rate, claim + t - base); }
+    return pv;
+  }
+
+  function compare(pia, birthYear, deathMonths, rate) {
+    var ages = [RULES.minClaimAge * 12, fraMonths(birthYear), RULES.maxClaimAge * 12];
+    var out = ages.map(function (a) {
+      return {
+        claim: a,
+        label: ageLabel(a),
+        monthly: benefitAt(pia, birthYear, a),
+        pct: Math.round(factorAt(birthYear, a) * 1000) / 10,
+        total: totalTo(pia, birthYear, a, deathMonths, rate)
+      };
+    });
+    var best = out[0];
+    out.forEach(function (o) { if (o.total > best.total) { best = o; } });
+    return out;
+  }
+
+  /* Best claim age in months over 62-70 for a given death age and return. */
+  function bestClaim(pia, birthYear, deathMonths, rate) {
+    var best = null;
+    for (var c = RULES.minClaimAge * 12; c <= RULES.maxClaimAge * 12; c++) {
+      var t = totalTo(pia, birthYear, c, deathMonths, rate);
+      if (!best || t > best.total) { best = { claim: c, total: t }; }
+    }
+    best.monthly = benefitAt(pia, birthYear, best.claim);
+    best.label = ageLabel(best.claim);
+    return best;
+  }
+
+  /* Retirement earnings test, first full year of collecting before FRA.
+     $1 withheld for every $2 of earnings above the lower exempt amount. */
+  function earningsTest(annualEarnings, claimMonths, birthYear, monthlyBenefit, useYear) {
+    var yr = useYear === 2026 ? RULES.ret2026 : RULES.ret2027;
+    var f = fraMonths(birthYear);
+    if (claimMonths >= f) {
+      return { applies: false, exempt: null, withheld: 0, year: useYear === 2026 ? 2026 : 2027 };
+    }
+    var over = Math.max(0, annualEarnings - yr.lower);
+    var withheld = Math.min(monthlyBenefit * 12, Math.floor(over / 2));
+    return {
+      applies: true,
+      exempt: yr.lower,
+      exemptFraYear: yr.higher,
+      over: over,
+      withheld: withheld,
+      year: useYear === 2026 ? 2026 : 2027
+    };
+  }
+
+  /* Sensitivity: which claim age wins at each death age. */
+  function sensitivity(pia, birthYear, rate) {
+    var rows = [];
+    [70, 75, 80, 85, 90, 95].forEach(function (age) {
+      var d = age * 12;
+      var c = compare(pia, birthYear, d, rate);
+      var best = c[0];
+      c.forEach(function (o) { if (o.total > best.total) { best = o; } });
+      rows.push({ death: age, best: best, streams: c });
+    });
+    return rows;
+  }
+
+  /* Cumulative series for the chart, monthly, from 62 to 100. */
+  function series(pia, birthYear, deathMonths, rate) {
+    var start = RULES.minClaimAge * 12, end = 100 * 12;
+    var claims = [start, fraMonths(birthYear), RULES.maxClaimAge * 12];
+    var out = claims.map(function (c) {
+      var pts = [], cum = 0;
+      for (var a = start; a <= end; a++) {
+        if (a >= c) { cum += benefitAt(pia, birthYear, c) * discount(rate, a - start); }
+        pts.push(cum);
+      }
+      return { claim: c, monthly: benefitAt(pia, birthYear, c), points: pts };
+    });
+    return { start: start, end: end, lines: out };
+  }
+
+  function maxPia() { return 20000; }
+
+  var API = {
+    RULES: RULES,
+    fraMonths: fraMonths,
+    fraLabel: fraLabel,
+    ageLabel: ageLabel,
+    ageLong: ageLong,
+    factorAt: factorAt,
+    benefitAt: benefitAt,
+    piaFromAime: piaFromAime,
+    piaFromWage: piaFromWage,
+    breakEven: breakEven,
+    totalTo: totalTo,
+    compare: compare,
+    bestClaim: bestClaim,
+    earningsTest: earningsTest,
+    sensitivity: sensitivity,
+    series: series,
+    maxPia: maxPia
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
+  root.SS = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Social Security break-even page: reads the form, runs SS (engine.js) and paints
+   the result card, the bars, the break-even cards, the claim table and the chart.
+   Browser only, no network. */
+(function () {
+  'use strict';
+  var SS = window.SS;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var INT = function (v, lo, hi, dflt) {
+    v = parseFloat(v);
+    if (!isFinite(v)) { return dflt; }
+    v = Math.round(v);
+    return Math.min(hi, Math.max(lo, v));
+  };
+  var usd = function (n) {
+    if (!isFinite(n)) { return '&mdash;'; }
+    return '$' + Math.round(n).toLocaleString('en-US');
+  };
+  var usdK = function (n) {
+    if (n >= 1000000) { return '$' + String(Math.round(n / 10000) / 100).replace(/\.?0+$/, '') + 'M'; }
+    if (n >= 1000) { return '$' + Math.round(n / 1000) + 'k'; }
+    return '$' + Math.round(n);
+  };
+  var pct = function (n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; };
+  var rateLabel = function (r) { return String(Math.round(r * 10000) / 100).replace(/\.?0+$/, '') + '%'; };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+
+  var basis = 'pia';
+
+  function state() {
+    var birth = INT($('c-birth').value, 1943, 1975, 1963);
+    var death = INT($('c-death').value, 63, 105, 85);
+    var ratePct = Math.min(12, Math.max(0, parseFloat($('c-rate').value) || 0));
+    return {
+      birth: birth,
+      death: death,
+      rate: ratePct / 100,
+      pia: Math.min(6000, Math.max(0, parseFloat($('c-pia').value) || 0)),
+      wage: Math.min(400000, Math.max(0, parseFloat($('c-wage').value) || 0)),
+      earn: Math.min(500000, Math.max(0, parseFloat($('c-earn').value) || 0))
+    };
+  }
+
+  function effPia(s) {
+    return basis === 'wage' ? SS.piaFromWage(s.wage) : s.pia;
+  }
+
+  /* ---------- inputs ---------- */
+  function syncFraNote() {
+    var s = state();
+    var f = SS.fraMonths(s.birth);
+    var early = f - 744;
+    $('fra-note').innerHTML = 'Full retirement age ' + SS.ageLabel(f) +
+      '. The earliest you can claim is 62, which is ' + early + ' months early, a ' +
+      pct(100 - SS.factorAt(s.birth, 744) * 100) + ' cut.';
+  }
+
+  function syncWageNote() {
+    var s = state();
+    var pia = SS.piaFromWage(s.wage);
+    var aime = Math.round(s.wage / 12);
+    $('wage-note').innerHTML = 'Estimated benefit at full retirement age: ' + usd(pia) +
+      ' a month, from average indexed monthly earnings of ' + usd(aime) +
+      ' on the 2027 bend points of $1,340 and $8,077. The real figure comes from SSA.';
+  }
+
+  function syncDeathChips() {
+    var d = INT($('c-death').value, 63, 105, 85);
+    var chips = document.querySelectorAll('.chip[data-death]');
+    Array.prototype.forEach.call(chips, function (c) {
+      c.setAttribute('aria-pressed', String(parseInt(c.getAttribute('data-death'), 10) === d));
+    });
+  }
+
+  /* ---------- results ---------- */
+  function renderResults(s, pia) {
+    var f = SS.fraMonths(s.birth);
+    var deathMonths = s.death * 12;
+    var cmp = SS.compare(pia, s.birth, deathMonths, s.rate);
+    var best = cmp[0];
+    cmp.forEach(function (o) { if (o.total > best.total) { best = o; } });
+    var b62 = cmp[0], bfra = cmp[1], b70 = cmp[2];
+
+    $('rh-label').textContent = 'Highest total if you live to ' + s.death;
+    $('rh-value').textContent = usd(best.total);
+    var runnerUp = cmp.filter(function (o) { return o !== best; })
+      .sort(function (a, b) { return b.total - a.total; })[0];
+    var diff = best.total - runnerUp.total;
+    $('rh-sub').innerHTML = 'Claiming at ' + best.label + ': ' + usd(best.monthly) +
+      ' a month, ' + usd(diff) + ' more than at ' + runnerUp.label + '.';
+    $('rh-pill').textContent = 'Claim at ' + best.label;
+
+    $('k62').innerHTML = usd(b62.monthly) + '<small>' + pct(b62.pct) + ' of the full benefit</small>';
+    $('kfra').innerHTML = usd(bfra.monthly) + '<small>at ' + SS.ageLabel(f) + ', your full benefit</small>';
+    $('k70').innerHTML = usd(b70.monthly) + '<small>' + pct(b70.pct) + ' of the full benefit</small>';
+
+    /* bars */
+    var max = Math.max(b62.total, bfra.total, b70.total) || 1;
+    var bars = [
+      { c: 'b62', lab: '62', o: b62 },
+      { c: 'bfra', lab: 'Full', o: bfra },
+      { c: 'b70', lab: '70', o: b70 }
+    ];
+    $('barbox').innerHTML = bars.map(function (x) {
+      return '<div class="brow ' + x.c + '"><span class="blabel">' + x.lab +
+        '</span><div class="btrack"><i style="width:' +
+        Math.max(2, Math.round(x.o.total / max * 100)) + '%"></i></div><span class="bval">' +
+        usd(x.o.total) + '</span></div>';
+    }).join('');
+
+    /* break-even cards */
+    var pairs = [
+      { a: 744, b: f, name: '62 vs ' + SS.ageLabel(f) },
+      { a: 744, b: 840, name: '62 vs 70' },
+      { a: f, b: 840, name: SS.ageLabel(f) + ' vs 70' }
+    ];
+    $('begrid').innerHTML = pairs.map(function (p) {
+      var be = SS.breakEven(pia, s.birth, p.a, p.b, s.rate);
+      var be0 = SS.breakEven(pia, s.birth, p.a, p.b, 0);
+      var sub = 'Both claims have paid the same by then.';
+      if (s.rate > 0) { sub = 'At ' + rateLabel(s.rate) + ' real: ' + (be ? SS.ageLong(be) : '&mdash;') + '. In plain dollars: ' + (be0 ? SS.ageLong(be0) : '&mdash;') + '.'; }
+      return '<div class="becard"><div class="be-pair">' + esc(p.name) + '</div><div class="be-age">' +
+        (be ? SS.ageLong(be) : 'never') + '</div><div class="be-sub">' + sub + '</div></div>';
+    }).join('');
+
+    /* table: every yearly claim age plus the exact full retirement age */
+    var rows = [];
+    for (var age = 62; age <= 70; age++) { rows.push(age * 12); }
+    if (rows.indexOf(f) === -1) { rows.push(f); }
+    rows.sort(function (a, b) { return a - b; });
+    var bestAll = null;
+    var data = rows.map(function (c) {
+      var o = {
+        claim: c,
+        monthly: SS.benefitAt(pia, s.birth, c),
+        pct: SS.factorAt(s.birth, c) * 100,
+        total: SS.totalTo(pia, s.birth, c, deathMonths, s.rate),
+        isFra: c === f
+      };
+      if (!bestAll || o.total > bestAll.total) { bestAll = o; }
+      return o;
+    });
+    $('th-death').textContent = s.death;
+    $('claim-body').innerHTML = data.map(function (o) {
+      var gap = bestAll.total - o.total;
+      var diffTxt = (gap < 1) ? '<strong>' + (o === bestAll ? 'best' : 'tie') + '</strong>' : '&minus;' + usd(gap);
+      return '<tr' + (o === bestAll ? ' class="is-active"' : '') + '><td class="rowlabel">' +
+        esc(SS.ageLabel(o.claim)) + (o.isFra ? ' <small>full retirement age</small>' : '') + '</td><td class="n">' +
+        usd(o.monthly) + '</td><td class="n">' + pct(o.pct) + '</td><td class="n">' +
+        usd(o.total) + '</td><td class="n">' + diffTxt + '</td></tr>';
+    }).join('');
+
+    $('foot-note').innerHTML = '2027 SSA rules &middot; full retirement age ' + SS.ageLabel(f) +
+      ' for a ' + s.birth + ' birth &middot; figures checked 5 December 2026';
+
+    /* best claim age under these assumptions, as a small stat */
+    var bc = SS.bestClaim(pia, s.birth, deathMonths, s.rate);
+    var be6270 = SS.breakEven(pia, s.birth, 744, 840, 0);
+    var mini = document.createElement('div');
+    mini.className = 'split';
+    mini.innerHTML =
+      '<div class="mini-stat"><div class="ms-l">The best month to claim, on this assumption</div><div class="ms-v">' +
+      esc(bc.label) + ' &middot; ' + usd(bc.monthly) + ' a month</div><div class="ms-s">Social Security lets you start in any month. Picked to the month, the highest total at ' +
+      s.death + ' is ' + usd(bc.total) + ', against ' + usd(best.total) + ' for the best birthday above.</div></div>' +
+      '<div class="mini-stat"><div class="ms-l">Plain-dollar crossing, 62 vs 70</div><div class="ms-v">' +
+      (be6270 ? esc(SS.ageLong(be6270)) : '&mdash;') + '</div><div class="ms-s">Before that age the early claim is ahead; after it the 70 claim is, by ' +
+      usd(b70.monthly - b62.monthly) + ' a month.</div></div>';
+    var old = document.querySelector('.split.dynamic');
+    if (old) { old.remove(); }
+    mini.classList.add('dynamic');
+    $('begrid').parentNode.insertBefore(mini, $('begrid').nextSibling);
+
+    return { cmp: cmp, best: best, f: f };
+  }
+
+  /* ---------- chart ---------- */
+  function renderChart(s, pia) {
+    var deathMonths = s.death * 12;
+    var series = SS.series(pia, s.birth, deathMonths, s.rate);
+    var W = 720, H = 330, L = 66, R = 14, T = 16, B = 40;
+    var x0 = series.start, x1 = series.end;
+    var maxY = 0;
+    series.lines.forEach(function (ln) {
+      ln.points.forEach(function (v) { if (v > maxY) { maxY = v; } });
+    });
+    maxY = Math.max(maxY, 1000) * 1.04;
+    /* round the top to a readable step so the axis reads $0 / $100k / ... */
+    var rawStep = maxY / 4;
+    var mag = Math.pow(10, Math.floor(Math.log(rawStep) / Math.LN10));
+    var norm = rawStep / mag;
+    var nice = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
+    var step = nice * mag;
+    maxY = step * 4;
+    var X = function (a) { return L + (a - x0) / (x1 - x0) * (W - L - R); };
+    var Y = function (v) { return T + (1 - v / maxY) * (H - T - B); };
+
+    var colors = ['var(--coral)', 'var(--mint)', 'var(--violet)'];
+    var g = [];
+    /* grid + y labels */
+    var ticks = 4, i;
+    for (i = 0; i <= ticks; i++) {
+      var v = step * i, y = Y(v);
+      g.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) +
+        '" style="stroke:var(--line)" stroke-width="1"/>');
+      g.push('<text x="' + (L - 8) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="end" style="fill:var(--muted);font-size:16px;font-family:inherit">' +
+        usdK(v) + '</text>');
+    }
+    /* x labels every 5 years */
+    for (var age = 62; age <= 100; age += 5) {
+      var xx = X(age * 12);
+      g.push('<text x="' + xx.toFixed(1) + '" y="' + (H - B + 22) + '" text-anchor="middle" style="fill:var(--muted);font-size:16px;font-family:inherit">' + age + '</text>');
+      g.push('<line x1="' + xx.toFixed(1) + '" y1="' + (H - B) + '" x2="' + xx.toFixed(1) + '" y2="' + (H - B + 5) + '" style="stroke:var(--line-strong)" stroke-width="1"/>');
+    }
+    g.push('<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" style="fill:var(--muted);font-size:16px;font-family:inherit">Age</text>');
+
+    /* death line */
+    var xd = X(Math.min(deathMonths, x1));
+    g.push('<line x1="' + xd.toFixed(1) + '" y1="' + T + '" x2="' + xd.toFixed(1) + '" y2="' + (H - B) +
+      '" style="stroke:var(--brand)" stroke-width="1.5" stroke-dasharray="5 5"/>');
+    var lblX = Math.min(xd + 6, W - R - 74);
+    g.push('<text x="' + lblX.toFixed(1) + '" y="' + (T + 16) + '" style="fill:var(--brand);font-size:17px;font-weight:700;font-family:inherit">age ' + s.death + '</text>');
+
+    /* lines */
+    series.lines.forEach(function (ln, k) {
+      var d = ln.points.map(function (v, idx) {
+        return (idx ? 'L' : 'M') + X(x0 + idx).toFixed(1) + ' ' + Y(v).toFixed(1);
+      }).join(' ');
+      g.push('<path d="' + d + '" fill="none" style="stroke:' + colors[k] + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>');
+    });
+
+    /* crossing dots */
+    var pairs = [[series.lines[0].claim, series.lines[1].claim], [series.lines[0].claim, series.lines[2].claim], [series.lines[1].claim, series.lines[2].claim]];
+    pairs.forEach(function (pr) {
+      var be = SS.breakEven(pia, s.birth, pr[0], pr[1], s.rate);
+      if (!be || be > x1) { return; }
+      var val = SS.totalTo(pia, s.birth, pr[1], be, s.rate);
+      g.push('<circle cx="' + X(be).toFixed(1) + '" cy="' + Y(val).toFixed(1) + '" r="3.5" style="fill:var(--card);stroke:var(--text-2)" stroke-width="1.8"/>');
+    });
+
+    $('chart-body').innerHTML = g.join('');
+    $('chart-note').innerHTML = 'Born ' + s.birth + ' &middot; ' + usd(pia) + ' at full retirement age &middot; ' +
+      (s.rate > 0 ? 'present value at ' + rateLabel(s.rate) + ' real' : 'plain dollars') +
+      ' &middot; to age 100';
+  }
+
+  /* ---------- earnings test ---------- */
+  function renderEet(s, pia) {
+    var host = $('eet-card');
+    var f = SS.fraMonths(s.birth);
+    var ben62 = SS.benefitAt(pia, s.birth, 744);
+    if (s.earn <= 0) {
+      host.innerHTML = '<div class="callout info"><span class="ci" aria-hidden="true">&#128188;</span><div>' +
+        '<strong>Still working?</strong> If you claim before full retirement age and earn more than ' +
+        '$25,560 in 2027, SSA withholds $1 of benefit for every $2 above that. Enter your earnings under ' +
+        '&ldquo;More&rdquo; in the form to see what it would cost in the first year.</div></div>';
+      return;
+    }
+    if (744 >= f) {
+      host.innerHTML = '';
+      return;
+    }
+    var e = SS.earningsTest(s.earn, 744, s.birth, ben62, 2027);
+    var annual = ben62 * 12;
+    var keep = annual - e.withheld;
+    var capped = e.withheld >= annual && annual > 0;
+    host.innerHTML = '<div class="callout ' + (e.withheld > 0 ? 'watch' : 'info') + '"><span class="ci" aria-hidden="true">&#128188;</span><div>' +
+      '<strong>Earning ' + usd(s.earn) + ' a year and claiming at 62:</strong> ' +
+      (e.withheld > 0
+        ? (capped
+            ? ('the earnings test would withhold ' + usd(e.withheld) + ', which is every dollar of the ' + usd(annual) +
+               ' you would collect in 2027, because $1 is withheld for every $2 earned above the ' + usd(e.exempt) + ' exempt amount. ')
+            : ('the 2027 earnings test withholds an estimated ' + usd(e.withheld) + ' of the ' + usd(annual) +
+               ' you would otherwise collect, leaving ' + usd(keep) + '. That is $1 withheld for every $2 earned above the ' +
+               usd(e.exempt) + ' exempt amount. '))
+        : ('earnings stay under the ' + usd(e.exempt) + ' exempt amount for 2027, so nothing is withheld. ')) +
+      'Nothing is lost permanently: at full retirement age SSA recalculates the benefit to credit the withheld months, ' +
+      'which usually returns most of the reduction. From the month you reach full retirement age there is no earnings limit at all.' +
+      '</div></div>';
+  }
+
+  /* ---------- FRA table ---------- */
+  function renderFraTable(s) {
+    var groups = [
+      { label: '1943&ndash;1954', y: 1950, name: '66' },
+      { label: '1955', y: 1955, name: '66 yr 2 mo' },
+      { label: '1956', y: 1956, name: '66 yr 4 mo' },
+      { label: '1957', y: 1957, name: '66 yr 6 mo' },
+      { label: '1958', y: 1958, name: '66 yr 8 mo' },
+      { label: '1959', y: 1959, name: '66 yr 10 mo' },
+      { label: '1960 or later', y: 1963, name: '67' }
+    ];
+    $('fra-table').innerHTML = groups.map(function (gr) {
+      var f = SS.fraMonths(gr.y);
+      var at62 = SS.factorAt(gr.y, 744) * 100;
+      var at70 = SS.factorAt(gr.y, 840) * 100;
+      var mine = (gr.label === '1960 or later')
+        ? s.birth >= 1960
+        : (gr.label === '1943&ndash;1954' ? (s.birth >= 1943 && s.birth <= 1954) : parseInt(gr.label, 10) === s.birth);
+      return '<tr' + (mine ? ' class="is-active"' : '') + '><td class="rowlabel">' + gr.label +
+        (mine ? ' <small>you</small>' : '') + '</td><td>' + gr.name + '</td><td class="n">' +
+        pct(at62) + '</td><td class="n">' + pct(at70) + '</td><td class="n">' + (f - 744) + '</td></tr>';
+    }).join('');
+  }
+
+  /* ---------- run ---------- */
+  var lastText = '';
+  function compute() {
+    var s = state();
+    $('c-birth').value = s.birth;
+    $('c-death').value = s.death;
+    syncFraNote();
+    syncWageNote();
+    syncDeathChips();
+    var pia = effPia(s);
+    var res = renderResults(s, pia);
+    renderChart(s, pia);
+    renderEet(s, pia);
+    renderFraTable(s);
+    lastText = summary(s, pia, res);
+  }
+
+  function summary(s, pia, res) {
+    var f = res.f;
+    var b62 = SS.benefitAt(pia, s.birth, 744);
+    var bfra = SS.benefitAt(pia, s.birth, f);
+    var b70 = SS.benefitAt(pia, s.birth, 840);
+    var t62 = SS.totalTo(pia, s.birth, 744, s.death * 12, s.rate);
+    var tfra = SS.totalTo(pia, s.birth, f, s.death * 12, s.rate);
+    var t70 = SS.totalTo(pia, s.birth, 840, s.death * 12, s.rate);
+    var be1 = SS.breakEven(pia, s.birth, 744, f, s.rate);
+    var be2 = SS.breakEven(pia, s.birth, 744, 840, s.rate);
+    var be3 = SS.breakEven(pia, s.birth, f, 840, s.rate);
+    return [
+      'Social Security: claim at 62, ' + SS.ageLabel(f) + ' or 70',
+      'Born ' + s.birth + ' · ' + usd(pia) + ' at full retirement age · living to ' + s.death +
+        (s.rate > 0 ? ' · ' + rateLabel(s.rate) + ' real return' : ''),
+      'Monthly: 62 ' + usd(b62) + ' · ' + SS.ageLabel(f) + ' ' + usd(bfra) + ' · 70 ' + usd(b70),
+      'Total by ' + s.death + ': 62 ' + usd(t62) + ' · ' + SS.ageLabel(f) + ' ' + usd(tfra) + ' · 70 ' + usd(t70),
+      'Break-even: 62 vs ' + SS.ageLabel(f) + ' ' + (be1 ? SS.ageLabel(be1) : 'never') +
+        ' · 62 vs 70 ' + (be2 ? SS.ageLabel(be2) : 'never') +
+        ' · ' + SS.ageLabel(f) + ' vs 70 ' + (be3 ? SS.ageLabel(be3) : 'never'),
+      '2027 SSA rules, checked 5 Dec 2026 · ' + location.href
+    ].join('\n');
+  }
+
+  function copied(btn, msg) {
+    var o = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = o; }, 1600);
+  }
+
+  function copyText(t, btn, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { copied(btn, msg); }, function () { fallbackCopy(t, btn, msg); });
+    } else {
+      fallbackCopy(t, btn, msg);
+    }
+  }
+
+  function fallbackCopy(t, btn, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); copied(btn, msg); } catch (err) { btn.textContent = 'Copy failed'; }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- wiring ---------- */
+  var form = $('c-form');
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'c-birth') { syncFraNote(); syncWageNote(); }
+    if (t.id === 'c-death') { syncDeathChips(); }
+    if (['c-birth', 'c-pia', 'c-wage', 'c-death', 'c-rate', 'c-earn'].indexOf(t.id) !== -1) {
+      clearTimeout(form._t);
+      form._t = setTimeout(compute, 260);
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-basis]'), function (b) {
+    b.addEventListener('click', function () {
+      basis = b.getAttribute('data-basis');
+      Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-basis]'), function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      $('f-pia').hidden = basis !== 'pia';
+      $('f-wage').hidden = basis !== 'wage';
+      compute();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-death]'), function (c) {
+    c.addEventListener('click', function () {
+      $('c-death').value = c.getAttribute('data-death');
+      compute();
+    });
+  });
+
+  $('btn-calc').addEventListener('click', function () {
+    compute();
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('btn-reset').addEventListener('click', function () {
+    $('c-birth').value = 1963;
+    $('c-pia').value = 2000;
+    $('c-wage').value = 75000;
+    $('c-death').value = 85;
+    $('c-rate').value = 0;
+    $('c-earn').value = 0;
+    basis = 'pia';
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-basis]'), function (x) {
+      x.setAttribute('aria-pressed', String(x.getAttribute('data-basis') === 'pia'));
+    });
+    $('f-pia').hidden = false;
+    $('f-wage').hidden = true;
+    compute();
+  });
+
+  $('btn-print').addEventListener('click', function () { window.print(); });
+
+  $('btn-copy').addEventListener('click', function () { copyText(lastText, this, 'Copied'); });
+
+  $('btn-share').addEventListener('click', function () {
+    var btn = this;
+    var data = { title: 'Social Security break-even calculator', text: 'Claim at 62, 67 or 70: the age each pair crosses over', url: location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function () { copyText(location.href, btn, 'Link copied'); });
+    } else {
+      copyText(location.href, btn, 'Link copied');
+    }
+  });
+
+  var toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var root = document.documentElement;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('b2b-theme', next); } catch (e) {}
+      toggle.textContent = next === 'dark' ? 'Light' : 'Dark';
+      compute();
+    });
+    toggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+  }
+
+  compute();
+  window.SS_READY = true;
+})();
+
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-report-target="#resultCard" data-cta-href="https://jwrkh0943-ctrl.github.io/b2b-calc/" data-cta-label="More free calculators" data-cta-note="No account, no server"></script>
+</body>
+</html>
