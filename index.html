@@ -138,7 +138,7 @@
   section[id]{scroll-margin-top:82px}
   .card[hidden]{display:none}
   .hsearch{position:sticky;top:0;z-index:40;margin:0 -20px 4px;padding:10px 20px 10px;
-    background:rgba(15,18,32,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    background:rgba(15,18,32,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     border-bottom:1px solid transparent;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
   .hsearch.is-stuck{border-bottom-color:var(--line);box-shadow:0 14px 26px -22px #000;background:rgba(15,18,32,.95)}
   .hsearch-field{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 8px 0 14px;
@@ -1907,12 +1907,9 @@
       return;
     }
     if (e.key === 'Escape') {
-      if (typing && t === input) { return; }     /* 인풋은 자체 핸들러가 처리 */
-      if (idx >= 0) {
-        e.preventDefault();
-        input.focus();
-        return;
-      }
+      if (typing) { return; }                    /* 입력창 안에서는 그 창의 핸들러가 처리한다 */
+      if (idx >= 0) { e.preventDefault(); input.focus(); return; }   /* 카드에서 한 번이면 검색창으로 */
+      if (visible.length || input.value) { e.preventDefault(); resetAndBlur(); }  /* ?q=로 열린 화면도 초기화 */
       return;
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
