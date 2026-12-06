@@ -876,7 +876,9 @@ table.data.mini tbody tr:last-child td{border-bottom:0}
     $('b-div-sub').textContent = '£500 allowance + ' + money0(Math.max(0, r.tD - r.divAllowUsed)) + ' taxed';
     $('b-div-tax').textContent = money(r.divTax);
     $('b-it').textContent = money(r.incomeTax);
-    $('b-it-sub').textContent = 'Personal Allowance ' + money(r.pa) + (r.paLost > 0 ? ' (reduced by ' + money(r.paLost) + ')' : '');
+    $('b-it-sub').textContent = r.pa > 0
+      ? 'Personal Allowance ' + money(r.pa) + (r.paLost > 0 ? ' (reduced by ' + money(r.paLost) + ')' : '')
+      : 'Personal Allowance tapered to nil';
 
     var rowCgt = $('row-cgt');
     if (r.gains > 0) {
@@ -912,7 +914,9 @@ table.data.mini tbody tr:last-child td{border-bottom:0}
     var tn = $('taper_note');
     if (r.paLost > 0) {
       tn.hidden = false;
-      $('taper_text').textContent = 'Adjusted net income is ' + money(r.ani) + ', so the Personal Allowance has fallen from £12,570 to ' + money(r.pa) + '. Each extra £1,000 here costs up to £600 in income tax on salary.';
+      $('taper_text').textContent = 'Adjusted net income is ' + money(r.ani) + ', so the Personal Allowance ' +
+        (r.pa > 0 ? 'has fallen from £12,570 to ' + money(r.pa) : 'is gone entirely') +
+        '. Each extra £1,000 here costs up to £600 in income tax on salary.';
     } else { tn.hidden = true; }
 
     var gn = $('gift_note');
