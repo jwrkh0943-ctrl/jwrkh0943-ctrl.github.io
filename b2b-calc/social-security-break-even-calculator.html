@@ -464,7 +464,7 @@ section[id]{scroll-margin-top:74px}
     <div class="calc-wrap">
       <form class="card calc-card" id="c-form" onsubmit="return false">
         <h2>Your numbers</h2>
-        <p class="calc-sub">Defaults: born 1964, a $2,000 benefit at full retirement age, living to 85, no return on the money, no earnings after claiming, survivor benefit off.</p>
+        <p class="calc-sub">Defaults: born 1964, a $2,000 benefit at full retirement age, living to 85, no return on the money, no earnings after claiming, survivor benefit off, 2.8% COLA.</p>
 
         <div class="field">
           <label for="c-birth">Year you were born <span class="hint">sets your full retirement age</span></label>
@@ -550,6 +550,15 @@ section[id]{scroll-margin-top:74px}
               <span class="unit">% / year</span>
             </div>
             <p class="field-note">0% compares plain dollars. A positive figure discounts later checks, so an early claim looks better and the break-even age moves later. 3% to 4% is a reasonable real return for a balanced portfolio.</p>
+          </div>
+
+          <div class="field">
+            <label for="c-cola">Cost-of-living adjustment (COLA) each year <span class="hint">% a year</span></label>
+            <div class="input-row">
+              <input id="c-cola" type="number" min="0" max="10" step="0.1" value="2.8" inputmode="decimal" aria-label="Annual cost-of-living adjustment, in percent">
+              <span class="unit">% / year</span>
+            </div>
+            <p class="field-note">2026's COLA is 2.8% and 2027's is 3.6%. A COLA lifts every claiming age's check by the same share, so it barely moves a break-even age; it does change how the totals read in the dollars of the years you will spend them.</p>
           </div>
 
           <div class="field">
@@ -990,6 +999,39 @@ section[id]{scroll-margin-top:74px}
     };
   }
 
+  /* ---------- cost-of-living adjustment (future dollars) ----------
+     The page works in 2026 dollars. COLAs raise every check by the same share each
+     January, so a nominal view inflates each payment by (1+cola)^(months from 2026).
+     The nominal break-even can sit a little earlier than the real one because the
+     later checks are the inflated ones. */
+  var NOW = 2026 * 12; /* January 2026 as the money of today */
+
+  function inflation(cola, calendarMonth) {
+    return Math.pow(1 + cola, (calendarMonth - NOW) / 12);
+  }
+
+  function nominalTotal(pia, birthYear, claim, deathMonths, cola) {
+    var b = benefitAt(pia, birthYear, claim);
+    var start = Math.round(birthYear) * 12 + claim;
+    var sum = 0;
+    for (var t = 0; t < Math.max(0, deathMonths - claim); t++) {
+      sum += b * inflation(cola, start + t);
+    }
+    return sum;
+  }
+
+  function nominalBreakEven(pia, birthYear, early, late, cola) {
+    var be = benefitAt(pia, birthYear, early), bl = benefitAt(pia, birthYear, late);
+    if (bl <= be || late <= early) { return null; }
+    var ce = 0, cl = 0;
+    for (var a = early; a <= 110 * 12; a++) {
+      ce += be * inflation(cola, birthYear * 12 + a);
+      if (a >= late) { cl += bl * inflation(cola, birthYear * 12 + a); }
+      if (a >= late && cl >= ce - 1e-6) { return a + 1; }
+    }
+    return null;
+  }
+
   /* ---------- survivor benefit (a two-life household) ----------
      The worker is the person using the page. The spouse has a benefit of their own.
      While both are alive the household gets the worker's check plus the spouse's.
@@ -1108,6 +1150,9 @@ section[id]{scroll-margin-top:74px}
     householdTotal: householdTotal,
     householdBreakEven: householdBreakEven,
     household: household,
+    nominalTotal: nominalTotal,
+    nominalBreakEven: nominalBreakEven,
+    inflation: inflation,
     earningsTest: earningsTest,
     sensitivity: sensitivity,
     series: series,
@@ -1160,6 +1205,7 @@ section[id]{scroll-margin-top:74px}
       pia: Math.min(6000, Math.max(0, parseFloat($('c-pia').value) || 0)),
       wage: Math.min(400000, Math.max(0, parseFloat($('c-wage').value) || 0)),
       earn: Math.min(500000, Math.max(0, parseFloat($('c-earn').value) || 0)),
+      cola: Math.min(10, Math.max(0, parseFloat($('c-cola').value) || 0)) / 100,
       married: !!($('c-married') && $('c-married').checked),
       spouse: Math.min(6000, Math.max(0, parseFloat($('c-spouse').value) || 0)),
       survYears: Math.min(40, Math.max(0, Math.round(parseFloat($('c-survyrs').value) || 0)))
@@ -1278,11 +1324,13 @@ section[id]{scroll-margin-top:74px}
     $('foot-note').innerHTML = '2026 SSA rules &middot; full retirement age ' + SS.ageLabel(f) +
       ' for a ' + s.birth + ' birth &middot; figures checked 6 December 2026';
 
-    /* best claim age under these assumptions, as a small stat */
+    /* best claim age under these assumptions, plus the COLA view, as small stats */
+    Array.prototype.forEach.call(document.querySelectorAll('.split.dynamic'), function (x) { x.remove(); });
+
     var bc = SS.bestClaim(pia, s.birth, deathMonths, s.rate);
     var be6270 = SS.breakEven(pia, s.birth, 744, 840, 0);
     var mini = document.createElement('div');
-    mini.className = 'split';
+    mini.className = 'split dynamic';
     mini.innerHTML =
       '<div class="mini-stat"><div class="ms-l">The best month to claim, on this assumption</div><div class="ms-v">' +
       esc(bc.label) + ' &middot; ' + usd(bc.monthly) + ' a month</div><div class="ms-s">Social Security lets you start in any month. Picked to the month, the highest total at ' +
@@ -1290,10 +1338,23 @@ section[id]{scroll-margin-top:74px}
       '<div class="mini-stat"><div class="ms-l">Plain-dollar crossing, 62 vs 70</div><div class="ms-v">' +
       (be6270 ? esc(SS.ageLong(be6270)) : '&mdash;') + '</div><div class="ms-s">Before that age the early claim is ahead; after it the 70 claim is, by ' +
       usd(b70.monthly - b62.monthly) + ' a month.</div></div>';
-    var old = document.querySelector('.split.dynamic');
-    if (old) { old.remove(); }
-    mini.classList.add('dynamic');
     $('begrid').parentNode.insertBefore(mini, $('begrid').nextSibling);
+
+    if (s.cola > 0) {
+      var nom62 = SS.nominalTotal(pia, s.birth, 744, deathMonths, s.cola);
+      var nomF = SS.nominalTotal(pia, s.birth, f, deathMonths, s.cola);
+      var nom70 = SS.nominalTotal(pia, s.birth, 840, deathMonths, s.cola);
+      var nbe = SS.nominalBreakEven(pia, s.birth, 744, 840, s.cola);
+      var colaCard = document.createElement('div');
+      colaCard.className = 'split dynamic';
+      colaCard.innerHTML =
+        '<div class="mini-stat"><div class="ms-l">In future dollars at ' + rateLabel(s.cola) + ' COLA</div><div class="ms-v">' +
+        usd(nom70) + ' at 70</div><div class="ms-s">The same three totals by ' + s.death + ' in the dollars of the years they are paid: 62 ' +
+        usd(nom62) + ' &middot; ' + esc(SS.ageLabel(f)) + ' ' + usd(nomF) + '. The nominal crossing for 62 vs 70 is ' +
+        (nbe ? esc(SS.ageLong(nbe)) : 'never') + ', against ' + (be6270 ? esc(SS.ageLong(be6270)) : 'never') +
+        ' in plain dollars, because the later checks are the inflated ones.</div></div>';
+      $('begrid').parentNode.insertBefore(colaCard, mini.nextSibling);
+    }
 
     return { cmp: cmp, best: best, f: f };
   }
@@ -1512,7 +1573,11 @@ section[id]{scroll-margin-top:74px}
       'Born ' + s.birth + ' · ' + usd(pia) + ' at full retirement age · living to ' + s.death +
         (s.rate > 0 ? ' · ' + rateLabel(s.rate) + ' real return' : ''),
       'Monthly: 62 ' + usd(b62) + ' · ' + SS.ageLabel(f) + ' ' + usd(bfra) + ' · 70 ' + usd(b70),
-      'Total by ' + s.death + ': 62 ' + usd(t62) + ' · ' + SS.ageLabel(f) + ' ' + usd(tfra) + ' · 70 ' + usd(t70),
+      'Total by ' + s.death + ': 62 ' + usd(t62) + ' · ' + SS.ageLabel(f) + ' ' + usd(tfra) + ' · 70 ' + usd(t70) +
+        (s.cola > 0 ? ' (2026 dollars; at ' + rateLabel(s.cola) + ' COLA in future dollars: 62 ' +
+          usd(SS.nominalTotal(pia, s.birth, 744, s.death * 12, s.cola)) + ' · ' + SS.ageLabel(f) + ' ' +
+          usd(SS.nominalTotal(pia, s.birth, f, s.death * 12, s.cola)) + ' · 70 ' +
+          usd(SS.nominalTotal(pia, s.birth, 840, s.death * 12, s.cola)) + ')' : ''),
       'Break-even: 62 vs ' + SS.ageLabel(f) + ' ' + (be1 ? SS.ageLabel(be1) : 'never') +
         ' · 62 vs 70 ' + (be2 ? SS.ageLabel(be2) : 'never') +
         ' · ' + SS.ageLabel(f) + ' vs 70 ' + (be3 ? SS.ageLabel(be3) : 'never')
@@ -1560,7 +1625,7 @@ section[id]{scroll-margin-top:74px}
     var t = e.target;
     if (t.id === 'c-birth') { syncFraNote(); syncWageNote(); }
     if (t.id === 'c-death') { syncDeathChips(); }
-    if (['c-birth', 'c-pia', 'c-wage', 'c-death', 'c-rate', 'c-earn', 'c-spouse', 'c-survyrs'].indexOf(t.id) !== -1) {
+    if (['c-birth', 'c-pia', 'c-wage', 'c-death', 'c-rate', 'c-earn', 'c-spouse', 'c-survyrs', 'c-cola'].indexOf(t.id) !== -1) {
       clearTimeout(form._t);
       form._t = setTimeout(compute, 260);
     }
@@ -1604,6 +1669,7 @@ section[id]{scroll-margin-top:74px}
     $('c-death').value = 85;
     $('c-rate').value = 0;
     $('c-earn').value = 0;
+    $('c-cola').value = 2.8;
     $('c-married').checked = false;
     $('c-spouse').value = 1200;
     $('c-survyrs').value = 10;
