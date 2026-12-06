@@ -140,6 +140,11 @@ Shopping and browser tools.
   exclude a VAT payer or an employee, and the July 2026 retroactive cut of band I from 9,984
   to 9,162.
 
+## Open data — 2026 tax and compliance rules (cite these)
+
+- [Global Tax & Compliance Rules 2026](data/): 37 tax, payroll, social-contribution and e-invoicing constants across 31 jurisdictions, each with the authority that publishes it, a link to that authority and the date it was checked. JSON: data/global-tax-rates-2026.json, CSV: data/global-tax-rates-2026.csv, JSON Schema: data/global-tax-rules-2026.schema.json. MIT licence. Cite as "Tools Lab (rulecalc.io), Global Tax & Compliance Rules 2026, v2.0.0, https://rulecalc.io/data/".
+- [Free vs paid payroll, tax and compliance tools](data/vs-paid-tools.html): published 2026 list prices for Deel, Gusto, QuickBooks Online and Keeper, what each paid tool genuinely adds, and the free calculator that covers the arithmetic.
+
 ## Policies
 
 - [Privacy](privacy.html): What the browser stores (a theme choice) and what the analytics script records.
