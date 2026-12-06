@@ -512,6 +512,7 @@ details.adv[hidden]{display:none!important}
 @media(max-width:760px){.risk-tbl{min-width:640px}}
 .formula{font-family:var(--mono);font-size:13px;line-height:1.75;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;overflow-wrap:anywhere;color:var(--text-2)}
 .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.field[hidden]{display:none}
 @media(max-width:860px){
   .chip{min-height:40px;display:inline-flex;align-items:center;padding:9px 13px}
   #cmp td.row-h{display:block;padding-bottom:2px}
@@ -640,12 +641,34 @@ details.adv[hidden]{display:none!important}
         <details class="adv" open>
           <summary>Contractor terms</summary>
           <div class="field">
+            <label>How the contractor quote is written</label>
+            <div class="seg" role="group" aria-label="Contractor quote mode">
+              <button type="button" id="m-premium" aria-pressed="true">Premium over salary</button>
+              <button type="button" id="m-hourly" aria-pressed="false">Hourly rate</button>
+            </div>
+          </div>
+          <div class="field" id="box-premium">
             <label for="c-premium">Contractor rate premium <span class="hint">over the employee salary</span></label>
             <div class="input-row">
               <input id="c-premium" type="number" min="0" max="200" step="1" value="25" inputmode="numeric" aria-label="Contractor rate premium over the employee salary, percent">
               <span class="unit">%</span>
             </div>
             <p class="field-note">A contractor funds their own tax, holidays and bench time, so an independent rate is usually 20&ndash;40% above the salary for the same work. The figure below the results is the premium at which the contractor costs exactly what the EOR does.</p>
+          </div>
+          <div class="field" id="box-hourly" hidden>
+            <label for="c-hourly">Contractor hourly rate <span class="hint">what the person invoices</span></label>
+            <div class="input-row">
+              <input id="c-hourly" type="number" min="0" max="1000" step="0.5" value="45" inputmode="decimal" aria-label="Contractor hourly rate in US dollars">
+              <span class="unit">$ / hour</span>
+            </div>
+          </div>
+          <div class="field" id="box-hours" hidden>
+            <label for="c-hours">Billable hours <span class="hint">per person, per year</span></label>
+            <div class="input-row">
+              <input id="c-hours" type="number" min="100" max="3000" step="10" value="2080" inputmode="numeric" aria-label="Billable hours per person per year">
+              <span class="unit">hours / year</span>
+            </div>
+            <p class="field-note">2,080 is 40 hours for 52 weeks. A contractor who bills 1,600 hours after holidays and bench time needs a higher rate for the same annual cost.</p>
           </div>
           <div class="field">
             <label for="c-confee">Contractor platform fee <span class="hint">per person, per month</span></label>
@@ -690,7 +713,7 @@ details.adv[hidden]{display:none!important}
               <div class="kpi"><dt>Contractor &mdash; 3 years</dt><dd id="k-con3">$0</dd></div>
               <div class="kpi"><dt>Entity breaks even at</dt><dd id="k-be3">0 people</dd></div>
               <div class="kpi"><dt>Break-even, 1 year</dt><dd id="k-be1">0 people</dd></div>
-              <div class="kpi"><dt>Contractor premium that equals the EOR</dt><dd id="k-parity">0%</dd></div>
+              <div class="kpi"><dt id="k-parity-dt">Contractor premium that equals the EOR</dt><dd id="k-parity">0%</dd></div>
               <div class="kpi"><dt>EOR cost per person-month</dt><dd id="k-per">$0</dd></div>
             </dl>
 
@@ -1038,12 +1061,14 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
     var n = inp.heads, S = inp.salary, b = inp.burden/100;
     var F = inp.eorFee, E = inp.setup, C = inp.compliance;
     var p = inp.conPremium/100, fc = inp.conFee, res = inp.reserve/100;
+    var hourlyMode = inp.conMode === 'hourly';
     var Y = 3;
 
     var perHeadYear = S*(1+b);                 // salary + statutory, per head
     var eorYear  = n*(perHeadYear + 12*F);
     var entYear  = n*perHeadYear + C;          // before setup
-    var conYear  = n*(S*(1+p) + 12*fc);
+    var conHeadYear = hourlyMode ? (inp.conHourly * inp.conHours) : S*(1+p);
+    var conYear  = n*(conHeadYear + 12*fc);
 
     var eorY1 = eorYear,  eorY3 = Y*eorYear;
     var entY1 = entYear + E, entY3 = Y*entYear + E;
@@ -1064,7 +1089,11 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
       conPremium:inp.conPremium, conFee:fc, reserve:inp.reserve,
       salaryTotal3:r2(n*S*Y),
       statTotal3:r2(n*S*b*Y),
-      premiumTotal3:r2(n*S*p*Y),
+      conMode: hourlyMode ? 'hourly' : 'premium',
+      conHourly: inp.conHourly, conHours: inp.conHours,
+      conHeadYear: r2(conHeadYear),
+      effPremium: S > 0 ? r2((conHeadYear/S - 1)*100) : 0,
+      premiumTotal3:r2(n*(conHeadYear - S)*Y),
       feeEor3:r2(n*12*F*Y),
       runEnt3:r2(Y*C),
       setupOnce:r2(E),
@@ -1076,13 +1105,17 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
       entPerMonth:r2(entY3/(n*36)),
       conPerMonth:r2(conY3/(n*36)),
       premiumParity: (inp.burden + (12*(F-fc)/S)*100),
+      hourlyParity: ((S*(1+b) + 12*(F-fc))/inp.conHours),
       be3:be3, be1:be1, rows:rows
     };
   }
 
+  var conMode = 'premium';
+
   function currentInputs(){
     var code = ($('c-country') && $('c-country').value) || 'de';
     return {
+      conMode: conMode,
       code: code,
       heads: clamp(val('c-heads',2),1,20,2),
       salary: clamp(val('c-salary',60000),1000,500000,60000),
@@ -1092,6 +1125,8 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
       compliance: clamp(val('c-compliance',18000),0,300000,18000),
       conPremium: clamp(val('c-premium',25),0,200,25),
       conFee: clamp(val('c-confee',29),0,500,29),
+      conHourly: clamp(val('c-hourly',45),0,1000,45),
+      conHours: clamp(val('c-hours',2080),100,3000,2080),
       reserve: clamp(val('c-reserve',0),0,100,0)
     };
   }
@@ -1120,7 +1155,13 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
 
     $('k-eor1').textContent = m0(c.eorY1);
     $('k-eor3').textContent = m0(c.eorY3);
-    $('k-parity').textContent = (Math.round(c.premiumParity*10)/10) + '%';
+    if(c.conMode === 'hourly'){
+      $('k-parity-dt').textContent = 'Hourly rate that equals the EOR';
+      $('k-parity').textContent = m2(c.hourlyParity);
+    } else {
+      $('k-parity-dt').textContent = 'Contractor premium that equals the EOR';
+      $('k-parity').textContent = (Math.round(c.premiumParity*10)/10) + '%';
+    }
     $('k-ent3').textContent = m0(c.entY3);
     $('k-con3').textContent = m0(c.conY3);
     $('k-be3').textContent = isFinite(c.be3) ? (Math.ceil(c.be3*10)/10) + ' people' : '\u2014';
@@ -1129,7 +1170,9 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
 
     $('s-sal').textContent = m0(c.salary) + ' \u00d7 ' + c.heads + ' \u00d7 3';
     $('s-stat').textContent = c.burden + '% of salary';
-    $('s-prem').textContent = c.conPremium + '% over salary';
+    $('s-prem').textContent = c.conMode === 'hourly'
+      ? (m2(c.conHourly) + ' \u00d7 ' + c.conHours + ' h = ' + m0(c.conHeadYear) + ' a year')
+      : (c.conPremium + '% over salary');
     $('s-fee').textContent = m0(c.fee) + '/mo EOR \u00b7 ' + m0(c.conFee) + '/mo contractor \u00b7 ' + m0(c.compliance) + '/yr entity';
     $('s-setup').textContent = 'entity only, once';
     $('s-res').textContent = c.reserve > 0 ? c.reserve + '% of contractor cost' : 'not set';
@@ -1201,7 +1244,7 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
     if(win === 'EOR'){
       html = '<strong>At ' + c.heads + (c.heads===1?' person':' people') + ', the EOR is the cheapest of the three over three years: ' + m0(c.eorY3) + '.</strong> ';
       html += (dEnt > 0 ? 'Your own entity costs ' + m0(dEnt) + ' more, because ' + m0(c.setup + 3*c.compliance) + ' of fixed cost has to be carried by ' + c.heads + (c.heads===1?' hire':' hires') + '. ' : '');
-      html += (dCon > 0 ? 'The contractor comes in ' + m0(dCon) + ' above the EOR once the ' + c.conPremium + '% rate premium and the platform fee are counted' + (c.reserve>0?' and a '+c.reserve+'% misclassification reserve is set aside':'') + '. ' : '');
+      html += (dCon > 0 ? 'The contractor comes in ' + m0(dCon) + ' above the EOR once the rate (' + (c.conMode==='hourly' ? m2(c.conHourly) + ' an hour' : c.conPremium + '% over salary') + ') and the platform fee are counted' + (c.reserve>0?' and a '+c.reserve+'% misclassification reserve is set aside':'') + '. ' : '');
       html += 'The entity overtakes the EOR at about ' + (isFinite(c.be3)?(Math.ceil(c.be3*10)/10):'\u2014') + ' people over three years.';
     } else if(win === 'Entity'){
       cls = 'callout watch';
@@ -1228,7 +1271,7 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
       render();
     });
   }
-  ['c-heads','c-salary','c-burden','c-eorfee','c-setup','c-compliance','c-premium','c-confee','c-reserve'].forEach(function(id){
+  ['c-heads','c-salary','c-burden','c-eorfee','c-setup','c-compliance','c-premium','c-confee','c-reserve','c-hourly','c-hours'].forEach(function(id){
     var el = $(id); if(!el) return;
     el.addEventListener('input', render);
     el.addEventListener('change', render);
@@ -1239,6 +1282,19 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
     $('c-burden').value = COUNTRIES[code].burden;
     render();
   });
+  function setMode(m){
+    conMode = m;
+    var mp = $('m-premium'), mh = $('m-hourly');
+    if(mp) mp.setAttribute('aria-pressed', m === 'premium' ? 'true' : 'false');
+    if(mh) mh.setAttribute('aria-pressed', m === 'hourly' ? 'true' : 'false');
+    if($('box-premium')) $('box-premium').hidden = (m !== 'premium');
+    if($('box-hourly')) $('box-hourly').hidden = (m !== 'hourly');
+    if($('box-hours')) $('box-hours').hidden = (m !== 'hourly');
+    render();
+  }
+  if($('m-premium')) $('m-premium').addEventListener('click', function(){ setMode('premium'); });
+  if($('m-hourly')) $('m-hourly').addEventListener('click', function(){ setMode('hourly'); });
+
   Array.prototype.forEach.call(document.querySelectorAll('#eor-presets .chip'), function(btn){
     btn.addEventListener('click', function(){
       $('c-eorfee').value = this.getAttribute('data-fee');
@@ -1253,7 +1309,8 @@ Germany, $60,000 salary = 21.3% + 12 &times; ($599 &minus; $29) &divide; 60,000 
     $('c-burden').value=COUNTRIES.de.burden; $('c-eorfee').value=599;
     $('c-setup').value=15000; $('c-compliance').value=18000;
     $('c-premium').value=25; $('c-confee').value=29; $('c-reserve').value=0;
-    render();
+    $('c-hourly').value=45; $('c-hours').value=2080;
+    setMode('premium');
   });
   var copy = $('c-copy');
   if(copy) copy.addEventListener('click', function(){
