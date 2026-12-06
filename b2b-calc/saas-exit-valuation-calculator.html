@@ -406,6 +406,19 @@ textarea{max-width:100%}
   .nav{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:2px}
   .nav a{font-size:12.5px;padding:6px 8px}
 }
+
+/* narrow screens: the score table keeps its note under the label, the route table drops the escrow column */
+.sc-note-m{display:none}
+@media(max-width:640px){
+  .score-tbl{min-width:0}
+  .score-tbl .sc-note{display:none}
+  .score-tbl th:nth-child(4){display:none}
+  .sc-note-m{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .route-tbl{min-width:0}
+  .route-tbl .rt-esc,.route-tbl .rt-pct{display:none}
+  .route-tbl .who{min-width:132px}
+  .route-tbl td,.route-tbl th{padding-left:10px;padding-right:10px}
+}
 </style>
 <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
 <link rel="stylesheet" href="nav.css?v=1">
@@ -590,15 +603,15 @@ textarea{max-width:100%}
         </div>
 
         <div class="tbl-wrap" style="margin-top:22px">
-          <table class="cmp-tbl">
+          <table class="cmp-tbl route-tbl">
             <caption style="text-align:left;padding:16px 14px 4px"><strong style="font-size:15px">What you would actually keep</strong><br><span class="mini-note" style="margin:0" id="route-caption">At the base price, after commission and your half of escrow.</span></caption>
             <thead>
               <tr>
                 <th scope="col">Route</th>
                 <th scope="col" class="num">Commission</th>
-                <th scope="col" class="num">Escrow, your half</th>
+                <th scope="col" class="num rt-esc">Escrow, your half</th>
                 <th scope="col" class="num">You keep</th>
-                <th scope="col" class="num">Total cost</th>
+                <th scope="col" class="num rt-pct">Total cost</th>
               </tr>
             </thead>
             <tbody id="route-rows"></tbody>
@@ -1270,7 +1283,8 @@ textarea{max-width:100%}
         : row.verdict === 'neutral' ? '<span class="tag-neutral">neutral</span>'
           : '<span class="tag-end">discount</span>';
       html += '<tr>' +
-        '<td><b>' + esc(label) + '</b>' + (valueTxt ? '<br><small class="sc-val">' + esc(valueTxt) + '</small>' : '') + '</td>' +
+        '<td><b>' + esc(label) + '</b>' + (valueTxt ? '<br><small class="sc-val">' + esc(valueTxt) + '</small>' : '') +
+        '<span class="sc-note-m">' + esc(row.note) + '</span></td>' +
         '<td class="num"><b>' + row.pts + '</b><small> / ' + row.max + '</small></td>' +
         '<td>' + badge + '</td>' +
         '<td class="sc-note">' + esc(row.note) + '</td>' +
@@ -1292,9 +1306,9 @@ textarea{max-width:100%}
       html += '<tr>' +
         '<td class="who"><b>' + esc(x.name) + '</b><small>' + esc(x.note) + '</small></td>' +
         '<td class="num">' + money(x.commission) + '</td>' +
-        '<td class="num">' + (x.escrow ? money(x.escrow) : 'buyer pays') + '</td>' +
+        '<td class="num rt-esc">' + (x.escrow ? money(x.escrow) : 'buyer pays') + '</td>' +
         '<td class="num"><b>' + (viable ? money(x.net) : 'not viable') + '</b></td>' +
-        '<td class="num">' + (viable ? (x.pct * 100).toFixed(1) + '%' : '&mdash;') + '</td>' +
+        '<td class="num rt-pct">' + (viable ? (x.pct * 100).toFixed(1) + '%' : '&mdash;') + '</td>' +
         '</tr>';
     }
     $('route-rows').innerHTML = html;
