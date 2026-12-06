@@ -641,12 +641,15 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     var c = compute();
     var diff = c.entityTotal - c.eorTotal;
     var eorWins = diff > 0;
+    var diffTxt = diff > 0 ? 'EOR cheaper by ' + m0(diff) : diff < 0 ? 'Entity cheaper by ' + m0(-diff) : 'Both routes cost the same';
+    var breakEvenTxt = isFinite(c.breakEven) ? (Math.ceil(c.breakEven*10)/10) + ' people' : '\u2014';
+    var beSentence = isFinite(c.breakEven) ? 'Break-even about ' + breakEvenTxt + '.' : 'No headcount reaches break-even at this fee.';
     var perYear = c.eorTotal / c.heads;
     var mult = c.salary > 0 ? (perYear / (c.salary*12)) : 0;
 
     $('r-eor').textContent = m0(c.eorTotal);
     $('r-eor-sub').textContent = c.heads + (c.heads === 1 ? ' hire' : ' hires') + ' in ' + COUNTRIES[c.code].name + ' at ' + m0(c.salary) + ' a month gross.';
-    $('r-pill').textContent = eorWins ? 'EOR saves ' + m0(diff) : 'Entity saves ' + m0(-diff);
+    $('r-pill').textContent = diff > 0 ? 'EOR saves ' + m0(diff) : diff < 0 ? 'Entity saves ' + m0(-diff) : 'Same cost';
 
     $('k-month').textContent = m0((c.salary + c.salary*c.burdenPct/100 + c.fee));
     $('k-burden').textContent = (Math.round(c.burdenPct*10)/10) + '%';
@@ -659,7 +662,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     $('t-stat-sub').textContent = c.burdenPct + '% of gross salary';
     $('t-fee-sub').textContent = m0(c.fee) + ' \u00d7 12 \u00d7 ' + c.heads + ' vs compliance ' + m0(c.compliance);
     $('t-setup-sub').textContent = '\u2014 vs ' + m0(c.setup) + ' over ' + c.years + ' years';
-    $('t-total-sub').textContent = eorWins ? 'EOR cheaper by ' + m0(diff) : 'Entity cheaper by ' + m0(-diff);
+    $('t-total-sub').textContent = diffTxt;
 
     $('t-sal-e').textContent = m0(c.salaryYear);
     $('t-sal-y').textContent = m0(c.salaryYear);
@@ -678,7 +681,10 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     note.textContent = COUNTRIES[c.code].note;
 
     var box = $('g-box'), txt = $('g-box-text');
-    if(eorWins){
+    if(diff === 0){
+      box.className = 'callout info';
+      txt.innerHTML = '<strong>At ' + c.heads + ' ' + (c.heads===1?'hire':'hires') + ', the EOR and a local entity cost the same.</strong> The entity route carries ' + m0(c.setupYear + c.compliance) + ' of fixed cost a year before anyone is paid; the EOR charges ' + m0(c.fee) + ' per person per month. Add any local director, office or audit cost and the entity route stops being level.';
+    } else if(eorWins){
       box.className = 'callout info';
       txt.innerHTML = '<strong>At ' + c.heads + ' ' + (c.heads===1?'hire':'hires') + ', the EOR is cheaper by ' + m0(diff) + ' a year.</strong> The entity route carries ' + m0(c.setupYear + c.compliance) + ' of fixed cost a year before anyone is paid; the EOR charges ' + m0(c.fee) + ' per person per month. The two meet at about ' + (isFinite(c.breakEven)? (Math.ceil(c.breakEven*10)/10) : '\u2014') + ' people, assuming the same salary and country.';
     } else {
@@ -706,7 +712,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     body.innerHTML = html;
     $('g-fee-label').textContent = c.fee;
 
-    $('g-summary').textContent = 'Global hire cost: ' + c.heads + ' people in ' + COUNTRIES[c.code].name + ' at ' + m0(c.salary) + '/month. Employer statutory ' + c.burdenPct + '%. EOR total ' + m0(c.eorTotal) + ' a year; local entity ' + m0(c.entityTotal) + ' a year. ' + (eorWins ? 'EOR cheaper by ' + m0(diff) : 'Entity cheaper by ' + m0(-diff)) + '. Break-even about ' + (Math.ceil(c.breakEven*10)/10) + ' people.';
+    $('g-summary').textContent = 'Global hire cost: ' + c.heads + ' ' + (c.heads===1?'person':'people') + ' in ' + COUNTRIES[c.code].name + ' at ' + m0(c.salary) + '/month. Employer statutory ' + c.burdenPct + '%. EOR total ' + m0(c.eorTotal) + ' a year; local entity ' + m0(c.entityTotal) + ' a year. ' + diffTxt + '. ' + beSentence;
   }
 
   $('g-country').addEventListener('change', function(){

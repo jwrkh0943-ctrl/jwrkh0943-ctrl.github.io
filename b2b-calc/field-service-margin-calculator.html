@@ -720,7 +720,10 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     });
     body.innerHTML = html;
 
-    $('f-summary').textContent = 'Field service job: materials ' + m0(c.mat) + ', ' + (Math.round(c.site*10)/10) + ' hours on site and ' + (Math.round(c.drive*10)/10) + ' driving at ' + m2(c.rate) + ', overhead ' + m0(c.ohPer) + ' a job. Full cost ' + m0(c.full) + '. At a ' + c.margin + '% margin the price is ' + m0(c.price) + ', profit ' + m0(c.profit) + '. ' + (Math.ceil(c.jobsNeeded)) + ' jobs a month to cover ' + m0(c.overhead) + ' of overhead and ' + m0(c.target) + ' of profit.';
+    var jobsPhrase = isFinite(c.jobsNeeded)
+      ? Math.ceil(c.jobsNeeded) + ' jobs a month to cover ' + m0(c.overhead) + ' of overhead and ' + m0(c.target) + ' of profit.'
+      : 'no job count reaches this overhead and profit target, because the price leaves nothing towards overhead once direct costs are paid.';
+    $('f-summary').textContent = 'Field service job: materials ' + m0(c.mat) + ', ' + (Math.round(c.site*10)/10) + ' hours on site and ' + (Math.round(c.drive*10)/10) + ' driving at ' + m2(c.rate) + ', overhead ' + m0(c.ohPer) + ' a job. Full cost ' + m0(c.full) + '. At a ' + c.margin + '% margin the price is ' + m0(c.price) + ', profit ' + m0(c.profit) + '. ' + jobsPhrase;
   }
 
   ['f-mat','f-matup','f-site','f-drive','f-rate','f-trip','f-margin','f-overhead','f-jobs','f-target','f-quote'].forEach(function(id){
