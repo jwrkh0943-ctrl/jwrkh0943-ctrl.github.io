@@ -1,4 +1,4 @@
-/* Page analytics for the tool lab (jwrkh0943-ctrl.github.io).
+/* Page analytics for the tool lab (rulecalc.io).
    Loaded once per page from every tool site under this domain.
    Change the measurement ID here and every page follows. */
 (function () {

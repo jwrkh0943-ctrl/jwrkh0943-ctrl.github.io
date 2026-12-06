@@ -2,7 +2,7 @@
 
 > Free browser-only calculators and checkers for sellers, freelancers, small businesses and content creators. No accounts and no uploads: every number is computed on the visitor's device.
 
-Base URL: https://jwrkh0943-ctrl.github.io/
+Base URL: https://rulecalc.io/
 
 Tools Lab is a set of static, client-side tools served from GitHub Pages. Every page runs entirely in the browser; no input is transmitted to a server and there is no sign-up.
 

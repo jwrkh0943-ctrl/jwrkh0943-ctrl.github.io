@@ -2,7 +2,7 @@
  * and a 6-language "Embed this calculator" widget for the tool lab.
  *
  * Usage (end of body, after the page's own scripts):
- *   <script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+ *   <script src="https://rulecalc.io/report-share.js"
  *           data-report-target="#resultCard"
  *           data-cta-href="https://…"
  *           data-cta-label="무료로 더 계산하기"
@@ -320,14 +320,14 @@
   var e = E[LANG] || E.en;
 
   var TARGET_SEL = attr('data-report-target', '.result-card, .result-col, .result, #resultCard, .score-wrap, .quick-result, #mediaMeta, [data-report]');
-  var CTA_HREF = attr('data-cta-href', 'https://jwrkh0943-ctrl.github.io/#tools');
+  var CTA_HREF = attr('data-cta-href', 'https://rulecalc.io/#tools');
   var CTA_LABEL = attr('data-cta-label', t.cta);
   var CTA_NOTE = attr('data-cta-note', '');
   var TITLE = attr('data-report-title', document.title);
   var REPORT_MAX_ROWS = parseInt(attr('data-max-rows', '9'), 10);
   var EMBED_ONLY = attr('data-embed-only', '') === '1';
   var EMBED_HEIGHT = parseInt(attr('data-embed-height', '720'), 10) || 720;
-  var HOME = 'https://jwrkh0943-ctrl.github.io/';
+  var HOME = 'https://rulecalc.io/';
 
   /* ======================================================================
      shared helpers
