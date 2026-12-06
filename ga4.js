@@ -45,3 +45,15 @@
     });
   }, true);
 })();
+
+/* 누적 사용수 카운터 자동 로더 (2026-12-06): 경로→슬러그 표에 있는 계산기 페이지에만
+   usage.js 를 붙인다. 이미 <script data-slug> 가 있는 페이지는 usage-auto.js 가 스스로 건너뛴다. */
+(function () {
+  try {
+    if (document.querySelector('script[src*="usage.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/usage-auto.js';
+    s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
