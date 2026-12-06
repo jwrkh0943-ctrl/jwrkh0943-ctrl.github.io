@@ -144,6 +144,20 @@ jobs:
               return text + snippet
 
 
+          def strip_added(text):
+              """Remove the badge and the url-state tag from a page that should not carry them."""
+              n = 0
+              if BADGE_MARK in text:
+                  text2 = re.sub(r'\n?<div class="%s"[^>]*>[\s\S]*?</div>\n' % BADGE_MARK, "\n", text, count=1)
+                  if text2 != text:
+                      text, n = text2, n + 1
+              if "url-state.js" in text:
+                  text2 = re.sub(r'\n?<script src="%s"[^>]*></script>\n' % re.escape(SCRIPT_URL), "\n", text, count=1)
+                  if text2 != text:
+                      text, n = text2, n + 1
+              return text, n
+
+
           def add_script(text):
               if "url-state.js" in text:
                   return text, 0
@@ -218,6 +232,13 @@ jobs:
                       key = "%s|%s" % (repo, rel)
                       if key in targets:
                           stats["skipped"] += 1
+                          text2, n = strip_added(text)
+                          if n:
+                              if not DRY:
+                                  with open(path, "w", encoding="utf-8", errors="surrogateescape") as fh:
+                                      fh.write(text2)
+                              print("cleaned %s" % rel)
+                              stats["files"] += 1
                           continue
 
                       orig = text
