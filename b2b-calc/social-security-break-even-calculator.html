@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Social Security Break-Even Calculator 2027: Claim at 62, 67 or 70 | B2B Calc Lab</title>
-<meta name="description" content="Claim Social Security at 62, 67 or 70? Enter your full retirement age benefit to get the monthly amount at each age, the break-even age to the month (78 yr 8 mo for 62 vs 67), the total by the age you expect to live to, and what working while collecting withholds.">
+<title>Social Security Break-Even Calculator 2026: Claim at 62, 67 or 70 | B2B Calc Lab</title>
+<meta name="description" content="Claim Social Security at 62, 67 or 70? Enter your benefit at full retirement age to get the monthly amount at each age, the break-even age to the month (78 yr 8 mo for 62 vs 67), the total by the age you expect to live to, the survivor benefit your spouse would keep, and what working while collecting withholds. 2026 SSA amounts.">
 <link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/social-security-break-even-calculator.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#3355ff">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="B2B Calc Lab">
 <meta property="og:title" content="Social Security break-even: 62 vs 67 vs 70, to the month">
-<meta property="og:description" content="The 2027 SSA rules in one screen: the reduction at 62, the 8% a year credit to 70, the break-even age for each pair, and the total you collect by the age you actually live to.">
+<meta property="og:description" content="The 2026 SSA rules in one screen: the reduction at 62, the 8% a year credit to 70, the break-even age for each pair, the survivor benefit your spouse keeps, and the total you collect by the age you actually live to.">
 <meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/social-security-break-even-calculator.html">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -34,8 +34,8 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
   "inLanguage":"en",
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "description":"Calculates a US worker's Social Security retirement benefit at 62, at full retirement age and at 70 from the 2027 SSA rules: the 5/9 and 5/12 of 1% early reduction, the 8% a year delayed retirement credit, the full retirement age for each birth year from 1937 to 1960, the monthly break-even age for each pair of claiming ages, and the total collected by an assumed age of death, with an optional real return.",
-  "featureList":["Monthly benefit at 62, at full retirement age and at 70","Break-even age to the month for 62 vs FRA, 62 vs 70 and FRA vs 70","Total collected by an assumed age of death","PIA estimated from average earnings, 2027 bend points","Delayed retirement credits to 70","Retirement earnings test for 2027","Present value at an optional real return","Birth years 1943-1975 with their own full retirement age"]
+  "description":"Calculates a US worker's Social Security retirement benefit at 62, at full retirement age and at 70 from the 2026 SSA rules: the 5/9 and 5/12 of 1% early reduction, the 8% a year delayed retirement credit, the full retirement age for each birth year from 1937 to 1960, the monthly break-even age for each pair of claiming ages, the total collected by an assumed age of death, an optional real return, and the survivor benefit a spouse keeps under a two-life household model.",
+  "featureList":["Monthly benefit at 62, at full retirement age and at 70","Break-even age to the month for 62 vs FRA, 62 vs 70 and FRA vs 70","Total collected by an assumed age of death","Survivor benefit toggle: the household total and the check the survivor keeps","PIA estimated from average earnings, 2026 bend points","Delayed retirement credits to 70","Retirement earnings test for 2026 (2027 limits noted)","Present value at an optional real return","Birth years 1943-1975 with their own full retirement age"]
 }
 </script>
 <script type="application/ld+json">
@@ -62,9 +62,11 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     {"@type":"Question","name":"Is the 8% a year increase a good deal?",
      "acceptedAnswer":{"@type":"Answer","text":"It is one of the best guaranteed rates a household can buy. Delaying from 67 to 70 gives up 36 monthly checks to raise every later check by 24%; the raise repays those 36 checks after 150 months, 12 years and 6 months, and every month after that is gain. Money that would have been invested instead changes the answer: at a 3% real return the 67-versus-70 crossing moves from 82 years 6 months to 86 years 7 months."}},
     {"@type":"Question","name":"Can I collect at 62 and keep working?",
-     "acceptedAnswer":{"@type":"Answer","text":"Yes, but the retirement earnings test withholds part of the benefit. In 2027, $1 is withheld for every $2 of earnings above $25,560 in a year before the year you reach full retirement age, and $1 for every $3 above $67,920 in the year you reach it, counting only the months before that month. Nothing is withheld from the month you reach full retirement age. The withheld money is not lost: SSA recalculates the benefit at full retirement age to credit the months it held back."}},
+     "acceptedAnswer":{"@type":"Answer","text":"Yes, but the retirement earnings test withholds part of the benefit. In 2026, $1 is withheld for every $2 of earnings above $24,480 in a year before the year you reach full retirement age, and $1 for every $3 above $65,160 in the year you reach it (2027: $25,560 and $67,920), counting only the months before that month. Nothing is withheld from the month you reach full retirement age. The withheld money is not lost: SSA recalculates the benefit at full retirement age to credit the months it held back."}},
+    {"@type":"Question","name":"Does a spouse's survivor benefit change the break-even age?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes, and it pulls the crossing earlier. A survivor keeps the larger of the two checks, so a later claim raises the income the household lives on after the first death. With a $2,000 benefit at full retirement age, a spouse on $1,200 and ten survivor years, the gap between claiming at 70 and claiming at 62 closes at 79 years 4 months instead of 80 years 5 months, and the survivor's check is $1,080 a month larger for the rest of their life."}},
     {"@type":"Question","name":"Does this calculator include a spouse's or survivor's benefit?",
-     "acceptedAnswer":{"@type":"Answer","text":"No. A spouse can receive up to 50% of the worker's full retirement benefit and a survivor up to 100% of what the deceased was receiving, each with its own reduction for early claiming and its own full retirement age. Those rules can reverse the answer: for a married couple the higher earner usually delays, because the survivor benefit is built on that higher amount and can last for decades after the first death."}},
+     "acceptedAnswer":{"@type":"Answer","text":"The survivor side, yes, when the toggle is on. It pays the survivor the larger of the two checks from the first death onward, for the number of years you enter, with the survivor claiming at their own full retirement age. The spousal benefit - up to 50% of the worker's full benefit for a spouse with a small record - is a different rule and is not modeled, nor are divorced-spouse benefits or the family maximum."}},
     {"@type":"Question","name":"Are Social Security benefits taxable?",
      "acceptedAnswer":{"@type":"Answer","text":"Up to 85% of a benefit can be subject to federal income tax. The share depends on provisional income, which is adjusted gross income plus tax-exempt interest plus half the benefit: no benefit is taxed below $25,000 single or $32,000 joint, up to 50% is taxed between those figures and $34,000 or $44,000, and up to 85% above them. A larger benefit can also raise Medicare Part B and Part D premiums through IRMAA. A few states tax benefits as well."}},
     {"@type":"Question","name":"What if I claim early and change my mind?",
@@ -72,7 +74,9 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     {"@type":"Question","name":"Which birth years have a full retirement age between 66 and 67?",
      "acceptedAnswer":{"@type":"Answer","text":"1955 is 66 years and 2 months, 1956 is 66 and 4 months, 1957 is 66 and 6 months, 1958 is 66 and 8 months, 1959 is 66 and 10 months, and 1960 or later is 67. Birth years 1943 through 1954 are 66. Someone born on 1 January uses the previous year, and a birthday on the 1st of a month is treated as falling in the previous month."}},
     {"@type":"Question","name":"Does the cost-of-living adjustment change the break-even age?",
-     "acceptedAnswer":{"@type":"Answer","text":"Only a little. A COLA raises every benefit by the same percentage whichever age it started, so it scales both sides of the comparison. The 2027 COLA is 3.6% and the 2026 COLA was 2.8%. This page keeps everything in today's dollars, which is also why the return field is a real return: the growth that matters is what your money earns above inflation."}}
+     "acceptedAnswer":{"@type":"Answer","text":"Only a little. A COLA raises every benefit by the same percentage whichever age it started, so it scales both sides of the comparison. The 2026 COLA is 2.8% and the 2027 COLA is 3.6%. This page keeps everything in today's dollars, which is also why the return field is a real return: the growth that matters is what your money earns above inflation."}},
+    {"@type":"Question","name":"What are the 2026 Social Security amounts?",
+     "acceptedAnswer":{"@type":"Answer","text":"The 2026 COLA is 2.8%. The earnings test exempts $24,480 a year before the year you reach full retirement age and $65,160 in that year. The taxable maximum is $184,500. The maximum benefit for someone retiring at full retirement age in 2026 is $4,152 a month, or $2,969 at 62 and $5,181 at 70 with maximum earnings. The PIA bend points are $1,286 and $7,749. For 2027 SSA has announced a 3.6% COLA, a $192,300 taxable maximum, a $4,188 maximum benefit at full retirement age and earnings test limits of $25,560 and $67,920."}}
   ]
 }
 </script>
@@ -390,6 +394,14 @@ section[id]{scroll-margin-top:74px}
 .mini-stat .ms-v{font-size:17px;font-weight:780;margin-top:3px;letter-spacing:-.02em}
 .mini-stat .ms-s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
 .rule-tbl td small{color:var(--muted);font-size:11.5px}
+.switch-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:650;color:var(--text);cursor:pointer;line-height:1.4}
+.switch-row input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--brand)}
+#surv-card{margin-top:16px}
+#surv-card[hidden]{display:none}
+.surv-tbl td .surv-best{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--brand)}
+#surv-insight{margin-top:14px;display:grid;gap:10px}
+#surv-insight .callout{margin:0}
+@media(max-width:460px){.surv-tbl th:nth-child(3),.surv-tbl td:nth-child(3){display:table-cell}.surv-tbl{table-layout:auto;font-size:10.5px}.surv-tbl th,.surv-tbl td{padding:7px 3px}}
 @media(max-width:460px){
   .rule-tbl{table-layout:fixed;width:100%;font-size:11.5px}
   .rule-tbl th,.rule-tbl td{padding:8px 5px}
@@ -401,9 +413,20 @@ section[id]{scroll-margin-top:74px}
   .rule-tbl td{overflow-wrap:anywhere}
   .rule-tbl td small{font-size:10px}
 }
+/* the survivor table keeps all four columns, even on a phone: the fourth one is the point */
+@media(max-width:460px){
+  table.surv-tbl{table-layout:fixed;font-size:10.5px;width:100%}
+  table.surv-tbl th,table.surv-tbl td{padding:7px 2px}
+  table.surv-tbl th:nth-child(1),table.surv-tbl td:nth-child(1){width:23%}
+  table.surv-tbl th:nth-child(2),table.surv-tbl td:nth-child(2){width:23%}
+  table.surv-tbl th:nth-child(3),table.surv-tbl td:nth-child(3){display:table-cell;width:20%}
+  table.surv-tbl th:nth-child(4),table.surv-tbl td:nth-child(4){display:table-cell;width:34%}
+  table.surv-tbl th{font-size:9.5px;line-height:1.25}
+  table.surv-tbl td{overflow-wrap:anywhere}
+  table.surv-tbl .surv-best{display:block}
+}
 </style>
 <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
-<link rel="stylesheet" href="nav.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#calc">Skip to the calculator</a>
@@ -414,25 +437,22 @@ section[id]{scroll-margin-top:74px}
       <span class="brand-name">B2B <span>Calc</span></span>
     </a>
     <nav class="nav" aria-label="Calculators">
-      <a href="payment-fee-calculator.html">Payment fees</a>
-      <a href="payroll-overtime-calculator.html">Payroll &amp; OT</a>
-      <a href="us-overtime-pay-calculator.html">US overtime</a>
-      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
-      <a href="global-hire-cost-calculator.html">Global hiring</a>
+      <a href="social-security-break-even-calculator.html" aria-current="page">Social Security</a>
       <a href="quarterly-estimated-tax-calculator.html">Estimated tax</a>
-      <a href="s-corp-tax-savings-calculator.html">S-corp</a>
-      <a href="index.html">All tools</a>
+      <a href="s-corp-tax-savings-calculator.html">S-corp savings</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
+      <a href="https://jwrkh0943-ctrl.github.io/">All tools</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
 <main class="page" id="main">
   <section class="hero">
-    <span class="eyebrow">US Social Security &middot; OASI retirement benefit &middot; 2027 rules</span>
+    <span class="eyebrow">US Social Security &middot; OASI retirement benefit &middot; 2026 rules</span>
     <h1>The checks run for life. <span class="hl">At some age, 62 and 70 have paid you the same.</span></h1>
     <p class="hero-sub">Claim at 62 and the check is 30% smaller; claim at 70 and it is 24% bigger, but three years of checks are gone. Enter the benefit you would receive at full retirement age and this page gives the monthly amount at every claiming age, the month each pair of choices crosses over, and what each one pays if you live to 80, 85 or 90.</p>
     <div class="hero-meta">
-      <span><span class="dot-live" aria-hidden="true"></span>2027 SSA figures, checked 5 December 2026</span>
+      <span><span class="dot-live" aria-hidden="true"></span>2026 SSA figures, checked 6 December 2026</span>
       <span>Break-even to the month</span>
       <span>Runs offline in your browser</span>
     </div>
@@ -442,12 +462,12 @@ section[id]{scroll-margin-top:74px}
     <div class="calc-wrap">
       <form class="card calc-card" id="c-form" onsubmit="return false">
         <h2>Your numbers</h2>
-        <p class="calc-sub">Defaults: born 1963, a $2,000 benefit at full retirement age, living to 85, no return on the money, no earnings after claiming.</p>
+        <p class="calc-sub">Defaults: born 1964, a $2,000 benefit at full retirement age, living to 85, no return on the money, no earnings after claiming, survivor benefit off.</p>
 
         <div class="field">
           <label for="c-birth">Year you were born <span class="hint">sets your full retirement age</span></label>
           <div class="input-row">
-            <input id="c-birth" type="number" min="1943" max="1975" step="1" value="1963" inputmode="numeric" aria-label="Year of birth">
+            <input id="c-birth" type="number" min="1943" max="1975" step="1" value="1964" inputmode="numeric" aria-label="Year of birth">
             <span class="unit">year</span>
           </div>
           <p class="field-note" id="fra-note">Full retirement age 67. The earliest you can claim is 62, which is 60 months early.</p>
@@ -494,6 +514,30 @@ section[id]{scroll-margin-top:74px}
           <p class="field-note">The SSA 2023 period life table gives a 62-year-old man another 20.3 years and a woman another 23.1. Use your own health and family history, not the average.</p>
         </div>
 
+        <div class="field">
+          <label class="switch-row" for="c-married">
+            <input type="checkbox" id="c-married">
+            <span>Married: include my spouse&rsquo;s survivor benefit</span>
+          </label>
+          <div id="surv-inputs" hidden>
+            <div class="field" style="margin-top:10px">
+              <label for="c-spouse">Your spouse&rsquo;s own monthly benefit <span class="hint">on their own record</span></label>
+              <div class="input-row">
+                <input id="c-spouse" type="number" min="0" max="6000" step="10" value="1200" inputmode="numeric" aria-label="Spouse's own monthly Social Security benefit in US dollars">
+                <span class="unit">$ / month</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-survyrs">Years your spouse is expected to outlive you <span class="hint">survivor checks</span></label>
+              <div class="input-row">
+                <input id="c-survyrs" type="number" min="0" max="40" step="1" value="10" inputmode="numeric" aria-label="Years the survivor is expected to live after your death">
+                <span class="unit">years</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-note" id="surv-note">A survivor keeps the larger of the two checks &mdash; so waiting raises the check your spouse lives on after you are gone.</p>
+        </div>
+
         <details class="adv">
           <summary>More: return on the money, and earnings after you claim</summary>
 
@@ -512,7 +556,7 @@ section[id]{scroll-margin-top:74px}
               <input id="c-earn" type="number" min="0" max="500000" step="1000" value="0" inputmode="numeric" aria-label="Earned income per year while collecting before full retirement age">
               <span class="unit">$ / year</span>
             </div>
-            <p class="field-note">Only matters if you claim before full retirement age. The retirement earnings test withholds $1 of benefit for every $2 of earnings above $25,560 in 2027.</p>
+            <p class="field-note">Only matters if you claim before full retirement age. In 2026 the retirement earnings test withholds $1 of benefit for every $2 of earnings above $24,480 ($25,560 in 2027).</p>
           </div>
         </details>
 
@@ -559,7 +603,7 @@ section[id]{scroll-margin-top:74px}
             </div>
 
             <div class="result-foot">
-              <span id="foot-note">2027 SSA rules &middot; full retirement age 67 &middot; figures checked 5 December 2026</span>
+              <span id="foot-note">2026 SSA rules &middot; full retirement age 67 &middot; figures checked 6 December 2026</span>
               <span>Estimate, not advice</span>
             </div>
           </div>
@@ -584,6 +628,22 @@ section[id]{scroll-margin-top:74px}
 
         <div id="eet-card"></div>
 
+        <div class="card" id="surv-card" hidden>
+          <div class="chart-head">
+            <h3>With your spouse: what the household gets</h3>
+            <span id="surv-head-note"></span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="data rule-tbl surv-tbl">
+              <thead>
+                <tr><th>Your claim</th><th class="n">Your check</th><th class="n">Survivor</th><th class="n">Household total</th></tr>
+              </thead>
+              <tbody id="surv-body"></tbody>
+            </table>
+          </div>
+          <div id="surv-insight"></div>
+        </div>
+
         <div class="callout watch" id="tax-card">
           <span class="ci" aria-hidden="true">&#9878;</span>
           <div>
@@ -594,7 +654,7 @@ section[id]{scroll-margin-top:74px}
         <div class="callout info" id="scope-card">
           <span class="ci" aria-hidden="true">&#9432;</span>
           <div>
-            <strong>Out of scope on purpose:</strong> the spousal benefit (up to 50% of the worker's full benefit), the survivor benefit (up to 100%), disability, the family maximum, WEP and GPO, state income tax, and any change in the law. A survivor benefit alone can justify delaying to 70 even when this arithmetic says 62.
+            <strong>Out of scope on purpose:</strong> the spousal benefit (up to 50% of the worker&rsquo;s full benefit, a separate rule), disability, the family maximum, WEP and GPO, state income tax, and any change in the law. The survivor benefit is modeled when you switch it on above: the household keeps the larger of the two checks after the first death, with the survivor taking it at their own full retirement age.
           </div>
         </div>
       </div>
@@ -631,12 +691,12 @@ section[id]{scroll-margin-top:74px}
     <p><strong>It is insurance, not an investment.</strong> Delaying buys a larger inflation-adjusted, government-backed income for as long as you live, with no market risk and no counterparty risk. Priced as an annuity, an 8% annual increase is cheap. If you are in good health and have other money to live on, the arithmetic of the crossing age is not the binding constraint.</p>
 
     <h2>Working while you collect</h2>
-    <p>The retirement earnings test applies only before full retirement age. In 2027 SSA withholds <strong>$1 of benefit for every $2</strong> you earn above <strong>$25,560</strong> in a year before the year you reach full retirement age, and <strong>$1 for every $3</strong> above <strong>$67,920</strong> in the year you reach it, counting earnings only up to that month. From the month you reach full retirement age there is no limit at all, whatever you earn.</p>
-    <p>The withheld money is not forfeited. At full retirement age SSA recalculates the benefit to credit the months in which benefits were withheld, which usually restores most of the reduction. The cash-flow effect while it lasts is real, though: claim at 62 on a $1,400 benefit and earn $60,000, and 2027 withholds about $17,220, which is more than a full year of checks.</p>
+    <p>The retirement earnings test applies only before full retirement age. In 2026 SSA withholds <strong>$1 of benefit for every $2</strong> you earn above <strong>$24,480</strong> in a year before the year you reach full retirement age, and <strong>$1 for every $3</strong> above <strong>$65,160</strong> in the year you reach it, counting earnings only up to that month. From the month you reach full retirement age there is no limit at all, whatever you earn. The 2027 limits, already announced, are $25,560 and $67,920.</p>
+    <p>The withheld money is not forfeited. At full retirement age SSA recalculates the benefit to credit the months in which benefits were withheld, which usually restores most of the reduction. The cash-flow effect while it lasts is real, though: claim at 62 on a $1,400 benefit and earn $60,000, and 2026 withholds all $16,800 of the year&rsquo;s checks, because half of the $35,520 earned above the limit is more than the whole year&rsquo;s benefit.</p>
 
     <h2>What this page does not model</h2>
     <ul>
-      <li><strong>Spousal and survivor benefits.</strong> Up to 50% of the worker's full benefit for a spouse, up to 100% for a survivor, with their own reduction and their own full retirement age.</li>
+      <li><strong>Spousal and survivor benefits.</strong> The survivor side is modeled when the toggle above is on, as a simple two-life household: the larger of the two checks continues after the first death, and the survivor&rsquo;s years are a figure you enter. The spousal benefit &mdash; up to 50% of the worker&rsquo;s full benefit for a spouse who has a small record of their own &mdash; is a different rule and is not modeled, nor are divorced-spouse or family-maximum cases.</li>
       <li><strong>WEP and GPO.</strong> Repealed by the Social Security Fairness Act, signed on 5 January 2025, for benefits payable from January 2024, so a pension from non-covered work no longer reduces a benefit; this page assumes that is settled.</li>
       <li><strong>Taxes and Medicare.</strong> Federal tax on up to 85% of benefits, IRMAA surcharges, and state tax in the states that still levy it.</li>
       <li><strong>Future law and future COLAs.</strong> Everything here is in today's dollars. A COLA raises every claiming age's benefit by the same percentage, which moves both sides of a comparison and leaves the break-even age roughly where it was.</li>
@@ -648,15 +708,18 @@ section[id]{scroll-margin-top:74px}
       <li>SSA, <a href="https://www.ssa.gov/oact/quickcalc/early_late.html" rel="noopener nofollow" target="_blank">Early or Late Retirement</a>: the 5/9 and 5/12 of 1% monthly reduction, the 30% cut at 62 for a full retirement age of 67, and the delayed retirement credit of 2/3 of 1% a month from 1943.</li>
       <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html" rel="noopener nofollow" target="_blank">Retirement Age and Benefit Reduction</a>: the full retirement age for every birth year, the months between 62 and full retirement age, and the benefit at 62 as a share of the full benefit for 1943 through 1960.</li>
       <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html" rel="noopener nofollow" target="_blank">Delayed Retirement Credits</a>: 8% a year, 2/3 of 1% a month, for anyone born in 1943 or later, and the stop at 70.</li>
-      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/piaformula.html" rel="noopener nofollow" target="_blank">Primary Insurance Amount</a>: the 2027 bend points of $1,340 and $8,077, used when the benefit is estimated from earnings.</li>
-      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/cbb.html" rel="noopener nofollow" target="_blank">Contribution and Benefit Base</a>: $192,300 for 2027 and $184,500 for 2026.</li>
-      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/rtea.html" rel="noopener nofollow" target="_blank">Exempt Amounts Under the Earnings Test</a>: $25,560 and $67,920 for 2027, $24,480 and $65,160 for 2026, and the $1-for-$2 and $1-for-$3 withholding.</li>
-      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/colasummary.html" rel="noopener nofollow" target="_blank">Cost-Of-Living Adjustment</a>: the 3.6% COLA determined on 14 October 2026 for 2027, after 2.8% for 2026.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/piaformula.html" rel="noopener nofollow" target="_blank">Primary Insurance Amount</a> and the <a href="https://www.ssa.gov/oact/COLA/bendpoints.html" rel="noopener nofollow" target="_blank">bend point table</a>: $1,286 and $7,749 for 2026, $1,340 and $8,077 for 2027, used when the benefit is estimated from earnings.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/cbb.html" rel="noopener nofollow" target="_blank">Contribution and Benefit Base</a>: $184,500 for 2026 and $192,300 for 2027.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/rtea.html" rel="noopener nofollow" target="_blank">Exempt Amounts Under the Earnings Test</a>: $24,480 and $65,160 for 2026, $25,560 and $67,920 for 2027, and the $1-for-$2 and $1-for-$3 withholding.</li>
+      <li>SSA, <a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="noopener nofollow" target="_blank">2026 COLA fact sheet</a> and <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" rel="noopener nofollow" target="_blank">2027 COLA fact sheet</a>: the 2.8% and 3.6% COLAs, the earnings test amounts, the taxable maximum, and the maximum benefit of $4,152 a month at full retirement age in 2026 ($4,188 for 2027).</li>
+      <li>SSA, <a href="https://www.ssa.gov/faqs/en/questions/KA-01897.html" rel="noopener nofollow" target="_blank">Maximum benefit payable</a>: with maximum earnings, $2,969 a month at 62, $4,152 at full retirement age and $5,181 at 70 for someone who starts in 2026.</li>
+      <li>SSA, <a href="https://www.ssa.gov/benefits/survivors/survivorchartred.html" rel="noopener nofollow" target="_blank">What you could get from survivor benefits</a>: 71.5% of the deceased worker&rsquo;s benefit at 60, rising to 100% at the survivor&rsquo;s full retirement age, and the rule that a survivor takes the larger of the two benefits rather than both.</li>
+      <li>SSA, <a href="https://www.ssa.gov/oact/COLA/colasummary.html" rel="noopener nofollow" target="_blank">Cost-Of-Living Adjustment</a>: the 2.8% COLA for 2026 and the 3.6% COLA determined on 14 October 2026 for 2027.</li>
       <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/taxes.html" rel="noopener nofollow" target="_blank">Request to withhold taxes</a> and Publication 05-10003: the $25,000 and $32,000 combined-income thresholds and the 7%, 10%, 12% and 22% withholding options.</li>
       <li>SSA, <a href="https://www.ssa.gov/benefits/retirement/planner/withdrawal.html" rel="noopener nofollow" target="_blank">Cancel your benefits application</a>: Form SSA-521, the 12-month window, the repayment, and the once-only rule.</li>
       <li>SSA Office of the Chief Actuary, <a href="https://www.ssa.gov/oact/STATS/table4c6.html" rel="noopener nofollow" target="_blank">Actuarial Life Table</a> (2023 period table, 2026 Trustees Report): 20.29 further years for a 62-year-old man, 23.08 for a woman.</li>
     </ul>
-    <p class="field-note">Every figure on this page was checked against these SSA pages on 5 December 2026. The 2026 and 2027 amounts are the ones SSA has published; the 2027 figures take effect on 1 January 2027.</p>
+    <p class="field-note">Every figure on this page was checked against these SSA pages on 6 December 2026. The page calculates in 2026 amounts, the ones in force this year; the 2027 amounts SSA has already announced &mdash; 3.6% COLA, a $192,300 taxable maximum, a $4,188 maximum benefit at full retirement age and earnings test limits of $25,560 and $67,920 &mdash; take effect on 1 January 2027.</p>
 
     <h2>Questions</h2>
     <div class="faq">
@@ -732,33 +795,44 @@ section[id]{scroll-margin-top:74px}
       </div>
     </div>
   </div>
-  <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Social Security rules and 2027 amounts from ssa.gov, including the Office of the Chief Actuary's PIA formula, benefit base, earnings test and COLA releases. An estimate, not financial or tax advice.</div>
+  <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Social Security rules and 2026 amounts from ssa.gov, including the Office of the Chief Actuary&rsquo;s PIA formula, bend points, benefit base, earnings test, maximum benefit and COLA releases, and the survivor benefit rules. An estimate, not financial or tax advice.</div>
 </footer>
 </main>
 
 <script>
 /* Social Security claiming-age engine (US, OASI retirement benefit).
-   Rules as published by SSA, figures checked 5 December 2026:
+   Rules as published by SSA, figures checked 6 December 2026:
      - full retirement age by birth year (1937-1960 schedule)
      - early reduction 5/9 of 1% for the first 36 months, 5/12 of 1% after
      - delayed retirement credit 2/3 of 1% per month (8% a year) to age 70
-     - 2027 PIA bend points $1,340 / $8,077, 2027 contribution and benefit base $192,300
-     - 2027 retirement earnings test $25,560 / $67,920 (2026: $24,480 / $65,160)
+     - 2026 PIA bend points $1,286 / $7,749 (2027: $1,340 / $8,077)
+     - 2026 contribution and benefit base $184,500 (2027: $192,300)
+     - 2026 retirement earnings test $24,480 / $65,160 (2027: $25,560 / $67,920)
+     - 2026 maximum benefit $4,152 at full retirement age, $2,969 at 62, $5,181 at 70
+     - survivor benefit: up to 100% of the deceased worker's benefit at the survivor's
+       full retirement age, 71.5% if claimed at 60
    Browser only, no network. */
 (function (root) {
   'use strict';
 
   var RULES = {
-    asOf: '2026-12-05',
-    year: 2027,
-    bend1: 1340,
-    bend2: 8077,
-    wageBase2027: 192300,
+    asOf: '2026-12-06',
+    /* 2026 is the year this page calculates in; the 2027 amounts are the ones SSA
+       has already announced, shown for reference and for claims that start in 2027. */
+    year: 2026,
+    bend1: 1286,
+    bend2: 7749,
+    bend1_2027: 1340,
+    bend2_2027: 8077,
     wageBase2026: 184500,
+    wageBase2027: 192300,
     cola2026: 2.8,
     cola2027: 3.6,
-    ret2027: { lower: 25560, higher: 67920 },
     ret2026: { lower: 24480, higher: 65160 },
+    ret2027: { lower: 25560, higher: 67920 },
+    maxBenefit2026: { fra: 4152, at62: 2969, at70: 5181 },
+    maxBenefit2027: { fra: 4188 },
+    survivor: { at60: 71.5, atFra: 100 },
     maxClaimAge: 70,
     minClaimAge: 62
   };
@@ -816,7 +890,7 @@ section[id]{scroll-margin-top:74px}
     return Math.floor(pia * factorAt(birthYear, claimMonths) + 1e-9);
   }
 
-  /* PIA from average indexed monthly earnings, 2027 bend points. */
+  /* PIA from average indexed monthly earnings, 2026 bend points. */
   function piaFromAime(aime) {
     var a = Math.max(0, aime);
     var pia = 0.90 * Math.min(a, RULES.bend1) +
@@ -897,10 +971,10 @@ section[id]{scroll-margin-top:74px}
   /* Retirement earnings test, first full year of collecting before FRA.
      $1 withheld for every $2 of earnings above the lower exempt amount. */
   function earningsTest(annualEarnings, claimMonths, birthYear, monthlyBenefit, useYear) {
-    var yr = useYear === 2026 ? RULES.ret2026 : RULES.ret2027;
+    var yr = useYear === 2027 ? RULES.ret2027 : RULES.ret2026;
     var f = fraMonths(birthYear);
     if (claimMonths >= f) {
-      return { applies: false, exempt: null, withheld: 0, year: useYear === 2026 ? 2026 : 2027 };
+      return { applies: false, exempt: null, withheld: 0, year: useYear === 2027 ? 2027 : 2026 };
     }
     var over = Math.max(0, annualEarnings - yr.lower);
     var withheld = Math.min(monthlyBenefit * 12, Math.floor(over / 2));
@@ -910,7 +984,77 @@ section[id]{scroll-margin-top:74px}
       exemptFraYear: yr.higher,
       over: over,
       withheld: withheld,
-      year: useYear === 2026 ? 2026 : 2027
+      year: useYear === 2027 ? 2027 : 2026
+    };
+  }
+
+  /* ---------- survivor benefit (a two-life household) ----------
+     The worker is the person using the page. The spouse has a benefit of their own.
+     While both are alive the household gets the worker's check plus the spouse's.
+     From the worker's death the survivor gets the larger of the two checks, which is
+     how SSA pays a survivor benefit: 100% of the deceased worker's benefit at the
+     survivor's full retirement age, and never less than the survivor's own benefit.
+     Survivor months are entered as a fixed number of years after the worker's death. */
+
+  function survivorMonthly(pia, birthYear, claim, spouseMonthly) {
+    return Math.max(benefitAt(pia, birthYear, claim), Math.max(0, spouseMonthly || 0));
+  }
+
+  /* Household total collected: both alive until the worker's death, then the survivor
+     for survivorMonths. Discounted to age 62 like totalTo, so claim ages compare. */
+  function householdTotal(pia, birthYear, claim, deathMonths, rate, spouseMonthly, survivorMonths, ref) {
+    var w = benefitAt(pia, birthYear, claim);
+    var sp = Math.max(0, spouseMonthly || 0);
+    var both = Math.max(0, deathMonths - claim);
+    var survN = Math.max(0, survivorMonths || 0);
+    var base = (ref === undefined ? REF : ref);
+    var total = 0, t;
+    for (t = 0; t < both; t++) { total += (w + sp) * discount(rate, claim + t - base); }
+    var after = survivorMonthly(pia, birthYear, claim, sp);
+    for (t = 0; t < survN; t++) { total += after * discount(rate, deathMonths + t - base); }
+    return total;
+  }
+
+  /* Age at death at which two claiming ages leave the household with the same total,
+     with the survivor months held fixed. Null when the later claim never catches up. */
+  function householdBreakEven(pia, birthYear, claimEarly, claimLate, rate, spouseMonthly, survivorMonths) {
+    if (claimLate <= claimEarly) { return null; }
+    var lo = claimLate, hi = 110 * 12;
+    var diff = function (d) {
+      return householdTotal(pia, birthYear, claimLate, d, rate, spouseMonthly, survivorMonths) -
+             householdTotal(pia, birthYear, claimEarly, d, rate, spouseMonthly, survivorMonths);
+    };
+    if (diff(hi) < 0) { return null; }
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (diff(mid) >= 0) { hi = mid; } else { lo = mid + 1; }
+    }
+    return lo;
+  }
+
+  /* What each claim age leaves the household, at a given death age. */
+  function household(pia, birthYear, deathMonths, rate, spouseMonthly, survivorYears) {
+    var survMonths = Math.round(Math.max(0, survivorYears || 0) * 12);
+    var ages = [RULES.minClaimAge * 12, fraMonths(birthYear), RULES.maxClaimAge * 12];
+    var out = ages.map(function (a) {
+      return {
+        claim: a,
+        label: ageLabel(a),
+        monthly: benefitAt(pia, birthYear, a),
+        survivor: survivorMonthly(pia, birthYear, a, spouseMonthly),
+        total: householdTotal(pia, birthYear, a, deathMonths, rate, spouseMonthly, survMonths)
+      };
+    });
+    var best = out[0];
+    out.forEach(function (o) { if (o.total > best.total) { best = o; } });
+    return {
+      rows: out,
+      best: best,
+      survivorMonths: survMonths,
+      spouseMonthly: Math.max(0, spouseMonthly || 0),
+      be62fra: householdBreakEven(pia, birthYear, 744, fraMonths(birthYear), rate, spouseMonthly, survMonths),
+      be6270: householdBreakEven(pia, birthYear, 744, 840, rate, spouseMonthly, survMonths),
+      befra70: householdBreakEven(pia, birthYear, fraMonths(birthYear), 840, rate, spouseMonthly, survMonths)
     };
   }
 
@@ -958,6 +1102,10 @@ section[id]{scroll-margin-top:74px}
     totalTo: totalTo,
     compare: compare,
     bestClaim: bestClaim,
+    survivorMonthly: survivorMonthly,
+    householdTotal: householdTotal,
+    householdBreakEven: householdBreakEven,
+    household: household,
     earningsTest: earningsTest,
     sensitivity: sensitivity,
     series: series,
@@ -1000,7 +1148,7 @@ section[id]{scroll-margin-top:74px}
   var basis = 'pia';
 
   function state() {
-    var birth = INT($('c-birth').value, 1943, 1975, 1963);
+    var birth = INT($('c-birth').value, 1943, 1975, 1964);
     var death = INT($('c-death').value, 63, 105, 85);
     var ratePct = Math.min(12, Math.max(0, parseFloat($('c-rate').value) || 0));
     return {
@@ -1009,7 +1157,10 @@ section[id]{scroll-margin-top:74px}
       rate: ratePct / 100,
       pia: Math.min(6000, Math.max(0, parseFloat($('c-pia').value) || 0)),
       wage: Math.min(400000, Math.max(0, parseFloat($('c-wage').value) || 0)),
-      earn: Math.min(500000, Math.max(0, parseFloat($('c-earn').value) || 0))
+      earn: Math.min(500000, Math.max(0, parseFloat($('c-earn').value) || 0)),
+      married: !!($('c-married') && $('c-married').checked),
+      spouse: Math.min(6000, Math.max(0, parseFloat($('c-spouse').value) || 0)),
+      survYears: Math.min(40, Math.max(0, Math.round(parseFloat($('c-survyrs').value) || 0)))
     };
   }
 
@@ -1033,7 +1184,7 @@ section[id]{scroll-margin-top:74px}
     var aime = Math.round(s.wage / 12);
     $('wage-note').innerHTML = 'Estimated benefit at full retirement age: ' + usd(pia) +
       ' a month, from average indexed monthly earnings of ' + usd(aime) +
-      ' on the 2027 bend points of $1,340 and $8,077. The real figure comes from SSA.';
+      ' on the 2026 bend points of $1,286 and $7,749. The real figure comes from SSA.';
   }
 
   function syncDeathChips() {
@@ -1122,8 +1273,8 @@ section[id]{scroll-margin-top:74px}
         usd(o.total) + '</td><td class="n">' + diffTxt + '</td></tr>';
     }).join('');
 
-    $('foot-note').innerHTML = '2027 SSA rules &middot; full retirement age ' + SS.ageLabel(f) +
-      ' for a ' + s.birth + ' birth &middot; figures checked 5 December 2026';
+    $('foot-note').innerHTML = '2026 SSA rules &middot; full retirement age ' + SS.ageLabel(f) +
+      ' for a ' + s.birth + ' birth &middot; figures checked 6 December 2026';
 
     /* best claim age under these assumptions, as a small stat */
     var bc = SS.bestClaim(pia, s.birth, deathMonths, s.rate);
@@ -1223,7 +1374,7 @@ section[id]{scroll-margin-top:74px}
     if (s.earn <= 0) {
       host.innerHTML = '<div class="callout info"><span class="ci" aria-hidden="true">&#128188;</span><div>' +
         '<strong>Still working?</strong> If you claim before full retirement age and earn more than ' +
-        '$25,560 in 2027, SSA withholds $1 of benefit for every $2 above that. Enter your earnings under ' +
+        '$24,480 in 2026, SSA withholds $1 of benefit for every $2 above that. Enter your earnings under ' +
         '&ldquo;More&rdquo; in the form to see what it would cost in the first year.</div></div>';
       return;
     }
@@ -1231,7 +1382,7 @@ section[id]{scroll-margin-top:74px}
       host.innerHTML = '';
       return;
     }
-    var e = SS.earningsTest(s.earn, 744, s.birth, ben62, 2027);
+    var e = SS.earningsTest(s.earn, 744, s.birth, ben62, 2026);
     var annual = ben62 * 12;
     var keep = annual - e.withheld;
     var capped = e.withheld >= annual && annual > 0;
@@ -1240,14 +1391,65 @@ section[id]{scroll-margin-top:74px}
       (e.withheld > 0
         ? (capped
             ? ('the earnings test would withhold ' + usd(e.withheld) + ', which is every dollar of the ' + usd(annual) +
-               ' you would collect in 2027, because $1 is withheld for every $2 earned above the ' + usd(e.exempt) + ' exempt amount. ')
-            : ('the 2027 earnings test withholds an estimated ' + usd(e.withheld) + ' of the ' + usd(annual) +
+               ' you would collect in 2026, because $1 is withheld for every $2 earned above the ' + usd(e.exempt) + ' exempt amount. ')
+            : ('the 2026 earnings test withholds an estimated ' + usd(e.withheld) + ' of the ' + usd(annual) +
                ' you would otherwise collect, leaving ' + usd(keep) + '. That is $1 withheld for every $2 earned above the ' +
                usd(e.exempt) + ' exempt amount. '))
-        : ('earnings stay under the ' + usd(e.exempt) + ' exempt amount for 2027, so nothing is withheld. ')) +
+        : ('earnings stay under the ' + usd(e.exempt) + ' exempt amount for 2026, so nothing is withheld. ')) +
       'Nothing is lost permanently: at full retirement age SSA recalculates the benefit to credit the withheld months, ' +
-      'which usually returns most of the reduction. From the month you reach full retirement age there is no earnings limit at all.' +
+      'which usually returns most of the reduction. From the month you reach full retirement age there is no earnings limit at all. ' +
+      'The 2027 limits are $25,560 and $67,920, a little more room to earn.' +
       '</div></div>';
+  }
+
+  /* ---------- survivor / household ---------- */
+  function renderHousehold(s, pia) {
+    var card = $('surv-card');
+    if (!card) { return; }
+    if (!s.married) { card.hidden = true; return; }
+    card.hidden = false;
+
+    var h = SS.household(pia, s.birth, s.death * 12, s.rate, s.spouse, s.survYears);
+    var b62 = h.rows[0], bfra = h.rows[1], b70 = h.rows[2];
+
+    $('surv-head-note').textContent = 'Spouse on ' + usd(s.spouse) + ' a month · ' +
+      (s.survYears > 0 ? s.survYears + ' years of survivor checks after your death at ' + s.death : 'no survivor years entered');
+
+    $('surv-body').innerHTML = h.rows.map(function (o) {
+      return '<tr' + (o === h.best ? ' class="is-active"' : '') + '><td class="rowlabel">' + esc(o.label) +
+        (o === h.best ? ' <span class="surv-best">best</span>' : '') + '</td><td class="n">' + usd(o.monthly) +
+        '</td><td class="n">' + usd(o.survivor) + '</td><td class="n">' + usd(o.total) + '</td></tr>';
+    }).join('');
+
+    var parts = [];
+    var uplift = b70.survivor - b62.survivor;
+    var months = h.survivorMonths;
+    if (uplift > 0 && months > 0) {
+      parts.push('<div class="callout info"><span class="ci" aria-hidden="true">&#128106;</span><div>' +
+        '<strong>What your spouse keeps.</strong> Claim at 62 and the survivor&rsquo;s check is ' + usd(b62.survivor) +
+        ' a month; claim at 70 and it is ' + usd(b70.survivor) + '. The delay is worth <strong>' + usd(uplift) +
+        ' a month</strong> to them for the ' + s.survYears + ' years entered, ' + usd(uplift * months) + ' in total, on top of what it pays you while you are both alive.</div></div>');
+    } else if (months > 0) {
+      parts.push('<div class="callout info"><span class="ci" aria-hidden="true">&#128106;</span><div>' +
+        '<strong>Your spouse&rsquo;s own check is already the larger one</strong> (' + usd(s.spouse) + ' a month), so the survivor takes that whatever you do. Your claiming age then only changes the household while you are both alive.</div></div>');
+    }
+
+    var pctSub = function (be) {
+      if (!be) { return 'never, on these numbers'; }
+      return SS.ageLong(be);
+    };
+    parts.push('<div class="mini-stat"><div class="ms-l">Household break-even, 62 vs 70</div><div class="ms-v">' +
+      pctSub(h.be6270) + '</div><div class="ms-s">The age at death at which the household has collected the same either way, with your death at ' +
+      s.death + ' replaced by each candidate age and the survivor months held fixed. On your own, the same crossing is ' +
+      (SS.breakEven(pia, s.birth, 744, 840, s.rate) ? SS.ageLong(SS.breakEven(pia, s.birth, 744, 840, s.rate)) : 'never') +
+      ', so the survivor benefit pulls it ' + (h.be6270 && SS.breakEven(pia, s.birth, 744, 840, s.rate) && h.be6270 < SS.breakEven(pia, s.birth, 744, 840, s.rate) ? 'earlier' : 'not earlier') + '.</div></div>');
+
+    parts.push('<div class="mini-stat"><div class="ms-l">Best for the household if you live to ' + s.death + '</div><div class="ms-v">' +
+      'Claim at ' + esc(h.best.label) + ' · ' + usd(h.best.total) + '</div><div class="ms-s">' + usd(h.best.monthly) +
+      ' a month for you, ' + usd(h.best.survivor) + ' a month for your spouse after your death. Household gap to claiming at 62: ' +
+      usd(h.best.total - b62.total) + '.</div></div>');
+
+    $('surv-insight').innerHTML = parts.join('');
   }
 
   /* ---------- FRA table ---------- */
@@ -1287,6 +1489,7 @@ section[id]{scroll-margin-top:74px}
     var res = renderResults(s, pia);
     renderChart(s, pia);
     renderEet(s, pia);
+    renderHousehold(s, pia);
     renderFraTable(s);
     lastText = summary(s, pia, res);
   }
@@ -1302,7 +1505,7 @@ section[id]{scroll-margin-top:74px}
     var be1 = SS.breakEven(pia, s.birth, 744, f, s.rate);
     var be2 = SS.breakEven(pia, s.birth, 744, 840, s.rate);
     var be3 = SS.breakEven(pia, s.birth, f, 840, s.rate);
-    return [
+    var lines = [
       'Social Security: claim at 62, ' + SS.ageLabel(f) + ' or 70',
       'Born ' + s.birth + ' · ' + usd(pia) + ' at full retirement age · living to ' + s.death +
         (s.rate > 0 ? ' · ' + rateLabel(s.rate) + ' real return' : ''),
@@ -1310,9 +1513,17 @@ section[id]{scroll-margin-top:74px}
       'Total by ' + s.death + ': 62 ' + usd(t62) + ' · ' + SS.ageLabel(f) + ' ' + usd(tfra) + ' · 70 ' + usd(t70),
       'Break-even: 62 vs ' + SS.ageLabel(f) + ' ' + (be1 ? SS.ageLabel(be1) : 'never') +
         ' · 62 vs 70 ' + (be2 ? SS.ageLabel(be2) : 'never') +
-        ' · ' + SS.ageLabel(f) + ' vs 70 ' + (be3 ? SS.ageLabel(be3) : 'never'),
-      '2027 SSA rules, checked 5 Dec 2026 · ' + location.href
-    ].join('\n');
+        ' · ' + SS.ageLabel(f) + ' vs 70 ' + (be3 ? SS.ageLabel(be3) : 'never')
+    ];
+    if (s.married) {
+      var hh = SS.household(pia, s.birth, s.death * 12, s.rate, s.spouse, s.survYears);
+      lines.push('With a spouse on ' + usd(s.spouse) + ' and ' + s.survYears + ' survivor years: household ' +
+        hh.rows.map(function (o) { return o.label + ' ' + usd(o.total); }).join(' · ') +
+        ' · survivor check ' + usd(hh.rows[0].survivor) + ' at 62 vs ' + usd(hh.rows[2].survivor) + ' at 70' +
+        ' · household break-even 62 vs 70 ' + (hh.be6270 ? SS.ageLabel(hh.be6270) : 'never'));
+    }
+    lines.push('2026 SSA rules, checked 6 Dec 2026 · ' + location.href);
+    return lines.join('\n');
   }
 
   function copied(btn, msg) {
@@ -1347,11 +1558,18 @@ section[id]{scroll-margin-top:74px}
     var t = e.target;
     if (t.id === 'c-birth') { syncFraNote(); syncWageNote(); }
     if (t.id === 'c-death') { syncDeathChips(); }
-    if (['c-birth', 'c-pia', 'c-wage', 'c-death', 'c-rate', 'c-earn'].indexOf(t.id) !== -1) {
+    if (['c-birth', 'c-pia', 'c-wage', 'c-death', 'c-rate', 'c-earn', 'c-spouse', 'c-survyrs'].indexOf(t.id) !== -1) {
       clearTimeout(form._t);
       form._t = setTimeout(compute, 260);
     }
   });
+
+  if ($('c-married')) {
+    $('c-married').addEventListener('change', function () {
+      $('surv-inputs').hidden = !this.checked;
+      compute();
+    });
+  }
 
   Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-basis]'), function (b) {
     b.addEventListener('click', function () {
@@ -1378,12 +1596,16 @@ section[id]{scroll-margin-top:74px}
   });
 
   $('btn-reset').addEventListener('click', function () {
-    $('c-birth').value = 1963;
+    $('c-birth').value = 1964;
     $('c-pia').value = 2000;
     $('c-wage').value = 75000;
     $('c-death').value = 85;
     $('c-rate').value = 0;
     $('c-earn').value = 0;
+    $('c-married').checked = false;
+    $('c-spouse').value = 1200;
+    $('c-survyrs').value = 10;
+    $('surv-inputs').hidden = true;
     basis = 'pia';
     Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-basis]'), function (x) {
       x.setAttribute('aria-pressed', String(x.getAttribute('data-basis') === 'pia'));
