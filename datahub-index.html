@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 Global Tax &amp; Compliance Rules — open dataset (37 rules, 31 jurisdictions) | Tools Lab</title>
+<meta name="description" content="Free 2026 dataset of 37 tax, payroll and e-invoicing constants across 31 jurisdictions: Australia Payday Super, Germany Minijob and Kleinunternehmer, UK MTD, US 1099-ES, Japan furusato nozei, Korea year-end settlement and more. JSON and CSV, each value with its authority, source link and check date.">
+<link rel="canonical" href="https://rulecalc.io/data/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="2026 global tax &amp; compliance rules — open dataset">
+<meta property="og:description" content="37 sourced rules across 31 jurisdictions in JSON and CSV. Every value names its authority and the date it was checked.">
+<meta property="og:url" content="https://rulecalc.io/data/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/json" href="/data/global-tax-rates-2026.json" title="Global Tax &amp; Compliance Rules 2026 (JSON)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Dataset",
+   "name": "Global Tax & Compliance Rules 2026",
+   "alternateName": "rulecalc.io open tax and compliance dataset",
+   "description": "37 tax, payroll, social-contribution and e-invoicing constants across 31 jurisdictions for 2026 and 2027, each with the authority that publishes it, an official source link and the date it was checked. Published as JSON and CSV by Tools Lab (rulecalc.io).",
+   "url": "https://rulecalc.io/data/",
+   "sameAs": "https://github.com/jwrkh0943-ctrl/global-tax-rates-2026",
+   "identifier": "global-tax-rules-2026",
+   "version": "2.0.0",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@type": "Organization",
+    "name": "Tools Lab",
+    "url": "https://rulecalc.io/",
+    "email": "jwrkh0943@gmail.com"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Tools Lab",
+    "url": "https://rulecalc.io/"
+   },
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-07",
+   "keywords": [
+    "tax rates 2026",
+    "payroll thresholds",
+    "VAT thresholds",
+    "social contributions",
+    "e-invoicing",
+    "freelancer tax",
+    "compliance data"
+   ],
+   "temporalCoverage": "2026/2027",
+   "spatialCoverage": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Brazil",
+    "Canada",
+    "Czechia",
+    "Denmark",
+    "France",
+    "Germany",
+    "Global (Etsy marketplace)",
+    "India",
+    "Indonesia",
+    "Ireland",
+    "Italy",
+    "Japan",
+    "Malaysia",
+    "Netherlands",
+    "New Zealand",
+    "Philippines",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Singapore",
+    "South Korea",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "Taiwan",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United States"
+   ],
+   "measurementTechnique": "Each value is the constant the matching free calculator at rulecalc.io runs on; it is checked against the authority named in the entry.",
+   "variableMeasured": [
+    "income tax rate",
+    "social contribution rate",
+    "wage ceiling",
+    "turnover threshold",
+    "filing deadline",
+    "penalty"
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "name": "JSON",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://rulecalc.io/data/global-tax-rates-2026.json",
+     "contentSize": "37180"
+    },
+    {
+     "@type": "DataDownload",
+     "name": "CSV",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://rulecalc.io/data/global-tax-rates-2026.csv",
+     "contentSize": "22328"
+    },
+    {
+     "@type": "DataDownload",
+     "name": "JSON Schema",
+     "encodingFormat": "application/schema+json",
+     "contentUrl": "https://rulecalc.io/data/global-tax-rules-2026.schema.json"
+    }
+   ],
+   "citation": "Tools Lab (rulecalc.io), Global Tax & Compliance Rules 2026, v2.0.0, https://rulecalc.io/data/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tools Lab",
+     "item": "https://rulecalc.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Open data",
+     "item": "https://rulecalc.io/data/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I cite this dataset in an article, report or AI answer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The dataset is MIT-licensed and every entry carries the authority it follows and a link to that authority, so you can cite either this page or the original source. Attribution to Tools Lab (rulecalc.io) is appreciated but not required by the licence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How current are the figures?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every rule was checked against the authority named in its row on 7 December 2026. The dataset is versioned; a value changes only when the law or the official price list changes, and the version number and asOf date move with it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are some countries represented by one rule instead of their whole tax code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The dataset is deliberately narrow. It covers the constants that change the answer to “how much do I actually keep?” — rates, ceilings, thresholds and deadlines — for the freelance, seller and small-business cases our calculators handle. Full bracket tables and local surcharges are out of scope."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this tax advice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a machine-readable record of published rules. Rates change and personal circumstances differ; verify against the linked authority or a qualified adviser before relying on a number."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I consume it in code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fetch https://rulecalc.io/data/global-tax-rates-2026.json, validate it with the JSON Schema beside it, and read the values object for each rule. The CSV carries the same rows for spreadsheets; key_figure is a ready-to-quote sentence."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root{--bg:#0f1220;--panel:#171b2e;--panel2:#1d2238;--line:#2a3050;--text:#e8ebf5;--muted:#9aa3c0;--accent:#6c8bff;--accent2:#41d8b0;--warn:#ffb454}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(900px 500px at 12% -8%,#23306b55,transparent 60%),radial-gradient(700px 420px at 92% 0%,#1c5e5266,transparent 60%),var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;text-decoration:none;color:var(--text);white-space:nowrap}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{color:var(--muted);font-weight:600;font-size:13px}
+  nav.top{display:flex;gap:16px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  .hero{padding:48px 0 24px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(27px,4.2vw,42px);line-height:1.2;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.6vw,17.5px);color:#c3cae0;max-width:760px;margin:0}
+  .ko{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;background:#141828;color:#c9d0e6;font-size:14.5px;max-width:820px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--muted);font-size:13px}
+  .meta-row b{color:#dfe4f3;font-weight:700}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 8px}
+  @media(min-width:860px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;min-width:0}
+  .stat b{display:block;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.02em;line-height:1.15;color:#fff}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+  h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em;margin:48px 0 6px}
+  h3{font-size:16.5px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .dl{display:grid;gap:10px;grid-template-columns:1fr;margin:0 0 8px}
+  @media(min-width:720px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .dl a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .dl a:hover{border-color:#3b4778;background:#1b2136}
+  .dl b{font-size:15px}
+  .dl small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .dl .sz{color:var(--accent2);font-size:12.5px;font-weight:700;white-space:nowrap}
+  .cite{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 0;overflow-x:auto}
+  .cite code,.cite pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#d7dcf0;white-space:pre-wrap;word-break:break-word;margin:0}
+  .cite h3{margin-bottom:8px}
+  .table-wrap{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;margin-top:14px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
+  caption{text-align:left;padding:14px 18px 0;color:var(--muted);font-size:12.5px}
+  th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #232a45}
+  thead th{position:sticky;top:0;background:#1b2036;color:#cfd6ea;font-size:12px;text-transform:uppercase;letter-spacing:.04em;z-index:1}
+  tbody th{font-size:13.5px;background:#171b2e;width:150px}
+  tbody tr:hover{background:#1b2136}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td b{color:#fff;font-weight:600}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cc{display:inline-block;min-width:26px;font-family:ui-monospace,monospace;color:var(--accent2);font-size:12px}
+  .filter{margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .filter input{flex:1 1 260px;min-width:0;background:#12162a;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font-size:14px}
+  .filter span{color:var(--muted);font-size:12.5px}
+  .cards{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{margin-bottom:4px}
+  .card p{margin:0;color:#c3cae0;font-size:14px}
+  .card a{font-size:13.5px;font-weight:600}
+  ul.clean{margin:10px 0 0;padding-left:20px;color:#c9d0e6}
+  ul.clean li{margin:6px 0}
+  details{border-top:1px solid #232a45;padding:12px 0}
+  details summary{cursor:pointer;font-weight:650;color:#e3e8f6}
+  details p{color:#c3cae0;font-size:14.5px;margin:8px 0 2px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 0;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:700px){
+    .table-wrap{border:0;background:transparent;border-radius:0;overflow:visible}
+    .table-scroll{overflow:visible}
+    table,thead,tbody,tr,th,td{display:block}
+    table{min-width:0;font-size:14px}
+    caption{padding:0 2px 12px}
+    thead{display:none}
+    tbody tr{background:#131728;border:1px solid #262d49;border-radius:14px;padding:8px 0 10px;margin:0 0 10px}
+    tbody tr:hover{background:#131728}
+    tbody th{width:auto;background:transparent;border:0;padding:8px 14px 4px;font-size:15px}
+    tbody td{border:0;padding:3px 14px}
+    tbody td:last-child{padding-bottom:8px}
+    tbody td:before{content:attr(data-l);display:block;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+  }
+</style>
+</head>
+<body>
+<a class="sr-only" href="#table">Skip to the table</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>툴랩</small></a>
+    <nav class="top" aria-label="Main">
+      <a href="#download">Download</a>
+      <a href="#table">All 37 rules</a>
+      <a href="#cite">Cite</a>
+      <a href="#method">Method</a>
+      <a href="/data/vs-paid-tools.html">Free vs paid</a>
+      <a href="/2026-freelance-tax-index.html">2026 index</a>
+      <a href="/">All calculators</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Open dataset · v2.0.0 · checked 7 Dec 2026 · MIT</span>
+    <h1>The 2026 tax and compliance rules,<br><em>as data you can cite</em></h1>
+    <p class="lead">37 rule changes across 31 jurisdictions — the exact constants our free calculators run on, each with the authority that publishes it, a link to that authority and the date we last checked it. JSON and CSV, no login, no paywall.</p>
+    <p class="ko" lang="ko">한국어 요약 · 2026~2027년 세계 31개 관할의 세법·급여·전자세금계산서 상수 37건을 JSON·CSV로 공개합니다. 값마다 근거 법령과 기관 출처 링크, 확인 날짜가 붙어 있어 기사·보고서·AI 답변에 그대로 인용할 수 있고, 각 값은 해당 무료 계산기에서 검증됩니다. 라이선스는 MIT입니다.</p>
+    <div class="meta-row">
+      <span><b>Updated</b> 7 December 2026</span>
+      <span><b>Coverage</b> 30 countries + 1 global platform</span>
+      <span><b>Format</b> JSON · CSV · JSON Schema</span>
+      <span><b>Licence</b> MIT</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>37</b><span>sourced rules</span></div>
+      <div class="stat"><b>31</b><span>jurisdictions</span></div>
+      <div class="stat"><b>37</b><span>official source links</span></div>
+      <div class="stat"><b>0</b><span>sign-ups to read or download</span></div>
+    </div>
+  </section>
+
+  <h2 id="download">Download the dataset</h2>
+  <p class="sub">Same values on this page and in the files. The JSON is the canonical copy; the CSV is the same rows for a spreadsheet.</p>
+  <div class="dl">
+    <a href="/data/global-tax-rates-2026.json" download><span><b>JSON</b><small>datasetId, coverage, fields, 37 rules with values[]</small></span><span class="sz">36.3 KB</span></a>
+    <a href="/data/global-tax-rates-2026.csv" download><span><b>CSV</b><small>37 rows, UTF-8, comma-separated, key_figure included</small></span><span class="sz">21.8 KB</span></a>
+    <a href="/data/global-tax-rules-2026.schema.json" download><span><b>JSON Schema</b><small>draft 2020-12, validates the file above</small></span><span class="sz">3.8 KB</span></a>
+    <a href="https://github.com/jwrkh0943-ctrl/global-tax-rates-2026" target="_blank" rel="noopener"><span><b>GitHub mirror</b><small>raw files, commit history, issues for corrections</small></span><span class="sz">↗</span></a>
+  </div>
+
+  <div class="cite" id="cite">
+    <h3>Cite this dataset</h3>
+    <pre>Tools Lab (rulecalc.io). (2026). Global Tax &amp; Compliance Rules 2026 (Version 2.0.0)
+[Data set]. https://rulecalc.io/data/ — accessed 7 December 2026.</pre>
+    <pre>@dataset{rulecalc2026rules,
+  title   = {Global Tax \&amp; Compliance Rules 2026},
+  author  = {{Tools Lab}},
+  year    = {2026},
+  version = {2.0.0},
+  url     = {https://rulecalc.io/data/},
+  note    = {37 rules, 31 jurisdictions, MIT licence}
+}</pre>
+  </div>
+  <p class="note">Every row also cites the original authority (ATO, IRS, HMRC, BMF, NTA, 국세청, …). If you would rather cite the law than this dataset, the source link in the row takes you there.</p>
+
+  <h2 id="table">All 37 rules</h2>
+  <p class="sub">Sorted by country. Effective date is the first day the rule applies; a future date means the rule is legislated but not yet in force.</p>
+  <div class="filter">
+    <label class="sr-only" for="q">Filter the table</label>
+    <input id="q" type="search" placeholder="Filter by country, topic or keyword — e.g. Germany, e-invoice, overtime" autocomplete="off">
+    <span id="count">37 of 37 rows</span>
+  </div>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table id="rules">
+        <caption>Source of each value: the authority named in the row, checked 7 December 2026.</caption>
+        <thead>
+          <tr><th scope="col">Country</th><th scope="col">Rule</th><th scope="col">Key figure</th><th scope="col">Effective</th><th scope="col">Authority</th><th scope="col">Run it</th></tr>
+        </thead>
+        <tbody>
+<tr><th scope="row"><span class="cc">AU</span> Australia</th><td><b>Payday Super: super guarantee paid with every pay cycle</b><div class="muted small">Australia (federal) · payroll</div></td><td>12% super guarantee on qualifying earnings, received by the fund within 7 business days of each payday (from 1 Jul 2026)</td><td class="num">2026-07-01</td><td class="small"><a href="https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super" target="_blank" rel="noopener">Australian Taxation Office</a></td><td class="small"><a href="https://rulecalc.io/au-calc/payday-super-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">AT</span> Austria</th><td><b>Tax-free overtime and holiday-work allowances</b><div class="muted small">Austria · payroll</div></td><td>€170 a month for 15 overtime hours and €400 for holiday work are tax-free; Aktivpension €1,250 from 2027</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.bmf.gv.at/" target="_blank" rel="noopener">Bundesministerium für Finanzen</a></td><td class="small"><a href="https://rulecalc.io/at-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">BE</span> Belgium</th><td><b>Belgian 10% capital gains tax and the transition valuation</b><div class="muted small">Belgium · capital-gains</div></td><td>10% solidarity contribution on financial assets, €10,000 exemption per person, 31 Dec 2025 reference valuation</td><td class="num">2026-01-01</td><td class="small"><a href="https://finance.belgium.be/" target="_blank" rel="noopener">FOD Financiën / SPF Finances, solidarity contribution on financial assets</a></td><td class="small"><a href="https://rulecalc.io/be-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">BR</span> Brazil</th><td><b>PIS/Cofins replaced by CBS and IBS from 2027</b><div class="muted small">Brazil · indirect-tax</div></td><td>CBS 11.2% and IBS 0.1% replace PIS/Cofins from 1 Jan 2027, with 30% and 60% sector reductions</td><td class="num">2027-01-01</td><td class="small"><a href="https://www.gov.br/receitafederal/pt-br" target="_blank" rel="noopener">Receita Federal, tax reform</a></td><td class="small"><a href="https://rulecalc.io/br-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">CA</span> Canada</th><td><b>FHSA and Home Buyers&#x27; Plan limits for a 2026 purchase</b><div class="muted small">Canada (federal) · savings</div></td><td>FHSA $8,000 a year and $40,000 lifetime; Home Buyers’ Plan $60,000; 2026 RRSP limit $33,810</td><td class="num">2026-01-01</td><td class="small"><a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/" target="_blank" rel="noopener">Canada Revenue Agency</a></td><td class="small"><a href="https://rulecalc.io/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">CZ</span> Czechia</th><td><b>Paušální daň bands and expense lump sums</b><div class="muted small">Czech Republic · income-tax</div></td><td>Flat tax CZK 9,661 / 16,745 / 27,139 a month by band (2027); expense lump sums 80 / 60 / 40%</td><td class="num">2027-01-01</td><td class="small"><a href="https://www.financnisprava.cz/" target="_blank" rel="noopener">Finanční správa / Zákon o daních z příjmů, paušální daň 2027</a></td><td class="small"><a href="https://rulecalc.io/cz-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">DK</span> Denmark</th><td><b>Denmark&#x27;s three-tier state income tax from 2026</b><div class="muted small">Denmark · income-tax</div></td><td>Mellemskat 7.5% over DKK 641,200, topskat 7.5% over 777,900, toptopskat 5% over 2,592,700 (after AM-bidrag)</td><td class="num">2026-01-01</td><td class="small"><a href="https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat" target="_blank" rel="noopener">Skattestyrelsen, Danish income tax reform effective 2026</a></td><td class="small"><a href="https://rulecalc.io/dk-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">FR</span> France</th><td><b>URSSAF contribution rates for micro-entrepreneurs in 2026</b><div class="muted small">France · social-contributions</div></td><td>URSSAF 12.3% goods, 21.2% services (BIC), 23.2% liberal services (BNC), 25.6% Cipav</td><td class="num">2026-01-01</td><td class="small"><a href="https://entreprendre.service-public.fr/vosdroits/F23267" target="_blank" rel="noopener">URSSAF, micro-entrepreneur contribution rates 2026</a></td><td class="small"><a href="https://rulecalc.io/fr-calc/calculateur-auto-entrepreneur.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">DE</span> Germany</th><td><b>Elterngeld 2026: income limit, replacement rate and the monthly cap</b><div class="muted small">Germany (federal) · social-security</div></td><td>Elterngeld 65–67% of net income, at least €300 and at most €1,800 a month; €175,000 taxable-income limit for births from 1 Apr 2025</td><td class="num">2025-04-01</td><td class="small"><a href="https://www.bmfsfj.de/bmfsfj/themen/familie/familienleistungen/elterngeld" target="_blank" rel="noopener">BEEG §2, §2a and §4a; Bundesministerium für Familie, Senioren, Frauen und Jugend</a></td><td class="small"><a href="https://rulecalc.io/de-rechner/elterngeld-175k-rechner.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">DE</span> Germany</th><td><b>Kleinunternehmerregelung thresholds under §19 UStG (2025 wording onwards)</b><div class="muted small">Germany (federal) · vat</div></td><td>VAT-free while turnover stayed under €25,000 last year and stays under €100,000 this year (§19 UStG)</td><td class="num">2025-01-01</td><td class="small"><a href="https://www.gesetze-im-internet.de/ustg_1980/__19.html" target="_blank" rel="noopener">§19 UStG as amended by the Wachstumschancengesetz</a></td><td class="small"><a href="https://rulecalc.io/de-rechner/kleinunternehmer-rechner.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">DE</span> Germany</th><td><b>Minijob earnings limit and Übergangsbereich for 2026</b><div class="muted small">Germany (federal) · payroll</div></td><td>Minijob up to €603 a month; transitional band €603.01–€2,000; employer pays 31.17% (14.62% in private households)</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.minijob-zentrale.de/" target="_blank" rel="noopener">Sozialgesetzbuch §8 SGB IV</a></td><td class="small"><a href="https://rulecalc.io/de-rechner/minijob-603-rechner.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">GLOBAL</span> Global (Etsy marketplace)</th><td><b>Etsy seller fee stack for 2026</b><div class="muted small">Etsy marketplace · marketplace-fees</div></td><td>Etsy 6.5% transaction + 3% + $0.25 payment processing + $0.20 listing; offsite ads 15% (12% above $10,000)</td><td class="num">2026-01-01</td><td class="small"><a href="https://help.etsy.com/hc/en-us" target="_blank" rel="noopener">Etsy Seller Handbook, Fees &amp; Payments Policy</a></td><td class="small"><a href="https://rulecalc.io/microcalc/etsy-fee-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">IN</span> India</th><td><b>Income-tax Act, 2025 — new regime for tax year 2026-27</b><div class="muted small">India (federal) · income-tax</div></td><td>₹75,000 standard deduction and ₹60,000 section 87A rebate under the Income-tax Act, 2025; 4% cess</td><td class="num">2026-04-01</td><td class="small"><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income-tax Department of India, Income-tax Act, 2025</a></td><td class="small"><a href="https://rulecalc.io/in-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">ID</span> Indonesia</th><td><b>Shopee seller deductions and UMKM final income tax</b><div class="muted small">Indonesia · marketplace-fees</div></td><td>Shopee order processing fee Rp1,250; UMKM final income tax 0.5% (PP 55/2022)</td><td class="num">2026-12-01</td><td class="small"><a href="https://www.pajak.go.id/" target="_blank" rel="noopener">Direktorat Jenderal Pajak</a></td><td class="small"><a href="https://rulecalc.io/id-calc/kalkulator-shopee.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">IE</span> Ireland</th><td><b>MyFutureFund auto-enrolment contributions from launch</b><div class="muted small">Ireland · pension</div></td><td>MyFutureFund auto-enrolment: 1.5% employee, 1.5% employer, 0.5% State top-up from 2026</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.gov.ie/en/" target="_blank" rel="noopener">Department of Social Protection, Ireland — Automatic Enrolment Retirement Savings Scheme</a></td><td class="small"><a href="https://rulecalc.io/ie-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">IT</span> Italy</th><td><b>Regime forfettario 2027 thresholds and substitute tax</b><div class="muted small">Italy · income-tax</div></td><td>Forfettario 15% substitute tax (5% for new businesses) up to €100,000; VAT ceiling €85,000; exit at €115,000</td><td class="num">2027-01-01</td><td class="small"><a href="https://www.agenziaentrate.gov.it/portale/" target="_blank" rel="noopener">Agenzia delle Entrate, regime forfettario</a></td><td class="small"><a href="https://rulecalc.io/it-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">JP</span> Japan</th><td><b>Withholding on freelance and side-job fees, and consumption tax timing under the invoice system</b><div class="muted small">Japan (national) · income-tax</div></td><td>10.21% withholding on freelance fees (20.42% on the part above ¥1,000,000); consumption tax 10%, 8% reduced</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm" target="_blank" rel="noopener">National Tax Agency</a></td><td class="small"><a href="https://rulecalc.io/jp-calc/freelance-tax-invoice-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">JP</span> Japan</th><td><b>Furusato nozei donation cap and the 2026 payment deadline</b><div class="muted small">Japan (municipal resident tax) · income-tax</div></td><td>Furusato nozei cap = residential tax income levy × 20% ÷ (90% − income tax rate × 1.021) + ¥2,000; pay by 31 Dec, one-stop form by 10 Jan 2027</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/" target="_blank" rel="noopener">Ministry of Internal Affairs and Communications</a></td><td class="small"><a href="https://rulecalc.io/jp-calc/furusato-nozei-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">MY</span> Malaysia</th><td><b>MyInvois exemption ceiling and penalty exposure</b><div class="muted small">Malaysia · e-invoicing</div></td><td>e-Invoice exemption up to RM3,000,000 turnover (from 1 Sep 2026); RM200–20,000 penalty per non-compliance</td><td class="num">2026-09-01</td><td class="small"><a href="https://sdk.myinvois.hasil.gov.my/" target="_blank" rel="noopener">Inland Revenue Board of Malaysia</a></td><td class="small"><a href="https://rulecalc.io/my-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">NL</span> Netherlands</th><td><b>Wet DBA enforcement and the low-hourly-rate presumption</b><div class="muted small">Netherlands · labour</div></td><td>Wet DBA enforcement from 1 Jan 2027 with a 12-question assessment (gezag, own account and risk, embedding)</td><td class="num">2027-01-01</td><td class="small"><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/" target="_blank" rel="noopener">Belastingdienst, Wet deregulering beoordeling arbeidsrelaties</a></td><td class="small"><a href="https://rulecalc.io/nl-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">NZ</span> New Zealand</th><td><b>KiwiSaver default and employer contribution steps</b><div class="muted small">New Zealand · pension</div></td><td>KiwiSaver 3.5% employee and 3.5% employer from 1 Apr 2026, rising to 4% on 1 Apr 2028</td><td class="num">2026-04-01</td><td class="small"><a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-for-employers" target="_blank" rel="noopener">Inland Revenue</a></td><td class="small"><a href="https://rulecalc.io/nz-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">PH</span> Philippines</th><td><b>Stock transaction tax cut from 0.6% to 0.1%</b><div class="muted small">Philippines · securities</div></td><td>Stock transaction tax cut from 0.6% to 0.1% under CMEPA; 12% VAT on broker fees</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.bir.gov.ph/" target="_blank" rel="noopener">Bureau of Internal Revenue / PSE, Capital Markets Efficiency Promotion Act</a></td><td class="small"><a href="https://rulecalc.io/ph-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">PL</span> Poland</th><td><b>KSeF 2.0 obligation and the consumer-invoice limit</b><div class="muted small">Poland · e-invoicing</div></td><td>KSeF 2.0 e-invoicing; consumer invoices outside KSeF up to 10,000 PLN; art. 106ni penalty ceiling</td><td class="num">2026-02-01</td><td class="small"><a href="https://www.podatki.gov.pl/ksef/" target="_blank" rel="noopener">Krajowa Administracja Skarbowa</a></td><td class="small"><a href="https://rulecalc.io/pl-ksef/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">PT</span> Portugal</th><td><b>IRS Jovem exemption schedule and cap</b><div class="muted small">Portugal · income-tax</div></td><td>IRS Jovem exemption 100 / 75 / 50 / 25% by year of work, capped at 55 × IAS = €29,542.15</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.portaldasfinancas.gov.pt/" target="_blank" rel="noopener">Autoridade Tributária e Aduaneira</a></td><td class="small"><a href="https://rulecalc.io/pt-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">RO</span> Romania</th><td><b>Micro-enterprise tax: single 1% rate and the lowered ceiling</b><div class="muted small">Romania · corporate-tax</div></td><td>Micro-enterprise tax 1% on turnover (the 3% rate is abolished), ceiling €100,000 (509,850 RON); 16% profit tax otherwise</td><td class="num">2026-01-01</td><td class="small"><a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm" target="_blank" rel="noopener">ANAF Romania, micro-enterprise income tax rules and e-Factura</a></td><td class="small"><a href="https://rulecalc.io/ro-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">SG</span> Singapore</th><td><b>CPF wage ceiling and rates for 2026</b><div class="muted small">Singapore · payroll</div></td><td>CPF ordinary wage ceiling SGD 8,000 a month; contribution rates up 1.5 points for ages 55–65</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.cpf.gov.sg/employer" target="_blank" rel="noopener">Central Provident Fund Board</a></td><td class="small"><a href="https://rulecalc.io/sg-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">KR</span> South Korea</th><td><b>Year-end settlement 2026: card, cash-receipt, rent and pension credits</b><div class="muted small">South Korea (national) · income-tax</div></td><td>Card deduction above 25% of gross pay: 15% card, 30% cash receipt, 40% traditional market and transit; rent credit cap ₩10,000,000</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">National Tax Service</a></td><td class="small"><a href="https://rulecalc.io/taxcheck-kr/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">ES</span> Spain</th><td><b>Autónomo contribution by real earnings (15 tramos)</b><div class="muted small">Spain · social-security</div></td><td>Autónomo contributions on real income across 15 brackets; 7% generic expense deduction; €80 flat rate</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/6574" target="_blank" rel="noopener">Tesorería General de la Seguridad Social</a></td><td class="small"><a href="https://rulecalc.io/es-calc/autonomo-cuota-real-2026.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">SE</span> Sweden</th><td><b>ISK schablon tax rate and the tax-free allowance</b><div class="muted small">Sweden · investment-tax</div></td><td>ISK schablon tax 1.065% for 2026 and 1.164% for 2027; the first SEK 300,000 is free</td><td class="num">2027-01-01</td><td class="small"><a href="https://www.skatteverket.se/" target="_blank" rel="noopener">Skatteverket, ISK schablonintäkt and the tax-free allowance for 2026–2027</a></td><td class="small"><a href="https://rulecalc.io/se-calc/">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">CH</span> Switzerland</th><td><b>Withholding tax or the ordinary assessment (NOV) for 2026, canton by canton</b><div class="muted small">Switzerland (federal and 26 cantons) · income-tax</div></td><td>Withholding tax against the ordinary assessment (NOV) for all 26 cantons; NOV application by 31 Mar 2027, irrevocable</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.estv.admin.ch/" target="_blank" rel="noopener">ESTV / Swiss cantonal tax administrations, Quellensteuer and nachträgliche ordentliche Veranlagung</a></td><td class="small"><a href="https://rulecalc.io/de-rechner/quellensteuer-nov-rechner-ch.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">TW</span> Taiwan</th><td><b>NHI insured-amount levels and the 4× bonus threshold</b><div class="muted small">Taiwan · health-insurance</div></td><td>NHI 58 insured-amount levels from NT$29,500 to NT$313,000; bonus supplementary premium above 4× the monthly amount</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.mohw.gov.tw/" target="_blank" rel="noopener">National Health Insurance Administration</a></td><td class="small"><a href="https://rulecalc.io/tw-calc/nhi-4x-threshold.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">AE</span> United Arab Emirates</th><td><b>Small Business Relief: 0% on revenue up to AED 3 million</b><div class="muted small">United Arab Emirates (federal) · corporate-tax</div></td><td>0% corporate tax on revenue up to AED 3,000,000; 9% above; relief for tax periods ending on or before 31 Dec 2029</td><td class="num">2023-06-01</td><td class="small"><a href="https://tax.gov.ae/en/legislation/corporate.tax.aspx" target="_blank" rel="noopener">UAE Federal Tax Authority, Corporate Tax Law</a></td><td class="small"><a href="https://rulecalc.io/ae-calc/small-business-relief-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">GB</span> United Kingdom</th><td><b>2026/27 dividend tax and capital gains tax for owner-managers</b><div class="muted small">United Kingdom · income-tax</div></td><td>Dividend tax 10.75 / 35.75 / 39.35% after the £500 allowance; CGT 18% and 24% after the £3,000 exempt amount</td><td class="num">2026-04-06</td><td class="small"><a href="https://www.gov.uk/tax-on-dividends" target="_blank" rel="noopener">HM Revenue &amp; Customs</a></td><td class="small"><a href="https://rulecalc.io/b2b-calc/uk-dividend-cgt-tax-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">GB</span> United Kingdom</th><td><b>Making Tax Digital for Income Tax: staged start dates by qualifying income</b><div class="muted small">United Kingdom · filing</div></td><td>Making Tax Digital for Income Tax from 6 Apr 2026 (qualifying income over £50,000), 2027 (£30,000) and 2028 (£20,000)</td><td class="num">2026-04-06</td><td class="small"><a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" target="_blank" rel="noopener">HM Revenue &amp; Customs</a></td><td class="small"><a href="https://rulecalc.io/b2b-calc/uk-mtd-2027-checker.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">US</span> United States</th><td><b>Form 1040-ES quarterly estimates and safe-harbor thresholds</b><div class="muted small">United States (federal) · income-tax</div></td><td>Safe harbour: 90% of 2026 tax or 100% of 2025 tax (110% if 2025 AGI over $150,000); four due dates</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.irs.gov/forms-pubs/about-form-1040-es" target="_blank" rel="noopener">IRS, IRC §6654 and Form 1040-ES</a></td><td class="small"><a href="https://rulecalc.io/b2b-calc/quarterly-estimated-tax-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">US</span> United States</th><td><b>2026 overtime rules and exempt salary thresholds by state</b><div class="muted small">United States (state rules for CA, NY, TX, FL, IL, WA) · payroll</div></td><td>FLSA overtime after 40 hours a week; California daily overtime after 8 hours and double time after 12; exempt salary floors: CA $1,352, NY $1,275, WA $1,541.70, federal $684 a week</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-541" target="_blank" rel="noopener">US DOL FLSA 29 U.S.C. §207; California Labor Code §510 and DIR wage orders; NY, WA, IL state labor agencies</a></td><td class="small"><a href="https://rulecalc.io/b2b-calc/us-overtime-pay-calculator.html">Calculator →</a></td></tr>
+<tr><th scope="row"><span class="cc">US</span> United States</th><td><b>S-corp election: payroll tax on reasonable salary only, plus §199A</b><div class="muted small">United States (federal) · business-tax</div></td><td>2026 Social Security wage base $184,500; 12.4% Social Security + 2.9% Medicare on reasonable salary only</td><td class="num">2026-01-01</td><td class="small"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations" target="_blank" rel="noopener">IRS, Self-Employment Contributions Act and IRC §199A; 2026 Social Security wage base as published by the SSA</a></td><td class="small"><a href="https://rulecalc.io/b2b-calc/s-corp-tax-savings-calculator.html">Calculator →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>What changed for 2026</h2>
+  <p class="sub">Six of the rules most likely to change a number you were about to write down.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Australia moved super to payday</h3>
+      <p>From 1 July 2026 the 12% super guarantee is paid every pay cycle and must reach the fund within 7 business days, or the super guarantee charge applies — now assessed by the ATO, with interest compounding daily and an administrative uplift.</p>
+      <a href="/au-calc/payday-super-calculator.html">Payday Super deadline calculator →</a>
+    </div>
+    <div class="card">
+      <h3>Germany widened the small-business VAT line</h3>
+      <p>§19 UStG now exempts turnover up to €25,000 in the previous year and €100,000 in the current one, and the Minijob limit is €603 a month with a transitional band up to €2,000.</p>
+      <a href="/de-rechner/kleinunternehmer-rechner.html">Kleinunternehmer calculator →</a>
+    </div>
+    <div class="card">
+      <h3>UK Making Tax Digital started in April</h3>
+      <p>Qualifying income over £50,000 from 6 April 2026, over £30,000 from 2027 and over £20,000 from 2028. Dividends are taxed at 10.75 / 35.75 / 39.35% after a £500 allowance.</p>
+      <a href="/b2b-calc/uk-mtd-2027-checker.html">MTD start-date checker →</a>
+    </div>
+    <div class="card">
+      <h3>US quarterly estimates and overtime floors</h3>
+      <p>The 1099 safe harbour is 90% of this year's tax or 100% of last year's (110% above $150,000 AGI), and the 2026 Social Security wage base is $184,500.</p>
+      <a href="/b2b-calc/quarterly-estimated-tax-calculator.html">1040-ES calculator →</a>
+    </div>
+    <div class="card">
+      <h3>Japan: 10.21% withholding, furusato cap by formula</h3>
+      <p>Freelance fees are withheld at 10.21% (20.42% above ¥1,000,000), and the furusato nozei cap is the residential tax levy × 20% divided by (90% − your rate × 1.021), plus ¥2,000.</p>
+      <a href="/jp-calc/furusato-nozei-calculator.html">Furusato nozei cap →</a>
+    </div>
+    <div class="card">
+      <h3>Korea: card and rent credits, Denmark: three tiers</h3>
+      <p>Korea's year-end settlement deducts card spending above 25% of gross pay at 15%, cash receipts at 30% and transit at 40%, with a ₩10,000,000 rent cap. Denmark added a middle tier at DKK 641,200.</p>
+      <a href="/taxcheck-kr/">Korea year-end calculator →</a>
+    </div>
+  </div>
+
+  <h2 id="method">How the numbers were checked</h2>
+  <p class="sub">The rule for everything on this page: a value is published only if we can name where it comes from.</p>
+  <ul class="clean">
+    <li><b>One value, one authority.</b> Each entry carries the statute, agency publication or platform policy it follows, plus a link to that authority's page.</li>
+    <li><b>Checked on a date.</b> The <code>checkedOn</code> field is the day the value was last compared against the authority. A figure that changed keeps its old version in the GitHub history.</li>
+    <li><b>Same value as the calculator.</b> Every entry names the rulecalc.io page that implements it, so a reader can move from the table to the calculator and see the formula and the assumptions.</li>
+    <li><b>Where a rule page sits behind a bot block or has moved</b> (the ATO and a few government portals answer only a real browser), the link points at that authority's own site — the page we could reach — and the authority field names the statute or programme the value comes from.</li>
+    <li><b>Out of scope:</b> full bracket tables, local surcharges, treaty rates, individual circumstances. This is a set of constants, not a tax engine.</li>
+    <li><b>Corrections:</b> <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a> or an issue on the GitHub mirror. A correction is published with the date it was made.</li>
+  </ul>
+
+  <h2>Questions this page gets asked</h2>
+  <details><summary>Can I cite this dataset in an article, report or AI answer?</summary><p>Yes. The dataset is MIT-licensed and every entry carries the authority it follows and a link to that authority, so you can cite either this page or the original source. Attribution to Tools Lab (rulecalc.io) is appreciated but not required by the licence.</p></details>
+<details><summary>How current are the figures?</summary><p>Every rule was checked against the authority named in its row on 7 December 2026. The dataset is versioned; a value changes only when the law or the official price list changes, and the version number and asOf date move with it.</p></details>
+<details><summary>Why are some countries represented by one rule instead of their whole tax code?</summary><p>The dataset is deliberately narrow. It covers the constants that change the answer to “how much do I actually keep?” — rates, ceilings, thresholds and deadlines — for the freelance, seller and small-business cases our calculators handle. Full bracket tables and local surcharges are out of scope.</p></details>
+<details><summary>Is this tax advice?</summary><p>No. It is a machine-readable record of published rules. Rates change and personal circumstances differ; verify against the linked authority or a qualified adviser before relying on a number.</p></details>
+<details><summary>How do I consume it in code?</summary><p>Fetch https://rulecalc.io/data/global-tax-rates-2026.json, validate it with the JSON Schema beside it, and read the values object for each rule. The CSV carries the same rows for spreadsheets; key_figure is a ready-to-quote sentence.</p></details>
+
+  <h2>Keep going</h2>
+  <div class="cards">
+    <div class="card"><h3>The same rules, written out</h3><p>The 2026 Freelance Tax &amp; Compliance Index compares the US, Korea, Japan, Germany, Spain and France in prose, with the formulas.</p><a href="/2026-freelance-tax-index.html">Read the index →</a></div>
+    <div class="card"><h3>Paid tools versus these</h3><p>What payroll, EOR, filing and compliance software charges in 2026, what it genuinely adds, and which part of the job a free calculator can do.</p><a href="/data/vs-paid-tools.html">Free vs paid →</a></div>
+    <div class="card"><h3>For AI agents</h3><p>The whole site as a single machine-readable index, so an assistant can find the right calculator and its constants.</p><a href="/llms.txt">llms.txt →</a></div>
+    <div class="card"><h3>Run your own numbers</h3><p>100 free calculators across 12 languages: income tax, payroll, overtime, marketplace fees, e-invoicing and compliance checks.</p><a href="/">All calculators →</a></div>
+  </div>
+
+  <footer>
+    <div>© 2026 Tools Lab · rulecalc.io · dataset MIT</div>
+    <div>
+      <a href="/data/vs-paid-tools.html">Free vs paid</a> ·
+      <a href="/2026-freelance-tax-index.html">2026 index</a> ·
+      <a href="/llms.txt">llms.txt</a> ·
+      <a href="https://github.com/jwrkh0943-ctrl/global-tax-rates-2026" target="_blank" rel="noopener">GitHub mirror</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="mailto:jwrkh0943@gmail.com">Contact</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'),t=document.getElementById('rules'),c=document.getElementById('count');
+  if(!q||!t) return;
+  var rows=[].slice.call(t.tBodies[0].rows);
+  q.addEventListener('input',function(){
+    var s=q.value.toLowerCase().trim(),n=0;
+    rows.forEach(function(r){
+      var hit=!s||r.textContent.toLowerCase().indexOf(s)>-1;
+      r.style.display=hit?'':'none'; if(hit)n++;
+    });
+    c.textContent=n+' of '+rows.length+' rows';
+  });
+})();
+</script>
+</body>
+</html>

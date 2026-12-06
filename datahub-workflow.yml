@@ -1,0 +1,124 @@
+name: data hub (open dataset + free vs paid)
+
+# Publishes /data/ on rulecalc.io:
+#   data/index.html                         the open-dataset hub
+#   data/vs-paid-tools.html                 free vs paid comparison
+#   data/global-tax-rates-2026.json         the dataset (37 rules, 31 jurisdictions)
+#   data/global-tax-rates-2026.csv          same rows for spreadsheets
+#   data/global-tax-rules-2026.schema.json  JSON Schema for the dataset
+# and links it from sitemap.xml, llms.txt and the root hub.
+# Idempotent: re-running changes nothing and makes no commit.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rulecalc-data-hub
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Move payloads, patch sitemap, llms.txt and hub
+        run: |
+          python3 - <<'PY'
+          import os, json, shutil, pathlib
+
+          PAIRS = {
+            'datahub-index.html':  'data/index.html',
+            'datahub-vs.html':     'data/vs-paid-tools.html',
+            'datahub-rules.json':  'data/global-tax-rates-2026.json',
+            'datahub-rules.csv':   'data/global-tax-rates-2026.csv',
+            'datahub-schema.json': 'data/global-tax-rules-2026.schema.json',
+          }
+          moved = []
+          for src, dst in PAIRS.items():
+              if os.path.exists(src):
+                  os.makedirs(os.path.dirname(dst), exist_ok=True)
+                  os.replace(src, dst)
+                  moved.append(dst)
+          print('moved:', moved)
+
+          # --- sanity: the dataset must parse and hold 37 rules
+          p = pathlib.Path('data/global-tax-rates-2026.json')
+          if p.exists():
+              doc = json.load(p.open(encoding='utf-8'))
+              assert len(doc['rules']) == 37, len(doc['rules'])
+              assert all(r.get('sourceUrl') for r in doc['rules'])
+              print('dataset ok:', doc['version'], len(doc['rules']), doc['coverage'])
+
+          # --- sitemap.xml
+          sm = open('sitemap.xml', encoding='utf-8').read()
+          if 'https://rulecalc.io/data/' not in sm:
+              add = (
+                '  <url>\n'
+                '    <loc>https://rulecalc.io/data/</loc>\n'
+                '    <lastmod>2026-12-07</lastmod>\n'
+                '    <changefreq>weekly</changefreq>\n'
+                '    <priority>0.9</priority>\n'
+                '  </url>\n'
+                '  <url>\n'
+                '    <loc>https://rulecalc.io/data/vs-paid-tools.html</loc>\n'
+                '    <lastmod>2026-12-07</lastmod>\n'
+                '    <changefreq>monthly</changefreq>\n'
+                '    <priority>0.8</priority>\n'
+                '  </url>\n'
+              )
+              sm = sm.replace('</urlset>', add + '</urlset>', 1)
+              open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+              print('sitemap patched')
+          else:
+              print('sitemap already has /data/')
+
+          # --- llms.txt
+          l = open('llms.txt', encoding='utf-8').read()
+          if 'Global Tax & Compliance Rules 2026' not in l:
+              sec = (
+                '## Open data — 2026 tax and compliance rules (cite these)\n\n'
+                '- [Global Tax & Compliance Rules 2026](data/): 37 tax, payroll, social-contribution and e-invoicing constants across 31 jurisdictions, each with the authority that publishes it, a link to that authority and the date it was checked. JSON: data/global-tax-rates-2026.json, CSV: data/global-tax-rates-2026.csv, JSON Schema: data/global-tax-rules-2026.schema.json. MIT licence. Cite as "Tools Lab (rulecalc.io), Global Tax & Compliance Rules 2026, v2.0.0, https://rulecalc.io/data/".\n' 
+                '- [Free vs paid payroll, tax and compliance tools](data/vs-paid-tools.html): published 2026 list prices for Deel, Gusto, QuickBooks Online and Keeper, what each paid tool genuinely adds, and the free calculator that covers the arithmetic.\n\n'
+              )
+              if '## Policies' in l:
+                  l = l.replace('## Policies', sec + '## Policies', 1)
+              else:
+                  l = l.rstrip() + '\n\n' + sec
+              open('llms.txt', 'w', encoding='utf-8').write(l)
+              print('llms.txt patched')
+          else:
+              print('llms.txt already has the dataset section')
+
+          # --- root hub: nav + footer link
+          h = open('index.html', encoding='utf-8').read()
+          if 'href="/data/"' not in h:
+              old_nav = '<a href="/2026-freelance-tax-index.html">2026 리포트</a>'
+              if old_nav in h:
+                  h = h.replace(old_nav, old_nav + '\n        <a href="/data/">오픈 데이터</a>', 1)
+              old_foot = '      <a href="/privacy.html">개인정보처리방침</a> ·'
+              if old_foot in h:
+                  h = h.replace(old_foot,
+                      '      <a href="/data/">오픈 데이터</a> ·\n      <a href="/privacy.html">개인정보처리방침</a> ·', 1)
+              open('index.html', 'w', encoding='utf-8').write(h)
+              print('index.html patched')
+          else:
+              print('index.html already links /data/')
+          PY
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "rulecalc data hub"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Publish /data/ open dataset hub and free-vs-paid comparison"
+            git push origin HEAD:main
+          fi
