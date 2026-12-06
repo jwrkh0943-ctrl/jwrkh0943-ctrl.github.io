@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaaS Exit Valuation Calculator 2026: SDE &amp; ARR Multiples</title>
+<meta name="description" content="2026 SDE and ARR multiples for a micro SaaS or web tool: a price range, the 0–100 score behind it, net proceeds after marketplace fees, and the 90-day plan that lifts the price.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/b2b-calc/saas-exit-valuation-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="B2B Calc Lab">
+<meta property="og:title" content="What your SaaS is worth at exit — and what moves the multiple">
+<meta property="og:description" content="A price range on 2026 marketplace multiples, the score behind the number, the fees Acquire, Flippa, Quiet Light and FE International take, and the 90-day plan that raises the price.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/b2b-calc/saas-exit-valuation-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233355ff'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('b2b-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"SaaS Exit Valuation Calculator (SDE and ARR multiples)",
+  "url":"https://jwrkh0943-ctrl.github.io/b2b-calc/saas-exit-valuation-calculator.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any browser",
+  "browserRequirements":"Requires JavaScript",
+  "inLanguage":"en",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Estimates a sale price range for a micro SaaS or content-led web tool from monthly recurring revenue, seller discretionary earnings, growth, churn, traffic concentration, founder hours, operating history and stack, using 2026 marketplace multiples; scores the business 0–100, itemises the premium and discount factors, subtracts Acquire.com, Flippa, Quiet Light, FE International and Escrow.com fees, and lists the 90-day actions that raise the price.",
+  "featureList":["Conservative, base and upper price bands in US dollars","SDE multiple and implied ARR multiple","0–100 exit score with itemised premium and discount factors","Net proceeds after marketplace commission and escrow","90-day exit checklist ranked by dollars gained","2026 benchmark table with sources","Runs in the browser, no upload"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"B2B calculators","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/"},
+    {"@type":"ListItem","position":2,"name":"SaaS exit valuation calculator","item":"https://jwrkh0943-ctrl.github.io/b2b-calc/saas-exit-valuation-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What multiple does a micro SaaS sell for in 2026?",
+     "acceptedAnswer":{"@type":"Answer","text":"Between roughly 2.5 and 4 times annual profit. Acquire.com's January 2026 multiples report recorded a median confirmed profit multiple of 3.9x for SaaS in both 2024 and 2025 across 129 deals, split 3.7x under $100,000 of profit and 3.9x between $100,000 and $1 million. Flippa's H1 2026 report puts its SaaS sales at an average of 2.47x profit with the top quartile at 4.06x. A study of 651 live Acquire listings in July 2026 found a median asking multiple of 3.4x profit and 2.0x revenue. That is 20 to 48 times monthly profit, not the 4x ARR figure quoted for venture-scale software."}},
+    {"@type":"Question","name":"Why does the calculator price on SDE instead of ARR?",
+     "acceptedAnswer":{"@type":"Answer","text":"Because below a few million of revenue the buyer is replacing an owner, not buying a growth story. SDE is profit before the owner's salary, and marketplace data is reported on that basis: 71% average margins and a 3.9x profit multiple on Acquire, 2.47x on Flippa. The 4.8x ARR figure that circulates comes from a model fitted to bootstrapped companies with $3 million to $20 million of ARR, 15% growth and 103% net revenue retention; a product at $60,000 ARR is a different asset. The calculator still prints the implied ARR multiple so you can see where 3.9x profit lands against revenue, which at a 71% margin is about 2.8x."}},
+    {"@type":"Question","name":"How much do marketplace fees take out of the price?",
+     "acceptedAnswer":{"@type":"Answer","text":"On a $150,000 sale: Acquire.com charges 8% under $250,000, which is $12,000, plus half of Escrow.com's 1.9% ($2,850), so $13,425 and 9.0% of the price. Flippa charges a 10% success fee, $15,000, and its help centre says the buyer pays escrow, so 10.0%. Quiet Light charges 10% of the first $1 million with a $25,000 minimum, which is 16.7% at this size. FE International's self-serve marketplace charges 5% under $250,000, $7,500, plus the same escrow half, $8,925 and 6.0%. Every route also has a monthly or listing fee of $0 to $699, and capital gains tax is on top and is not modelled."}},
+    {"@type":"Question","name":"Does depending on one traffic channel really cut the price?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes, and it is the discount buyers mention first. Empire Flippers lists stability and diversity of traffic among the factors that set the multiple, because a site that lives on one search engine is one algorithm update away from a write-down. In this model a single channel scores 3 of 14 points on concentration, two channels 10 and three or more 13 to 14, and that row is worth up to 14% of the price. The channel itself matters too: direct and brand traffic scores highest, paid advertising lowest, because paid traffic stops the month the budget does."}},
+    {"@type":"Question","name":"How much does churn change the valuation?",
+     "acceptedAnswer":{"@type":"Answer","text":"Churn is the second-largest lever after profit scale. ChartMogul's November 2026 benchmark, drawn from 2,620 companies, puts the median monthly customer churn at 5.6%, and at 6.5% for companies under $300,000 ARR, with the top quartile below 3.2%. In this model monthly churn of 2% or less scores 14 to 16 of 16 points, 4% scores 8, and more than 5.5% scores 5 or less. Moving from 4% to 2% is typically worth 8 to 12% of the sale price, because the buyer is buying the revenue that survives the first year."}},
+    {"@type":"Question","name":"How many hours a week can a buyer tolerate?",
+     "acceptedAnswer":{"@type":"Answer","text":"Under ten is where the premium is. Most buyers on Acquire, Flippa and Empire Flippers are buying a cash-flow asset or a second job they can run part-time, not a full-time role, and a business that needs 30 hours a week of the founder is priced as a job: the buyer has to hire, and the hire comes out of the price. Ten hours a week scores 12 of 14 points here, twenty scores 9, forty scores 2. Documenting the operations and handing support to a part-time operator is usually the cheapest single improvement on this list."}},
+    {"@type":"Question","name":"What does the 90-day checklist actually change?",
+     "acceptedAnswer":{"@type":"Answer","text":"Each item re-runs the model with one input changed, so the dollar figure beside it is the price difference from that action alone, not a promise. Reducing founder hours to ten, cutting churn to 2%, adding a third traffic channel, producing twelve months of statements that tie to the bank and reaching 24 months of trading typically add 8% to 20% each; done together they commonly lift the price by half or more. The list is ranked by dollars gained so the first item is the one to start on Monday."}},
+    {"@type":"Question","name":"Is this the price I will actually get?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate built from published 2026 medians, not an appraisal, and the base figure is closer to a well-prepared asking price than a closing price. Empire Flippers reports that its businesses sold for an average of 86% of the listing price over 131 days, and 38 of its 129 sales under $300,000 in 2025 included an earnout, so part of the headline number was paid later and only on performance. Expect the conservative band to be nearer the first offer and the upper band to need a competitive process."}}
+  ]
+}
+</script>
+<style>:root {
+  --bg:#f4f6fb; --bg-soft:#eaeef7; --card:#ffffff; --card-2:#f8fafd;
+  --line:#e3e8f2; --line-strong:#ccd5e6;
+  --text:#0c1424; --text-2:#2f3d55; --muted:#66748c;
+  --brand:#3355ff; --brand-dark:#1f3ad1; --brand-soft:#eaf0ff;
+  --mint:#0b8f70; --mint-soft:#e3f7f0;
+  --coral:#d94a2f; --coral-soft:#fdeeea;
+  --amber:#a86a00; --amber-soft:#fff4dd;
+  --violet:#6b3fd4;
+  --shadow:0 1px 2px rgba(12,20,36,.04), 0 14px 34px -20px rgba(12,20,36,.28);
+  --shadow-lg:0 2px 8px rgba(12,20,36,.05), 0 36px 70px -36px rgba(12,20,36,.34);
+  --radius:18px; --radius-sm:12px;
+  --font:"Inter","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --max:1140px;
+}
+html[data-theme="dark"]{
+  --bg:#080c15; --bg-soft:#0e1523; --card:#111a2b; --card-2:#162034;
+  --line:#22304a; --line-strong:#31425f;
+  --text:#eef3fb; --text-2:#c5d0e3; --muted:#93a1bb;
+  --brand:#7c98ff; --brand-dark:#5f80ff; --brand-soft:#182647;
+  --mint:#38d6b2; --mint-soft:#0f2f2a;
+  --coral:#ff8f77; --coral-soft:#3a1c17;
+  --amber:#f2b44c; --amber-soft:#3a2b0d;
+  --violet:#b79bff;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 40px -26px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.45), 0 44px 84px -44px #000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.03em;font-weight:780}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.15em}
+li{margin:.3em 0}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.skip-link:focus{top:12px}
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--brand),var(--violet));color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.brand-name{font-weight:780;letter-spacing:-.03em;font-size:17px}
+.brand-name span{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--text-2);font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.nav a:hover{background:var(--bg-soft);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
+.theme-toggle{min-width:52px;height:36px;flex:0 0 auto;padding:0 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.theme-toggle:hover{border-color:var(--line-strong)}
+.page{max-width:var(--max);margin:0 auto;padding:0 20px 72px}
+.hero{padding:40px 0 6px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.045em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--brand),var(--violet) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:14px;font-size:clamp(15px,1.7vw,17.5px);color:var(--text-2);max-width:680px}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.section{margin:48px 0 0}
+.section-head{max-width:760px;margin-bottom:18px}
+.section-head h2{font-size:clamp(21px,2.8vw,28px)}
+.section-head p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.calc-wrap{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.calc-card{position:sticky;top:78px}
+.calc-card h2{font-size:18px}
+.calc-card .calc-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.field{margin-top:16px}
+.field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--text-2)}
+.field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+.input-row{display:flex;align-items:stretch;margin-top:7px;border:1px solid var(--line-strong);border-radius:11px;background:var(--card-2);overflow:hidden}
+.input-row:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.input-row input,.input-row select{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font-size:16px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;font-family:inherit}
+.input-row input:focus,.input-row select:focus{outline:none}
+.input-row .unit{display:grid;place-items:center;padding:0 12px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--bg-soft);border-left:1px solid var(--line);white-space:nowrap}
+input[type="range"]{width:100%;margin-top:10px;accent-color:var(--brand)}
+.seg{display:flex;gap:4px;margin-top:7px;padding:4px;background:var(--bg-soft);border-radius:11px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:transparent;color:var(--text-2);font-weight:650;font-size:12.5px;padding:8px 6px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.field-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.calc-actions{display:flex;gap:8px;margin-top:18px}
+.calc-actions .btn{flex:1}
+details.adv{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:0 14px}
+details.adv summary{cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:700;color:var(--text-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";color:var(--muted);font-weight:700}
+details.adv[open] summary::after{content:"\2212"}
+details.adv .field:first-of-type{margin-top:4px}
+details.adv .field:last-of-type{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.result-card{padding:0;overflow:hidden}
+.result-head{padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-2),var(--card));display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.rh-label{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rh-value{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.rh-sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:420px}
+.result-body{padding:8px 22px 20px}
+.result-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.result-tbl th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 8px 8px;border-bottom:1px solid var(--line)}
+.result-tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.result-tbl tr:last-child td{border-bottom:0}
+.result-tbl .v-name{font-weight:650}
+.result-tbl .v-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.result-tbl .v-cost{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.result-tbl tr.is-total td{background:var(--card-2);font-weight:800}
+.result-tbl tr.is-total .v-name small{font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi dt{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi dd{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi dd small{font-size:12px;font-weight:600;color:var(--muted)}
+.result-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--card-2);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.good{background:var(--mint-soft);color:var(--mint)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.bad{background:var(--coral-soft);color:var(--coral)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin-top:18px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.data th,table.data td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data thead th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;background:var(--card-2)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data .rowlabel{font-weight:700}
+table.data small{color:var(--muted);font-size:11.5px}
+table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+.callout{border-radius:var(--radius-sm);padding:16px 18px;border:1px solid var(--line);background:var(--card-2);display:flex;gap:12px;margin-top:16px;font-size:14px;color:var(--text-2)}
+.callout .ci{font-size:18px;line-height:1.3}
+.callout strong{color:var(--text)}
+.callout.watch{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:color-mix(in srgb,var(--amber-soft) 60%,var(--card))}
+.callout.info{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.callout.bad{border-color:color-mix(in srgb,var(--coral) 35%,var(--line));background:color-mix(in srgb,var(--coral-soft) 60%,var(--card))}
+.cta-card{margin-top:18px;border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta-card h3{font-size:18px}
+.cta-card p{color:var(--text-2);font-size:14px;margin-top:6px;max-width:560px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.disclosure{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.prose{max-width:780px}
+.prose h2{font-size:clamp(21px,2.6vw,26px);margin-top:34px}
+.prose h3{font-size:17.5px;margin-top:24px}
+.prose p{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose ul,.prose ol{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.prose li strong{color:var(--text)}
+.prose .note{color:var(--muted);font-size:13.5px}
+.prose code{font-family:var(--mono);font-size:13.5px;background:var(--bg-soft);padding:1px 5px;border-radius:5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 18px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:700;font-size:18px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;color:var(--text-2);font-size:14.5px}
+.sources{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.sources li{margin:.4em 0}
+.sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card{display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong);text-decoration:none}
+.tool-card .tc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;color:var(--text)}
+.tool-card p{color:var(--muted);font-size:14px}
+.tool-card .tc-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.tool-card .tc-tag{color:var(--muted)}
+.tool-card .tc-go{color:var(--brand);font-weight:700}
+.related{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.related h2{font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.related-links a{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:13.5px;font-weight:650}
+.related-links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.site-footer{border-top:1px solid var(--line);background:var(--card);margin-top:64px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:26px 20px 38px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);font-size:13.5px;color:var(--muted)}
+.footer-inner h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:8px}
+.footer-inner a{color:var(--text-2)}
+.footer-links{display:grid;gap:6px}
+.footer-inner .more-tools{grid-column:1 / -1;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);padding:16px 18px}
+.more-tools h4{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.mt-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.mt-links a{font-size:13.5px;color:var(--text-2);padding:2px 0;border-bottom:1px solid transparent}
+.mt-links a:hover{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.mt-links a.is-current{color:var(--brand);font-weight:700}
+.footer-legal{border-top:1px solid var(--line);padding:14px 20px 26px;max-width:var(--max);margin:0 auto;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.nowrap{white-space:nowrap}
+@media(max-width:980px){
+  .calc-wrap{grid-template-columns:1fr}
+  .calc-card{position:static}
+  .grid-3{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .header-inner{flex-wrap:wrap;gap:10px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}
+  .nav a{padding:6px 8px}
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .page{padding:0 14px 56px}
+  .card{padding:18px}
+  .result-head{padding:18px}
+  .result-body{padding:4px 14px 16px}
+  .result-tbl thead{display:none}
+  .result-tbl,.result-tbl tbody,.result-tbl tr,.result-tbl td{display:block;width:100%}
+  .result-tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .result-tbl td{border:0;padding:2px 0}
+  .result-tbl .v-cost{text-align:left;margin-top:4px}
+  .footer-inner{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+  table.data{min-width:480px}
+}
+.check{margin-top:12px;color:var(--text-2);font-size:15.5px}
+.check li{margin:.6em 0}
+.check strong{color:var(--text)}
+@media(max-width:720px){table.data{min-width:0;font-size:12.5px}table.data th,table.data td{padding:8px 6px}table.data .rowlabel small{display:block}table.data th.n,table.data td.n{white-space:normal}}
+@media(max-width:720px){.nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav a{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
+  .result-card{box-shadow:none;border-color:#bbb}
+}
+
+/* page-level hardening: keep long selects and the grid inside the viewport */
+.calc-wrap{grid-template-columns:minmax(0,390px) minmax(0,1fr)}
+.field,.input-row{min-width:0}
+.callout>div{min-width:0}
+.callout code{overflow-wrap:anywhere}
+
+.as-row{min-width:0}
+.as-row .input-row{flex:1 1 0;min-width:0}
+.as-row select{width:100%}
+@media(max-width:520px){.as-row{display:grid!important;grid-template-columns:1fr}}
+.input-row select,.input-row input{min-width:0;max-width:100%}
+textarea{max-width:100%}
+@media(max-width:980px){.calc-wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Payment calendar */
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;box-shadow:var(--shadow);position:relative}
+.qcard.is-next{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent),var(--shadow)}
+.qcard.is-past{background:var(--card-2)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.qq{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.qtag{font-size:10.5px;font-weight:750;padding:2px 7px;border-radius:999px;background:var(--bg-soft);color:var(--muted);white-space:nowrap}
+.qtag.next{background:var(--brand-soft);color:var(--brand)}
+.qtag.past{background:var(--amber-soft);color:var(--amber)}
+.qdate{font-size:13px;font-weight:700;margin-top:8px;line-height:1.35}
+.qperiod{font-size:11.5px;color:var(--muted);margin-top:2px}
+.qamt{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.qsafe{font-size:11.5px;color:var(--muted);margin-top:3px}
+.qfoot{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.deadline{margin-top:18px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:color-mix(in srgb,var(--brand-soft) 55%,var(--card));border-radius:var(--radius);padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--text-2)}
+.deadline strong{color:var(--text)}
+.deadline .dl-count{font-weight:800;color:var(--brand);white-space:nowrap}
+.chart-card{margin-top:16px;padding:18px 20px}
+.chart-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.chart-head h3{font-size:15.5px}
+.chart-head span{font-size:12px;color:var(--muted)}
+.chart-svg{width:100%;height:auto;margin-top:10px;display:block;overflow:visible}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.kpi dd small{display:block;margin-top:2px}
+
+@media (max-width:760px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.qgrid{grid-template-columns:1fr}}
+
+/* payment-fee page additions */
+.bar{height:7px;border-radius:999px;background:var(--bg-soft);position:relative;overflow:hidden;min-width:54px;margin-top:5px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--brand)}
+.cmp-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.cmp-tbl th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cmp-tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp-tbl tr:last-child td{border-bottom:0}
+.cmp-tbl tr.is-sel td{background:var(--brand-soft)}
+.cmp-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-tbl .who b{display:block;font-weight:750}
+.cmp-tbl .who small{color:var(--muted);display:block;margin-top:2px;font-size:11.5px;line-height:1.35}
+.tag-mor{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:var(--mint-soft);color:var(--mint);margin-left:6px;vertical-align:1px}
+.tag-end{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--coral-soft);color:var(--coral);margin-left:6px;vertical-align:1px}
+.mini-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.mode-hint{font-size:12px;color:var(--muted);margin-top:7px}
+.rows-tight td{padding-top:9px;padding-bottom:9px}
+@media(max-width:520px){.cmp-tbl{min-width:560px}}
+/* Exit valuation page additions */
+.tag-neutral{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:var(--bg-soft);color:var(--muted);border:1px solid var(--line);vertical-align:1px}
+.sc-val{color:var(--muted);font-size:11.5px}
+.score-tbl td{vertical-align:top}
+.score-tbl td:nth-child(2){white-space:nowrap}
+.score-tbl .sc-note{color:var(--text-2);font-size:12.5px;line-height:1.45;min-width:220px}
+.exit-card{padding:0;overflow:hidden}
+.exit-list{list-style:none;padding:0;margin:0}
+.exit-item{padding:16px 20px;border-bottom:1px solid var(--line)}
+.exit-item:last-child{border-bottom:0}
+.exit-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;cursor:pointer;margin:0}
+.exit-head input{margin:0 2px 0 0;accent-color:var(--brand);width:16px;height:16px;flex:0 0 auto;transform:translateY(2px)}
+.exit-title{font-weight:720;font-size:14.5px;flex:1 1 auto;min-width:200px}
+.exit-gain{font-weight:800;font-variant-numeric:tabular-nums;color:var(--mint);white-space:nowrap}
+.exit-target{margin:6px 0 0 28px;font-size:12px;color:var(--muted)}
+.exit-note{margin:6px 0 0 28px;font-size:13px;color:var(--text-2);line-height:1.5}
+.exit-summary{padding:16px 20px;background:var(--card-2);border-top:1px solid var(--line);font-size:14px;color:var(--text-2)}
+.exit-summary:empty{display:none}
+.sum-gain{font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums;margin-left:4px}
+.sum-note{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.bench-tbl td small,.bench-tbl th small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4}
+.bench-tbl td{vertical-align:top}
+.bench-tbl td:first-child{min-width:170px}
+@media(max-width:520px){
+  .score-tbl .sc-note{min-width:180px}
+  .exit-head{gap:6px}
+  .exit-gain{flex:1 1 100%;padding-left:26px}
+}
+
+/* the header menu wraps instead of hiding items behind a horizontal scroll */
+@media(max-width:720px){
+  .nav{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:2px}
+  .nav a{font-size:12.5px;padding:6px 8px}
+}
+</style>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<link rel="stylesheet" href="nav.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="B2B Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">B2B</span>
+      <span class="brand-name">B2B <span>Calc</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="saas-exit-valuation-calculator.html" aria-current="page">Exit value</a>
+      <a href="payment-fee-calculator.html">Payment fees</a>
+      <a href="payroll-overtime-calculator.html">Payroll &amp; OT</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
+      <a href="global-hire-cost-calculator.html">Global hiring</a>
+      <a href="s-corp-tax-savings-calculator.html">S-corp</a>
+      <a href="index.html">All tools</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+  </div>
+</header>
+<main class="page" id="main">
+  <section class="hero">
+    <span class="eyebrow">Exit &middot; micro SaaS &amp; web tools &middot; 2026 marketplace data</span>
+    <h1>What a buyer would pay for your SaaS &mdash; <span class="hl">and the short list that moves the number.</span></h1>
+    <p class="hero-sub">Three years of falling multiples have left a market that pays for profit and almost nothing else. In 2026 a small SaaS sells for 2.5 to 4 times annual SDE, a content-led tool for 2.0 to 2.5 times, and the difference between the best and the average business in the same category is now wider than the difference between categories. Enter your numbers once and see the range, the score behind it, what each marketplace would leave you after commission and escrow, and the 90-day work that a buyer would actually pay extra for.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>Benchmarks read December 2026</span>
+      <span>SDE &amp; ARR multiples &middot; 4 sale routes</span>
+      <span>Runs offline in your browser</span>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="c-form" onsubmit="return false">
+        <h2>Your business</h2>
+        <p class="calc-sub">Defaults: a $4,200 MRR tool making $3,100 a month in profit, growing 18%, 3.2% monthly churn, SEO-led, 12 hours a week, 26 months old.</p>
+
+        <div class="field">
+          <label id="preset-label">Start from an example</label>
+          <div class="seg" role="group" aria-labelledby="preset-label">
+            <button type="button" class="preset" data-preset="solo" aria-pressed="false">Solo, SEO-led</button>
+            <button type="button" class="preset" data-preset="established" aria-pressed="false">Established, diversified</button>
+            <button type="button" class="preset" data-preset="content" aria-pressed="false">Content-led network</button>
+          </div>
+          <p class="mode-hint" id="preset-hint">Any example fills the fields below; every figure stays editable.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-mrr">Monthly recurring revenue <span class="hint">MRR, before fees</span></label>
+          <div class="input-row">
+            <span class="unit">$</span>
+            <input id="i-mrr" type="number" min="0" max="5000000" step="50" value="4200" inputmode="decimal" aria-label="Monthly recurring revenue in US dollars">
+          </div>
+          <p class="field-note">Recurring subscription revenue only. One-off sales and services belong in the profit figure, not here.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-sde">Monthly net profit <span class="hint">SDE, before your own salary</span></label>
+          <div class="input-row">
+            <span class="unit">$</span>
+            <input id="i-sde" type="number" min="-100000" max="5000000" step="50" value="3100" inputmode="decimal" aria-label="Monthly seller discretionary earnings in US dollars">
+          </div>
+          <p class="field-note">Add your own salary and personal costs back to net profit. This is the number buyers multiply. Zero or negative switches the price to a revenue basis.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-growth">Growth over the last 12 months <span class="hint">%</span></label>
+          <div class="input-row">
+            <input id="i-growth" type="number" min="-100" max="1000" step="1" value="18" inputmode="decimal" aria-label="Twelve-month revenue growth in percent">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-note">Trailing twelve months against the twelve before. Negative is allowed: a falling business is priced on profit with no premium.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-churn">Monthly churn <span class="hint">customers, %</span></label>
+          <div class="input-row">
+            <input id="i-churn" type="number" min="0" max="100" step="0.1" value="3.2" inputmode="decimal" aria-label="Monthly customer churn rate in percent">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-note">Customers paying last month who are not paying this month, divided by last month's customers. The median SaaS company loses 5.6% a month.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-channel">Main traffic channel</label>
+          <div class="input-row">
+            <select id="i-channel" aria-label="Main traffic channel">
+              <option value="seo" selected>Organic search &mdash; SEO and content</option>
+              <option value="paid">Paid advertising &mdash; Google, Meta, X</option>
+              <option value="affiliate">Affiliates and referrals</option>
+              <option value="direct">Direct and brand &mdash; newsletter, app, word of mouth</option>
+            </select>
+          </div>
+          <p class="field-note">The channel that brings the largest share of sessions. Direct traffic scores highest, paid the lowest.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-channels">Channels with at least 15% of traffic</label>
+          <div class="input-row">
+            <select id="i-channels" aria-label="Number of traffic channels above fifteen percent">
+              <option value="1">One &mdash; a single source carries it</option>
+              <option value="2" selected>Two</option>
+              <option value="3">Three or more</option>
+            </select>
+          </div>
+          <p class="field-note">Concentration is the discount buyers apply first. One channel scores 3 of 14 points on this row; three scores up to 14.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-hours">Founder hours a week <span class="hint">you, on the business</span></label>
+          <div class="input-row">
+            <input id="i-hours" type="number" min="0" max="168" step="1" value="12" inputmode="decimal" aria-label="Founder hours per week">
+            <span class="unit">h</span>
+          </div>
+          <p class="field-note">Everything the business needs from you: support, code, content, billing. Ten or fewer is where the premium starts.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-months">Months operating <span class="hint">since first paying customer</span></label>
+          <div class="input-row">
+            <input id="i-months" type="number" min="0" max="1200" step="1" value="26" inputmode="decimal" aria-label="Months since the first paying customer">
+            <span class="unit">mo</span>
+          </div>
+          <p class="field-note">Twenty-four months lets a buyer see a full year against another. Under twelve, most buyers will not run a process.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-stack">Tech stack</label>
+          <div class="input-row">
+            <select id="i-stack" aria-label="Technology stack">
+              <option value="standard" selected>Standard code &mdash; Next.js/React, Node, Postgres</option>
+              <option value="wordpress">WordPress or a known CMS and plugin set</option>
+              <option value="nocode">No-code &mdash; Bubble, Webflow, Airtable, Zapier</option>
+              <option value="custom">Custom, legacy or a stack few developers know</option>
+            </select>
+          </div>
+          <p class="field-note">Buyers pay for what their own developer can maintain after you leave.</p>
+        </div>
+
+        <div class="field">
+          <label for="i-verify">How verifiable are the numbers?</label>
+          <div class="input-row">
+            <select id="i-verify" aria-label="Verifiability of the financials">
+              <option value="clean">Twelve months of statements that tie to the P&amp;L</option>
+              <option value="partial" selected>Some months reconcilable</option>
+              <option value="manual">Manual invoices and a spreadsheet</option>
+            </select>
+          </div>
+          <p class="field-note">Clean financials are the cheapest discount to remove: two weeks of bookkeeping, worth up to 8% of the price here.</p>
+        </div>
+
+        <p class="disclosure">No account, no server. Nothing you type leaves this page.</p>
+      </form>
+
+      <div>
+        <div class="card result-card" id="resultCard" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <div class="rh-label" id="r-label">Indicative sale price</div>
+              <div class="rh-value num" id="r-base">&mdash;</div>
+              <div class="rh-sub" id="r-sub">Enter your numbers to see the range.</div>
+            </div>
+            <div><span class="pill" id="r-pill">&mdash;</span></div>
+          </div>
+          <div class="result-body">
+            <table class="result-tbl">
+              <tbody id="band-rows"></tbody>
+            </table>
+            <div class="kpis">
+              <div class="kpi"><dt>SDE multiple</dt><dd class="num" id="k-sde">&mdash;</dd><dd><small>price &divide; annual SDE</small></dd></div>
+              <div class="kpi"><dt>Implied ARR multiple</dt><dd class="num" id="k-arr">&mdash;</dd><dd><small>price &divide; ARR</small></dd></div>
+              <div class="kpi"><dt>Exit score</dt><dd class="num" id="k-score">&mdash;</dd><dd><small>out of 100</small></dd></div>
+            </div>
+            <p class="note-line" id="r-note"></p>
+            <div id="usageGate" hidden></div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:22px">
+          <table class="cmp-tbl">
+            <caption style="text-align:left;padding:16px 14px 4px"><strong style="font-size:15px">What you would actually keep</strong><br><span class="mini-note" style="margin:0" id="route-caption">At the base price, after commission and your half of escrow.</span></caption>
+            <thead>
+              <tr>
+                <th scope="col">Route</th>
+                <th scope="col" class="num">Commission</th>
+                <th scope="col" class="num">Escrow, your half</th>
+                <th scope="col" class="num">You keep</th>
+                <th scope="col" class="num">Total cost</th>
+              </tr>
+            </thead>
+            <tbody id="route-rows"></tbody>
+          </table>
+        </div>
+        <p class="mini-note" id="route-note">Escrow is Escrow.com's standard tier at 1.9% between $50,000 and $200,000, split 50/50. Flippa's help centre says its escrow is paid by the buyer. Listing and monthly fees are excluded; capital gains tax is not modelled.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="score">
+    <div class="section-head">
+      <h2>Why your score is what it is</h2>
+      <p>Eight rows, 100 points. The score sets the multiple: 50 points is a market-typical business at 1.0x the base multiple, 100 is 1.5x, which is where the 2026 top quartile sits, and 0 is 0.6x, because buyers discount weakness harder than they pay for strength. A row under 40% of its maximum is a discount a buyer will argue; over 70% is a premium you can defend on the call.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="cmp-tbl score-tbl">
+        <thead>
+          <tr>
+            <th scope="col">Row</th>
+            <th scope="col" class="num">Points</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">What it means</th>
+          </tr>
+        </thead>
+        <tbody id="score-rows"></tbody>
+      </table>
+    </div>
+    <p class="mini-note">The weights follow what marketplace buyers actually price: profit scale first, then retention and growth, then concentration, founder dependence, age, stack and how well the numbers can be checked. The row scores are this page's model, not a marketplace's published formula.</p>
+  </section>
+
+  <section class="section" id="plan">
+    <div class="section-head">
+      <h2>The 90-day list that lifts the price</h2>
+      <p>Each line is the model re-run with one thing changed, so the dollar figure is what that action alone is worth at today's numbers &mdash; ranked by dollars, not by ease. Tick the ones you start. The target is a 50% higher price; the summary shows what doing all of it actually reaches, because for most businesses the honest answer is less.</p>
+    </div>
+    <div class="card exit-card">
+      <ul class="exit-list" id="cl-list"></ul>
+      <div class="exit-summary" id="cl-summary"></div>
+    </div>
+    <p class="mini-note" id="cl-note">Working through the whole list in one quarter is optimistic for a solo founder; the summary applies every item at once, which is what a buyer would pay for, not what three months of evenings will deliver.</p>
+  </section>
+
+  <section class="section" id="benchmarks">
+    <div class="prose">
+      <h2>What the 2026 market actually pays</h2>
+      <p>Multiples have fallen for three years and the gap between a good business and an average one has widened in the same period. Public SaaS revenue multiples went from about 17x in 2022 to 7x in 2023 and 2024 and 5.5x at the end of 2025, and private marketplaces followed with a lag. What has not fallen is the premium for quality: in Flippa's H1 2026 data the top quartile sold for 1.6 to 2 times the category average in every model it tracks.</p>
+      <div class="tbl-wrap" style="margin:16px 0 6px">
+        <table class="cmp-tbl bench-tbl">
+          <caption style="text-align:left;padding:12px 14px 4px"><strong style="font-size:15px">Published 2026 benchmarks</strong><br><span class="mini-note" style="margin:0">All figures USD. Read December 2026.</span></caption>
+          <thead>
+            <tr><th scope="col">Source</th><th scope="col">What it measures</th><th scope="col" class="num">Profit</th><th scope="col" class="num">Revenue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Acquire.com</b><br><small>Jan 2026 report, 129 confirmed SaaS deals</small></td><td>Median confirmed price &divide; annual net income, 2025</td><td class="num">3.9x</td><td class="num">&mdash;</td></tr>
+            <tr><td><b>Acquire.com</b><br><small>same report, by profit band</small></td><td>Under $100k profit &middot; $100k–$1M profit</td><td class="num">3.7x &middot; 3.9x</td><td class="num">&mdash;</td></tr>
+            <tr><td><b>Flippa</b><br><small>H1 2026 insights, sold deals</small></td><td>SaaS average &middot; top quartile</td><td class="num">2.47x &middot; 4.06x</td><td class="num">&mdash;</td></tr>
+            <tr><td><b>Flippa</b><br><small>H1 2026 insights, sold deals</small></td><td>Content sites average &middot; top quartile</td><td class="num">2.32x &middot; 4.68x</td><td class="num">&mdash;</td></tr>
+            <tr><td><b>Empire Flippers</b><br><small>2026 State of the Industry, 2025 sales</small></td><td>Average sale multiple, whole marketplace</td><td class="num">23.9x monthly<br><small>= 2.0x annual</small></td><td class="num">&mdash;</td></tr>
+            <tr><td><b>Empire Flippers</b><br><small>2025 sales by size</small></td><td>Under $300k &middot; $300k–$1M &middot; over $1M</td><td class="num">22.4x &middot; 26.7x &middot; 35.1x monthly</td><td class="num">&mdash;</td></tr>
+            <tr><td><b>BigIdeasDB</b><br><small>651 live Acquire listings, Jul 2026</small></td><td>Median asking multiple, 25th–75th percentile</td><td class="num">3.4x<br><small>2.1x–5.0x</small></td><td class="num">2.0x<br><small>1.0x–3.1x</small></td></tr>
+            <tr><td><b>BVR DealStats</b><br><small>information sector, 2025</small></td><td>Median price &divide; SDE, private targets</td><td class="num">2.4x</td><td class="num">1.06x</td></tr>
+            <tr><td><b>ChartMogul</b><br><small>2,620 companies, Nov 2026</small></td><td>Median monthly customer churn: all &middot; under $300k ARR &middot; top quartile</td><td class="num">5.6% &middot; 6.5% &middot; 3.2%</td><td class="num">&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The practical reading: a bootstrapped tool at $50,000 of annual profit is a 2.5x-to-4x-profit asset in a good year, a content-led calculator network with one traffic source is nearer 2x, and the 4x ARR number that circulates belongs to companies twenty times the size. Anything that moves the price by a quarter has to be a real change in the business &mdash; retention, concentration, or the founder's hours &mdash; not a better pitch deck.</p>
+      <h2 id="why-sde">Why the price is built on SDE, not ARR</h2>
+      <p>Under about $2 million of revenue, the buyer is usually an individual or a small fund replacing an owner-operator, and they are buying the cash the business throws off after paying someone to do your job. That is SDE. The multiple is applied to it, and the revenue multiple falls out of the arithmetic: a 3.9x profit multiple at Acquire's 71% average margin is about 2.8x revenue, while the 2.47x Flippa average at a typical 46% margin is about 1.1x revenue. Two numbers that look contradictory are the same market on different denominators. The calculator prints both so a figure quoted to you can be checked against its basis.</p>
+      <h2 id="band">What the three bands mean</h2>
+      <p>The base figure is a prepared seller with a clean data room and a process. The conservative band, 75% of base, is close to a first offer from a single buyer with no competition &mdash; Empire Flippers reports its businesses sold for an average of 86% of the listing price. The upper band, 130% of base, assumes at least two buyers and a business that grew through the sale, and it is still narrower than the market's own quartile spread: Flippa's top quartile sold at 1.64 times its average in H1 2026. Nothing above 5 times revenue is shown: no confirmed micro-SaaS or content deal in these reports clears it, and a cap is a more honest answer than a number no buyer has paid.</p>
+      <h2 id="limits">What this page does not know</h2>
+      <p>It does not see your cohort curves, your support load, your legal exposure, your top customer, or whether your traffic survived the last core update. It does not model earnouts, seller notes, working capital, or tax &mdash; and on a $150,000 sale the difference between a clean all-cash close and 30% paid on an earnout is bigger than most of the levers above. Treat the output as the range a broker would open with, then let due diligence move it.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Questions this page answers</h2>
+      <p>Figures are the published 2026 marketplace numbers, read in December 2026.</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What multiple does a micro SaaS sell for in 2026?</summary>
+        <p>Roughly 2.5 to 4 times annual profit. Acquire.com's January 2026 report puts the median confirmed SaaS profit multiple at 3.9x in both 2024 and 2025 across 129 deals, 3.7x under $100,000 of profit and 3.9x from $100,000 to $1 million. Flippa's H1 2026 sales averaged 2.47x profit, with the top quartile at 4.06x. That is 20 to 48 times monthly profit. The 4x ARR figure belongs to much larger, venture-scale software.</p>
+      </details>
+      <details>
+        <summary>Why SDE rather than ARR?</summary>
+        <p>Because the buyer is replacing an owner. SDE is profit before your own salary, and that is what marketplace data reports. The 4.8x ARR number comes from a model fitted to bootstrapped companies with $3M to $20M of ARR and 103% net revenue retention; a $60,000 ARR product is a different asset with a different buyer. The page prints the implied ARR multiple so you can check any quoted revenue multiple against its profit basis.</p>
+      </details>
+      <details>
+        <summary>What do the marketplaces take?</summary>
+        <p>On a $150,000 sale: Acquire.com 8% ($12,000) plus half of Escrow.com's 1.9% ($1,425) = $13,425. Flippa 10% ($15,000), with escrow paid by the buyer under its current help centre. Quiet Light 10% of the first $1 million with a $25,000 minimum = $25,000, or 16.7% at this size. FE International's self-serve marketplace 5% ($7,500) plus the same escrow half = $8,925. Capital gains tax is separate and not modelled.</p>
+      </details>
+      <details>
+        <summary>Does one traffic channel really cost me money?</summary>
+        <p>It is the first discount a buyer names. Empire Flippers lists traffic diversity among the factors that set the multiple, because a business that lives on one search engine is one update away from a write-down. Here a single channel scores 3 of 14 points, two channels 10, three or more 13 to 14 &mdash; up to 14% of the price. The channel type matters as well: direct traffic scores 8, paid only 4.</p>
+      </details>
+      <details>
+        <summary>How much does churn matter?</summary>
+        <p>It is the second-biggest lever after profit scale. ChartMogul's November 2026 data puts median monthly customer churn at 5.6%, and 6.5% under $300,000 ARR, with the top quartile below 3.2%. Here 2% or less scores 14 to 16 of 16 points, 4% scores 8, and above 5.5% scores 5 or less. Cutting 4% to 2% is usually worth 8 to 12% of the price.</p>
+      </details>
+      <details>
+        <summary>How many hours a week can a buyer tolerate?</summary>
+        <p>Under ten is where the premium is. Buyers on these marketplaces want a cash-flow asset or a part-time job, not a full-time role; a business that needs 30 hours a week of you is priced as a job because the buyer has to hire. Ten hours scores 12 of 14 points here, twenty scores 9, forty scores 2.</p>
+      </details>
+      <details>
+        <summary>What does the 90-day list actually change?</summary>
+        <p>Each line re-runs the model with one input changed, so its dollar figure is the price difference from that action alone. Founder hours to ten, churn to 2%, a third traffic channel, clean statements and 24 months of trading are typically worth 8% to 20% each; together they often lift the price by half or more. The list is ordered by dollars so the first line is where to start.</p>
+      </details>
+      <details>
+        <summary>Is this the price I will get?</summary>
+        <p>No. It is an estimate from published medians, not an appraisal, and the base is closer to a prepared asking price. Empire Flippers reports an average sale at 86% of listing price over 131 days, and 38 of its 129 sales under $300,000 in 2025 included an earnout &mdash; part of the headline paid later, on performance. The conservative band is nearer a first offer; the upper band needs competition.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-card">
+      <div style="max-width:640px">
+        <h3 style="margin:0 0 6px">Build the data room before a buyer asks for it</h3>
+        <p style="margin:0;color:var(--text-2)">The two things that slow a small acquisition are statements that do not tie to the bank and a buyer working out what runs itself. A Make scenario can pull Stripe, Paddle, your ad accounts and analytics into one sheet every week, so twelve months of reconciled revenue and churn exist before you list &mdash; which is the cheapest item on the list above.</p>
+        <p class="disclosure" style="margin-top:10px">Affiliate link: if you subscribe to Make through this link, B2B Calc Lab may earn a commission at no extra cost to you. The calculator above is free and works without it.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" rel="sponsored noopener" target="_blank" data-aff="make">Automate the numbers with Make &rarr;</a>
+        <a class="btn btn-ghost" href="#plan">Back to the 90-day list</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2 id="sources">Method and sources</h2>
+      <p>The price starts from annual SDE and a size-based multiple that rises smoothly with profit &mdash; 2.0x at zero, 2.7x at $60,000 of SDE, 3.3x at $150,000, 3.9x at $400,000 and 4.3x above $1 million &mdash; anchored on the 2026 medians above and on scale being the strongest single predictor of the multiple. It is a curve rather than bands so that no business loses a third of its value one dollar above a threshold. The score then scales that multiple from 0.6x at 0 to 1.4x at 100. Bands are 75% and 130% of the base. With thin or no profit, the price falls back to a revenue basis at 0.6x, scaled by the same score, and whatever the inputs the page takes the higher of the profit and revenue bases rather than punishing a business for being barely profitable. Every result is capped at 5x annual SDE and 5x revenue, the top of the published 2026 ranges. Fees use each marketplace's published schedule and Escrow.com's standard tier, with the seller paying half of escrow except on Flippa. No figure here is a quote.</p>
+      <ul class="sources">
+        <li>Acquire.com, <a href="https://blog.acquire.com/acquire-com-biannual-acquisition-multiples-report-jan-2026/" rel="noopener nofollow">Biannual Acquisition Multiples Report, January 2026</a>: median confirmed SaaS profit multiple 3.9x (2024: 3.9x, 2023: 4.3x), 3.7x under $100k profit, 3.9x $100k–$1M, 129 deals; public SaaS revenue multiples 17x (2022), 7x (2023–24), 5.5x (2025).</li>
+        <li>Acquire.com, <a href="https://acquire.com/seller-pricing/" rel="noopener nofollow">Seller pricing</a> and <a href="https://help.acquire.com/subscription-terms" rel="noopener nofollow">subscription terms</a>: closing fee 8% under $250k, 7% $250k–$1M, 6% above; monthly listing $25, $50, $100; Guided by Acquire 6% with no upfront fee.</li>
+        <li>Flippa, <a href="https://flippa.com/lps/insights-report-h12026/" rel="noopener nofollow">Digital M&amp;A Insights, H1 2026</a>: SaaS average profit multiple 2.47x, top quartile 4.06x; content sites 2.32x and 4.68x; top quartile 1.6–2.7x the category average.</li>
+        <li>Flippa, <a href="https://flippa.com/pricing" rel="noopener nofollow">Pricing</a> and fee help centre: success fee 10% under $500k, stepping to 5% at $50M; listing packages $29–$699; escrow and FlippaPay paid by the buyer.</li>
+        <li>Empire Flippers, <a href="https://info.empireflippers.com/hubfs/2026%20Lead%20Magnets/2026%20State%20of%20the%20Industry%20Report.pdf" rel="noopener nofollow">2026 State of the Industry Report</a>: 2025 average 23.93x monthly profit (2.0x annual), 22.42x under $300k, 26.69x $300k–$1M, 35.09x over $1M, average sale $270,803, 101.8 days, 38 of 129 sub-$300k sales with an earnout; <a href="https://empireflippers.com/how-to-value-a-website/" rel="noopener nofollow">valuation guide</a>: typical 2.2x, premium 2.4x, $1M+ 3.2x, distressed 1.1x, 86% of listing price, 131 days, and the factor list (growth, earnings and traffic diversity, owner involvement, age, platform).</li>
+        <li>BigIdeasDB, <a href="https://bigideasdb.com/state-of-saas-valuations-2026" rel="noopener nofollow">State of Small SaaS Valuations</a> (651 live Acquire listings, July 2026): median 2.0x revenue and 3.4x profit, 25th 1.0x/2.1x, 75th 3.1x/5.0x; below $50k profit nearer 1.7–2.9x.</li>
+        <li>BVR DealStats Value Index Q3 2026, information sector medians, as reported: 2.4x SDE, 5.9x EBITDA, 1.06x revenue.</li>
+        <li>ChartMogul, <a href="https://chartmogul.com/benchmarks/" rel="noopener nofollow">SaaS churn and retention benchmarks</a>, November 2026, 2,620 companies: median monthly customer churn 5.6% and MRR churn 5.8%; 6.5% under $300k ARR, top quartile 3.2%.</li>
+        <li>Quiet Light, <a href="https://quietlight.com/online-business-broker-fees-what-sellers-should-understand/" rel="noopener nofollow">broker fees</a> and published fee schedule: 10% of the first $1M, one point less per million to 3% above $7M, $25,000 minimum, no upfront fee, 90-day agreement.</li>
+        <li>FE International, <a href="https://www.feinternational.com/pricing/seller" rel="noopener nofollow">seller pricing</a>: self-serve closing fee 5% under $250k, 4% to $1M, 3% above, no upfront fee.</li>
+        <li>Escrow.com, <a href="https://www.escrow.com/fee-calculator" rel="noopener nofollow">fee calculator</a>: standard tier 2.6% to $5,000, 2.4% to $50,000, 1.9% to $200,000, 1.5% to $500,000, 1.2% to $1M, 1.0% to $3M with the listed minimums; buyer, seller or a 50/50 split.</li>
+      </ul>
+      <p class="note">An estimate, not an appraisal or advice. Your buyer, your data room and your timing decide the price; this page only shows what the published market has been paying and which parts of a business move it.</p>
+    </div>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Related</h2>
+    <div class="related-links">
+      <a href="payment-fee-calculator.html">Payment fees and payouts</a>
+      <a href="s-corp-tax-savings-calculator.html">S-corp tax savings</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+      <a href="global-hire-cost-calculator.html">Global hiring cost</a>
+      <a href="field-service-margin-calculator.html">Field service margin</a>
+      <a href="index.html">All B2B calculators</a>
+    </div>
+  </nav>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More B2B tools</h4>
+      <div class="mt-links">
+        <a href="saas-exit-valuation-calculator.html" class="is-current">SaaS exit valuation</a>
+        <a href="payment-fee-calculator.html">Payment fees &amp; reverse pricing</a>
+        <a href="field-service-margin-calculator.html">Field service margin</a>
+        <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
+        <a href="s-corp-tax-savings-calculator.html">S-corp tax savings</a>
+        <a href="quarterly-estimated-tax-calculator.html">Quarterly estimated tax</a>
+        <a href="us-overtime-pay-calculator.html">US overtime by state</a>
+        <a href="property-tax-appeal-calculator.html">Property tax appeal</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">All B2B calculators</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--text)">B2B Calc Lab</strong>
+      <p style="margin-top:6px">Free cost and tax calculators for the people who price the work and run the payroll. Every number runs in your browser, and every rate is dated and sourced.</p>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <div class="footer-links">
+        <a href="#calc">Exit valuation calculator</a>
+        <a href="#benchmarks">2026 market benchmarks</a>
+        <a href="#plan">The 90-day exit list</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="index.html#disclosure">Advertising &amp; disclosure</a>
+        <a href="https://jwrkh0943-ctrl.github.io/">All free tools</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; a static site with no accounts and no server. Multiples are the published 2026 marketplace medians, read December 2026. An estimate, not an appraisal.</div>
+</footer>
+</main>
+<script>
+/* Exit valuation engine — micro SaaS and content-led web tools, 2026 marketplace benchmarks.
+   Pure functions, browser only, no network. Exported on window.__EXV for testing.
+   Every money figure is computed in US dollars and rounded to the cent only when displayed. */
+(function (root) {
+  'use strict';
+
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+  function num(v, d) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : d; }
+
+  /* ---------------------------------------------------------------- score */
+  /* Weights sum to 100. A score of 50 is a market-typical micro SaaS: multiple multiplier 1.0. */
+  var PROFIT_BANDS = [
+    { max: 12000, pts: 2, note: 'Too small for most buyers to run a process on.' },
+    { max: 36000, pts: 5, note: 'Micro-profit: buyers price these as a side project.' },
+    { max: 72000, pts: 8, note: 'A real income, still in the smallest deal band.' },
+    { max: 150000, pts: 11, note: 'Comfortably in the $100k–$1M deal band.' },
+    { max: 300000, pts: 13, note: 'Large enough for search funds and small acquirers.' },
+    { max: Infinity, pts: 16, note: 'Institutional buyers will look at this.' }
+  ];
+
+  var GROWTH_BANDS = [
+    { max: -20, pts: 0, note: 'Shrinking fast: buyers assume the decline continues.' },
+    { max: 0, pts: 3, note: 'Flat to slightly down: priced on profit, not on momentum.' },
+    { max: 10, pts: 6, note: 'Slow growth: profit multiple, no premium.' },
+    { max: 25, pts: 10, note: 'Steady growth: a defensible story on the call.' },
+    { max: 50, pts: 12, note: 'Fast growth: buyers will pay for the slope.' },
+    { max: Infinity, pts: 14, note: 'Very fast growth: revenue-multiple territory.' }
+  ];
+
+  var CHURN_BANDS = [
+    { max: 1, pts: 16, note: 'Under 1% a month is rare; revenue is effectively contracted.' },
+    { max: 2, pts: 14, note: 'Top quartile against a 5.6% median monthly churn.' },
+    { max: 3, pts: 11, note: 'About half the median churn: a solid retention story.' },
+    { max: 4, pts: 8, note: 'Better than the 5.6% median, short of the top quartile.' },
+    { max: 5.5, pts: 5, note: 'Around the median: most of the customer base turns over each year.' },
+    { max: 8, pts: 2, note: 'Heavy churn: the business is a treadmill.' },
+    { max: Infinity, pts: 0, note: 'Leaky bucket: buyers will discount hard or walk.' }
+  ];
+
+  var CHANNEL_PTS = { direct: 8, seo: 7, affiliate: 6, paid: 4 };
+  var CHANNEL_NAME = {
+    direct: 'direct and brand',
+    seo: 'organic search',
+    affiliate: 'affiliate and referrals',
+    paid: 'paid advertising'
+  };
+
+  var HOUR_BANDS = [
+    { max: 5, pts: 14, note: 'Effectively hands-off: the buyer keeps their day job.' },
+    { max: 10, pts: 12, note: 'Light touch: close to a passive investment.' },
+    { max: 20, pts: 9, note: 'A part-time job: acceptable with a runbook.' },
+    { max: 30, pts: 5, note: 'A real job: the buyer has to replace you.' },
+    { max: 40, pts: 2, note: 'Full-time owner: buyers price in a hire.' },
+    { max: Infinity, pts: 0, note: 'More than full-time: this is a founder-dependent job.' }
+  ];
+
+  var AGE_BANDS = [
+    { max: 6, pts: 0, note: 'Too young to show a full cycle.' },
+    { max: 12, pts: 3, note: 'One season of data at most.' },
+    { max: 24, pts: 6, note: 'A full year of trading, plus setup.' },
+    { max: 36, pts: 8, note: 'Two full years: the buyer can see a trend.' },
+    { max: Infinity, pts: 10, note: 'Seasoned: has survived at least one platform shock.' }
+  ];
+
+  var STACK_PTS = { standard: 8, wordpress: 7, nocode: 6, custom: 3 };
+  var STACK_NAME = {
+    standard: 'a standard JS stack (Next.js/React, Node, Postgres)',
+    wordpress: 'WordPress and a known plugin set',
+    nocode: 'a no-code platform (Bubble, Webflow, Airtable)',
+    custom: 'a custom or legacy stack'
+  };
+
+  var VERIFY_PTS = { clean: 8, partial: 4, manual: 0 };
+  var VERIFY_NAME = {
+    clean: 'twelve months of processor and bank statements that tie to the P&L',
+    partial: 'some months reconcilable, some not',
+    manual: 'manual invoices and a spreadsheet'
+  };
+
+  function band(list, value) {
+    for (var i = 0; i < list.length; i++) { if (value <= list[i].max) return list[i]; }
+    return list[list.length - 1];
+  }
+
+  function normalize(input) {
+    var i = input || {};
+    var channel = CHANNEL_PTS.hasOwnProperty(i.channel) ? i.channel : 'seo';
+    var stack = STACK_PTS.hasOwnProperty(i.stack) ? i.stack : 'standard';
+    var verify = VERIFY_PTS.hasOwnProperty(i.statements) ? i.statements : 'partial';
+    return {
+      mrr: clamp(num(i.mrr, 0), 0, 5000000),
+      sde: clamp(num(i.sde, 0), -1000000, 5000000),
+      growth: clamp(num(i.growth, 0), -100, 1000),
+      churn: clamp(num(i.churn, 0), 0, 100),
+      channel: channel,
+      channels: clamp(Math.round(num(i.channels, 1)), 1, 3),
+      hours: clamp(num(i.hours, 0), 0, 168),
+      months: clamp(num(i.months, 0), 0, 1200),
+      stack: stack,
+      statements: verify
+    };
+  }
+
+  function scoreProfile(input) {
+    var i = normalize(input);
+    var sdeA = i.sde * 12;
+    var rows = [];
+
+    var p = sdeA > 0 ? band(PROFIT_BANDS, sdeA) : { pts: 0, note: 'No profit to multiply: buyers price this on revenue at a deep discount.' };
+    rows.push({ key: 'profit', label: 'Annual SDE (profit)', value: sdeA, pts: p.pts, max: 16, note: p.note });
+
+    var g = band(GROWTH_BANDS, i.growth);
+    rows.push({ key: 'growth', label: '12-month growth', value: i.growth, pts: g.pts, max: 14, note: g.note });
+
+    var c = band(CHURN_BANDS, i.churn);
+    rows.push({ key: 'churn', label: 'Monthly churn', value: i.churn, pts: c.pts, max: 16, note: c.note });
+
+    var channelPts = CHANNEL_PTS[i.channel] + (i.channels === 1 ? 0 : i.channels === 2 ? 3 : 6) - (i.channels === 1 ? 4 : 0);
+    if (channelPts < 0) { channelPts = 0; }
+    rows.push({
+      key: 'channel', label: 'Traffic and earnings concentration', value: i.channels,
+      pts: channelPts, max: 14,
+      note: i.channels === 1
+        ? 'One channel (' + CHANNEL_NAME[i.channel] + ') carries the business: buyers apply their biggest single discount to a one-algorithm business.'
+        : i.channels === 2
+          ? 'Two channels, the main one ' + CHANNEL_NAME[i.channel] + ': normal for the market.'
+          : 'Three or more channels: the buyer is not buying a single algorithm update.'
+    });
+
+    var h = band(HOUR_BANDS, i.hours);
+    rows.push({ key: 'hours', label: 'Founder hours a week', value: i.hours, pts: h.pts, max: 14, note: h.note });
+
+    var a = band(AGE_BANDS, i.months);
+    rows.push({ key: 'age', label: 'Operating history', value: i.months, pts: a.pts, max: 10, note: a.note });
+
+    rows.push({ key: 'stack', label: 'Tech stack', value: i.stack, pts: STACK_PTS[i.stack], max: 8, note: 'Buyers pay for ' + STACK_NAME[i.stack] + ' they can hire for.' });
+
+    rows.push({ key: 'verify', label: 'Verifiable numbers', value: i.statements, pts: VERIFY_PTS[i.statements], max: 8, note: 'Financials rest on ' + VERIFY_NAME[i.statements] + '.' });
+
+    var score = 0;
+    for (var k = 0; k < rows.length; k++) {
+      rows[k].share = rows[k].pts / rows[k].max;
+      rows[k].verdict = rows[k].share >= 0.7 ? 'premium' : rows[k].share >= 0.4 ? 'neutral' : 'discount';
+      score += rows[k].pts;
+    }
+    score = clamp(Math.round(score), 0, 100);
+    return { score: score, rows: rows };
+  }
+
+  /* ---------------------------------------------------------------- price */
+  /* The size curve: the multiple rises smoothly with annual SDE, so no business loses
+     30% of its value one dollar above a band edge. Anchors: $0 2.0x, $60k 2.7x,
+     $150k 3.3x, $400k 3.9x, $1M 4.3x — fitted to the 2026 medians (Acquire 3.7x under
+     $100k profit and 3.9x from $100k–$1M; Empire Flippers 1.9x under $300k and up). */
+  var SIZE_CURVE = [[0, 2.0], [60000, 2.7], [150000, 3.3], [400000, 3.9], [1000000, 4.3]];
+
+  function sizeMultiple(sdeA) {
+    if (!(sdeA > 0)) { return 1.0; }
+    if (sdeA >= SIZE_CURVE[SIZE_CURVE.length - 1][0]) { return SIZE_CURVE[SIZE_CURVE.length - 1][1]; }
+    for (var k = 1; k < SIZE_CURVE.length; k++) {
+      var a = SIZE_CURVE[k - 1], b = SIZE_CURVE[k];
+      if (sdeA <= b[0]) { return a[1] + (b[1] - a[1]) * ((sdeA - a[0]) / (b[0] - a[0])); }
+    }
+    return SIZE_CURVE[SIZE_CURVE.length - 1][1];
+  }
+
+  function sizeLabel(sdeA) {
+    if (!(sdeA > 0)) { return 'revenue basis (no profit)'; }
+    if (sdeA < 60000) { return 'under $60k of annual SDE'; }
+    if (sdeA < 150000) { return '$60k–$150k of annual SDE'; }
+    if (sdeA < 400000) { return '$150k–$400k of annual SDE'; }
+    return 'over $400k of annual SDE';
+  }
+
+  var REV_CAP = 5.0; /* no confirmed micro-SaaS or content deal in the 2026 benchmarks clears more than about 5x revenue */
+  var SDE_CAP = 5.0; /* nor more than about 5x profit, which is where Flippa's top quartile sits */
+  var REV_BASE = 0.6; /* revenue basis for a business with thin or no profit: below 1x revenue */
+
+  /* 50 points is a market-typical business at 1.0x; the premium tops out at 1.5x (the 2026
+     top-quartile spread is about 1.6x), while the discount runs to 0.6x because buyers cut
+     harder for weakness than they pay for strength. */
+  function scoreMultiplier(score) {
+    return score >= 50 ? 1 + (score - 50) * 0.01 : 1 - (50 - score) * 0.008;
+  }
+
+  function compute(input) {
+    var i = normalize(input);
+    var sp = scoreProfile(i);
+    var arr = i.mrr * 12;
+    var sdeA = i.sde * 12;
+    var multiplier = scoreMultiplier(sp.score);
+    var sizeM = sizeMultiple(sdeA);
+    var priceSde = sdeA > 0 ? sdeA * sizeM * multiplier : 0;
+    var priceRev = arr > 0 ? arr * REV_BASE * multiplier : 0;
+    var basis = sdeA > 0 ? 'sde' : 'revenue';
+    var raw = basis === 'sde' ? priceSde : priceRev;
+    if (basis === 'sde' && priceRev > priceSde) { raw = priceRev; basis = 'revenue'; }
+    var capped = false, cappedSde = false, cappedRev = false;
+    if (basis === 'sde' && sdeA > 0 && raw > sdeA * SDE_CAP) { raw = sdeA * SDE_CAP; capped = true; cappedSde = true; }
+    if (arr > 0 && raw > arr * REV_CAP) { raw = arr * REV_CAP; capped = true; cappedRev = true; }
+    if (!(raw > 0)) { raw = 0; }
+    var base = r2(raw);
+    var sdeMultiple = sdeA > 0 ? base / sdeA : null;
+    var arrMultiple = arr > 0 ? base / arr : null;
+    return {
+      input: i,
+      score: sp.score,
+      rows: sp.rows,
+      multiplier: multiplier,
+      basis: basis,
+      sizeLabel: sizeLabel(sdeA),
+      sizeMultiple: basis === 'sde' ? sizeM : REV_BASE,
+      arr: r2(arr),
+      sdeA: r2(sdeA),
+      low: r2(raw * 0.75),
+      base: base,
+      high: r2(raw * 1.3),
+      sdeMultiple: sdeMultiple === null ? null : Math.round(sdeMultiple * 1000) / 1000,
+      arrMultiple: arrMultiple === null ? null : Math.round(arrMultiple * 1000) / 1000,
+      capped: capped,
+      cappedSde: cappedSde,
+      cappedRev: cappedRev,
+      perMonthMultiple: base > 0 && i.sde > 0 ? r2(base / i.sde) : null
+    };
+  }
+
+  /* ---------------------------------------------------------------- fees */
+  function escrowFee(price) {
+    var p = Math.max(0, price);
+    var tiers = [
+      { max: 5000, rate: 0.026, min: 50 },
+      { max: 50000, rate: 0.024, min: 130 },
+      { max: 200000, rate: 0.019, min: 1200 },
+      { max: 500000, rate: 0.015, min: 3800 },
+      { max: 1000000, rate: 0.012, min: 7500 },
+      { max: 3000000, rate: 0.010, min: 12000 },
+      { max: 5000000, rate: 0.0095, min: 30000 },
+      { max: 10000000, rate: 0.009, min: 47500 },
+      { max: Infinity, rate: 0.007, min: 0 }
+    ];
+    var t = tiers[tiers.length - 1];
+    for (var k = 0; k < tiers.length; k++) { if (p <= tiers[k].max) { t = tiers[k]; break; } }
+    return r2(Math.max(p * t.rate, t.min));
+  }
+
+  function acquireFee(p) { return r2(p * (p <= 250000 ? 0.08 : p <= 1000000 ? 0.07 : 0.06)); }
+
+  function flippaFee(p) {
+    var rate = p < 500000 ? 0.10 : p < 1000000 ? 0.09 : p < 5000000 ? 0.08 : p < 10000000 ? 0.07 : p < 50000000 ? 0.06 : 0.05;
+    return r2(p * rate);
+  }
+
+  function quietLightFee(p) {
+    var portions = [1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000];
+    var rates = [0.10, 0.09, 0.08, 0.07, 0.06, 0.05, 0.04];
+    var rest = p, fee = 0, k;
+    for (k = 0; k < portions.length; k++) {
+      var slice = Math.min(rest, portions[k]);
+      if (slice <= 0) break;
+      fee += slice * rates[k];
+      rest -= slice;
+    }
+    if (rest > 0) { fee += rest * 0.03; }
+    return r2(Math.max(fee, p > 0 ? 25000 : 0));
+  }
+
+  function feFee(p) { return r2(p * (p < 250000 ? 0.05 : p <= 1000000 ? 0.04 : 0.03)); }
+
+  function routes(price) {
+    var p = Math.max(0, price);
+    var e = escrowFee(p);
+    var list = [
+      { id: 'acquire', name: 'Acquire.com', commission: acquireFee(p), escrow: r2(e / 2), note: '8% under $250k, 7% to $1M, 6% above, plus a $25–$100 monthly listing fee while live. Buyer pays their own subscription.' },
+      { id: 'flippa', name: 'Flippa', commission: flippaFee(p), escrow: 0, note: '10% success fee under $500k, stepping down above it. Escrow.com and FlippaPay are paid by the buyer under its current help centre.' },
+      { id: 'quietlight', name: 'Quiet Light', commission: quietLightFee(p), escrow: r2(e / 2), note: '10% of the first $1M, stepping down one point per million to 3% above $7M, $25,000 minimum, no upfront fee.' },
+      { id: 'fe', name: 'FE International', commission: feFee(p), escrow: r2(e / 2), note: 'Self-serve marketplace: 5% under $250k, 4% to $1M, 3% above, no upfront fee.' }
+    ];
+    for (var k = 0; k < list.length; k++) {
+      var total = r2(list[k].commission + list[k].escrow);
+      list[k].total = total;
+      list[k].net = r2(p - total);
+      list[k].pct = p > 0 ? total / p : 0;
+    }
+    return { escrow: e, escrowHalf: r2(e / 2), list: list };
+  }
+
+  /* ------------------------------------------------------------ checklist */
+  var LEVERS = [
+    {
+      id: 'hours', effort: '4–6 weeks', title: 'Turn your hours into a runbook',
+      test: function (i) { return i.hours > 10; },
+      apply: function (i) { return { hours: 10 }; },
+      target: 'under 10 hours a week'
+    },
+    {
+      id: 'churn', effort: '6–10 weeks', title: 'Cut monthly churn to 2%',
+      test: function (i) { return i.churn > 2; },
+      apply: function (i) { return { churn: 2 }; },
+      target: '2% monthly'
+    },
+    {
+      id: 'channel', effort: '8–12 weeks', title: 'Build a second traffic channel',
+      test: function (i) { return i.channels < 3; },
+      apply: function (i) { return { channels: Math.min(3, i.channels + 1) }; },
+      target: 'one more channel at 15% of traffic'
+    },
+    {
+      id: 'statements', effort: '1–2 weeks', title: 'Make twelve months of revenue auditable',
+      test: function (i) { return i.statements !== 'clean'; },
+      apply: function (i) { return { statements: 'clean' }; },
+      target: 'processor and bank statements that tie out'
+    },
+    {
+      id: 'age', effort: 'wait, plus a bridge', title: 'Cross the 24-month mark',
+      test: function (i) { return i.months < 24; },
+      apply: function (i) { return { months: 24 }; },
+      target: '24 months of trading'
+    },
+    {
+      id: 'growth', effort: '1 quarter', title: 'Get growth to 25% year on year',
+      test: function (i) { return i.growth < 25; },
+      apply: function (i) { return { growth: 25 }; },
+      target: '25% growth'
+    },
+    {
+      id: 'price', effort: '2–4 weeks', title: 'Raise prices 10% on new and renewing customers',
+      test: function (i) { return i.mrr > 0; },
+      apply: function (i) { return { mrr: i.mrr * 1.1, sde: i.sde + i.mrr * 0.1, churn: i.churn + 0.4 }; },
+      target: '+10% ARPU, 0.4 points more churn'
+    }
+  ];
+
+  function checklist(input) {
+    var i = normalize(input);
+    var today = compute(i);
+    var items = [];
+    var stacked = {};
+    var stackedOn = false;
+
+    for (var k = 0; k < LEVERS.length; k++) {
+      var L = LEVERS[k];
+      if (!L.test(i)) continue;
+      var patched = {};
+      for (var key in i) { if (i.hasOwnProperty(key)) patched[key] = i[key]; }
+      var change = L.apply(patched);
+      for (var c in change) { if (change.hasOwnProperty(c)) patched[c] = change[c]; }
+      var after = compute(patched);
+      var gain = after.base - today.base;
+      var item = {
+        id: L.id, title: L.title, effort: L.effort, target: L.target,
+        from: today.base, to: after.base, gain: r2(gain),
+        multipleGain: today.base > 0 ? r2((after.base / today.base) * 100) / 100 : null,
+        note: ''
+      };
+      if (L.id === 'price') { item.note = 'The margin is already paid for, so the rise falls almost entirely to profit: about $' + Math.round(i.mrr * 0.1).toLocaleString('en-US') + ' a month on today’s MRR, less the customers who leave over it.'; }
+      if (L.id === 'hours') { item.note = 'Document onboarding, refunds, the cron jobs and the one support reply you send most often.'; }
+      if (L.id === 'channel') { item.note = 'Newsletter, integrations, a comparison page for a keyword you already rank for: anything that brings 15% of sessions from somewhere new.'; }
+      if (L.id === 'churn') { item.note = 'Annual plans, a saved-cancellation flow, and a fix for the one feature new users never reach.'; }
+      if (gain > 0) { items.push(item); }
+      for (var s in change) { if (change.hasOwnProperty(s)) { stacked[s] = change[s]; stackedOn = true; } }
+    }
+
+    items.sort(function (a, b) { return b.gain - a.gain; });
+
+    var stackedResult = null;
+    if (stackedOn) {
+      var all = {};
+      for (var key2 in i) { if (i.hasOwnProperty(key2)) all[key2] = i[key2]; }
+      for (var s2 in stacked) { if (stacked.hasOwnProperty(s2)) all[s2] = stacked[s2]; }
+      var afterAll = compute(all);
+      stackedResult = {
+        base: afterAll.base,
+        gain: r2(afterAll.base - today.base),
+        ratio: today.base > 0 ? r2((afterAll.base / today.base) * 100) / 100 : null,
+        score: afterAll.score,
+        capped: afterAll.capped
+      };
+    }
+    return { today: today, items: items, stacked: stackedResult };
+  }
+
+  var API = {
+    version: '2026-12-06.1',
+    normalize: normalize,
+    scoreProfile: scoreProfile,
+    compute: compute,
+    escrowFee: escrowFee,
+    acquireFee: acquireFee,
+    flippaFee: flippaFee,
+    quietLightFee: quietLightFee,
+    feFee: feFee,
+    routes: routes,
+    checklist: checklist,
+    r2: r2
+  };
+  root.__EXV = API;
+  if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* Exit valuation — form wiring and rendering. No network. */
+(function () {
+  'use strict';
+  var E = window.__EXV;
+  if (!E) { return; }
+  function $(id) { return document.getElementById(id); }
+  function money(n, dec) {
+    var d = dec || 0;
+    var v = (n === null || n === undefined || !isFinite(n)) ? 0 : n;
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function signed(n) { return (n >= 0 ? '+' : '−') + money(Math.abs(n)); }
+  function multiple(n) { return n === null ? '—' : n.toFixed(2) + 'x'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var FIELDS = ['mrr', 'sde', 'growth', 'churn', 'channel', 'channels', 'hours', 'months', 'stack', 'statements'];
+  var IDS = {
+    mrr: 'i-mrr', sde: 'i-sde', growth: 'i-growth', churn: 'i-churn', channel: 'i-channel',
+    channels: 'i-channels', hours: 'i-hours', months: 'i-months', stack: 'i-stack', statements: 'i-verify'
+  };
+
+  var PRESETS = {
+    solo: { mrr: 1800, sde: 1400, growth: 8, churn: 4.6, channel: 'seo', channels: '1', hours: 18, months: 14, stack: 'standard', statements: 'partial' },
+    established: { mrr: 9500, sde: 7100, growth: 32, churn: 2.1, channel: 'seo', channels: '2', hours: 8, months: 41, stack: 'standard', statements: 'clean' },
+    content: { mrr: 3200, sde: 2600, growth: -4, churn: 6.2, channel: 'seo', channels: '1', hours: 6, months: 53, stack: 'wordpress', statements: 'clean' }
+  };
+
+  function readInput() {
+    var o = {};
+    for (var k = 0; k < FIELDS.length; k++) {
+      var key = FIELDS[k], el = $(IDS[key]);
+      if (!el) { continue; }
+      if (el.tagName === 'SELECT') { o[key] = el.value; }
+      else { o[key] = el.value === '' ? 0 : parseFloat(el.value); }
+    }
+    return o;
+  }
+
+  var touched = false;
+  function markTouched() {
+    touched = true;
+    var gate = $('usageGate');
+    if (gate) { gate.hidden = false; }
+  }
+
+  function renderScore(r) {
+    var tb = $('score-rows');
+    if (!tb) { return; }
+    var html = '';
+    for (var i = 0; i < r.rows.length; i++) {
+      var row = r.rows[i];
+      var label = row.label;
+      var valueTxt = '';
+      if (row.key === 'profit') { valueTxt = money(row.value) + ' a year'; }
+      else if (row.key === 'growth') { valueTxt = (row.value > 0 ? '+' : '') + row.value + '%'; }
+      else if (row.key === 'churn') { valueTxt = row.value + '% a month'; }
+      else if (row.key === 'channel') { valueTxt = row.value === 1 ? 'one channel' : row.value + ' channels'; }
+      else if (row.key === 'hours') { valueTxt = row.value + ' h a week'; }
+      else if (row.key === 'age') { valueTxt = row.value + ' months'; }
+      else if (row.key === 'stack') { valueTxt = ''; }
+      else if (row.key === 'verify') { valueTxt = ''; }
+      var badge = row.verdict === 'premium' ? '<span class="tag-mor">premium</span>'
+        : row.verdict === 'neutral' ? '<span class="tag-neutral">neutral</span>'
+          : '<span class="tag-end">discount</span>';
+      html += '<tr>' +
+        '<td><b>' + esc(label) + '</b>' + (valueTxt ? '<br><small class="sc-val">' + esc(valueTxt) + '</small>' : '') + '</td>' +
+        '<td class="num"><b>' + row.pts + '</b><small> / ' + row.max + '</small></td>' +
+        '<td>' + badge + '</td>' +
+        '<td class="sc-note">' + esc(row.note) + '</td>' +
+        '</tr>';
+    }
+    tb.innerHTML = html;
+  }
+
+  function renderRoutes(r) {
+    if (!(r.base > 0)) {
+      $('route-rows').innerHTML = '<tr><td colspan="5" class="sc-note">A price above zero is needed for fees to mean anything.</td></tr>';
+      return;
+    }
+    var R = E.routes(r.base);
+    var html = '';
+    for (var i = 0; i < R.list.length; i++) {
+      var x = R.list[i];
+      var viable = x.net > 0;
+      html += '<tr>' +
+        '<td class="who"><b>' + esc(x.name) + '</b><small>' + esc(x.note) + '</small></td>' +
+        '<td class="num">' + money(x.commission) + '</td>' +
+        '<td class="num">' + (x.escrow ? money(x.escrow) : 'buyer pays') + '</td>' +
+        '<td class="num"><b>' + (viable ? money(x.net) : 'not viable') + '</b></td>' +
+        '<td class="num">' + (viable ? (x.pct * 100).toFixed(1) + '%' : '&mdash;') + '</td>' +
+        '</tr>';
+    }
+    $('route-rows').innerHTML = html;
+    $('route-caption').textContent = 'At the base price of ' + money(r.base) + ', after commission and your half of escrow.';
+  }
+
+  function renderChecklist(r) {
+    var data = E.checklist(r.input);
+    var ul = $('cl-list');
+    var html = '';
+    if (!data.items.length) {
+      ul.innerHTML = '<li class="exit-item"><b>Nothing left in this model to move.</b><p>Every input is already at its best band. The next lever is a bigger business, not a better-prepared one.</p></li>';
+      $('cl-summary').textContent = '';
+      return;
+    }
+    for (var i = 0; i < data.items.length; i++) {
+      var it = data.items[i];
+      html += '<li class="exit-item">' +
+        '<label class="exit-head"><input type="checkbox" data-lever="' + esc(it.id) + '">' +
+        '<span class="exit-title">' + esc(it.title) + '</span>' +
+        '<span class="exit-gain">' + signed(it.gain) + (it.multipleGain ? ' &middot; &times;' + it.multipleGain.toFixed(2) : '') + '</span></label>' +
+        '<p class="exit-target">Target: ' + esc(it.target) + ' &middot; ' + esc(it.effort) + '</p>' +
+        (it.note ? '<p class="exit-note">' + esc(it.note) + '</p>' : '') +
+        '</li>';
+    }
+    ul.innerHTML = html;
+    var s = data.stacked;
+    if (s) {
+      $('cl-summary').innerHTML = '<b>All ' + data.items.length + ' together:</b> ' + money(data.today.base) + ' → ' + money(s.base) +
+        ' <span class="sum-gain">' + signed(s.gain) + (s.ratio ? ' &middot; &times;' + s.ratio.toFixed(2) : '') + '</span>' +
+        (s.ratio && s.ratio < 1.5 ? '<span class="sum-note">The stack lands short of 1.5×: profit scale and the revenue cap do most of the work from here.</span>' : '');
+    } else {
+      $('cl-summary').textContent = '';
+    }
+  }
+
+  function render() {
+    var inp = readInput();
+    var r = E.compute(inp);
+    window.__EXV_LAST_SCORE = r.score;
+
+    $('r-base').textContent = money(r.base);
+    $('r-pill').textContent = r.score + '/100';
+    $('k-sde').textContent = multiple(r.sdeMultiple);
+    $('k-arr').textContent = multiple(r.arrMultiple);
+    $('k-score').textContent = String(r.score);
+
+    var basis = r.basis === 'sde' ? 'annual SDE' : 'annual revenue (no profit to multiply)';
+    var sub = money(r.low) + ' – ' + money(r.high) + ' &middot; ' + r.sizeMultiple.toFixed(2) + 'x ' + basis +
+      ' &middot; score ' + r.score + ' &rarr; &times;' + r.multiplier.toFixed(2);
+    $('r-sub').innerHTML = sub;
+
+    var rows = '';
+    rows += '<tr><td>Conservative</td><td class="num"><b>' + money(r.low) + '</b></td><td class="sc-note">One buyer, no process, 75% of base</td></tr>';
+    rows += '<tr><td>Base</td><td class="num"><b>' + money(r.base) + '</b></td><td class="sc-note">Prepared seller with a data room</td></tr>';
+    rows += '<tr><td>Upper</td><td class="num"><b>' + money(r.high) + '</b></td><td class="sc-note">Two buyers competing, 130% of base</td></tr>';
+    $('band-rows').innerHTML = rows;
+
+    var notes = [];
+    if (r.input.sde <= 0) { notes.push('Thin or no profit: the price is on a revenue basis at 0.6x, scaled by the score, because a profit multiple of a small number is a smaller number.'); }
+    if (r.cappedSde) { notes.push('Capped at 5× annual SDE (' + money(r.sdeA) + '): that is the top of the published range, where only the best-prepared businesses land.'); }
+    if (r.cappedRev) { notes.push('Capped at 5× revenue (' + money(r.arr) + ' ARR): no confirmed micro-SaaS or content deal in the 2026 reports clears it.'); }
+    if (r.perMonthMultiple) { notes.push('That is ' + r.perMonthMultiple.toFixed(1) + '× monthly profit.'); }
+    $('r-note').textContent = notes.join(' ');
+
+    renderScore(r);
+    renderRoutes(r);
+    renderChecklist(r);
+
+    if (touched) {
+      var gate = $('usageGate');
+      if (gate) { gate.textContent = 'score ' + r.score; }
+    }
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name];
+    if (!p) { return; }
+    for (var k = 0; k < FIELDS.length; k++) {
+      var key = FIELDS[k], el = $(IDS[key]);
+      if (el && p.hasOwnProperty(key)) { el.value = p[key]; }
+    }
+    var btns = document.querySelectorAll('.preset');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-preset') === name ? 'true' : 'false');
+    }
+    markTouched();
+    render();
+  }
+
+  var form = $('c-form');
+  if (form) {
+    form.addEventListener('input', function () { markTouched(); render(); });
+    form.addEventListener('change', function () { markTouched(); render(); });
+  }
+  var btns = document.querySelectorAll('.preset');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+
+  /* theme toggle, same behaviour as the rest of the site */
+  var tb = document.querySelector('.theme-toggle');
+  if (tb) {
+    (function (b) {
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        b.textContent = dark ? 'Light' : 'Dark';
+        b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      sync();
+      b.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('b2b-theme', next); } catch (e) { }
+        sync();
+      });
+    })(tb);
+  }
+
+  render();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-report-target="#resultCard" data-cta-href="https://www.make.com/en/register?pc=rkh0943" data-cta-label="Start on Make" data-cta-note="Affiliate partner"></script>
+<script defer src="https://jwrkh0943-ctrl.github.io/usage.js" data-slug="b2b-exit-valuation" data-lang="en" data-target="#usageGate"></script>
+</body>
+</html>
