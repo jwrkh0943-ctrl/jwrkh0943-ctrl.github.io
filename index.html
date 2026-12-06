@@ -314,13 +314,15 @@
     {h:'/ro-calc/', i:'🇷🇴', l:'en', T:'Romania micro-enterprise 1%', D:'Micro-enterprise tax and e-Factura for B2C sales.'},
     {h:'/id-calc/', i:'🇮🇩', l:'en', T:'Indonesia seller fees', D:'Shopee and TikTok GOX fees at the December 2025 rates.'},
     {h:'/tw-calc/', i:'🇹🇼', l:'en', T:'Taiwan year-end bonus', D:'Bonus withholding and the second-generation NHI supplement.'},
-    {h:'/eu-trade-calc/', i:'🇪🇺', l:'en', T:'EU trade compliance', D:'CBAM, EUDR, battery passport, CRA SBOM and packaging checks.'}
+    {h:'/eu-trade-calc/', i:'🇪🇺', l:'en', T:'EU trade compliance', D:'CBAM, EUDR, battery passport, CRA SBOM and packaging checks.'},
+    {h:'/cz-calc/', i:'🇨🇿', l:'cs', t:'Paušální daň vs. výdajové paušály', d:'Pevná paušální daň 2027 (9 661 / 16 745 / 27 139 Kč měsíčně) proti výdajovým paušálům 80, 60 a 40 % — daň, sociální a zdravotní pojištění, děti i manželka.', T:'Czech flat tax vs. expense lump sums', D:'Czech 2027 flat tax (CZK 9,661 / 16,745 / 27,139 a month) against the 80, 60 and 40 per cent expense lump sums, with income tax, social and health insurance, children and spouse credits.'}
   ];
   var REGIONS = {
     kr:{f:'🇰🇷', n:'대한민국', l:'ko', t:['/taxcheck-kr/','/taxcheck-kr/annual-salary-net-pay-calculator.html','/taxcheck-kr/real-estate-tax-calculator.html','/taxcheck-kr/inheritance-gift-tax-calculator.html','/b2b-calc/payment-processor-comparison-2026.html','/microcalc/youtube-shorts-payout-calculator.html']},
     jp:{f:'🇯🇵', n:'日本', l:'ja', t:['/jp-calc/','/jp-calc/furusato-nozei-calculator.html','/jp-calc/shin-nisa-simulator.html','/jp-calc/nenshu-no-kabe-calculator.html']},
     de:{f:'🇩🇪', n:'Deutschland', l:'de', t:['/de-rechner/','/de-rechner/kleinunternehmer-rechner.html','/de-rechner/xrechnung-checker.html','/de-rechner/minijob-603-rechner.html']},
     at:{f:'🇦🇹', n:'Österreich', l:'de', t:['/at-calc/','/de-rechner/','/de-rechner/xrechnung-checker.html']},
+    cz:{f:'🇨🇿', n:'Česko', l:'cs', t:['/cz-calc/']},
     ch:{f:'🇨🇭', n:'Schweiz', l:'de', t:['/de-rechner/saeule-3a-nachzahlung-ch.html','/de-rechner/','/de-rechner/xrechnung-checker.html']},
     es:{f:'🇪🇸', n:'España', l:'es', t:['/es-calc/','/es-calc/autonomo-cuota-real-2026.html','/es-calc/verifactu-checker.html','/es-calc/calculadora-iva-margen.html']},
     mx:{f:'🇲🇽', n:'México', l:'es', t:['/es-calc/aguinaldo-finiquito-mexico.html','/es-calc/','/es-calc/calculadora-iva-margen.html']},
@@ -352,7 +354,7 @@
     tw:{f:'🇹🇼', n:'台灣', l:'en', t:['/tw-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
     global:{f:'🌐', n:'Global', l:'en', t:['/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/shortsafe/']}
   };
-  var ORDER = ['kr','jp','de','at','ch','es','mx','fr','be','us','gb','au','ca','nz','sg','ph','in','ie','ae','sa','my','pt','br','it','nl','se','dk','no','fi','pl','ro','id','tw','global'];
+  var ORDER = ['kr','jp','de','at','cz','ch','es','mx','fr','be','us','gb','au','ca','nz','sg','ph','in','ie','ae','sa','my','pt','br','it','nl','se','dk','no','fi','pl','ro','id','tw','global'];
   var CORE = ['kr','jp','de','es','fr','us','gb','au'];
   var L10N = {
     ko:{title:'내 지역 맞춤 계산기', badge:'자동 감지', sub:'브라우저 언어와 시간대를 이 기기에서만 읽어 {r} 계산기를 먼저 골라 두었습니다. 페이지 이동도, 저장도 없습니다.', other:'다른 지역 계산기', more:'더 많은 지역', go:'바로 계산 →'},
@@ -364,7 +366,7 @@
   };
   var TZ = {
     'Asia/Seoul':'kr','Asia/Pyongyang':'kr','Asia/Tokyo':'jp','Asia/Taipei':'tw','Asia/Singapore':'sg','Asia/Manila':'ph','Asia/Kolkata':'in','Asia/Calcutta':'in','Asia/Dubai':'ae','Asia/Muscat':'ae','Asia/Riyadh':'sa','Asia/Kuala_Lumpur':'my','Asia/Jakarta':'id','Asia/Pontianak':'id','Asia/Makassar':'id','Asia/Jayapura':'id',
-    'Europe/Berlin':'de','Europe/Vienna':'at','Europe/Zurich':'ch','Europe/Vaduz':'ch','Europe/Luxembourg':'de','Europe/Paris':'fr','Europe/Monaco':'fr','Europe/Brussels':'be','Europe/Madrid':'es','Atlantic/Canary':'es','Europe/Lisbon':'pt','Atlantic/Madeira':'pt','Atlantic/Azores':'pt','Europe/London':'gb','Europe/Dublin':'ie','Europe/Rome':'it','Europe/Amsterdam':'nl','Europe/Stockholm':'se','Europe/Copenhagen':'dk','Europe/Oslo':'no','Europe/Helsinki':'fi','Europe/Warsaw':'pl','Europe/Bucharest':'ro',
+    'Europe/Berlin':'de','Europe/Vienna':'at','Europe/Prague':'cz','Europe/Zurich':'ch','Europe/Vaduz':'ch','Europe/Luxembourg':'de','Europe/Paris':'fr','Europe/Monaco':'fr','Europe/Brussels':'be','Europe/Madrid':'es','Atlantic/Canary':'es','Europe/Lisbon':'pt','Atlantic/Madeira':'pt','Atlantic/Azores':'pt','Europe/London':'gb','Europe/Dublin':'ie','Europe/Rome':'it','Europe/Amsterdam':'nl','Europe/Stockholm':'se','Europe/Copenhagen':'dk','Europe/Oslo':'no','Europe/Helsinki':'fi','Europe/Warsaw':'pl','Europe/Bucharest':'ro',
     'America/New_York':'us','America/Detroit':'us','America/Chicago':'us','America/Denver':'us','America/Phoenix':'us','America/Los_Angeles':'us','America/Anchorage':'us','Pacific/Honolulu':'us','America/Boise':'us','America/Juneau':'us','America/Indiana/Indianapolis':'us','America/Kentucky/Louisville':'us',
     'America/Toronto':'ca','America/Vancouver':'ca','America/Edmonton':'ca','America/Winnipeg':'ca','America/Halifax':'ca','America/St_Johns':'ca','America/Regina':'ca','America/Montreal':'ca','America/Whitehorse':'ca','America/Yellowknife':'ca',
     'Australia/Sydney':'au','Australia/Melbourne':'au','Australia/Brisbane':'au','Australia/Perth':'au','Australia/Adelaide':'au','Australia/Hobart':'au','Australia/Darwin':'au','Australia/Canberra':'au','Pacific/Auckland':'nz',
@@ -372,8 +374,8 @@
     'America/Sao_Paulo':'br','America/Bahia':'br','America/Fortaleza':'br','America/Manaus':'br','America/Recife':'br','America/Belem':'br','America/Cuiaba':'br','America/Campo_Grande':'br','America/Porto_Velho':'br','America/Boa_Vista':'br','America/Rio_Branco':'br',
     'America/Bogota':'es','America/Lima':'es','America/Santiago':'es','America/Argentina/Buenos_Aires':'es','America/Caracas':'es','America/Guayaquil':'es','America/La_Paz':'es','America/Montevideo':'es','America/Asuncion':'es','America/Panama':'es','America/Guatemala':'es','America/El_Salvador':'es','America/Tegucigalpa':'es','America/Managua':'es','America/Costa_Rica':'es','America/Havana':'es','America/Santo_Domingo':'es','America/Puerto_Rico':'es'
   };
-  var SUBTAG = {US:'us',GB:'gb',AU:'au',CA:'ca',NZ:'nz',SG:'sg',PH:'ph',IN:'in',IE:'ie',AE:'ae',SA:'sa',MY:'my',KR:'kr',JP:'jp',DE:'de',AT:'at',CH:'ch',ES:'es',MX:'mx',FR:'fr',BE:'be',BR:'br',PT:'pt',IT:'it',NL:'nl',SE:'se',DK:'dk',NO:'no',FI:'fi',PL:'pl',RO:'ro',ID:'id',TW:'tw'};
-  var LANGRI = {ko:'kr',ja:'jp',de:'de',es:'es',fr:'fr',pt:'pt',it:'it',nl:'nl',sv:'se',da:'dk',nb:'no',no:'no',fi:'fi',pl:'pl',ro:'ro',id:'id',zh:'global'};
+  var SUBTAG = {US:'us',CZ:'cz',GB:'gb',AU:'au',CA:'ca',NZ:'nz',SG:'sg',PH:'ph',IN:'in',IE:'ie',AE:'ae',SA:'sa',MY:'my',KR:'kr',JP:'jp',DE:'de',AT:'at',CH:'ch',ES:'es',MX:'mx',FR:'fr',BE:'be',BR:'br',PT:'pt',IT:'it',NL:'nl',SE:'se',DK:'dk',NO:'no',FI:'fi',PL:'pl',RO:'ro',ID:'id',TW:'tw'};
+  var LANGRI = {ko:'kr',ja:'jp',de:'de',cs:'cz',es:'es',fr:'fr',pt:'pt',it:'it',nl:'nl',sv:'se',da:'dk',nb:'no',no:'no',fi:'fi',pl:'pl',ro:'ro',id:'id',zh:'global'};
   var CORELANG = {ko:1,ja:1,de:1,es:1,fr:1};
 
   function hostEl(){ return document.getElementById('region-rec'); }
@@ -1285,6 +1287,14 @@
         <span class="go">캐나다 FHSA 계산기 열기 →</span>
       </a>
 
+      <a class="card" href="/cz-calc/" data-keywords="체코, 체코어, czech, cz, cs, pausalni dan, 단일정액세, 정액세, 실비경비, vydajove pausaly, osvc, 개인사업자, 자영업, 사회보험, 건강보험, 2027, 2026">
+        <div class="ico" aria-hidden="true">🇨🇿</div>
+        <span class="tag">체코 · Paušální daň · 2027.01.10</span>
+        <h3>체코 단일정액세(paušální daň) vs. 80/60/40 % 실비경비 (CS)</h3>
+        <p>체코 개인사업자(OSVČ)가 2027년 1월 10일까지 골라야 하는 단일정액세와 실비경비 공제 중 유리한 쪽을 한 화면에서 비교합니다. 2027년 월 정액 I. pásmo 9,661 Kč·II. 16,745 Kč·III. 27,139 Kč, 소득세 15/23 %·기본공제 30,840 Kč·자녀 15,204/22,320/27,840 Kč·배우자 24,840 Kč, 사회보험 29.2 %(55 %)·건강보험 13.5 %(50 %)와 최저 납부액, 매출 구간별 손익분기를 반영했고 2026년 7월 I. pásmo 소급 인하(9,984 → 9,162 Kč)도 표시합니다. 체코어.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
+
       <a class="card" href="/b2b-calc/">
         <div class="ico" aria-hidden="true">🧮</div>
         <span class="tag">전체 보기</span>
@@ -1629,6 +1639,7 @@
     ['/fr-calc/', '프랑스 프랑스어 français francais france french fr'],
     ['/id-calc/', '인도네시아 인도네시아어 indonesia bahasa id'],
     ['/pl-ksef/', '폴란드 폴란드어 polska poland pl'],
+    ['/cz-calc/', '체코 체코어 česky čeština czech cs česko prague praha'],
     ['/au-calc/', '호주 오스트레일리아 australia au'],
     ['/in-calc/', '인도 india in'],
     ['/ca-calc/', '캐나다 canada ca'],

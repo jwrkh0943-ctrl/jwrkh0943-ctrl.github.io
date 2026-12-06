@@ -8,7 +8,7 @@ Tools Lab is a set of static, client-side tools served from GitHub Pages. Every 
 
 ### Languages
 
-Pages are published in English, Korean, Japanese, German, Spanish, French, Dutch, Portuguese, Italian, Swedish and Danish. Each page's language is noted beside its link.
+Pages are published in English, Korean, Japanese, German, Spanish, French, Dutch, Portuguese, Italian, Swedish, Danish and Czech. Each page's language is noted beside its link.
 
 ### Reading the numbers
 
@@ -125,6 +125,18 @@ Shopping and browser tools.
 
 - [Ghaf Tax Lab (ae-calc)](ae-calc/): English and Arabic. UAE corporate tax: Small Business Relief for a resident person whose revenue is AED 3,000,000 or less in every period, for periods ending on or before 31 December 2029, priced against 0% up to AED 375,000 and 9% above, the loss forfeited by electing in a loss year, and the free zone de minimis test (the lower of 5% of revenue and AED 5,000,000).
 - [Faktura Lab (pl-ksef)](pl-ksef/): Polish. KSeF 2.0 from 1 January 2027 for every business, micro firms and VAT-exempt taxpayers included: the obligation start date from three questions, the monthly 10,000 PLN limit that runs until 31 December 2026, the penalty ceiling under art. 106ni, and a browser FA(3) XML validator for structure, NIP, totals and annotations. B2B payments need the KSeF number in the transfer title from the same date.
+
+## Czech tool (6 December 2026)
+
+- [Paušál Lab (cz-calc)](cz-calc/): Czech. Flat tax (paušální daň) against the expense lump
+  sums for Czech sole traders, for 2026 and 2027: 2027 monthly flat payment of CZK 9,661
+  (band I), 16,745 (II) and 27,139 (III), income tax at 15% and 23% above CZK 1,859,868, the
+  CZK 30,840 taxpayer credit and the child credits of 15,204 / 22,320 / 27,840, social
+  insurance at 29.2% of 55% of profit with a CZK 5,281 monthly floor and health insurance at
+  13.5% of 50% with a CZK 3,488 floor, the 80/60/40 per cent expense lump sums with caps of
+  1,600,000 / 1,200,000 / 800,000, the 10 January registration deadline, the conditions that
+  exclude a VAT payer or an employee, and the July 2026 retroactive cut of band I from 9,984
+  to 9,162.
 
 ## Policies
 

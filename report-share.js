@@ -33,6 +33,7 @@
   /* ---------- language ---------- */
   function guessLang() {
     var p = (location.pathname || '').toLowerCase();
+    if (/\/cz-calc\//.test(p)) { return 'cs'; }
     if (/\/jp-calc\//.test(p) || /\/ja\//.test(p)) { return 'ja'; }
     if (/\/de-rechner\//.test(p) || /\/de\//.test(p)) { return 'de'; }
     if (/\/es-calc\//.test(p) || /\/es\//.test(p)) { return 'es'; }
@@ -51,13 +52,14 @@
   var LANG = attr('data-lang', '').slice(0, 2).toLowerCase();
   if (!LANG) {
     var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
-    LANG = /^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar|sv|da|no|nb|fi|ro)$/.test(htmlLang) ? htmlLang : guessLang();
+    LANG = /^(ko|en|es|fr|ja|de|cs|pl|id|it|nl|pt|zh|ar|sv|da|no|nb|fi|ro)$/.test(htmlLang) ? htmlLang : guessLang();
   }
-  if (!/^(ko|en|es|fr|ja|de|pl|id|it|nl|pt|zh|ar|sv|da|no|nb|fi|ro)$/.test(LANG)) { LANG = 'en'; }
+  if (!/^(ko|en|es|fr|ja|de|cs|pl|id|it|nl|pt|zh|ar|sv|da|no|nb|fi|ro)$/.test(LANG)) { LANG = 'en'; }
 
   var S = {
     ko: { copy: '리포트 복사', copied: '리포트를 복사했어요', fail: '복사에 실패했어요', share: '링크 공유', shared: '링크를 복사했어요', label: '이 결과, 저장해 두세요', bar: '결과 요약 · 공유', cta: '무료 도구 더 보기', a11y: '계산 결과 저장 및 공유' },
     en: { copy: 'Copy report', copied: 'Report copied', fail: 'Could not copy', share: 'Share link', shared: 'Link copied', label: 'Save or share this result', bar: 'Result summary', cta: 'More free tools', a11y: 'Save or share the result' },
+    cs: { copy: 'Zkopírovat výsledek', copied: 'Výsledek zkopírován', fail: 'Kopírování selhalo', share: 'Sdílet odkaz', shared: 'Odkaz zkopírován', label: 'Uložte si nebo sdílejte tento výsledek', bar: 'Výsledek a sdílení', cta: 'Další volné kalkulačky', a11y: 'Uložit nebo sdílet výsledek' },
     nl: { copy: 'Rapport kopiëren', copied: 'Rapport gekopieerd', fail: 'Kopiëren mislukt', share: 'Link delen', shared: 'Link gekopieerd', label: 'Bewaar of deel dit resultaat', bar: 'Resultaat en delen', cta: 'Meer gratis tools', a11y: 'Resultaat bewaren of delen' },
     de: { copy: 'Bericht kopieren', copied: 'Bericht kopiert', fail: 'Kopieren fehlgeschlagen', share: 'Link teilen', shared: 'Link kopiert', label: 'Ergebnis speichern oder teilen', bar: 'Ergebnis & Teilen', cta: 'Weitere Gratis-Rechner', a11y: 'Ergebnis speichern oder teilen' },
     ja: { copy: '結果をコピー', copied: 'コピーしました', fail: 'コピーできませんでした', share: 'リンクを共有', shared: 'リンクをコピーしました', label: '結果を保存・共有', bar: '結果の保存と共有', cta: '無料ツールをもっと見る', a11y: '計算結果の保存と共有' },
@@ -105,6 +107,19 @@
       close: 'Close',
       view: 'Open the full calculator',
       free: 'Free · no sign-up'
+    },
+    cs: {
+      row: 'Vložte tuto kalkulačku na svůj web',
+      btn: 'Vložit',
+      title: 'Vložit kalkulačku na vlastní web',
+      lede: 'Zkopírujte kód níže do HTML svého blogu nebo webu — návštěvníci počítají přímo u vás, bez opuštění stránky. WordPress: blok Vlastní HTML · Blogger: zobrazení HTML · Notion: /embed.',
+      copy: 'Zkopírovat kód',
+      copied: 'Kód pro vložení zkopírován',
+      preview: 'Náhled',
+      note: 'Použití je zdarma — ponechte prosím odkaz na zdroj níže.',
+      close: 'Zavřít',
+      view: 'Otevřít celou kalkulačku',
+      free: 'Zdarma · bez registrace'
     },
     nl: {
       row: 'Zet deze rekenmachine op je eigen site',
