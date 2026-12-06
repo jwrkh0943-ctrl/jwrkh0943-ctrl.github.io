@@ -1360,7 +1360,7 @@ details.adv[hidden]{display:none!important}
     if (!isFinite(r.ltvAnnual) || !isFinite(r.ltvMonthly) || r.ltvMonthly <= 0) return '';
     var d = (r.ltvAnnual / r.ltvMonthly - 1) * 100;
     if (Math.abs(d) < 0.5) return ' (about the same)';
-    return ' (' + Math.abs(d).toFixed(0) + '% ' + (d > 0 ? 'higher' : 'lower') + ')';
+    return ' (' + (d > 0 ? '+' : '\u2212') + Math.abs(d).toFixed(0) + '% on monthly)';
   }
 
   /* ---------- events ---------- */
