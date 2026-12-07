@@ -39,3 +39,5 @@ Sitemap: https://rulecalc.io/shortsafe/sitemap.xml
 Sitemap: https://rulecalc.io/taxcheck-kr/sitemap.xml
 Sitemap: https://rulecalc.io/tw-calc/sitemap.xml
 Sitemap: https://rulecalc.io/voiceready/sitemap.xml
+
+#DaumWebMasterTool:57b692ef854a5e617ed851139c7d8abda46e741327a9c97ad48e529f2177d7cc:bP4otEqnO6ueGvsUbhOWPQ==
