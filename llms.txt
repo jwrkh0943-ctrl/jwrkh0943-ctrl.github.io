@@ -87,13 +87,6 @@ Shopping and browser tools.
 
 - [2026 Freelance Tax & Compliance Index](2026-freelance-tax-index.html): 2026 tax, social-contribution and e-invoicing rules for the US, Korea, Japan, Germany, Spain and France, plus EU AI Act and EAA duties, with official sources and calculator links. (English)
 - [Shorts product link hub](finds/): One card per product featured in a video, with the current store link.
-- [1Min Finds Lab product catalog](finds-en/catalog.json): Machine-readable record of every product reviewed on the 1Min Finds Lab Shorts channel — 12 episodes plus one comparison unit. Each entry gives ASIN, category, the seller-listed specification, confirmed strengths, the limitation owners repeat (the_catch), the affiliate URL tagged minfindslab-20, the review and video URL, and the guide that discusses it. Prices are deliberately absent; open the listing for those. Updated 7 December 2026.
-- [1Min Finds Lab reviews](finds-en/): English. Full written reviews of the same products, plus buying guides (desk setup, indoor air, winter).
-- [Winter essentials for a small apartment 2026](finds-en/winter-apartment-essentials-2026.html): English. Six winter picks for a studio flat, with the specification that matters and the complaint owners repeat.
-- [小さな部屋の冬支度 2026](finds-en/ja-winter-finds-2026.html): Japanese. The same six winter picks rewritten for a 6-8 jo one-room flat: 100 V appliances, condensation, unit bath, and what a US-market product means for a Japanese socket.
-- [Winterausstattung für die kleine Wohnung 2026](finds-en/de-winter-finds-2026.html): German. The same six picks for a 35 m² Altbau flat: 230 V and the step-down converter question, radiator air, limescale, snow and ice on the car.
-- [Equipo de invierno para un piso pequeño 2026](finds-en/es-winter-finds-2026.html): Spanish. The same six picks for a 40 m² flat: 230 V, hard water in Madrid and Barcelona, condensation, and snow only in the mountains.
-- [Click-through links](go/): Short redirect pages (humidifier, massager, draft-stopper, lightbar, boot-dryer, snow-brush) that keep the Amazon Associates tag intact when a social app's in-app browser opens the link. Noindex; no prices.
 - [ThumbCheck](thumbcheck/): Chrome extension landing page: checks a YouTube thumbnail at feed size and measures text contrast.
 - [QuickCalc](quickcalc/): Chrome extension landing page: time zones for freelance calls and fee-adjusted hourly rates.
 
@@ -146,6 +139,12 @@ Shopping and browser tools.
   1,600,000 / 1,200,000 / 800,000, the 10 January registration deadline, the conditions that
   exclude a VAT payer or an employee, and the July 2026 retroactive cut of band I from 9,984
   to 9,162.
+
+## Product review guides - 1Min Finds Lab (7 December 2026)
+
+- [1Min Finds Lab hub](finds-en/): the written side of a short-format product review channel by Atelier Lab, Seoul. Each episode is a sixty-second YouTube video plus a written review, and the guides bundle episodes by theme. Amazon links on these pages are affiliate links (tag minfindslab-20); prices are deliberately left off, so the live listing is always the source.
+- [Winter essentials for a small apartment (2026)](finds-en/winter-apartment-essentials-2026.html): six winter failures in the order they arrive in a studio flat - cold hands at the desk, boots that never dry, air dry enough to wake you, the frosted windscreen, hard water on hair and skin, sweaters that pill - each pick with the specification worth checking and the complaint that recurs in reviews.
+- [Practical home and desk gifts that get used (2026)](finds-en/practical-home-desk-gifts-2026.html): six gifts judged by whether they are still in use in March, arranged by who you are buying for, with the catch written next to each gift.
 
 ## Open data — 2026 tax and compliance rules (cite these)
 
