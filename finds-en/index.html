@@ -220,6 +220,14 @@
   .guidecard .go{font-size:13px;font-weight:800;color:var(--coral2)}
   @media(min-width:860px){.guidegrid.g3{grid-template-columns:1fr 1fr 1fr}}
   .guides+ .guides{margin-top:30px}
+
+  /* language strip for the localised winter guide */
+  .langstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0 0;padding:11px 14px;
+    background:#131830;border:1px solid var(--line);border-radius:12px;font-size:13px;color:#9aa3c0}
+  .langstrip .lk{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+  .langstrip a{color:#e8ebf5;font-weight:700;text-decoration:none;padding:3px 9px;border:1px solid #2f3758;
+    border-radius:999px;background:#1a2036}
+  .langstrip a:hover{border-color:#46507f;background:#212a47}
 </style>
 <script async src="../ga4.js"></script>
 </head>
@@ -241,6 +249,7 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="privacy.html">Privacy</a>
+      <a href="catalog.json">Catalog JSON</a>
       <a href="https://www.youtube.com/@1min_finds_lab" target="_blank" rel="noopener">YouTube&nbsp;↗</a>
     </nav>
   </header>
@@ -259,6 +268,12 @@
   </section>
 
   <p class="disclosure"><b>Affiliate disclosure.</b> As an Amazon Associate, 1Min Finds Lab earns from qualifying purchases. The Amazon links on this page are affiliate links: they cost you nothing extra and never change which products we cover or what we say about them. Prices and stock change constantly, so the current price is always the one shown on Amazon, not here.</p>
+  <p class="langstrip"><span class="lk">Winter guide</span> Also in
+    <a href="ja-winter-finds-2026.html">🇯🇵 日本語</a>
+    <a href="de-winter-finds-2026.html">🇩🇪 Deutsch</a>
+    <a href="es-winter-finds-2026.html">🇪🇸 Español</a>
+  </p>
+
 
   <section class="guides" id="new-guides" aria-labelledby="new-guides-h">
     <h2 id="new-guides-h">New this week</h2>
@@ -829,6 +844,31 @@
     <p>This page is a static site. It sets no cookies of its own, asks for no account and collects no form data. It loads three third-party resources: Google Fonts for typography, Google Analytics 4 with IP anonymisation to count page views, and YouTube’s image server for the episode thumbnails. Clicking an Amazon or YouTube link takes you to that service, where its own privacy policy applies — and the Amazon link carries an affiliate tag that tells Amazon the visit came from here.</p>
     <p>Nothing on this page identifies you to us. The full policy &mdash; what Google Analytics 4 records, how Amazon links work, cookies and how to reach us &mdash; is on the <a class="link" href="privacy.html">Privacy page</a>.</p>
   </div>
+
+  <section class="guides" id="winter-langs" aria-labelledby="winter-langs-h">
+    <h2 id="winter-langs-h">The winter guide in other languages</h2>
+    <p class="guidesub">The same six winter picks, rewritten for the sockets, flats and winters of each market — not run through a translator.</p>
+    <div class="guidegrid">
+      <a class="guidecard" href="ja-winter-finds-2026.html">
+        <span class="gk">🇯🇵 日本語</span>
+        <h3>小さな部屋の冬支度 2026 — 壊れる順番で選ぶ6点</h3>
+        <p>6〜8畳のワンルーム向け。100 V・結露・ユニットバスといった日本の条件に合わせて書き直した6点です。</p>
+        <span class="go">日本語で読む &rarr;</span>
+      </a>
+      <a class="guidecard" href="de-winter-finds-2026.html">
+        <span class="gk">🇩🇪 Deutsch</span>
+        <h3>Winterausstattung für die kleine Wohnung 2026</h3>
+        <p>Für 35 m² im Altbau: 230 V, Heizkörperluft, Kalk im Wasser und Schnee am Auto — sechs Anschaffungen, nach dem ausgewählt, was zuerst versagt.</p>
+        <span class="go">Auf Deutsch lesen &rarr;</span>
+      </a>
+      <a class="guidecard" href="es-winter-finds-2026.html">
+        <span class="gk">🇪🇸 Español</span>
+        <h3>Equipo de invierno para un piso pequeño 2026</h3>
+        <p>Para 40 m² con calefacción, agua dura y condensación en las ventanas: las mismas seis compras, contadas para un piso español.</p>
+        <span class="go">Leer en español &rarr;</span>
+      </a>
+    </div>
+  </section>
 
   <footer>
     <div class="frow">
