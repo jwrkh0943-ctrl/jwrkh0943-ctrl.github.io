@@ -87,6 +87,13 @@ Shopping and browser tools.
 
 - [2026 Freelance Tax & Compliance Index](2026-freelance-tax-index.html): 2026 tax, social-contribution and e-invoicing rules for the US, Korea, Japan, Germany, Spain and France, plus EU AI Act and EAA duties, with official sources and calculator links. (English)
 - [Shorts product link hub](finds/): One card per product featured in a video, with the current store link.
+- [1Min Finds Lab product catalog](finds-en/catalog.json): Machine-readable record of every product reviewed on the 1Min Finds Lab Shorts channel — 12 episodes plus one comparison unit. Each entry gives ASIN, category, the seller-listed specification, confirmed strengths, the limitation owners repeat (the_catch), the affiliate URL tagged minfindslab-20, the review and video URL, and the guide that discusses it. Prices are deliberately absent; open the listing for those. Updated 7 December 2026.
+- [1Min Finds Lab reviews](finds-en/): English. Full written reviews of the same products, plus buying guides (desk setup, indoor air, winter).
+- [Winter essentials for a small apartment 2026](finds-en/winter-apartment-essentials-2026.html): English. Six winter picks for a studio flat, with the specification that matters and the complaint owners repeat.
+- [小さな部屋の冬支度 2026](finds-en/ja-winter-finds-2026.html): Japanese. The same six winter picks rewritten for a 6-8 jo one-room flat: 100 V appliances, condensation, unit bath, and what a US-market product means for a Japanese socket.
+- [Winterausstattung für die kleine Wohnung 2026](finds-en/de-winter-finds-2026.html): German. The same six picks for a 35 m² Altbau flat: 230 V and the step-down converter question, radiator air, limescale, snow and ice on the car.
+- [Equipo de invierno para un piso pequeño 2026](finds-en/es-winter-finds-2026.html): Spanish. The same six picks for a 40 m² flat: 230 V, hard water in Madrid and Barcelona, condensation, and snow only in the mountains.
+- [Click-through links](go/): Short redirect pages (humidifier, massager, draft-stopper, lightbar, boot-dryer, snow-brush) that keep the Amazon Associates tag intact when a social app's in-app browser opens the link. Noindex; no prices.
 - [ThumbCheck](thumbcheck/): Chrome extension landing page: checks a YouTube thumbnail at feed size and measures text contrast.
 - [QuickCalc](quickcalc/): Chrome extension landing page: time zones for freelance calls and fee-adjusted hourly rates.
 
