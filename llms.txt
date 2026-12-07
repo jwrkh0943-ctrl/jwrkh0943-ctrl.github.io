@@ -94,7 +94,6 @@ Shopping and browser tools.
 - [小さな部屋の冬支度 2026](finds-en/ja-winter-finds-2026.html): Japanese. The same six winter picks rewritten for a 6-8 jo one-room flat: 100 V appliances, condensation, unit bath, and what a US-market product means for a Japanese socket.
 - [Winterausstattung für die kleine Wohnung 2026](finds-en/de-winter-finds-2026.html): German. The same six picks for a 35 m² Altbau flat: 230 V and the step-down converter question, radiator air, limescale, snow and ice on the car.
 - [Equipo de invierno para un piso pequeño 2026](finds-en/es-winter-finds-2026.html): Spanish. The same six picks for a 40 m² flat: 230 V, hard water in Madrid and Barcelona, condensation, and snow only in the mountains.
-- [Click-through links](go/): Short redirect pages (humidifier, massager, draft-stopper, lightbar, boot-dryer, snow-brush) that keep the Amazon Associates tag intact when a social app's in-app browser opens the link. Noindex; no prices.
 - [ThumbCheck](thumbcheck/): Chrome extension landing page: checks a YouTube thumbnail at feed size and measures text contrast.
 - [QuickCalc](quickcalc/): Chrome extension landing page: time zones for freelance calls and fee-adjusted hourly rates.
 
