@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rulecalc-data-hub
+  group: rulecalc-main-write
   cancel-in-progress: false
 
 jobs:
@@ -116,9 +116,23 @@ jobs:
           git config user.name "rulecalc data hub"
           git config user.email "jwrkh0943@gmail.com"
           git add -A
+          git reset -q -- .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
             git commit -m "Publish /data/ open dataset hub and free-vs-paid comparison"
-            git push origin HEAD:main
+            if git push origin HEAD:main; then exit 0; fi
+            for attempt in 1 2 3 4 5; do
+              echo "push rejected (attempt $attempt) - fetching origin/main and rebasing"
+              git fetch -q origin main
+              git rebase --abort 2>/dev/null || true
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort 2>/dev/null || true
+                echo "rebase conflict - this run stops here"
+                exit 1
+              fi
+              if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+              sleep $((attempt * 5))
+            done
+            exit 1
           fi
