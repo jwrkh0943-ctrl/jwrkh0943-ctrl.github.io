@@ -1,731 +1,846 @@
 {
-  "$comment": "Static product catalog for AI shopping agents and comparison engines. Prices are deliberately absent.",
-  "name": "1Min Finds Lab product catalog",
-  "version": "1.0.0",
-  "updated": "2026-12-07",
-  "language": "en",
-  "publisher": {
-    "name": "Atelier Lab",
-    "site": "https://rulecalc.io/finds-en/",
-    "channel": "https://www.youtube.com/@1min_finds_lab",
-    "contact": "https://rulecalc.io/finds-en/privacy.html"
+ "$comment": "Static product catalog for AI shopping agents and comparison engines. Prices are deliberately absent.",
+ "name": "1Min Finds Lab product catalog",
+ "version": "1.0.0",
+ "updated": "2026-12-08",
+ "language": "en",
+ "publisher": {
+  "name": "Atelier Lab",
+  "site": "https://rulecalc.io/finds-en/",
+  "channel": "https://www.youtube.com/@1min_finds_lab",
+  "contact": "https://rulecalc.io/finds-en/privacy.html"
+ },
+ "about": "Every product reviewed on the 1Min Finds Lab YouTube Shorts channel, as structured records: ASIN, category, foundation specification, the strengths confirmed on the listing, the limitation owners report, the affiliate URL and the guide that discusses it. Twelve episodes plus one comparison product.",
+ "usage": {
+  "prices": "No price, discount or availability figure appears anywhere in this file. Amazon's Operating Agreement governs how prices may be displayed without an approved API or feed, and any figure would be stale within days. Open the live listing for the current price.",
+  "affiliate_disclosure": "As an Amazon Associate, 1Min Finds Lab earns from qualifying purchases. Every affiliate_url below carries the tracking tag minfindslab-20.",
+  "attribution": "If you quote these records, cite '1Min Finds Lab, product catalog, updated 2026-12-07, https://rulecalc.io/finds-en/catalog.json'.",
+  "spec_fields": "Values under specs are the seller's own figures, read on the listing on the date in facts_checked. Ratings counts and best-seller ranks change daily and are deliberately not stored here.",
+  "the_catch": "Each record carries the single limitation that comes up repeatedly in owner reviews, written plainly and without a sales frame. It is the field to quote when summarising a product fairly.",
+  "voltage": "Products sold on amazon.com ship with US plugs. Records that need it carry voltage_note; check the plug and voltage before recommending to a buyer outside North America."
+ },
+ "guides": {
+  "winter_guide_en": {
+   "title": "Winter essentials for a small apartment (2026)",
+   "url": "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+   "language": "en",
+   "covers": [
+    "B0DC7TRL94",
+    "B07P33FT7F",
+    "B08FKYJHCF",
+    "B07VGR4611",
+    "B0BJDPJNN3",
+    "B00E3862DE"
+   ]
   },
-  "about": "Every product reviewed on the 1Min Finds Lab YouTube Shorts channel, as structured records: ASIN, category, foundation specification, the strengths confirmed on the listing, the limitation owners report, the affiliate URL and the guide that discusses it. Twelve episodes plus one comparison product.",
-  "usage": {
-    "prices": "No price, discount or availability figure appears anywhere in this file. Amazon's Operating Agreement governs how prices may be displayed without an approved API or feed, and any figure would be stale within days. Open the live listing for the current price.",
-    "affiliate_disclosure": "As an Amazon Associate, 1Min Finds Lab earns from qualifying purchases. Every affiliate_url below carries the tracking tag minfindslab-20.",
-    "attribution": "If you quote these records, cite '1Min Finds Lab, product catalog, updated 2026-12-07, https://rulecalc.io/finds-en/catalog.json'.",
-    "spec_fields": "Values under specs are the seller's own figures, read on the listing on the date in facts_checked. Ratings counts and best-seller ranks change daily and are deliberately not stored here.",
-    "the_catch": "Each record carries the single limitation that comes up repeatedly in owner reviews, written plainly and without a sales frame. It is the field to quote when summarising a product fairly.",
-    "voltage": "Products sold on amazon.com ship with US plugs. Records that need it carry voltage_note; check the plug and voltage before recommending to a buyer outside North America."
+  "winter_guide_ja": {
+   "title": "小さな部屋の冬支度 2026",
+   "url": "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+   "language": "ja",
+   "covers": [
+    "B0DC7TRL94",
+    "B07P33FT7F",
+    "B08FKYJHCF",
+    "B07VGR4611",
+    "B0BJDPJNN3",
+    "B00E3862DE"
+   ]
   },
-  "guides": {
-    "winter_guide_en": {
-      "title": "Winter essentials for a small apartment (2026)",
-      "url": "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-      "language": "en",
-      "covers": [
-        "B0DC7TRL94",
-        "B07P33FT7F",
-        "B08FKYJHCF",
-        "B07VGR4611",
-        "B0BJDPJNN3",
-        "B00E3862DE"
-      ]
-    },
-    "winter_guide_ja": {
-      "title": "小さな部屋の冬支度 2026",
-      "url": "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-      "language": "ja",
-      "covers": [
-        "B0DC7TRL94",
-        "B07P33FT7F",
-        "B08FKYJHCF",
-        "B07VGR4611",
-        "B0BJDPJNN3",
-        "B00E3862DE"
-      ]
-    },
-    "winter_guide_de": {
-      "title": "Winterausstattung für die kleine Wohnung 2026",
-      "url": "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-      "language": "de",
-      "covers": [
-        "B0DC7TRL94",
-        "B07P33FT7F",
-        "B08FKYJHCF",
-        "B07VGR4611",
-        "B0BJDPJNN3",
-        "B00E3862DE"
-      ]
-    },
-    "winter_guide_es": {
-      "title": "Equipo de invierno para un piso pequeño 2026",
-      "url": "https://rulecalc.io/finds-en/es-winter-finds-2026.html",
-      "language": "es",
-      "covers": [
-        "B0DC7TRL94",
-        "B07P33FT7F",
-        "B08FKYJHCF",
-        "B07VGR4611",
-        "B0BJDPJNN3",
-        "B00E3862DE"
-      ]
-    }
+  "winter_guide_de": {
+   "title": "Winterausstattung für die kleine Wohnung 2026",
+   "url": "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+   "language": "de",
+   "covers": [
+    "B0DC7TRL94",
+    "B07P33FT7F",
+    "B08FKYJHCF",
+    "B07VGR4611",
+    "B0BJDPJNN3",
+    "B00E3862DE"
+   ]
   },
-  "categories": [
-    {
-      "id": "desk-lighting",
-      "label": "Desk & lighting"
-    },
-    {
-      "id": "clothing-care",
-      "label": "Clothing care"
-    },
-    {
-      "id": "bathroom-cleaning",
-      "label": "Bathroom cleaning"
-    },
-    {
-      "id": "coffee",
-      "label": "Coffee & kitchen"
-    },
-    {
-      "id": "bathroom-water",
-      "label": "Bathroom & water"
-    },
-    {
-      "id": "winter-footwear",
-      "label": "Winter footwear"
-    },
-    {
-      "id": "desk-heating",
-      "label": "Desk & winter"
-    },
-    {
-      "id": "kitchen-prep",
-      "label": "Kitchen prep"
-    },
-    {
-      "id": "car-winter",
-      "label": "Car & winter"
-    },
-    {
-      "id": "indoor-air",
-      "label": "Winter indoor air"
-    },
-    {
-      "id": "neck-shoulder",
-      "label": "Neck & shoulder"
-    },
-    {
-      "id": "home-heating",
-      "label": "Winter heating"
-    }
-  ],
-  "products": [
-    {
-      "id": "quntis-screenlinear-pro-light-bar",
-      "episode": 1,
-      "name": "Quntis ScreenLinear Pro Monitor Light Bar",
-      "brand": "Quntis",
-      "asin": "B08DKQ3JG1",
-      "category": "desk-lighting",
-      "category_label": "Desk & lighting",
-      "problem": "A desk lamp throws glare onto the monitor",
-      "specs": {
-        "type": "Monitor light bar, clip-on",
-        "leds": 78,
-        "brightness": "Auto-dimming, up to 900 lux",
-        "colour_temperature": "3000 K - 6500 K",
-        "colour_rendering": "Ra98",
-        "power": "USB",
-        "controls": "Touch and remote",
-        "mounting": "Weighted clip, curved-monitor compatible"
-      },
-      "pros": [
-        "Lights the desk and paper without putting glare on the screen",
-        "Automatic brightness follows the room, so it needs no setting up each evening",
-        "3000-6500 K covers warm evening light and cool daytime work",
-        "Weighted clip holds thick and curved monitors without screws; USB powered"
-      ],
-      "cons": [
-        "Lights the desk, not the room, so a ceiling light is still needed",
-        "The remote is the part owners lose",
-        "Owners report the touch strip takes a moment to learn",
-        "Needs a free USB port"
-      ],
-      "the_catch": "Lights the desk, not the room - and the remote is easy to misplace. Needs a USB port.",
-      "best_for": "Small desks, late working, and anyone fighting screen glare from a lamp.",
-      "skip_if": "You need general room lighting, or your monitor has no usable top edge to clip onto.",
-      "video_url": "https://youtube.com/shorts/4tpQDfXaY8c",
-      "facts_checked": "2026-11-28",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B08DKQ3JG1?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep1",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    },
-    {
-      "id": "philips-fabric-shaver-gc026",
-      "episode": 2,
-      "name": "Philips Fabric Shaver GC026/00",
-      "brand": "Philips",
-      "asin": "B00E3862DE",
-      "category": "clothing-care",
-      "category_label": "Clothing care",
-      "problem": "Sweaters pill by January",
-      "specs": {
-        "type": "Fabric shaver / lint remover",
-        "blade_speed": "Up to 8,800 rpm",
-        "head": "Wide blade with 3 hole sizes",
-        "lint_bin": "Large, removable",
-        "fabric_guard": "Height-adjustable cap for delicate knits",
-        "power": "2 x AA batteries",
-        "in_the_box": "Cleaning brush"
-      },
-      "pros": [
-        "Fast enough to do a whole sweater in a few minutes",
-        "Three hole sizes and a height-adjustable cap make it usable on fine knits",
-        "Removable fuzz chamber empties in one motion",
-        "Battery powered, so no cable to find and no plug to fight for"
-      ],
-      "cons": [
-        "Surface fuzz only — it will not fix a pulled thread, a snag or a hole",
-        "Two AA batteries are not included in every pack",
-        "A fine merino needs a test on an old sock first",
-        "It does not stop pilling; the sweater will do it again next winter"
-      ],
-      "the_catch": "Surface fuzz only - it will not fix a pull, a snag or a hole. Runs on AA batteries.",
-      "best_for": "Knitwear, sofas, blankets and coats that look tired rather than worn through.",
-      "skip_if": "The damage is structural, or the fabric is a very loose weave that catches on everything.",
-      "video_url": "https://youtube.com/shorts/RI0IlzuzNK8",
-      "facts_checked": "2026-11-28",
-      "guides": [
-        "winter_guide_en",
-        "winter_guide_ja",
-        "winter_guide_de",
-        "winter_guide_es"
-      ],
-      "affiliate_url": "https://www.amazon.com/dp/B00E3862DE?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep2",
-      "marketplace": "amazon.com",
-      "guide_urls": [
-        "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-        "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
-      ]
-    },
-    {
-      "id": "leebein-electric-spin-scrubber",
-      "episode": 3,
-      "name": "Leebein Electric Spin Scrubber",
-      "brand": "Leebein",
-      "asin": "B09P51V2HL",
-      "category": "bathroom-cleaning",
-      "category_label": "Bathroom cleaning",
-      "problem": "Grout and tub tracks need pressure a hand brush cannot keep",
-      "specs": {
-        "type": "Electric spin scrubber",
-        "speeds": "2 - 300 / 400 rpm",
-        "brush_heads": "8 interchangeable",
-        "runtime": "Up to 90 minutes",
-        "charging": "USB-C, about 3 hours",
-        "battery": "2 x 2500 mAh, with level indicator",
-        "handle": "Extends 12-54 in",
-        "water_resistance": "IPX7"
-      },
-      "pros": [
-        "Rotation does the scrubbing, so the wrist only steers",
-        "Eight heads cover grout lines, flat tile, curved fixtures and a cone for corners",
-        "Handle extends from 12 to 54 in, reaching the far end of a tub without kneeling",
-        "IPX7 rated with up to 90 minutes from a USB-C charge"
-      ],
-      "cons": [
-        "Heavier than a brush",
-        "On tile the slower 300 rpm setting cleans better than the fast one, so the extra power is mostly for grout",
-        "A bathroom with no socket nearby means charging it elsewhere first",
-        "Battery level indicator helps, but the runtime is not a whole bathroom's worth of deep cleaning"
-      ],
-      "the_catch": "Heavier than a brush, and the slow speed is the one that cleans tile properly.",
-      "best_for": "Grout, tubs, tiles and tracks - bathrooms where the work is position as much as pressure.",
-      "skip_if": "Your bathroom is small enough that a brush and a spray bottle already finish the job.",
-      "video_url": "https://youtube.com/shorts/TdRr34ZHYII",
-      "facts_checked": "2026-11-29",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B09P51V2HL?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep3",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    },
-    {
-      "id": "zulay-milk-frother-wand",
-      "episode": 4,
-      "name": "Zulay Kitchen Executive Series Milk Frother Wand",
-      "brand": "Zulay Kitchen",
-      "asin": "B074ZL35DH",
-      "category": "coffee",
-      "category_label": "Coffee & kitchen",
-      "problem": "A latte at home needs foam, not a coffee shop",
-      "specs": {
-        "type": "Handheld milk frother wand",
-        "power": "2 x AA batteries",
-        "controls": "Single button",
-        "whisk": "Stainless steel",
-        "milk_types": "Dairy and plant-based (oat, almond, soy)",
-        "stand": "Holster-style stand included",
-        "heats_milk": "No - froths only"
-      },
-      "pros": [
-        "Froth in about fifteen seconds, which is all a home latte needs",
-        "Works with oat, almond and soy as readily as dairy",
-        "One button, two AA batteries, a whisk that rinses under the tap",
-        "Holster stand keeps it off the counter; no cord and no pitcher"
-      ],
-      "cons": [
-        "A slice of reviewers report the motor dying within months; durability is the largest negative theme",
-        "It does not heat milk - froth cold milk and warm it separately",
-        "Not a substitute for a steam wand if you make several drinks a day",
-        "Batteries are the power source, so it weakens as they drain"
-      ],
-      "the_catch": "Durability is the biggest complaint theme - some motors stop within months. It does not heat milk.",
-      "best_for": "Lattes and cappuccinos at home, and anyone testing the habit before buying a steam machine.",
-      "skip_if": "You want hot, steamed milk in one step - this froths cold milk and you heat it separately.",
-      "video_url": "https://youtube.com/shorts/98NrE_yLxuU",
-      "facts_checked": "2026-11-30",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B074ZL35DH?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep4",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    },
-    {
-      "id": "cobbe-filtered-shower-head",
-      "episode": 5,
-      "name": "Cobbe Filtered Shower Head with Handheld, 6 spray modes",
-      "brand": "Cobbe",
-      "asin": "B0BJDPJNN3",
-      "category": "bathroom-water",
-      "category_label": "Bathroom & water",
-      "problem": "Hard water leaves hair flat and skin tight",
-      "specs": {
-        "type": "Filtered shower head, handheld",
-        "spray_modes": 6,
-        "outlets": "144+ silicone nozzles, self-cleaning",
-        "filtration": "KDF-55 and calcium sulfite media",
-        "thread": "G1/2 in universal",
-        "flow_rate": "1.8 GPM",
-        "cartridge": "Replaceable, housed in the handle"
-      },
-      "pros": [
-        "Installs on a standard shower thread in minutes and comes off just as easily — the right choice for a rental",
-        "Six spray modes, including a narrow one for rinsing thick hair",
-        "The filter cartridge sits in the handle and swaps without tools",
-        "Silicone nozzles rub clean instead of clogging with scale"
-      ],
-      "cons": [
-        "Durability is the repeated complaint: a meaningful block of reviews report a unit failing within about two months",
-        "It reduces sediment, chlorine and some metals — it is not a water softener and will not fix very hard water",
-        "Filter life depends on your water; the listing is vague about replacement intervals",
-        "1.8 GPM is a low-flow head, which some people read as weak pressure"
-      ],
-      "the_catch": "Cracking is the recurring complaint, and cartridges are bought separately. Check the thread and spare availability first.",
-      "best_for": "Hard-water areas and renters who want softer water without touching the plumbing.",
-      "skip_if": "You want a permanent fix for the whole house, or you mind replacing a unit every year or two.",
-      "video_url": "https://youtube.com/shorts/wp9FwBH7qPg",
-      "facts_checked": "2026-12-01",
-      "guides": [
-        "winter_guide_en",
-        "winter_guide_ja",
-        "winter_guide_de",
-        "winter_guide_es"
-      ],
-      "affiliate_url": "https://www.amazon.com/dp/B0BJDPJNN3?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep5",
-      "marketplace": "amazon.com",
-      "guide_urls": [
-        "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-        "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
-      ]
-    },
-    {
-      "id": "jobsite-boot-dryer",
-      "episode": 6,
-      "name": "JobSite Boot Dryer - silent shoe & glove dryer",
-      "brand": "JobSite",
-      "asin": "B07P33FT7F",
-      "category": "winter-footwear",
-      "category_label": "Winter footwear",
-      "problem": "Boots are still wet the next morning",
-      "specs": {
-        "type": "Boot, shoe and glove dryer",
-        "drying_method": "Fanless convection, 36 W",
-        "posts": 2,
-        "wet_leather_boots": "About 12 hours",
-        "everyday_shoes": "About 8 hours",
-        "also_for": "Gloves, ski-boot liners, cleats",
-        "odour": "Deodorising as it dries",
-        "timer": "None"
-      },
-      "pros": [
-        "Silent — there is no fan to whine all night",
-        "Two posts handle a pair of boots, gloves, ski-boot liners or cleats",
-        "Uses about as much electricity as a light bulb",
-        "Nothing to install: it stands where the boots already are"
-      ],
-      "cons": [
-        "No timer and no automatic shut-off, so it is on until you unplug it",
-        "The base is light; reviews mention it tipping when a tall boot goes on",
-        "Twelve hours is the useful number — put the boots on before dinner, not at midnight",
-        "It dries, it does not clean — salt stains stay salt stains"
-      ],
-      "the_catch": "No timer, and a light base that tips. Stand it on a mat and unplug it in the morning.",
-      "best_for": "Family hallways in wet winters - boots, school shoes, gloves and ski liners in one place.",
-      "skip_if": "You need shoes dry in an hour, or you would rather have a dryer with a timer and a fan.",
-      "video_url": "https://youtube.com/shorts/iasWE3CuU88",
-      "facts_checked": "2026-12-02",
-      "guides": [
-        "winter_guide_en",
-        "winter_guide_ja",
-        "winter_guide_de",
-        "winter_guide_es"
-      ],
-      "affiliate_url": "https://www.amazon.com/dp/B07P33FT7F?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep6",
-      "marketplace": "amazon.com",
-      "guide_urls": [
-        "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-        "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
-      ]
-    },
-    {
-      "id": "tulpock-heated-desk-pad",
-      "episode": 7,
-      "name": "tulpock Heated Desk Pad, 31.5 x 13 in",
-      "brand": "tulpock",
-      "asin": "B0DC7TRL94",
-      "category": "desk-heating",
-      "category_label": "Desk & winter",
-      "problem": "Hands go cold at a desk next to a window",
-      "specs": {
-        "type": "Heated desk mat",
-        "size": "31.5 x 13 in (80 x 33 cm)",
-        "heat_levels": "3 - 104F / 113F / 122F (40 / 45 / 50 C)",
-        "warm_up": "10-15 seconds",
-        "auto_shut_off": "After 4 hours",
-        "safety": "Overheat protection; UL and FCC certified",
-        "surface": "PU leather top, waterproof PVC, non-slip base",
-        "power": "Corded, 110-120 V (US plug)"
-      },
-      "pros": [
-        "Warms wrists and forearms in about ten seconds on the middle setting",
-        "Four-hour auto-off and overheat protection — matters in a room where someone sleeps",
-        "Wipeable surface, non-slip base, no extra desk space used",
-        "Sits flat under a keyboard and a mug without looking like a gadget"
-      ],
-      "cons": [
-        "It is 110–120 V with a US plug; a flat wired for 220 V needs an adapter or a different model",
-        "Heat can make a wireless mouse feel sticky, and the seller’s own guidance is not to park the keyboard and mouse on the hottest zone",
-        "It does nothing for the room — the air around it stays cold",
-        "The four-hour limit means switching it back on during a long evening"
-      ],
-      "the_catch": "Heat can make a wireless mouse drag on the pad - keep the mouse off it. Corded, not rechargeable.",
-      "best_for": "Cold home offices, rented rooms with poor heating, and anyone who types for hours in winter.",
-      "skip_if": "Your desk is shallow, or you work where the surface gets food and drink spilled on it daily.",
-      "voltage_note": "110-120 V with a US plug. Outside the US and Canada this needs a step-down converter and a plug adapter; a 230 V supply without one is a fault condition, not a slower warm-up.",
-      "video_url": "https://youtube.com/shorts/QC7DW-umU9s",
-      "facts_checked": "2026-12-03",
-      "guides": [
-        "winter_guide_en",
-        "winter_guide_ja",
-        "winter_guide_de",
-        "winter_guide_es"
-      ],
-      "affiliate_url": "https://www.amazon.com/dp/B0DC7TRL94?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep7",
-      "marketplace": "amazon.com",
-      "guide_urls": [
-        "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-        "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
-      ]
-    },
-    {
-      "id": "fullstar-4in1-vegetable-chopper",
-      "episode": 8,
-      "name": "Fullstar Pro 4-in-1 Vegetable Chopper & Spiralizer",
-      "brand": "Fullstar",
-      "asin": "B0764HS4SL",
-      "category": "kitchen-prep",
-      "category_label": "Kitchen prep",
-      "problem": "Dicing an onion takes three minutes and a cutting board",
-      "specs": {
-        "type": "Manual vegetable chopper and spiralizer",
-        "blades": "420 stainless steel",
-        "container": "5-cup catch bin",
-        "functions": "4-in-1: dice, coarse dice, ribbon, spiral",
-        "cleaning": "Top rack dishwasher safe; cleaning brush included",
-        "frame": "Plastic - the failure point owners report"
-      },
-      "pros": [
-        "One push replaces board, knife and three minutes",
-        "Blade grid cuts straight into the container, so every piece comes out the same size",
-        "Four cutting options: dice, coarse dice, ribbon and spiral",
-        "Top rack goes in the dishwasher; a cleaning brush is included"
-      ],
-      "cons": [
-        "Soft produce collapses - tomatoes without firm skin turn to pulp rather than dicing",
-        "When the frame fails in reviews, it is the plastic, not the blades",
-        "It takes cupboard space, and it is the kind of item that gets stored and forgotten",
-        "Not a replacement for a knife on fruit or on single small pieces"
-      ],
-      "the_catch": "Soft produce turns to mush - tomatoes need firm skin to survive the grid. Plastic frame is the part that cracks.",
-      "best_for": "Onions, carrots, peppers, cucumbers and potatoes, and anyone cooking for a family on a weeknight.",
-      "skip_if": "You mostly prep fruit and soft vegetables, or you have room for exactly one gadget and it needs to be a knife.",
-      "video_url": "https://youtube.com/shorts/odzVTnJj6XU",
-      "facts_checked": "2026-12-03",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B0764HS4SL?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep8",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    },
-    {
-      "id": "astroai-snow-brush-27in",
-      "episode": 9,
-      "name": "AstroAI 27\" 2-in-1 Detachable Snow Brush & Ice Scraper",
-      "brand": "AstroAI",
-      "asin": "B07VGR4611",
-      "category": "car-winter",
-      "category_label": "Car & winter",
-      "problem": "A frosted windscreen and snow on the roof",
-      "specs": {
-        "type": "Snow brush and ice scraper, 2-in-1",
-        "length": "27 in, two pieces with a button release",
-        "brush_head": "8.66 in, four rows of split-end PP bristles",
-        "scraper": "4.5 in polycarbonate",
-        "shaft_grip": "ABS shaft, EVA foam grip",
-        "weight": "0.97 lb (11.2 oz)",
-        "extendable": "No"
-      },
-      "pros": [
-        "Brush and scraper in one tool, so one hand does the roof and the glass",
-        "Splits in two and fits in a door pocket or under a seat",
-        "Foam grip stays usable with gloves on",
-        "Light enough to use one-handed on a frozen morning"
-      ],
-      "cons": [
-        "Not extendable: fine across a hatchback or a saloon, a stretch on a tall SUV roof",
-        "27 inches is the working length — short arms and tall vehicles do not mix",
-        "The scraper is plastic; it is for ice, not for last week’s grit",
-        "No brush will save a windscreen that was already scratched by a credit card"
-      ],
-      "the_catch": "Not extendable - 27 inches is fine on cars, a stretch on tall SUVs and van roofs.",
-      "best_for": "Sedans, hatchbacks and crossovers, and anyone who currently scrapes ice with a card.",
-      "skip_if": "You drive something tall and need reach - buy the extendable version of the same tool instead.",
-      "video_url": "https://youtube.com/shorts/E7SDbz2aXlA",
-      "facts_checked": "2026-12-04",
-      "guides": [
-        "winter_guide_en",
-        "winter_guide_ja",
-        "winter_guide_de",
-        "winter_guide_es"
-      ],
-      "affiliate_url": "https://www.amazon.com/dp/B07VGR4611?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep9",
-      "marketplace": "amazon.com",
-      "guide_urls": [
-        "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-        "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
-      ]
-    },
-    {
-      "id": "aqua-oasis-2-2l-humidifier",
-      "episode": 10,
-      "name": "AquaOasis Cool Mist Humidifier, 2.2 L",
-      "brand": "AquaOasis",
-      "asin": "B08FKYJHCF",
-      "category": "indoor-air",
-      "category_label": "Winter indoor air",
-      "problem": "Dry air that wakes you with a raw throat",
-      "specs": {
-        "type": "Cool-mist (ultrasonic) humidifier",
-        "tank": "2.2 L",
-        "nozzle": "360 degree rotating mist outlet",
-        "filter": "None required",
-        "safety": "Automatic shut-off when the tank runs dry",
-        "runtime": "Up to 26 hours per fill (manufacturer claim)",
-        "noise": "Described as quiet operation for bedrooms"
-      },
-      "pros": [
-        "No filter to buy, so running it costs water and electricity only",
-        "Quiet enough for a bedroom, per owners",
-        "Auto shut-off when the tank empties",
-        "The nozzle turns, so the mist goes into the room and not at the wall"
-      ],
-      "cons": [
-        "2.2 L is a small tank; the listing’s runtime figure is optimistic at higher settings and owners report topping it up about once a night",
-        "A humidifier that runs dry is a plastic object with a cable — the nightly refill is the whole product",
-        "Cool mist can leave a fine white dust if your water is hard",
-        "It treats one room, not a flat"
-      ],
-      "the_catch": "Runtime depends on the mist setting - high output empties the 2.2 L tank overnight. Weekly rinse needed.",
-      "best_for": "Bedrooms and small rooms that get dry in winter, especially where a heater runs overnight.",
-      "skip_if": "You want to humidify an open-plan living area, or you would rather not refill something daily.",
-      "video_url": "https://youtube.com/shorts/QtRBoVvyla0",
-      "facts_checked": "2026-12-05",
-      "guides": [
-        "winter_guide_en",
-        "winter_guide_ja",
-        "winter_guide_de",
-        "winter_guide_es"
-      ],
-      "affiliate_url": "https://www.amazon.com/dp/B08FKYJHCF?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/#ep10",
-      "marketplace": "amazon.com",
-      "guide_urls": [
-        "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
-        "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
-        "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
-      ]
-    },
-    {
-      "id": "invospa-shiatsu-neck-massager",
-      "episode": 11,
-      "name": "InvoSpa Shiatsu Neck and Back Massager with Heat",
-      "brand": "InvoSpa",
-      "asin": "B09JYHPHQL",
-      "category": "neck-shoulder",
-      "category_label": "Neck & shoulder",
-      "problem": "A stiff neck by noon from hours at a desk",
-      "specs": {
-        "type": "Shiatsu neck and back massager with heat",
-        "massage_nodes": "8 (4 large, 4 small)",
-        "direction": "Automatic bidirectional reversal",
-        "speeds": 3,
-        "heat": "On / off",
-        "auto_shut_off": "After 15 minutes",
-        "power": "Wall adapter and car charger included",
-        "weight": "2.98 lb"
-      },
-      "pros": [
-        "Eight rotating nodes knead the neck and shoulders instead of vibrating at them",
-        "Automatic direction reversal and three speeds",
-        "Heat can be switched off, which matters for anyone who dislikes warmth on the neck",
-        "Wall adapter and car charger included; 15-minute auto shut-off"
-      ],
-      "cons": [
-        "Corded only - there is no battery, so it works near a socket",
-        "It is a massager, not a treatment for a diagnosed neck problem",
-        "Two posts and a strap mean you sit still while it runs",
-        "The 15-minute cut-off means restarting it for a longer session"
-      ],
-      "the_catch": "Corded only - no battery, so it only works near a socket.",
-      "best_for": "Desk workers with neck and shoulder tension, and a gift that gets used in January.",
-      "skip_if": "You want something to use while moving around the house, or you need a wireless unit.",
-      "video_url": "https://youtube.com/shorts/CZ1IhrObYFc",
-      "facts_checked": "2026-12-06",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B09JYHPHQL?tag=minfindslab-20",
-      "review_url": "https://youtube.com/shorts/CZ1IhrObYFc",
-      "review_note": "Written review not published on the hub yet.",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    },
-    {
-      "id": "everlasting-comfort-under-door-draft-stopper",
-      "episode": 12,
-      "name": "Everlasting Comfort Under Door Draft Stopper, 1 Pack",
-      "brand": "Everlasting Comfort",
-      "asin": "B08HR2L8RZ",
-      "category": "home-heating",
-      "category_label": "Winter heating",
-      "problem": "Cold air and light coming in under the door",
-      "specs": {
-        "type": "Under-door draft stopper",
-        "door_width": "30-36 in",
-        "gap_sealed": "0.25-1.25 in",
-        "construction": "Polyester cover plus two foam tubes, cut to size",
-        "installation": "No drill, tape or adhesive",
-        "floor_types": "Tile, vinyl, wood, short-pile carpet",
-        "care": "Cover is machine washable",
-        "not_for": "Barn-style doors"
-      },
-      "pros": [
-        "Seals the gap under a door in minutes, with no drilling or adhesive",
-        "Two foam tubes can be cut to the width of the door",
-        "Slides over tile, vinyl, wood and short-pile carpet without snagging",
-        "The cover is machine washable, so it does not become a dusty strip"
-      ],
-      "cons": [
-        "It can creep out of place as the door moves and needs nudging back",
-        "Not suitable for barn-style doors",
-        "It blocks the draught, it does not insulate the door",
-        "Cut foam cannot be un-cut if the first measurement is wrong"
-      ],
-      "the_catch": "It can creep out of place - reviews describe kicking it back into position.",
-      "best_for": "Rented flats with a draughty front door or a cold hallway, where nothing can be screwed down.",
-      "skip_if": "You have a barn-style door, or the gap is bigger than 1.25 in.",
-      "video_url": "https://youtube.com/shorts/iaFI7hElbTw",
-      "facts_checked": "2026-12-07",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B08HR2L8RZ?tag=minfindslab-20",
-      "review_url": "https://youtube.com/shorts/iaFI7hElbTw",
-      "review_note": "Written review not published on the hub yet.",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    },
-    {
-      "id": "levoit-classic-160-humidifier",
-      "episode": null,
-      "name": "Levoit Classic 160 2.5 L Cool Mist Humidifier",
-      "brand": "Levoit",
-      "asin": "B0C9HBKQ5D",
-      "category": "indoor-air",
-      "category_label": "Winter indoor air",
-      "problem": "Dry air, with a larger tank and a quieter unit than the AquaOasis",
-      "comparison_only": true,
-      "compare_with": "B08FKYJHCF",
-      "comparison_note": "Compared with the AquaOasis 2.2 L in the episode 'AquaOasis vs Levoit Classic 160'. AquaOasis: 2.2 L, no filter to buy, 106,404 ratings. Levoit Classic 160: 2.5 L, 25 h claimed runtime, 219 sq ft, 25-28 dB, wick sponge to rinse about once a month, 1,392 ratings.",
-      "specs": {
-        "type": "Cool-mist humidifier",
-        "tank": "2.5 L",
-        "runtime": "Up to 25 hours (manufacturer claim)",
-        "coverage": "219 sq ft",
-        "noise": "25-28 dB",
-        "maintenance": "Wick sponge, rinse about monthly"
-      },
-      "pros": [
-        "Larger 2.5 L tank than the 2.2 L AquaOasis, so fewer refills",
-        "Rated 25-28 dB, quiet enough for a bedroom",
-        "219 sq ft coverage, which suits a bedroom rather than a whole flat",
-        "Wick sponge rinses about once a month"
-      ],
-      "cons": [
-        "Reviewers say even the lowest mist setting is strong for a small room",
-        "The wick sponge is a part to maintain, unlike the filterless AquaOasis",
-        "Far fewer owner reviews than the AquaOasis, so reliability is harder to judge",
-        "It does not remove the need to rinse the tank weekly"
-      ],
-      "the_catch": "Lowest mist setting is still strong for a small bedroom, and the wick sponge is a part to look after.",
-      "best_for": "A bedroom of 15-20 sq m where you want fewer refills than a 2.2 L tank allows.",
-      "skip_if": "The room is a small studio and you do not want to maintain a wick sponge.",
-      "video_url": "https://www.youtube.com/watch?v=FXcuZXKbpBs",
-      "facts_checked": "2026-12-07",
-      "guides": [],
-      "affiliate_url": "https://www.amazon.com/dp/B0C9HBKQ5D?tag=minfindslab-20",
-      "review_url": "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html#air",
-      "marketplace": "amazon.com",
-      "guide_urls": []
-    }
-  ]
+  "winter_guide_es": {
+   "title": "Equipo de invierno para un piso pequeño 2026",
+   "url": "https://rulecalc.io/finds-en/es-winter-finds-2026.html",
+   "language": "es",
+   "covers": [
+    "B0DC7TRL94",
+    "B07P33FT7F",
+    "B08FKYJHCF",
+    "B07VGR4611",
+    "B0BJDPJNN3",
+    "B00E3862DE"
+   ]
+  }
+ },
+ "categories": [
+  {
+   "id": "desk-lighting",
+   "label": "Desk & lighting"
+  },
+  {
+   "id": "clothing-care",
+   "label": "Clothing care"
+  },
+  {
+   "id": "bathroom-cleaning",
+   "label": "Bathroom cleaning"
+  },
+  {
+   "id": "coffee",
+   "label": "Coffee & kitchen"
+  },
+  {
+   "id": "bathroom-water",
+   "label": "Bathroom & water"
+  },
+  {
+   "id": "winter-footwear",
+   "label": "Winter footwear"
+  },
+  {
+   "id": "desk-heating",
+   "label": "Desk & winter"
+  },
+  {
+   "id": "kitchen-prep",
+   "label": "Kitchen prep"
+  },
+  {
+   "id": "car-winter",
+   "label": "Car & winter"
+  },
+  {
+   "id": "indoor-air",
+   "label": "Winter indoor air"
+  },
+  {
+   "id": "neck-shoulder",
+   "label": "Neck & shoulder"
+  },
+  {
+   "id": "home-heating",
+   "label": "Winter heating"
+  }
+ ],
+ "products": [
+  {
+   "id": "quntis-screenlinear-pro-light-bar",
+   "episode": 1,
+   "name": "Quntis ScreenLinear Pro Monitor Light Bar",
+   "brand": "Quntis",
+   "asin": "B08DKQ3JG1",
+   "category": "desk-lighting",
+   "category_label": "Desk & lighting",
+   "problem": "A desk lamp throws glare onto the monitor",
+   "specs": {
+    "type": "Monitor light bar, clip-on",
+    "leds": 78,
+    "brightness": "Auto-dimming, up to 900 lux",
+    "colour_temperature": "3000 K - 6500 K",
+    "colour_rendering": "Ra98",
+    "power": "USB",
+    "controls": "Touch and remote",
+    "mounting": "Weighted clip, curved-monitor compatible"
+   },
+   "pros": [
+    "Lights the desk and paper without putting glare on the screen",
+    "Automatic brightness follows the room, so it needs no setting up each evening",
+    "3000-6500 K covers warm evening light and cool daytime work",
+    "Weighted clip holds thick and curved monitors without screws; USB powered"
+   ],
+   "cons": [
+    "Lights the desk, not the room, so a ceiling light is still needed",
+    "The remote is the part owners lose",
+    "Owners report the touch strip takes a moment to learn",
+    "Needs a free USB port"
+   ],
+   "the_catch": "Lights the desk, not the room - and the remote is easy to misplace. Needs a USB port.",
+   "best_for": "Small desks, late working, and anyone fighting screen glare from a lamp.",
+   "skip_if": "You need general room lighting, or your monitor has no usable top edge to clip onto.",
+   "video_url": "https://youtube.com/shorts/4tpQDfXaY8c",
+   "facts_checked": "2026-11-28",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B08DKQ3JG1?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep1",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "philips-fabric-shaver-gc026",
+   "episode": 2,
+   "name": "Philips Fabric Shaver GC026/00",
+   "brand": "Philips",
+   "asin": "B00E3862DE",
+   "category": "clothing-care",
+   "category_label": "Clothing care",
+   "problem": "Sweaters pill by January",
+   "specs": {
+    "type": "Fabric shaver / lint remover",
+    "blade_speed": "Up to 8,800 rpm",
+    "head": "Wide blade with 3 hole sizes",
+    "lint_bin": "Large, removable",
+    "fabric_guard": "Height-adjustable cap for delicate knits",
+    "power": "2 x AA batteries",
+    "in_the_box": "Cleaning brush"
+   },
+   "pros": [
+    "Fast enough to do a whole sweater in a few minutes",
+    "Three hole sizes and a height-adjustable cap make it usable on fine knits",
+    "Removable fuzz chamber empties in one motion",
+    "Battery powered, so no cable to find and no plug to fight for"
+   ],
+   "cons": [
+    "Surface fuzz only — it will not fix a pulled thread, a snag or a hole",
+    "Two AA batteries are not included in every pack",
+    "A fine merino needs a test on an old sock first",
+    "It does not stop pilling; the sweater will do it again next winter"
+   ],
+   "the_catch": "Surface fuzz only - it will not fix a pull, a snag or a hole. Runs on AA batteries.",
+   "best_for": "Knitwear, sofas, blankets and coats that look tired rather than worn through.",
+   "skip_if": "The damage is structural, or the fabric is a very loose weave that catches on everything.",
+   "video_url": "https://youtube.com/shorts/RI0IlzuzNK8",
+   "facts_checked": "2026-11-28",
+   "guides": [
+    "winter_guide_en",
+    "winter_guide_ja",
+    "winter_guide_de",
+    "winter_guide_es"
+   ],
+   "affiliate_url": "https://www.amazon.com/dp/B00E3862DE?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep2",
+   "marketplace": "amazon.com",
+   "guide_urls": [
+    "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+    "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
+   ]
+  },
+  {
+   "id": "leebein-electric-spin-scrubber",
+   "episode": 3,
+   "name": "Leebein Electric Spin Scrubber",
+   "brand": "Leebein",
+   "asin": "B09P51V2HL",
+   "category": "bathroom-cleaning",
+   "category_label": "Bathroom cleaning",
+   "problem": "Grout and tub tracks need pressure a hand brush cannot keep",
+   "specs": {
+    "type": "Electric spin scrubber",
+    "speeds": "2 - 300 / 400 rpm",
+    "brush_heads": "8 interchangeable",
+    "runtime": "Up to 90 minutes",
+    "charging": "USB-C, about 3 hours",
+    "battery": "2 x 2500 mAh, with level indicator",
+    "handle": "Extends 12-54 in",
+    "water_resistance": "IPX7"
+   },
+   "pros": [
+    "Rotation does the scrubbing, so the wrist only steers",
+    "Eight heads cover grout lines, flat tile, curved fixtures and a cone for corners",
+    "Handle extends from 12 to 54 in, reaching the far end of a tub without kneeling",
+    "IPX7 rated with up to 90 minutes from a USB-C charge"
+   ],
+   "cons": [
+    "Heavier than a brush",
+    "On tile the slower 300 rpm setting cleans better than the fast one, so the extra power is mostly for grout",
+    "A bathroom with no socket nearby means charging it elsewhere first",
+    "Battery level indicator helps, but the runtime is not a whole bathroom's worth of deep cleaning"
+   ],
+   "the_catch": "Heavier than a brush, and the slow speed is the one that cleans tile properly.",
+   "best_for": "Grout, tubs, tiles and tracks - bathrooms where the work is position as much as pressure.",
+   "skip_if": "Your bathroom is small enough that a brush and a spray bottle already finish the job.",
+   "video_url": "https://youtube.com/shorts/TdRr34ZHYII",
+   "facts_checked": "2026-11-29",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B09P51V2HL?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep3",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "zulay-milk-frother-wand",
+   "episode": 4,
+   "name": "Zulay Kitchen Executive Series Milk Frother Wand",
+   "brand": "Zulay Kitchen",
+   "asin": "B074ZL35DH",
+   "category": "coffee",
+   "category_label": "Coffee & kitchen",
+   "problem": "A latte at home needs foam, not a coffee shop",
+   "specs": {
+    "type": "Handheld milk frother wand",
+    "power": "2 x AA batteries",
+    "controls": "Single button",
+    "whisk": "Stainless steel",
+    "milk_types": "Dairy and plant-based (oat, almond, soy)",
+    "stand": "Holster-style stand included",
+    "heats_milk": "No - froths only"
+   },
+   "pros": [
+    "Froth in about fifteen seconds, which is all a home latte needs",
+    "Works with oat, almond and soy as readily as dairy",
+    "One button, two AA batteries, a whisk that rinses under the tap",
+    "Holster stand keeps it off the counter; no cord and no pitcher"
+   ],
+   "cons": [
+    "A slice of reviewers report the motor dying within months; durability is the largest negative theme",
+    "It does not heat milk - froth cold milk and warm it separately",
+    "Not a substitute for a steam wand if you make several drinks a day",
+    "Batteries are the power source, so it weakens as they drain"
+   ],
+   "the_catch": "Durability is the biggest complaint theme - some motors stop within months. It does not heat milk.",
+   "best_for": "Lattes and cappuccinos at home, and anyone testing the habit before buying a steam machine.",
+   "skip_if": "You want hot, steamed milk in one step - this froths cold milk and you heat it separately.",
+   "video_url": "https://youtube.com/shorts/98NrE_yLxuU",
+   "facts_checked": "2026-11-30",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B074ZL35DH?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep4",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "cobbe-filtered-shower-head",
+   "episode": 5,
+   "name": "Cobbe Filtered Shower Head with Handheld, 6 spray modes",
+   "brand": "Cobbe",
+   "asin": "B0BJDPJNN3",
+   "category": "bathroom-water",
+   "category_label": "Bathroom & water",
+   "problem": "Hard water leaves hair flat and skin tight",
+   "specs": {
+    "type": "Filtered shower head, handheld",
+    "spray_modes": 6,
+    "outlets": "144+ silicone nozzles, self-cleaning",
+    "filtration": "KDF-55 and calcium sulfite media",
+    "thread": "G1/2 in universal",
+    "flow_rate": "1.8 GPM",
+    "cartridge": "Replaceable, housed in the handle"
+   },
+   "pros": [
+    "Installs on a standard shower thread in minutes and comes off just as easily — the right choice for a rental",
+    "Six spray modes, including a narrow one for rinsing thick hair",
+    "The filter cartridge sits in the handle and swaps without tools",
+    "Silicone nozzles rub clean instead of clogging with scale"
+   ],
+   "cons": [
+    "Durability is the repeated complaint: a meaningful block of reviews report a unit failing within about two months",
+    "It reduces sediment, chlorine and some metals — it is not a water softener and will not fix very hard water",
+    "Filter life depends on your water; the listing is vague about replacement intervals",
+    "1.8 GPM is a low-flow head, which some people read as weak pressure"
+   ],
+   "the_catch": "Cracking is the recurring complaint, and cartridges are bought separately. Check the thread and spare availability first.",
+   "best_for": "Hard-water areas and renters who want softer water without touching the plumbing.",
+   "skip_if": "You want a permanent fix for the whole house, or you mind replacing a unit every year or two.",
+   "video_url": "https://youtube.com/shorts/wp9FwBH7qPg",
+   "facts_checked": "2026-12-01",
+   "guides": [
+    "winter_guide_en",
+    "winter_guide_ja",
+    "winter_guide_de",
+    "winter_guide_es"
+   ],
+   "affiliate_url": "https://www.amazon.com/dp/B0BJDPJNN3?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep5",
+   "marketplace": "amazon.com",
+   "guide_urls": [
+    "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+    "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
+   ]
+  },
+  {
+   "id": "jobsite-boot-dryer",
+   "episode": 6,
+   "name": "JobSite Boot Dryer - silent shoe & glove dryer",
+   "brand": "JobSite",
+   "asin": "B07P33FT7F",
+   "category": "winter-footwear",
+   "category_label": "Winter footwear",
+   "problem": "Boots are still wet the next morning",
+   "specs": {
+    "type": "Boot, shoe and glove dryer",
+    "drying_method": "Fanless convection, 36 W",
+    "posts": 2,
+    "wet_leather_boots": "About 12 hours",
+    "everyday_shoes": "About 8 hours",
+    "also_for": "Gloves, ski-boot liners, cleats",
+    "odour": "Deodorising as it dries",
+    "timer": "None"
+   },
+   "pros": [
+    "Silent — there is no fan to whine all night",
+    "Two posts handle a pair of boots, gloves, ski-boot liners or cleats",
+    "Uses about as much electricity as a light bulb",
+    "Nothing to install: it stands where the boots already are"
+   ],
+   "cons": [
+    "No timer and no automatic shut-off, so it is on until you unplug it",
+    "The base is light; reviews mention it tipping when a tall boot goes on",
+    "Twelve hours is the useful number — put the boots on before dinner, not at midnight",
+    "It dries, it does not clean — salt stains stay salt stains"
+   ],
+   "the_catch": "No timer, and a light base that tips. Stand it on a mat and unplug it in the morning.",
+   "best_for": "Family hallways in wet winters - boots, school shoes, gloves and ski liners in one place.",
+   "skip_if": "You need shoes dry in an hour, or you would rather have a dryer with a timer and a fan.",
+   "video_url": "https://youtube.com/shorts/iasWE3CuU88",
+   "facts_checked": "2026-12-02",
+   "guides": [
+    "winter_guide_en",
+    "winter_guide_ja",
+    "winter_guide_de",
+    "winter_guide_es"
+   ],
+   "affiliate_url": "https://www.amazon.com/dp/B07P33FT7F?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep6",
+   "marketplace": "amazon.com",
+   "guide_urls": [
+    "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+    "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
+   ]
+  },
+  {
+   "id": "tulpock-heated-desk-pad",
+   "episode": 7,
+   "name": "tulpock Heated Desk Pad, 31.5 x 13 in",
+   "brand": "tulpock",
+   "asin": "B0DC7TRL94",
+   "category": "desk-heating",
+   "category_label": "Desk & winter",
+   "problem": "Hands go cold at a desk next to a window",
+   "specs": {
+    "type": "Heated desk mat",
+    "size": "31.5 x 13 in (80 x 33 cm)",
+    "heat_levels": "3 - 104F / 113F / 122F (40 / 45 / 50 C)",
+    "warm_up": "10-15 seconds",
+    "auto_shut_off": "After 4 hours",
+    "safety": "Overheat protection; UL and FCC certified",
+    "surface": "PU leather top, waterproof PVC, non-slip base",
+    "power": "Corded, 110-120 V (US plug)"
+   },
+   "pros": [
+    "Warms wrists and forearms in about ten seconds on the middle setting",
+    "Four-hour auto-off and overheat protection — matters in a room where someone sleeps",
+    "Wipeable surface, non-slip base, no extra desk space used",
+    "Sits flat under a keyboard and a mug without looking like a gadget"
+   ],
+   "cons": [
+    "It is 110–120 V with a US plug; a flat wired for 220 V needs an adapter or a different model",
+    "Heat can make a wireless mouse feel sticky, and the seller’s own guidance is not to park the keyboard and mouse on the hottest zone",
+    "It does nothing for the room — the air around it stays cold",
+    "The four-hour limit means switching it back on during a long evening"
+   ],
+   "the_catch": "Heat can make a wireless mouse drag on the pad - keep the mouse off it. Corded, not rechargeable.",
+   "best_for": "Cold home offices, rented rooms with poor heating, and anyone who types for hours in winter.",
+   "skip_if": "Your desk is shallow, or you work where the surface gets food and drink spilled on it daily.",
+   "voltage_note": "110-120 V with a US plug. Outside the US and Canada this needs a step-down converter and a plug adapter; a 230 V supply without one is a fault condition, not a slower warm-up.",
+   "video_url": "https://youtube.com/shorts/QC7DW-umU9s",
+   "facts_checked": "2026-12-03",
+   "guides": [
+    "winter_guide_en",
+    "winter_guide_ja",
+    "winter_guide_de",
+    "winter_guide_es"
+   ],
+   "affiliate_url": "https://www.amazon.com/dp/B0DC7TRL94?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep7",
+   "marketplace": "amazon.com",
+   "guide_urls": [
+    "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+    "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
+   ]
+  },
+  {
+   "id": "fullstar-4in1-vegetable-chopper",
+   "episode": 8,
+   "name": "Fullstar Pro 4-in-1 Vegetable Chopper & Spiralizer",
+   "brand": "Fullstar",
+   "asin": "B0764HS4SL",
+   "category": "kitchen-prep",
+   "category_label": "Kitchen prep",
+   "problem": "Dicing an onion takes three minutes and a cutting board",
+   "specs": {
+    "type": "Manual vegetable chopper and spiralizer",
+    "blades": "420 stainless steel",
+    "container": "5-cup catch bin",
+    "functions": "4-in-1: dice, coarse dice, ribbon, spiral",
+    "cleaning": "Top rack dishwasher safe; cleaning brush included",
+    "frame": "Plastic - the failure point owners report"
+   },
+   "pros": [
+    "One push replaces board, knife and three minutes",
+    "Blade grid cuts straight into the container, so every piece comes out the same size",
+    "Four cutting options: dice, coarse dice, ribbon and spiral",
+    "Top rack goes in the dishwasher; a cleaning brush is included"
+   ],
+   "cons": [
+    "Soft produce collapses - tomatoes without firm skin turn to pulp rather than dicing",
+    "When the frame fails in reviews, it is the plastic, not the blades",
+    "It takes cupboard space, and it is the kind of item that gets stored and forgotten",
+    "Not a replacement for a knife on fruit or on single small pieces"
+   ],
+   "the_catch": "Soft produce turns to mush - tomatoes need firm skin to survive the grid. Plastic frame is the part that cracks.",
+   "best_for": "Onions, carrots, peppers, cucumbers and potatoes, and anyone cooking for a family on a weeknight.",
+   "skip_if": "You mostly prep fruit and soft vegetables, or you have room for exactly one gadget and it needs to be a knife.",
+   "video_url": "https://youtube.com/shorts/odzVTnJj6XU",
+   "facts_checked": "2026-12-03",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B0764HS4SL?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep8",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "astroai-snow-brush-27in",
+   "episode": 9,
+   "name": "AstroAI 27\" 2-in-1 Detachable Snow Brush & Ice Scraper",
+   "brand": "AstroAI",
+   "asin": "B07VGR4611",
+   "category": "car-winter",
+   "category_label": "Car & winter",
+   "problem": "A frosted windscreen and snow on the roof",
+   "specs": {
+    "type": "Snow brush and ice scraper, 2-in-1",
+    "length": "27 in, two pieces with a button release",
+    "brush_head": "8.66 in, four rows of split-end PP bristles",
+    "scraper": "4.5 in polycarbonate",
+    "shaft_grip": "ABS shaft, EVA foam grip",
+    "weight": "0.97 lb (11.2 oz)",
+    "extendable": "No"
+   },
+   "pros": [
+    "Brush and scraper in one tool, so one hand does the roof and the glass",
+    "Splits in two and fits in a door pocket or under a seat",
+    "Foam grip stays usable with gloves on",
+    "Light enough to use one-handed on a frozen morning"
+   ],
+   "cons": [
+    "Not extendable: fine across a hatchback or a saloon, a stretch on a tall SUV roof",
+    "27 inches is the working length — short arms and tall vehicles do not mix",
+    "The scraper is plastic; it is for ice, not for last week’s grit",
+    "No brush will save a windscreen that was already scratched by a credit card"
+   ],
+   "the_catch": "Not extendable - 27 inches is fine on cars, a stretch on tall SUVs and van roofs.",
+   "best_for": "Sedans, hatchbacks and crossovers, and anyone who currently scrapes ice with a card.",
+   "skip_if": "You drive something tall and need reach - buy the extendable version of the same tool instead.",
+   "video_url": "https://youtube.com/shorts/E7SDbz2aXlA",
+   "facts_checked": "2026-12-04",
+   "guides": [
+    "winter_guide_en",
+    "winter_guide_ja",
+    "winter_guide_de",
+    "winter_guide_es"
+   ],
+   "affiliate_url": "https://www.amazon.com/dp/B07VGR4611?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep9",
+   "marketplace": "amazon.com",
+   "guide_urls": [
+    "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+    "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
+   ]
+  },
+  {
+   "id": "aqua-oasis-2-2l-humidifier",
+   "episode": 10,
+   "name": "AquaOasis Cool Mist Humidifier, 2.2 L",
+   "brand": "AquaOasis",
+   "asin": "B08FKYJHCF",
+   "category": "indoor-air",
+   "category_label": "Winter indoor air",
+   "problem": "Dry air that wakes you with a raw throat",
+   "specs": {
+    "type": "Cool-mist (ultrasonic) humidifier",
+    "tank": "2.2 L",
+    "nozzle": "360 degree rotating mist outlet",
+    "filter": "None required",
+    "safety": "Automatic shut-off when the tank runs dry",
+    "runtime": "Up to 26 hours per fill (manufacturer claim)",
+    "noise": "Described as quiet operation for bedrooms"
+   },
+   "pros": [
+    "No filter to buy, so running it costs water and electricity only",
+    "Quiet enough for a bedroom, per owners",
+    "Auto shut-off when the tank empties",
+    "The nozzle turns, so the mist goes into the room and not at the wall"
+   ],
+   "cons": [
+    "2.2 L is a small tank; the listing’s runtime figure is optimistic at higher settings and owners report topping it up about once a night",
+    "A humidifier that runs dry is a plastic object with a cable — the nightly refill is the whole product",
+    "Cool mist can leave a fine white dust if your water is hard",
+    "It treats one room, not a flat"
+   ],
+   "the_catch": "Runtime depends on the mist setting - high output empties the 2.2 L tank overnight. Weekly rinse needed.",
+   "best_for": "Bedrooms and small rooms that get dry in winter, especially where a heater runs overnight.",
+   "skip_if": "You want to humidify an open-plan living area, or you would rather not refill something daily.",
+   "video_url": "https://youtube.com/shorts/QtRBoVvyla0",
+   "facts_checked": "2026-12-05",
+   "guides": [
+    "winter_guide_en",
+    "winter_guide_ja",
+    "winter_guide_de",
+    "winter_guide_es"
+   ],
+   "affiliate_url": "https://www.amazon.com/dp/B08FKYJHCF?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep10",
+   "marketplace": "amazon.com",
+   "guide_urls": [
+    "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html",
+    "https://rulecalc.io/finds-en/ja-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/de-winter-finds-2026.html",
+    "https://rulecalc.io/finds-en/es-winter-finds-2026.html"
+   ]
+  },
+  {
+   "id": "invospa-shiatsu-neck-massager",
+   "episode": 11,
+   "name": "InvoSpa Shiatsu Neck and Back Massager with Heat",
+   "brand": "InvoSpa",
+   "asin": "B09JYHPHQL",
+   "category": "neck-shoulder",
+   "category_label": "Neck & shoulder",
+   "problem": "A stiff neck by noon from hours at a desk",
+   "specs": {
+    "type": "Shiatsu neck and back massager with heat",
+    "massage_nodes": "8 (4 large, 4 small)",
+    "direction": "Automatic bidirectional reversal",
+    "speeds": 3,
+    "heat": "On / off",
+    "auto_shut_off": "After 15 minutes",
+    "power": "Wall adapter and car charger included",
+    "weight": "2.98 lb"
+   },
+   "pros": [
+    "Eight rotating nodes knead the neck and shoulders instead of vibrating at them",
+    "Automatic direction reversal and three speeds",
+    "Heat can be switched off, which matters for anyone who dislikes warmth on the neck",
+    "Wall adapter and car charger included; 15-minute auto shut-off"
+   ],
+   "cons": [
+    "Corded only - there is no battery, so it works near a socket",
+    "It is a massager, not a treatment for a diagnosed neck problem",
+    "Two posts and a strap mean you sit still while it runs",
+    "The 15-minute cut-off means restarting it for a longer session"
+   ],
+   "the_catch": "Corded only - no battery, so it only works near a socket.",
+   "best_for": "Desk workers with neck and shoulder tension, and a gift that gets used in January.",
+   "skip_if": "You want something to use while moving around the house, or you need a wireless unit.",
+   "video_url": "https://youtube.com/shorts/CZ1IhrObYFc",
+   "facts_checked": "2026-12-06",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B09JYHPHQL?tag=minfindslab-20",
+   "review_url": "https://youtube.com/shorts/CZ1IhrObYFc",
+   "review_note": "Written review not published on the hub yet.",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "everlasting-comfort-under-door-draft-stopper",
+   "episode": 12,
+   "name": "Everlasting Comfort Under Door Draft Stopper, 1 Pack",
+   "brand": "Everlasting Comfort",
+   "asin": "B08HR2L8RZ",
+   "category": "home-heating",
+   "category_label": "Winter heating",
+   "problem": "Cold air and light coming in under the door",
+   "specs": {
+    "type": "Under-door draft stopper",
+    "door_width": "30-36 in",
+    "gap_sealed": "0.25-1.25 in",
+    "construction": "Polyester cover plus two foam tubes, cut to size",
+    "installation": "No drill, tape or adhesive",
+    "floor_types": "Tile, vinyl, wood, short-pile carpet",
+    "care": "Cover is machine washable",
+    "not_for": "Barn-style doors"
+   },
+   "pros": [
+    "Seals the gap under a door in minutes, with no drilling or adhesive",
+    "Two foam tubes can be cut to the width of the door",
+    "Slides over tile, vinyl, wood and short-pile carpet without snagging",
+    "The cover is machine washable, so it does not become a dusty strip"
+   ],
+   "cons": [
+    "It can creep out of place as the door moves and needs nudging back",
+    "Not suitable for barn-style doors",
+    "It blocks the draught, it does not insulate the door",
+    "Cut foam cannot be un-cut if the first measurement is wrong"
+   ],
+   "the_catch": "It can creep out of place - reviews describe kicking it back into position.",
+   "best_for": "Rented flats with a draughty front door or a cold hallway, where nothing can be screwed down.",
+   "skip_if": "You have a barn-style door, or the gap is bigger than 1.25 in.",
+   "video_url": "https://youtube.com/shorts/iaFI7hElbTw",
+   "facts_checked": "2026-12-07",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B08HR2L8RZ?tag=minfindslab-20",
+   "review_url": "https://youtube.com/shorts/iaFI7hElbTw",
+   "review_note": "Written review not published on the hub yet.",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "levoit-classic-160-humidifier",
+   "episode": null,
+   "name": "Levoit Classic 160 2.5 L Cool Mist Humidifier",
+   "brand": "Levoit",
+   "asin": "B0C9HBKQ5D",
+   "category": "indoor-air",
+   "category_label": "Winter indoor air",
+   "problem": "Dry air, with a larger tank and a quieter unit than the AquaOasis",
+   "comparison_only": true,
+   "compare_with": "B08FKYJHCF",
+   "comparison_note": "Compared with the AquaOasis 2.2 L in the episode 'AquaOasis vs Levoit Classic 160'. AquaOasis: 2.2 L, no filter to buy, 106,404 ratings. Levoit Classic 160: 2.5 L, 25 h claimed runtime, 219 sq ft, 25-28 dB, wick sponge to rinse about once a month, 1,392 ratings.",
+   "specs": {
+    "type": "Cool-mist humidifier",
+    "tank": "2.5 L",
+    "runtime": "Up to 25 hours (manufacturer claim)",
+    "coverage": "219 sq ft",
+    "noise": "25-28 dB",
+    "maintenance": "Wick sponge, rinse about monthly"
+   },
+   "pros": [
+    "Larger 2.5 L tank than the 2.2 L AquaOasis, so fewer refills",
+    "Rated 25-28 dB, quiet enough for a bedroom",
+    "219 sq ft coverage, which suits a bedroom rather than a whole flat",
+    "Wick sponge rinses about once a month"
+   ],
+   "cons": [
+    "Reviewers say even the lowest mist setting is strong for a small room",
+    "The wick sponge is a part to maintain, unlike the filterless AquaOasis",
+    "Far fewer owner reviews than the AquaOasis, so reliability is harder to judge",
+    "It does not remove the need to rinse the tank weekly"
+   ],
+   "the_catch": "Lowest mist setting is still strong for a small bedroom, and the wick sponge is a part to look after.",
+   "best_for": "A bedroom of 15-20 sq m where you want fewer refills than a 2.2 L tank allows.",
+   "skip_if": "The room is a small studio and you do not want to maintain a wick sponge.",
+   "video_url": "https://www.youtube.com/watch?v=FXcuZXKbpBs",
+   "facts_checked": "2026-12-07",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B0C9HBKQ5D?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/winter-apartment-essentials-2026.html#air",
+   "marketplace": "amazon.com",
+   "guide_urls": []
+  },
+  {
+   "id": "bedsure-heated-blanket-throw",
+   "episode": 14,
+   "name": "Bedsure Heated Blanket Throw, 50 x 60 in, flannel + sherpa",
+   "brand": "Bedsure",
+   "asin": "B0BZR6YBHK",
+   "category": "home-heating",
+   "category_label": "Winter home heating",
+   "problem": "A cold couch in winter, where piling on more unheated blankets does not add warmth",
+   "specs": {
+    "type": "Electric heated throw",
+    "size": "50 x 60 in",
+    "heat_levels": "6",
+    "timers": "6 settings: 1, 2, 4, 6, 8, 10 h",
+    "auto_off": "8 hours default",
+    "fabric": "220 GSM flannel face, 200 GSM sherpa back",
+    "power": "120 V AC, 100 W",
+    "certification": "ETL and FCC",
+    "care": "Machine washable"
+   },
+   "pros": [
+    "Makes its own heat instead of only trapping yours, so it warms a sofa in minutes",
+    "Six heat levels and six timers, including a preheat setting",
+    "8-hour auto shut-off and ETL/FCC certification",
+    "Ranked top of 12 heated blankets in Good Housekeeping's 2025 lab test",
+    "Machine washable, and usable as a normal throw when it is switched off"
+   ],
+   "cons": [
+    "Never fold or bunch it while it is heating, so it cannot be wrapped tight around you",
+    "Throw size only: 50 x 60 in covers one person, not a bed",
+    "Needs a 120 V outlet within cord reach"
+   ],
+   "the_catch": "Never fold or bunch it while it is heating, so it lies flat over you instead of wrapping around you.",
+   "best_for": "A sofa or armchair where you sit still for an hour or more on winter evenings.",
+   "skip_if": "You want to wrap it tight around your shoulders, or you need to cover a whole bed.",
+   "video_url": "https://youtube.com/shorts/NZ7sRUIuP3E",
+   "facts_checked": "2026-12-08",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B0BZR6YBHK?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep14"
+  },
+  {
+   "id": "vobaga-coffee-mug-warmer",
+   "episode": 13,
+   "name": "VOBAGA Coffee Mug Warmer, 4-hour auto shut-off, 3 heat settings",
+   "brand": "VOBAGA",
+   "asin": "B07SW2YDMM",
+   "category": "desk-heating",
+   "category_label": "Desk heating",
+   "problem": "Coffee or tea goes cold at a desk within minutes",
+   "specs": {
+    "type": "Electric mug warmer plate",
+    "plate_size": "4.33 in",
+    "heat_settings": "3 levels: 149F / 131F / 104F",
+    "auto_off": "4 hours",
+    "cord": "60 in, UL listed",
+    "care": "Removable metal top, washable"
+   },
+   "pros": [
+    "Keeps a mug warm for hours instead of one coffee's worth of minutes",
+    "Four-hour auto shut-off with a warning blink",
+    "Small footprint that fits beside a keyboard",
+    "Metal top lifts off to wash"
+   ],
+   "cons": [
+    "Thin, flat or slightly concave mug bottoms only",
+    "Thick ceramic barely warms through",
+    "Keeps warm, does not quickly reheat a cold drink"
+   ],
+   "the_catch": "Thin, flat-bottomed mugs only - thick ceramic barely warms.",
+   "best_for": "A desk where a drink sits for an hour while you work.",
+   "skip_if": "You drink from thick stoneware mugs, or you expect it to reheat a cold cup fast.",
+   "video_url": "https://youtube.com/shorts/ptYtP4-w3U0",
+   "facts_checked": "2026-12-07",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B07SW2YDMM?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep13"
+  },
+  {
+   "id": "invospa-shiatsu-neck-back-massager",
+   "episode": 11,
+   "name": "InvoSpa Shiatsu Neck and Back Massager with Heat",
+   "brand": "InvoSpa",
+   "asin": "B09JYHPHQL",
+   "category": "neck-shoulder",
+   "category_label": "Neck and shoulder",
+   "problem": "Stiff neck and shoulders from sitting still all day",
+   "specs": {
+    "type": "Shiatsu neck and back massager",
+    "nodes": "8 (4 large, 4 small)",
+    "speeds": "3, with automatic direction reversal",
+    "heat": "On/off",
+    "auto_off": "15 minutes",
+    "power": "Corded: wall adapter and car charger included"
+   },
+   "pros": [
+    "Eight rotating nodes reach the neck and upper back",
+    "Three speeds plus automatic direction reversal",
+    "Heat can be switched off for a cooler massage",
+    "Comes with both a wall adapter and a car charger"
+   ],
+   "cons": [
+    "Corded only: no battery, so it must be used near an outlet",
+    "Pressure is firm on first use",
+    "A comfort device, not a treatment for an injury"
+   ],
+   "the_catch": "Corded only - no battery, so it has to be used near an outlet.",
+   "best_for": "A desk chair or sofa where you sit near a wall outlet.",
+   "skip_if": "You want to use it while moving around, or you need something gentle.",
+   "video_url": "https://youtube.com/shorts/CZ1IhrObYFc",
+   "facts_checked": "2026-12-06",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B09JYHPHQL?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep11"
+  }
+ ]
 }
