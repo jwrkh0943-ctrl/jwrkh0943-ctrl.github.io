@@ -78,10 +78,10 @@
   .qc-note{margin:12px 0 0;color:var(--muted);font-size:13px}
   .qc-note a{color:var(--accent)}
   /* cards */
-  .grid{display:grid;gap:14px;grid-template-columns:1fr}
-  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,1fr)}}
-  .card{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
+  .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .card{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
   .card:hover{transform:translateY(-2px);border-color:#3b4778}
   .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .card .ico{font-size:21px;margin-bottom:8px}
@@ -477,6 +477,5 @@
   render();
 })();
 </script>
-<script src="https://rulecalc.io/report-share.js" data-lang="ko" data-cta-href="https://7118239603124.gumroad.com/" data-cta-label="상점에서 키트·퍼즐북 보기" data-cta-note="Gumroad"></script>
 </body>
 </html>

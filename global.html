@@ -53,10 +53,10 @@
   .lead .ko{display:block;margin-top:10px;color:var(--muted);font-size:14px}
   h2{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.025em;margin:52px 0 6px}
   .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
-  .grid{display:grid;gap:14px;grid-template-columns:1fr}
-  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,1fr)}}
-  .card{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
+  .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .card{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
   .card:hover{transform:translateY(-2px);border-color:#3b4778}
   .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .card .ico{font-size:21px;margin-bottom:8px}
@@ -803,6 +803,5 @@
   </footer>
 
 </div>
-<script src="https://rulecalc.io/report-share.js" data-lang="en" data-cta-href="https://7118239603124.gumroad.com/" data-cta-label="Kits &amp; printable books in our shop" data-cta-note="Gumroad"></script>
 </body>
 </html>
