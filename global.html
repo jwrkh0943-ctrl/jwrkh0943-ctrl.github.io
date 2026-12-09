@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Tax &amp; B2B Calculators — 20+ Countries | Tools Lab (rulecalc.io)</title>
+<meta name="description" content="Free tax, payroll, self-employment and B2B calculators for 20+ countries — Japan, Germany, Spain, France, Indonesia, Poland, the US, the UK, Canada and more. No sign-up, runs entirely in your browser.">
+<link rel="canonical" href="https://rulecalc.io/global.html">
+<link rel="describedby" href="https://rulecalc.io/llms.txt" type="text/plain">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0e17">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab · rulecalc.io">
+<meta property="og:title" content="Global Tax &amp; B2B Calculators — 20+ Countries">
+<meta property="og:description" content="Payroll, tax and compliance calculators for 20+ countries, plus B2B pricing, hiring and EU regulation tools. Free, no sign-up, all in the browser.">
+<meta property="og:url" content="https://rulecalc.io/global.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
+    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 10% -10%, #23306b55, transparent 62%),
+      radial-gradient(720px 420px at 94% -2%, #11594c66, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.66; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  nav.top a.ko{color:var(--accent2);font-weight:700}
+  .hero{padding:52px 0 26px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(26px,4.4vw,42px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.7vw,17px);color:#c6cde2;max-width:760px;margin:0}
+  .lead .ko{display:block;margin-top:10px;color:var(--muted);font-size:14px}
+  h2{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.025em;margin:52px 0 6px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .card{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-2px);border-color:#3b4778}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card .ico{font-size:21px;margin-bottom:8px}
+  .card .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em}
+  .card h3{margin:6px 0 8px;font-size:17px;letter-spacing:-.02em;line-height:1.42}
+  .card p{margin:0 0 14px;color:#b6bfd6;font-size:14px;line-height:1.64}
+  .card .go{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--accent)}
+  .callout{display:block;text-decoration:none;background:linear-gradient(135deg,#1b2a52,#16283f);border:1px solid #33436f;border-radius:16px;padding:20px 22px;margin:0 0 8px}
+  .callout:hover{border-color:var(--accent)}
+  .callout .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em}
+  .callout h3{margin:6px 0 6px;font-size:18px;letter-spacing:-.02em}
+  .callout p{margin:0;color:#c2cade;font-size:14.5px}
+  .callout .go{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:800;color:var(--accent)}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text);text-decoration:underline}
+</style>
+<script async src="https://rulecalc.io/ga4.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Global Tax & B2B Calculators — 20+ Countries","url":"https://rulecalc.io/global.html","description":"Free payroll, self-employment, tax and B2B compliance calculators for more than 20 countries, running entirely in the browser.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools Lab","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"Global Tax & B2B Calculators","item":"https://rulecalc.io/global.html"}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>rulecalc.io</small></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#countries">Countries</a>
+      <a href="#details">Deep dives</a>
+      <a href="#us-uk">US · UK · CA</a>
+      <a href="#b2b">B2B</a>
+      <a href="#eu">EU rules</a>
+      <a href="#creators">Creators</a>
+      <a class="ko" href="/">한국어 세금 계산기 →</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Free · No sign-up · Runs in your browser</span>
+    <h1>Global Tax &amp; B2B Calculators — <em>20+ Countries</em></h1>
+    <p class="lead">
+      Payroll, self-employment and compliance calculators for more than twenty countries, plus B2B pricing, hiring-cost and EU regulation tools.
+      Every page states the year and the source of the rates it uses.
+      <span class="ko">해외 세금·B2B 계산기를 한 페이지에 모았습니다. 한국어 연말정산·연봉 실수령액 계산기는 <a href="/">툴랩 홈</a>에 있습니다.</span>
+    </p>
+  </section>
+
+  <a class="callout" href="/">
+    <span class="tag">한국어 · KOREA</span>
+    <h3>세금체크 KR — 연말정산 환급금·연봉 실수령액</h3>
+    <p>2026년 4대보험 요율과 간이세액표로 계산하는 한국 세금·급여 계산기 19종. 카드 공제, 퇴직금·실업급여, 부동산, 상속·증여세까지.</p>
+    <span class="go">한국어 계산기로 이동 →</span>
+  </a>
+
+  <section id="countries">
+    <h2>Country tax &amp; payroll calculators</h2>
+    <p class="sub">One hub per country — take-home pay, self-employment contributions, e-invoicing and local 2026 changes.</p>
+    <div class="grid three">
+      <a class="card" href="/jp-calc/">
+        <div class="ico" aria-hidden="true">🇯🇵</div>
+        <span class="tag">Japan · 日本語 · 計算機</span>
+        <h3>手取り計算ラボ (JP-Calc)</h3>
+        <p>メルカリの販売手数料10%・送料・原価から手取りと利益率を、フリーランス報酬の源泉徴収10.21%と消費税、インボイス後の納税額まで日本語で計算できます。登録不要、ブラウザだけで完結します。</p>
+        <span class="go">メルカリ利益を計算する →</span>
+      </a>
+      <a class="card" href="/de-rechner/">
+        <div class="ico" aria-hidden="true">🇩🇪</div>
+        <span class="tag">Germany · Deutsch · Rechner</span>
+        <h3>Rechenwerk (DE-Rechner)</h3>
+        <p>Kleinunternehmer nach § 19 UStG und Honorare mit Umsatzsteuer — zwei Rechner auf Deutsch, inklusive der ab 2025 geltenden E-Rechnung-Regeln. Ohne Anmeldung, alle Eingaben bleiben im Browser.</p>
+        <span class="go">Kleinunternehmer-Rechner öffnen →</span>
+      </a>
+      <a class="card" href="/es-calc/">
+        <div class="ico" aria-hidden="true">🇪🇸</div>
+        <span class="tag">Spain & Latin America · Español · Calculadora</span>
+        <h3>Cifra Lab (ES-Calc)</h3>
+        <p>Cuota de autónomos 2026 por tramos de rendimientos, IRPF de la actividad, tarifa plana y neto real al mes; y una segunda calculadora para quitar o añadir el IVA de una factura, el modelo 303 del trimestre y el margen de un presupuesto con horas y retención. Sin registro.</p>
+        <span class="go">Calcular mi neto →</span>
+      </a>
+      <a class="card" href="/fr-calc/">
+        <div class="ico" aria-hidden="true">🇫🇷</div>
+        <span class="tag">France · Français · Calculateur</span>
+        <h3>Chiffre Lab (FR-Calc)</h3>
+        <p>Cotisations URSSAF 2026 du micro-entrepreneur (12,3 % / 21,2 % / 25,6 % / 23,2 %), ACRE, versement libératoire et revenu net après impôt; et un calculateur de TJM freelance qui remonte du net visé au tarif journalier HT et TTC. Sans inscription.</p>
+        <span class="go">Calculer mon TJM →</span>
+      </a>
+      <a class="card" href="/id-calc/">
+        <div class="ico" aria-hidden="true">🇮🇩</div>
+        <span class="tag">Indonesia · Bahasa Indonesia · Kalkulator</span>
+        <h3>UntungLab (ID-Calc)</h3>
+        <p>Biaya admin Shopee per kategori 2,5–10% (Mall 2,5–11,7%) plus Gratis Ongkir XTRA tarif baru 1 Desember 2026, dan komisi TikTok Shop/Tokopedia 2,5–12,2% + komisi dinamis 3–8%. Hitung dana diterima, laba bersih, harga BEP, dan bandingkan kedua platform per pesanan.</p>
+        <span class="go">Hitung untung per pesanan →</span>
+      </a>
+      <a class="card" href="/pl-ksef/">
+        <div class="ico" aria-hidden="true">🇵🇱</div>
+        <span class="tag">Poland · 폴란드 · KSeF 2.0 · 2027.01</span>
+        <h3>KSeF 2.0 의무 시점 진단·XML FA(3) 검증기 (PL)</h3>
+        <p>2027년 1월 1일부터 폴란드에서는 매출 규모와 관계없이 모든 사업자가 전자세금계산서(KSeF 2.0)를 발행해야 합니다. 세 문항으로 의무 시작일을 판정하고, 2026년 말까지 적용되는 월 10,000zł 한도와 100% VAT 상당 과태료(art. 106ni) 노출액을 계산하며, 보내기 전 FA(3) XML의 NIP·합계·행 구조를 브라우저에서 검사합니다. 폴란드어.</p>
+        <span class="go">의무·XML 진단하기 →</span>
+      </a>
+      <a class="card" href="/cz-calc/" data-keywords="체코, 체코어, czech, cz, cs, pausalni dan, 단일정액세, 정액세, 실비경비, vydajove pausaly, osvc, 개인사업자, 자영업, 사회보험, 건강보험, 2027, 2026">
+        <div class="ico" aria-hidden="true">🇨🇿</div>
+        <span class="tag">Czechia · 체코 · Paušální daň · 2027.01.10</span>
+        <h3>체코 단일정액세(paušální daň) vs. 80/60/40 % 실비경비 (CS)</h3>
+        <p>체코 개인사업자(OSVČ)가 2027년 1월 10일까지 골라야 하는 단일정액세와 실비경비 공제 중 유리한 쪽을 한 화면에서 비교합니다. 2027년 월 정액 I. pásmo 9,661 Kč·II. 16,745 Kč·III. 27,139 Kč, 소득세 15/23 %·기본공제 30,840 Kč·자녀 15,204/22,320/27,840 Kč·배우자 24,840 Kč, 사회보험 29.2 %(55 %)·건강보험 13.5 %(50 %)와 최저 납부액, 매출 구간별 손익분기를 반영했고 2026년 7월 I. pásmo 소급 인하(9,984 → 9,162 Kč)도 표시합니다. 체코어.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
+      <a class="card" href="/au-calc/">
+        <div class="ico" aria-hidden="true">🇦🇺</div>
+        <span class="tag">Australia · Australia · Payday Super · SGC</span>
+        <h3>Payday Lab AU (AU-Calc)</h3>
+        <p>Payday Super 7-business-day deadline and super guarantee charge calculators for Australian employers and bookkeepers, 2026&ndash;27.</p>
+        <span class="go">Open calculators &rarr;</span>
+      </a>
+      <a class="card" href="/in-calc/">
+        <div class="ico" aria-hidden="true">🇮🇳</div>
+        <span class="tag">India · 인도 · 2026 신소득세법</span>
+        <h3>인도 구제도 vs 신제도 세금 비교</h3>
+        <p>2026년 4월 1일부터 인도는 1961년 법 대신 소득세법(Income-tax Act, 2025)으로 과세합니다. 기본 제도(202조)의 4·8·12·16·20·24 lakh 구간과 12 lakh까지 6만 루피 리베이트·한계 구제, 75,000루피 표준공제를 옛 제도(80C·80D·HRA·주택이자)와 나란히 계산합니다. 서차지 25% 상한과 4% cess까지 반영합니다.</p>
+        <span class="go">세금 비교하기 →</span>
+      </a>
+      <a class="card" href="/ca-calc/">
+        <div class="ico" aria-hidden="true">🇨🇦</div>
+        <span class="tag">Canada · 캐나다 · 단기임대 67.7조</span>
+        <h3>Airbnb 라이선스 없으면 경비 전액 박탈</h3>
+        <p>2024년 이후 캐나다는 지자체 등록·허가가 없는 단기임대(90일 미만 연속)의 경비를 A×B÷C로 부인합니다. 이자·재산세·보험·ACC까지 사라질 때 늘어나는 세금을 2026년 연방·주 세율로 계산하고, 90일 이상 장기임대와 세후 결과를 비교합니다. 등록비 대비 회수액과 손익분기 월세도 보여 줍니다.</p>
+        <span class="go">비교 계산하기 →</span>
+      </a>
+      <a class="card" href="/ie-calc/">
+        <div class="ico" aria-hidden="true">🇮🇪</div>
+        <span class="tag">Ireland · 아일랜드 · 2026 자동연금</span>
+        <h3>MyFutureFund 급여·은퇴금 계산기</h3>
+        <p>2026년 1월 1일 출범한 아일랜드 첫 자동연금. 2026~28년 근로자 1.5%·사용자 1.5%·정부 0.5%에서 2035년 6%·6%·2%까지 단계 인상되는 요율, 연 8만 유로 상한, 주 55센트 관리수수료를 반영해 급여명세별 공제액과 66세 적립액을 계산합니다.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
+      <a class="card" href="/fi-calc/">
+        <div class="ico" aria-hidden="true">🇫🇮</div>
+        <span class="tag">Finland · 핀란드 · 2026 세제개편</span>
+        <h3>핀란드 실수령 2026 — 최고한계세율 52%</h3>
+        <p>2026년 핀란드의 최고 한계세율이 약 59%에서 52%로 내려가고, 53~62세의 추가 연금보험료가 사라지며, 재택근무 공제(980/490/245유로)와 노조비 공제가 폐지됩니다. 2026년 세율표·근로소득세액공제 3,430유로·기초공제 4,265유로·근로자 보험료 10.17%를 반영해 월 실수령액과 2025년 대비 차액을 핀란드어로 계산합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+      <a class="card" href="/ro-calc/">
+        <div class="ico" aria-hidden="true">🇷🇴</div>
+        <span class="tag">Romania · 루마니아 · 마이크로 1% · e-Factura</span>
+        <h3>루마니아 마이크로기업 1% &amp; e-Factura B2C</h3>
+        <p>2026년부터 루마니아 마이크로기업 세율은 1% 단일로 통합되고(3% 폐지), 매출 상한은 25만→10만 유로(509,850레이)로 낮아졌습니다. 법인세 16%·배당세 16%와 나란히 비교하고, e-Factura B2C의 5영업일 기한과 1,000~10,000레이 벌금 구간을 루마니아어로 진단합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+      <a class="card" href="/nz-calc/">
+        <div class="ico" aria-hidden="true">🇳🇿</div>
+        <span class="tag">New Zealand · 뉴질랜드 · KiwiSaver 3.5%</span>
+        <h3>KiwiSaver 2026~27 실수령·적립 계산기</h3>
+        <p>2026년 4월 1일부터 KiwiSaver 기본 기여율이 3%에서 3.5%로 오르고 2028년 4%가 됩니다. PAYE 2026~27 구간, ACC 1.75%, ESCT 5단계, 정부 지원 25%(최대 $260.72, 소득 $180,000 이하)를 반영해 실수령액과 퇴직계좌에 들어가는 총액을 영어로 계산합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+      <a class="card" href="/my-calc/">
+        <div class="ico" aria-hidden="true">🇲🇾</div>
+        <span class="tag">Malaysia · 말레이시아 · MyInvois RM300만</span>
+        <h3>MyInvois 전자인보이스 의무화·벌금 진단기</h3>
+        <p>2026년 9월 1일부터 연매출 RM300만 미만은 e-Invoice 의무에서 제외됩니다(2025년 말 RM100만에서 상향). 매출·개업연도·그룹 관계를 넣으면 의무 시작일(D-day), 예외 해당 여부, 통합 e-Invoice 7일 기한, 위반당 RM200~20,000 벌금 노출액을 영어·말레이어로 보여 줍니다.</p>
+        <span class="go">진단하기 →</span>
+      </a>
+      <a class="card" href="/tw-calc/">
+        <div class="ico" aria-hidden="true">🇹🇼</div>
+        <span class="tag">Taiwan · 대만 · 연말보너스 · 2세대 건보료</span>
+        <h3>연말보너스 실수령 계산기 (TW)</h3>
+        <p>대만 직장인·HR용 번체 중국어 계산기. 연말보너스(年終獎金)에 붙는 5% 원천징수(115년 기산점 90,501 TWD, 1원 차이 함정)와 2.11% 2세대 건보료(월 보험금액 4배 초과분)를 한 화면에서 계산합니다. 실수령액, 남은 면제 여유, 분할 지급 비교, 58단계 4배 기준표까지 포함.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+      <a class="card" href="/be-calc/">
+        <div class="ico" aria-hidden="true">🇧🇪</div>
+        <span class="tag">Belgium · 벨기에 · 자본이득세 10% · NL/FR</span>
+        <h3>Meerwaardebelasting 2026 계산기</h3>
+        <p>벨기에는 2026년 1월 1일부터 주식·ETF·채권·코인 매도 차익에 10% 자본이득세를 처음 매깁니다. 1인당 €10,000 비과세(부부 각자 적용), 같은 해 손실 상계, 2025-12-31 기준가(포토모멘트)와 2030년까지 선택 가능한 실제 매수가, 그리고 은행이 과다 원천징수한 10%를 신고로 돌려받는 금액까지 네덜란드어·프랑스어로 계산합니다.</p>
+        <span class="go">세금·환급 계산하기 →</span>
+      </a>
+      <a class="card" href="/pt-calc/">
+        <div class="ico" aria-hidden="true">🇵🇹</div>
+        <span class="tag">Portugal · 포르투갈 · IRS Jovem · 10년</span>
+        <h3>IRS Jovem 실수령 계산기 (PT)</h3>
+        <p>포르투갈 만 35세 이하 10년 소득세 감면 계산기. 1년 차 100%, 2~4년 차 75%, 5~7년 차 50%, 8~10년 차 25%에 연 55×IAS(2026년 29,542.15€) 한도를 적용하고, 감면분도 과세표준에 포함해 세율을 정하는 실제 방식(평균세율)으로 IRS와 월 실수령액을 계산합니다. 2026년 개정세율(DL 212/2026)과 10년치 비교표 포함.</p>
+        <span class="go">실수령액 계산하기 →</span>
+      </a>
+      <a class="card" href="/it-calc/">
+        <div class="ico" aria-hidden="true">🇮🇹</div>
+        <span class="tag">Italy · 이탈리아 · Forfettario · 2027</span>
+        <h3>Forfettario 2027 시뮬레이터 (IT)</h3>
+        <p>이탈리아 2027년 예산안(DDL Bilancio 2027, 12/3 현재 미확정)의 '이중 한도'를 반영했습니다. 소득세 기준 10만 유로, 부가세 기준 8만 5천 유로, 11만 5천 유로 초과 시 즉시 탈퇴. 업종 계수(40~86%), 5%/15% 대체세, INPS 2026(별도관리 26.07%·장인 4,521.36€ 고정+24%), 35% 감면, 지방세까지 넣어 실수령과 목표 netto 역산을 계산합니다.</p>
+        <span class="go">순수령 계산하기 →</span>
+      </a>
+      <a class="card" href="/nl-calc/">
+        <div class="ico" aria-hidden="true">🇳🇱</div>
+        <span class="tag">Netherlands · 네덜란드 · Wet DBA · 2027</span>
+        <h3>Wet DBA 위장자영업 진단기 (NL)</h3>
+        <p>네덜란드는 2027년 1월 1일부로 '소프트 랜딩'이 끝나 지각·미납 과태료가 다시 부과되고, 세무조사가 사업장 방문 없이 시작될 수 있습니다. 12문항으로 지휘·자기계산위험·조직내재성 점수를 내고, 2026년 12월 31일 발효되는 저시급 추정조항(시간당 약 €38~39, 법정 €36)을 대조하며, 추징세액과 25/50/100% 가산세 시나리오를 보여 줍니다.</p>
+        <span class="go">리스크 진단하기 →</span>
+      </a>
+      <a class="card" href="/br-calc/">
+        <div class="ico" aria-hidden="true">🇧🇷</div>
+        <span class="tag">Brazil · 브라질 · CBS/IBS · 2027</span>
+        <h3>브라질 세제개혁 전환 시뮬레이터 (PT)</h3>
+        <p>2027년 1월 PIS/Cofins가 끝나고 CBS 11,2% + IBS 0,1%가 시작됩니다. 매출·매입과 업종별 30/60% 감면을 넣어 2026 vs 2027 부담, 가격 인상 필요율, 손익분기 매입 비중까지 계산합니다. 포르투갈어.</p>
+        <span class="go">2027 부담 계산하기 →</span>
+      </a>
+      <a class="card" href="/se-calc/">
+        <div class="ico" aria-hidden="true">🇸🇪</div>
+        <span class="tag">Sweden · 스웨덴 · ISK · 2026→2027</span>
+        <h3>스웨덴 ISK 30만 크로나 비과세 계산기 (SV)</h3>
+        <p>2027년 ISK 세율이 1.164%로 오릅니다(2026년 1.065%). 4분기 평가액과 입금액으로 자본기반을 구하고, 30만 크로나 비과세, 1월 vs 12월 입금 효과, 주식·펀드 계좌와의 손익분기를 비교합니다.</p>
+        <span class="go">ISK 세금 계산하기 →</span>
+      </a>
+      <a class="card" href="/sg-calc/">
+        <div class="ico" aria-hidden="true">🇸🇬</div>
+        <span class="tag">Singapore · 싱가포르 · CPF · 2026.01</span>
+        <h3>싱가포르 CPF $8,000 상한 급여 계산기 (EN)</h3>
+        <p>2026년 1월부터 CPF는 월 $8,000까지, 55~65세는 1.5%p 인상(55~60세 34%, 60~65세 25%). 직원·고용주 CPF, 실수령, 고용주 총비용, $102,000 연간 상한, 2025년 대비 차액과 CPF Transition Offset까지.</p>
+        <span class="go">CPF·실수령 계산하기 →</span>
+      </a>
+      <a class="card" href="/dk-calc/">
+        <div class="ico" aria-hidden="true">🇩🇰</div>
+        <span class="tag">Denmark · 덴마크 · 3단계 소득세 · 2026</span>
+        <h3>덴마크 2026 3단계 소득세 실수령 계산기 (DA)</h3>
+        <p>멜렘스카트 7.5%(641,200), 톱스카트 7.5%(777,900), 톱톱스카트 5%(2,592,700). 98개 지방세율과 교회세, 스카텔로프트를 반영해 실수령·한계세율을 계산하고 2025년과 비교합니다.</p>
+        <span class="go">실수령 계산하기 →</span>
+      </a>
+      <a class="card" href="/no-calc/">
+        <div class="ico" aria-hidden="true">🇳🇴</div>
+        <span class="tag">Norway · 노르웨이 · Norgespris vs strømstøtte · 2026</span>
+        <h3>Norgespris 40øre vs strømstøtte 계산기 (NO)</h3>
+        <p>노르웨이는 2026년 말까지 전기 40øre/kWh 고정가(Norgespris)와 77øre 초과분 90% 보조(Strømstøtte) 중 하나를 고릅니다. 월 사용량·평균 스팟가·시간 변동을 넣으면 두 제도의 월 청구액과 연간 차액, 손익분기 스팟가(40øre)를 계산합니다. 5,000kWh 상한, 전력세 7,13øre, Enova 1øre, 25% VAT와 2027년 제안(45øre/79øre)까지 반영.</p>
+        <span class="go">전기요금 비교하기 →</span>
+      </a>
+      <a class="card" href="/at-calc/">
+        <div class="ico" aria-hidden="true">🇦🇹</div>
+        <span class="tag">Austria · 오스트리아 · 초과근무 비과세 · Aktivpension 2027</span>
+        <h3>초과근무·Aktivpension 계산기 (DE)</h3>
+        <p>2026년 첫 15시간 초과근무 수당 최대 170€ 비과세(2027년 10시간·120€), 일·공휴일·야간 수당 400€ 풀. 2027년부터 정년 이후 계속근로자는 월 1,250€ 소득공제와 연금보험료 10.25% 면제를 받습니다. 월급·초과근무·가산율을 넣으면 비과세액, 사회보험, 소득세, 실수령과 2026 vs 2027 비교가 나옵니다.</p>
+        <span class="go">실수령 계산하기 →</span>
+      </a>
+      <a class="card" href="/ph-calc/">
+        <div class="ico" aria-hidden="true">🇵🇭</div>
+        <span class="tag">Philippines · 필리핀 · CMEPA 주식거래세 0.1%</span>
+        <h3>PSE 주식거래세 원가 계산기 (EN)</h3>
+        <p>2025년 7월 1일부터 필리핀 주식거래세가 0.6%에서 0.1%로 내렸습니다(RA 12214, CMEPA). 매수·매도 수수료 0.25%+12% VAT, PSE 0.005%, SCCP 0.01%, SEC 0.005%, 매도 STT 0.1%를 모두 넣어 왕복 원가, 손익분기 매도가, 0.6% 대비 절감액, 배당 10% 원천세와 미상장주 15% 양도세까지 계산합니다.</p>
+        <span class="go">거래 원가 계산하기 →</span>
+      </a>
+      <a class="card" href="/sa-calc/">
+        <div class="ico" aria-hidden="true">🇸🇦</div>
+        <span class="tag">Saudi Arabia · 사우디 · GOSI 2026 · ZATCA 2단계</span>
+        <h3>GOSI·ZATCA 2단계 계산기 (EN/AR)</h3>
+        <p>2026년 7월부터 신규가입자 GOSI가 23.5%(직원 10.75%+고용주 12.75%)로 오르고 2028년 25.5%까지 단계 인상됩니다. 45,000리얄 상한, 구·신 트랙, 비사우디 2%를 계산하고, 같은 페이지에서 2022~2025년 VAT 매출로 ZATCA 2단계 통합 웨이브(25차, 2027-02-01)와 벌금표를 확인합니다. 영어·아랍어.</p>
+        <span class="go">급여·웨이브 확인하기 →</span>
+      </a>
+      <a class="card" href="/ae-calc/">
+        <div class="ico" aria-hidden="true">🇦🇪</div>
+        <span class="tag">United Arab Emirates · UAE · 법인세 · SBR · EN/AR</span>
+        <h3>UAE Small Business Relief vs 9% 계산기 (EN/AR)</h3>
+        <p>매출이 AED 300만 이하인 UAE 기업·개인사업자는 2029년 12월 31일까지 끝나는 과세기간에 Small Business Relief를 선택하면 과세소득을 0으로 볼 수 있습니다. 표준세율(AED 375,000까지 0%, 초과분 9%)과 나란히 비교하고, 손실 연도에 선택해 잃는 결손금과 프리존 기업의 de minimis(매출 5% 또는 AED 500만 중 작은 금액) 한도까지 영어·아랍어로 계산합니다.</p>
+        <span class="go">법인세 비교하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="details">
+    <h2>Country deep dives</h2>
+    <p class="sub">Single-purpose calculators for the questions the country hubs do not cover.</p>
+    <div class="grid">
+      <a class="card" href="/jp-calc/souzoku-touki-checker.html">
+        <div class="ico" aria-hidden="true">🏠</div>
+        <span class="tag">日本語 · 相続登記 · 期限</span>
+        <h3>相続登記 期限チェッカー (JP)</h3>
+        <p>2027年3月31日が期限。상속 개시일만 넣으면 신청 기한, 과태료(10만 엔 이하) 리스크, 상속인 신고등기(相続人申告登記) 가능 여부를 바로 판정합니다. 고정자산세 평가액으로 등록면허세 0.4%도 자동 계산하며, 100만 엔 이하 토지의 비과세까지 반영합니다. 일본어 UI, 브라우저 안에서만 계산.</p>
+        <span class="go">期限を判定する →</span>
+      </a>
+      <a class="card" href="/jp-calc/nenshu-no-kabe-calculator.html">
+        <div class="ico" aria-hidden="true">🧱</div>
+        <span class="tag">日本語 · 年収の壁 · 手取り</span>
+        <h3>年収の壁 2026 手取りシミュレーター (JP)</h3>
+        <p>2026年12月の制度で、パート・アルバイトの手取りと「働き損ゾーン」を判定します。所得税178万円・住民税119万円・扶養130万円、そして2026年10月に撤廃された106万円の賃金要件まで反映。時給×週の時間と従業員数から社会保険の加入を判定し、損を取り戻す目標年収を逆算します。일본어 UI,ブラウザ 안에서만 계산.</p>
+        <span class="go">手取りを判定する →</span>
+      </a>
+      <a class="card" href="/jp-calc/furusato-nozei-calculator.html">
+        <div class="ico" aria-hidden="true">🎁</div>
+        <span class="tag">日本語 · ふるさと納税 · 2026</span>
+        <h3>ふるさと納税 2026 控除上限額シミュレーター</h3>
+        <p>年収・配偶者・扶養・iDeCo・医療費控除・住宅ローン控除から、2026年分の控除上限額を日本語で計算します。返礼品3割ルールと自己負担2,000円を入れた実質お得額、上限を超えたときの損、12月31日23:59の決済期限とワンストップ特例（2027年1月10日必着）までまとめて確認できます。</p>
+        <span class="go">上限額を計算する →</span>
+      </a>
+      <a class="card" href="/jp-calc/shin-nisa-simulator.html">
+        <div class="ico" aria-hidden="true">📈</div>
+        <span class="tag">日本語 · 新NISA · 積立複利</span>
+        <h3>新NISA 積立・複利シミュレーター (JP)</h3>
+        <p>2024年開始・恒久化した新NISAの年間360万円（つみたて120万円＋成長240万円）・生涯1,800万円の非課税枠で、毎月の積立と利回りから資産がいくらになるかを日本語で計算。課税口座20.315%との節税額、夫婦2人分（3,600万円）、4%ルールの取り崩し、売却した枠が翌年以降に戻る簿価ベースの再利用まで確認できます。</p>
+        <span class="go">いくらになるか計算する →</span>
+      </a>
+      <a class="card" href="/jp-calc/invoice-3wari-tokurei.html">
+        <div class="ico" aria-hidden="true">🧮</div>
+        <span class="tag">日本語 · インボイス · 消費税</span>
+        <h3>インボイス 2割→3割特例・簡易・本則 比較</h3>
+        <p>2割特例は2026年分まで。2027年分からの3割特例（個人のみ）、簡易課税6区分、本則課税を4方式で並べ、売上と仕入から納付税額がいちばん安い申告方法を判定します。免税事業者からの仕入れの70%控除と年1億円上限にも対応。</p>
+        <span class="go">4方式を比べる →</span>
+      </a>
+      <a class="card" href="/de-rechner/xrechnung-checker.html">
+        <div class="ico" aria-hidden="true">🇩🇪</div>
+        <span class="tag">E-Rechnung · XML-Prüfung</span>
+        <h3>XRechnung &amp; ZUGFeRD Checker</h3>
+        <p>독일 전자인보이스(XRechnung·ZUGFeRD, UBL/CII) XML을 브라우저에서 검사합니다. 인보이스 번호·발행일·타입코드·Leitweg-ID·VAT ID·세율 합계까지 확인하고, 2027/2028 발행 의무 일정을 진단합니다. 예시 XML 원클릭 테스트 포함.</p>
+        <span class="go">E-Rechnung prüfen →</span>
+      </a>
+      <a class="card" href="/de-rechner/saeule-3a-nachzahlung-ch.html">
+        <div class="ico" aria-hidden="true">🇨🇭</div>
+        <span class="tag">Säule 3a · Nachzahlung 2026</span>
+        <h3>Säule-3a-Nachzahlung 2026 (CH)</h3>
+        <p>스위스 개인연금 3a 첫 소급납입(Einkauf) 계산기. 2025년 미납분을 2026년에 최대 7'258 CHF 추가 납입(총 14'516 CHF 공제)할 때 26개 주 한계세율로 절세액과 실질 부담을 계산합니다. 2035년까지 소급 가능 연도표·12월 31일 카운트다운·서류 체크리스트 포함, 독일어·프랑스어·이탈리아어.</p>
+        <span class="go">절세액 계산하기 →</span>
+      </a>
+      <a class="card" href="/de-rechner/quellensteuer-nov-rechner-ch.html">
+        <div class="ico" aria-hidden="true">💸</div>
+        <span class="tag">Quellensteuer · NOV 2026</span>
+        <h3>Quellensteuer oder NOV 2026 (CH)</h3>
+        <p>스위스 원천징수(Quellensteuer)와 사후 정기신고(NOV) 유불리 판정기. 26개 주 공식 원천세 Tarif 2026과 연방+주+시군 일반세율을 나란히 계산해, 연 12만 CHF 이상 의무 전환·추가소득·자산에 따른 의무 신고, 3월 31일 마감과 한 번 선택하면 계속되는 구속력을 안내합니다. Säule 3a·출퇴근비·보육비·부채이자 공제 반영, 독일어.</p>
+        <span class="go">유불리 계산하기 →</span>
+      </a>
+      <a class="card" href="/de-rechner/minijob-603-rechner.html">
+        <div class="ico" aria-hidden="true">💶</div>
+        <span class="tag">독일 · 2026 최저임금</span>
+        <h3>Minijob 603 € · Midijob 2,000 € 계산기</h3>
+        <p>2026년 최저임금 13.90 €로 Minijob 상한이 603 €(연 7,236 €)로 올랐습니다. 실수령액, 근로자 부담, 사업주 부담(상업 31.17%·가정 14.62%), Übergangsbereich 603.01~2,000 €의 축소 기여 기준액(§20 Abs. 2a SGB IV)까지 독일어로 계산합니다.</p>
+        <span class="go">독일어 계산기 열기 →</span>
+      </a>
+      <a class="card" href="/de-rechner/elterngeld-175k-rechner.html">
+        <div class="ico" aria-hidden="true">👶</div>
+        <span class="tag">독일 · 2026 · 175,000 € 한도</span>
+        <h3>Elterngeld 2026 · 175,000 € 판정 계산기</h3>
+        <p>2025년 4월 1일 이후 출생아부터 부부·단독 모두 전년 과세소득(zu versteuerndes Einkommen) 175,000 € 이하면 Elterngeld를 받습니다. 1 €만 넘어도 전액 0원이 되는 조건을 먼저 판정하고, 출산 전 월 순소득의 65~67%(최소 300 €·최대 1,800 €), 형제 보너스(10%·최소 75 €), 다태아 가산(추가 아이당 300 €), Basiselterngeld와 Elterngeld Plus(최대 24개월·900 €)를 독일어로 계산합니다.</p>
+        <span class="go">독일어 계산기 열기 →</span>
+      </a>
+      <a class="card" href="/es-calc/verifactu-checker.html">
+        <div class="ico" aria-hidden="true">🇪🇸</div>
+        <span class="tag">Verifactu · Facturae</span>
+        <h3>Verificador Verifactu</h3>
+        <p>스페인 Verifactu 등록부의 SHA-256 해시를 다시 계산해 대조하고 QR 세금 코드 URL을 생성합니다. Facturae 3.2 XML의 NIF·합계·세금도 검증하며, 2027~2029 적용 일정을 두 문항으로 진단합니다.</p>
+        <span class="go">Comprobar una factura →</span>
+      </a>
+      <a class="card" href="/es-calc/prima-servicios-2026-colombia.html">
+        <div class="ico" aria-hidden="true">🇨🇴</div>
+        <span class="tag">콜롬비아 · Prima · 42시간</span>
+        <h3>Prima de servicios 2026</h3>
+        <p>콜롬비아 12월 상여금(二차분, 12월 20일 마감)을 최저임금 $1,750,905·교통보조금 $249,095·반기 180일 기준으로 계산합니다. 2026년 7월 15일 시행된 주 42시간(월 210시간) 기준 시급 상승분과 야간 35 %·휴일 90 %·연장 25 %/75 % 수당, 미지급 시 노동법 제65조 지연배상까지 한 화면에 정리했습니다.</p>
+        <span class="go">프리마 계산하기 →</span>
+      </a>
+      <a class="card" href="/es-calc/boleta-honorarios-chile.html">
+        <div class="ico" aria-hidden="true">🇨🇱</div>
+        <span class="tag">Español · Chile · Honorarios</span>
+        <h3>Boleta de honorarios 2026-2028</h3>
+        <p>Retención del 15,25 % en 2026, 16 % en 2027 y 17 % en 2028 según la Ley 21.133. Calcula el líquido de una boleta, cuánto emitir si acordaste un monto líquido, y la diferencia de un año completo de 12 boletas cuando sube la tasa.</p>
+        <span class="go">Calcular mi boleta →</span>
+      </a>
+      <a class="card" href="/es-calc/autonomo-cuota-real-2026.html">
+        <div class="ico" aria-hidden="true">📮</div>
+        <span class="tag">스페인 · Autónomo · 연말 정산</span>
+        <h3>Autónomo 사회보장료 정산 계산기</h3>
+        <p>스페인 자영업자는 2026년 한 해 동안 예상 소득으로 정한 잠정 base로 보험료를 냈고, 이듬해 국세청이 실제 소득을 통보하면 TGSS가 15개 구간과 비교해 차액을 청구하거나 환급합니다. 매출·경비·기납부 base를 넣으면 실제 순소득(7% 일반경비 차감), 월평균(365일 기준), 확정 base, 추납·환급액과 기한까지 나옵니다. 신규 사업자 tarifa plana(80유로+MEI)는 첫 12개월 정산 제외.</p>
+        <span class="go">정산액 계산하기 →</span>
+      </a>
+      <a class="card" href="/fr-calc/dpe-renovation-roi.html">
+        <div class="ico" aria-hidden="true">🏠</div>
+        <span class="tag">프랑스 · DPE 임대금지 · 수익률</span>
+        <h3>DPE 리모델링 수익률 계산기 (FR)</h3>
+        <p>프랑스는 2025년 1월부터 DPE G 주택 임대가 금지됐고 F는 2028년, E는 2034년에 막힙니다. 임대료 손실, MaPrimeRénov' 2026 보조금(2클래스 3만 유로·3클래스 4만 유로 한도, 소득 4구간 10~80%), 남은 자기부담, 에너지 절감, 매도 시 회복되는 패수아르 가치 할인, 투자 회수 기간까지 계산합니다. 2027년 1월 전기 환산계수 1.9→1.7로 등급이 오르는 효과도 진단합니다.</p>
+        <span class="go">수익률 계산하기 →</span>
+      </a>
+      <a class="card" href="/fr-calc/calculateur-plus-value-lmnp.html">
+        <div class="ico" aria-hidden="true">🏘️</div>
+        <span class="tag">프랑스 · LMNP · 양도세</span>
+        <h3>LMNP 감가상각 환입 양도세 계산기 (FR)</h3>
+        <p>2025년 2월 15일 이후 매각분부터 프랑스 가구임대(LMNP) 실비제에서 공제한 감가상각이 매각가액에서 빼서 양도차익을 키웁니다(CGI 150 VB III). 매각 전후 세금을 나란히 비교하고, IR 19%·사회보장세 17.2%의 보유기간 감면(6~22년·6~30년), 5만 유로 초과 추가세(surtaxe), 학생·노인·장애인 거주시설 예외, 39C 한도까지 반영한 감가상각 추정치를 계산합니다.</p>
+        <span class="go">양도세 비교하기 →</span>
+      </a>
+      <a class="card" href="/fr-calc/factur-x-checker.html">
+        <div class="ico" aria-hidden="true">🇫🇷</div>
+        <span class="tag">Factur-X · 2026 réforme</span>
+        <h3>Vérificateur Factur-X</h3>
+        <p>프랑스 Factur-X/CII·UBL XML 검사와 2026년 9월~2027년 9월 의무화 대비 자가진단. SIREN, 배송지 주소, 거래 유형(재화/용역), VAT 납부 옵션 4대 추가 항목과 세율·합계 검증을 한 화면에서.</p>
+        <span class="go">Vérifier une facture →</span>
+      </a>
+      <a class="card" href="/au-calc/payday-super-calculator.html">
+        <div class="ico" aria-hidden="true">🇦🇺</div>
+        <span class="tag">호주 · Payday Super · SGC</span>
+        <h3>Payday Super 마감·가산금 계산기</h3>
+        <p>호주는 2026년 7월 1일부터 급여일마다 12% super를 7영업일 안에 직원 계좌로 보내야 합니다. 다른 주 공휴일까지 반영한 정확한 마감일과, 놓쳤을 때의 SGC(미납액 + 일일 복리 이자 + 최대 60% 행정 가산금 + 25% choice loading)를 호주 달러로 계산합니다. 신규 직원 첫 납입 20영업일 규칙도 포함.</p>
+        <span class="go">마감일·벌금 계산하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="us-uk">
+    <h2>United States · United Kingdom · Canada</h2>
+    <p class="sub">Overtime, estimated tax, S-Corp, Social Security timing, MTD, dividends and CGT, TFSA/RRSP/FHSA and property tax appeals.</p>
+    <div class="grid">
+      <a class="card" href="/b2b-calc/us-overtime-pay-calculator.html">
+        <div class="ico" aria-hidden="true">🇺🇸</div>
+        <span class="tag">영어 · 미국 · 오버타임</span>
+        <h3>미국 주별 오버타임·실수령 계산기</h3>
+        <p>캘리포니아의 일 8시간·12시간 규칙과 뉴욕·텍사스·플로리다·일리노이·워싱턴의 주 40시간 규칙을 같은 근무시간으로 나란히 비교합니다. 2026년 최저임금·면제 연봉 기준과 연방·주 소득세, FICA를 뺀 예상 실수령액까지.</p>
+        <span class="go">주별 오버타임 계산 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/quarterly-estimated-tax-calculator.html">
+        <div class="ico" aria-hidden="true">🗓️</div>
+        <span class="tag">미국 · 1099 · 2026~2027</span>
+        <h3>1099 분기별 예납세 계산기</h3>
+        <p>1099 소득에는 원천징수가 없어 4월 15일·6월 15일·9월 15일·익년 1월 15일, 네 번 나눠 냅니다. 순이익을 넣으면 자영업세(92.35%×15.3%), 199A QBI 공제 후 연방소득세, 안전항(올해 90% vs 작년 100%/110%), 분기별 납부액, 그리고 1월 15일 4분기 마감까지 남은 날짜를 계산합니다.</p>
+        <span class="go">분기 납부액 계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/s-corp-tax-savings-calculator.html">
+        <div class="ico" aria-hidden="true">🏦</div>
+        <span class="tag">미국 · S-Corp · 2026~2027</span>
+        <h3>S-Corp 절세액·손익분기 계산기</h3>
+        <p>S-법인은 이익의 15.3%를 아껴 주지 않습니다. 아껴 주는 것은 급여분의 15.3%뿐입니다. 순이익·합리적 급여·배우자 등 다른 W-2 소득·주를 넣으면 자영업세(92.35% 기준)가 FICA로 바뀌면서 줄어드는 세금, 199A QBI 공제의 임금 한도와 서비스업 단계적 소멸, 캘리포니아 1.5%·일리노이 1.5%·뉴욕·뉴저지·매사추세츠의 법인 단계 세금, 회계·급여 비용까지 반영한 순절세액과 손익분기 이익을 계산합니다.</p>
+        <span class="go">절세액 계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/no-tax-tips-overtime-calculator.html">
+        <div class="ico" aria-hidden="true">💵</div>
+        <span class="tag">미국 · 2026 팁·초과근무 비과세</span>
+        <h3>Tips &amp; Overtime Tax Saver</h3>
+        <p>2025~2028년에 적용되는 팁 공제(최대 $25,000)와 초과근무 공제(최대 $12,500, 부부 합산 $25,000)로 연방 소득세가 실제로 얼마나 줄어드는지 계산합니다. MAGI $150,000($300,000)을 넘으면 $1,000당 $100씩 줄어드는 축소 구간, 초과근무 수당 전체가 아니라 1.5배 중 할증 0.5배만 공제된다는 규칙, 그리고 FICA 7.65%와 대부분의 주세는 그대로라는 점까지 함께 보여 줍니다.</p>
+        <span class="go">절세액 계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/social-security-break-even-calculator.html" data-keywords="사회보장, 사회보장연금, social security, 수령나이, 62세, 67세, 70세, 은퇴, 연금, earnings test">
+        <div class="ico" aria-hidden="true">⏳</div>
+        <span class="tag">신규 · 미국 · 사회보장 · 수령 나이</span>
+        <h3>미국 사회보장 62·67·70세 손익분기 계산기</h3>
+        <p>완전 은퇴 연령(FRA) 수령액을 넣으면 62세·67세·70세의 월 수령액과, 두 나이의 누적 수령액이 역전되는 시점(62 vs 67은 78년 8개월)을 월 단위로 계산합니다. 예상 수명까지 받는 총액, 수령 중 일할 때 소득이 깎이는 2027년 소득 시험까지 함께 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">손익분기 확인 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/529-to-roth-ira-calculator.html" data-keywords="529, 로스 IRA, 롤오버, 대학저축, 교육비, 은퇴, 절세, 35,000달러, roth ira, 529 plan, rollover, college savings, education, retirement, backdoor">
+        <div class="ico" aria-hidden="true">🎓</div>
+        <span class="tag">미국 · 2026 · $35,000 평생 한도</span>
+        <h3>529 → Roth IRA Rollover</h3>
+        <p>15년 이상 유지한 529 교육저축의 오래된 자금을 수혜자 본인의 Roth IRA로 옮기는 계산기입니다. 2026년 한도는 $7,500(50세 이상 $8,600), 평생 $35,000이고, 수혜자의 근로소득과 최근 5년 납입액이 한도를 다시 줄입니다. 올해 옮길 수 있는 금액, $35,000을 채우는 연도별 일정, 은퇴 시 비과세 자산, 비적격 인출 때의 10% 페널티와 소득세까지 한 번에 보여 줍니다.</p>
+        <span class="go">미국 529 롤오버 계산기 열기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/uk-mtd-2027-checker.html">
+        <div class="ico" aria-hidden="true">🇬🇧</div>
+        <span class="tag">영국 · HMRC MTD · 2026~2028</span>
+        <h3>영국 Making Tax Digital 2027 판정기</h3>
+        <p>2027년 4월 6일부터 2025/26년 매출 3만 파운드 초과 개인사업자·집주인은 디지털 장부와 분기 4회 신고가 의무입니다. 3개년 소득을 넣으면 시작일과 남은 날짜, 4개 분기 마감일(8/7·11/7·2/7·5/7), 2027년 4월에 끝나는 면제 사유, 첫해 벌점 유예까지 한 번에 확인합니다.</p>
+        <span class="go">대상 여부 확인하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/uk-dividend-cgt-tax-calculator.html" data-keywords="영국, 배당세, 양도소득세, CGT, dividend tax, capital gains tax, ISA, 2026/27, HMRC">
+        <div class="ico" aria-hidden="true">📈</div>
+        <span class="tag">영국 · HMRC · 2026/27</span>
+        <h3>영국 배당세·양도차익(CGT) 계산기</h3>
+        <p>2026년 4월 6일부터 배당 기본세율이 8.75%에서 10.75%, 고세율이 33.75%에서 35.75%로 올랐고 £500 배당 공제는 그대로입니다. 연봉·배당·양도차익을 넣으면 소득세와 CGT를 따로 계산하고, £3,000 연간 공제를 넘는 부분의 18%/24% 구간, £100,000~£125,140의 60% 테이퍼, ISA에 담았다면 아꼈을 세금까지 보여 줍니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/tfsa-rrsp-calculator.html" data-keywords="캐나다, TFSA, RRSP, 테파, 알알에스피, 노후, 은퇴, 연금, 절세, 저축, canada, tfsa, rrsp, retirement, pension, savings">
+        <div class="ico" aria-hidden="true">🍁</div>
+        <span class="tag">캐나다 · 2026 · TFSA 누적한도 · RRSP 환급</span>
+        <h3>Canada TFSA &amp; RRSP Calculator</h3>
+        <p>2026년 TFSA 한도는 $7,000, 2009년부터 18세 이상 거주자였다면 누적 $109,000입니다. 18세가 된 해와 거주 시작 연도, 기납입액·인출액을 넣으면 남은 한도를 계산하고, RRSP 한도(전년 소득의 18%, 상한 $33,810)와 연방·주 합산 한계세율로 환급액을 보여 줍니다. 환급금을 TFSA에 재투자했을 때 RRSP가 유리한 은퇴 세율 손익분기점까지 10개 주 세율로 계산합니다.</p>
+        <span class="go">캐나다 절세 계산기 열기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html" data-keywords="캐나다, FHSA, HBP, 주택구입, 생애최초, RRSP, 다운페이, 집, 절세, canada, fhsa, home buyers plan, hbp, down payment, first home">
+        <div class="ico" aria-hidden="true">🏠</div>
+        <span class="tag">캐나다 · 2026 · FHSA $40,000 · HBP $60,000</span>
+        <h3>Canada FHSA vs Home Buyers' Plan</h3>
+        <p>생애최초 주택저축계좌(FHSA)는 연 $8,000·평생 $40,000까지 넣고 적격 인출은 세금도, 상환 의무도 없습니다. RRSP 주택구입자금제도(HBP)는 $60,000까지 빌려주는 대신 15년간 갚아야 합니다. 소득·주·매입 시점·연간 저축액을 넣으면 FHSA 단독 / HBP 단독 / 병행 세 가지 경로의 다운페이 금액, 연방·주 합산 한계세율 기준 소득공제 환급액, 상환 시작 연도와 연간 상환액을 비교합니다.</p>
+        <span class="go">캐나다 FHSA 계산기 열기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/property-tax-appeal-calculator.html">
+        <div class="ico" aria-hidden="true">🏡</div>
+        <span class="tag">미국 재산세 · 50개 주</span>
+        <h3>재산세 이의신청 절세 계산기</h3>
+        <p>고지서의 공시가와 주변 실거래 3건만 넣으면 평당 단가 기준 적정 시장가치, 과다평가 금액, 요청할 공시가, 연간·3년 절세액이 바로 나옵니다. 세무 대행사 수수료(25~50%)와 $29 DIY 비용도 나란히 비교하고, 50개 주별 이의신청 기관·마감 시점·평가율 안내와 무료 이의신청 요지 문단까지 제공합니다. 영어·스페인어 지원.</p>
+        <span class="go">내 재산세 점검하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/security-deposit-damages-calculator.html">
+        <div class="ico" aria-hidden="true">🔑</div>
+        <span class="tag">미국 · 보증금 미반환 · 50개 주</span>
+        <h3>보증금 미반환 배상 계산기</h3>
+        <p>미국은 주마다 집주인이 보증금을 돌려주거나 항목별 정산서를 보내야 하는 기한이 14~60일로 다르고, 대부분 주가 기한을 넘기면 2배 또는 3배의 법정 배상을 더합니다. 이사 날짜와 못 받은 금액을 넣으면 기한 날짜, 며칠 지났는지, 인용할 법조문과 함께 2·3배 배상 상한, 소액재판 한도, 그리고 바로 보낼 수 있는 내용증명 문안까지 나옵니다.</p>
+        <span class="go">배상액 계산하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="b2b">
+    <h2>Business, hiring &amp; pricing</h2>
+    <p class="sub">What a hire, a fee or a sale actually costs after every deduction.</p>
+    <div class="grid">
+      <a class="card" href="/b2b-calc/">
+        <div class="ico" aria-hidden="true">🧮</div>
+        <span class="tag">전체 보기</span>
+        <h3>B2B Calc Lab</h3>
+        <p>급여·오버타임, 해외 채용, 현장 견적부터 2026년 팁·초과근무 공제, EU AI Act, 접근성 검사, 재산세 이의신청, 미국 보증금 배상, Snowflake 비용, 영국 MTD까지 한 페이지에 모아 둔 허브입니다. 각 계산기의 기준 연도와 출처, 어떤 상황에 쓰는지도 함께 정리해 두었습니다.</p>
+        <span class="go">세 계산기 한 번에 보기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/payment-fee-calculator.html">
+        <div class="ico" aria-hidden="true">💳</div>
+        <span class="tag">영어 · 결제 수수료 · 가격 역산</span>
+        <h3>Payment Fee &amp; Reverse Pricing</h3>
+        <p>Stripe·PayPal·Gumroad·Paddle·Lemon Squeezy 8가지 결제 방식을 같은 판매 건에 나란히 놓고 2026년 공개 요율로 수수료·실수령액·실효 요율을 계산합니다. 해외 카드 비중, 구독 청구 수수료, 원가·월 판매량·고정비까지 반영하고, "N달러를 남기려면 얼마를 받아야 하나"를 결제 방식별로 역산해 줍니다.</p>
+        <span class="go">수수료·역산 계산 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/payment-processor-comparison-2026.html" data-keywords="Stripe, Gumroad, Paddle, Lemon Squeezy, 결제 수수료, MoR, merchant of record, 실효 요율">
+        <div class="ico" aria-hidden="true">⚖️</div>
+        <span class="tag">신규 · 결제 수수료 · 2026 요율</span>
+        <h3>결제 대행사 비교 2026 — Stripe·Gumroad·Paddle·Lemon Squeezy</h3>
+        <p>같은 한 건의 판매를 네 결제 대행사에 넣어 센트 단위 수수료와 실효 요율을 나란히 비교합니다. Gumroad의 10% + 50¢에 카드 처리비, Paddle의 세금 포함 금액 기준 과금, Lemon Squeezy 정리(wind-down) 일정까지 2026년 공개 요율로 반영하고, 판매자 대신 세금을 신고하는 MoR 프리미엄이 얼마인지 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">수수료 비교 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/saas-annual-billing-calculator.html">
+        <div class="ico" aria-hidden="true">📊</div>
+        <span class="tag">영어 · SaaS 연간결제 · 손익분기 이탈률</span>
+        <h3>SaaS Annual Billing &amp; Break-even Churn</h3>
+        <p>월 구독 $49 고객에게 "2개월 무료"와 "20% 할인" 중 무엇이 유리한지, 월간 이탈률을 기준으로 계산합니다. 연간 전환 첫날 들어오는 현금, Stripe 수수료를 뺀 12·24개월 누적 실수령액, 할인별 손익분기 이탈률, 고객당 LTV와 CAC 회수 시점, 12개월 현금흐름 차트까지 한 화면에 보여 줍니다.</p>
+        <span class="go">연간결제 시뮬레이션 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/saas-exit-valuation-calculator.html">
+        <div class="ico" aria-hidden="true">🏆</div>
+        <span class="tag">영어 · SaaS 매각 밸류에이션 · 2026 마켓 기준</span>
+        <h3>SaaS Exit Valuation &amp; 90-Day Plan</h3>
+        <p>MRR과 SDE, 성장률, 월 이탈률, 트래픽 채널, 창업자 주당 투입시간을 넣으면 2026년 실제 거래 배수(SDE 2.5~4배, ARR 배수 함께 표시)로 매각가를 보수·기준·상단 세 구간으로 계산합니다. 0~100점 밸류에이션 점수와 항목별 가점·감점, Acquire.com·Flippa·Quiet Light·FE International의 중개 수수료와 에스크로를 뺀 실수령액, 가격을 끌어올리는 90일 체크리스트를 달러 금액순으로 보여 줍니다.</p>
+        <span class="go">매각가 진단 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/payroll-overtime-calculator.html">
+        <div class="ico" aria-hidden="true">🧾</div>
+        <span class="tag">급여 · 오버타임</span>
+        <h3>Payroll &amp; Overtime Cost</h3>
+        <p>시급과 주당 근무·오버타임 시간을 넣으면 주·월·연 급여와 고용주 부담(FICA 7.65%, FUTA, 주 실업보험)까지 계산합니다. 오버타임 한 시간이 실제로 얼마인지, 파트타임 채용과 비교하면 어느 쪽이 싼지도 보여 줍니다.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/global-hire-cost-calculator.html">
+        <div class="ico" aria-hidden="true">🌏</div>
+        <span class="tag">해외 채용 · EOR</span>
+        <h3>Global Hire Cost</h3>
+        <p>필리핀·인도·브라질·멕시코·미국·영국·독일 7개국의 2026년 고용주 부담률과 EOR 수수료($599/인·월)를 더해 한 명을 채용하는 실제 연간 비용을 계산합니다. 현지 법인을 세웠을 때와 비교해 손익분기 인원까지 보여 줍니다.</p>
+        <span class="go">비용 비교하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/eor-vs-entity-vs-contractor-calculator.html">
+        <div class="ico" aria-hidden="true">🌍</div>
+        <span class="tag">해외 채용 · 3가지 방식 비교</span>
+        <h3>EOR vs Local Entity vs Contractor</h3>
+        <p>같은 한 명을 세 가지 방식으로 채용했을 때의 1년·3년 총비용을 나란히 계산합니다. 독일·영국·캐나다·미국·인도·브라질·멕시코·필리핀 8개국의 2026년 고용주 부담률(브라질 62%, 멕시코 32%, 독일 21.3%), EOR 수수료 $599, 현지 법인 설립비·연간 유지비, 계약직 프리미엄을 반영합니다. 현지 법인이 EOR보다 싸지는 손익분기 인원(기본값 3년 3.2명)과 1~10명 표, "계약직이 EOR와 같아지는 프리미엄"까지 보여 주고, 오분류 리스크·상시거점·해지 비용을 8행 체크표로 정리했습니다.</p>
+        <span class="go">세 방식 비교하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/field-service-margin-calculator.html">
+        <div class="ico" aria-hidden="true">🔧</div>
+        <span class="tag">현장 서비스 · 견적</span>
+        <h3>Field Service Margin</h3>
+        <p>자재비, 현장 작업 시간, 이동 시간, 인건비, 월 고정비를 넣으면 목표 마진을 남기는 견적가와 손익분기 가격을 계산합니다. 마크업 35%가 마진 25.9%에 불과하다는 함정도 숫자로 확인할 수 있습니다.</p>
+        <span class="go">견적 계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html" data-keywords="FBA, FBM, 아마존, Amazon, 셀러, 마진, 물류비, 보관료, referral fee">
+        <div class="ico" aria-hidden="true">🛒</div>
+        <span class="tag">신규 · 미국 · 아마존 · 2026 요금표</span>
+        <h3>Amazon FBA vs FBM 마진 계산기 (2026)</h3>
+        <p>2026년 미국 요금표로 추천 수수료(referral fee), 성수기·비수기 처리비와 3.5% 연료 할증, 월 보관료, 장기 재고 할증, 반품, ACOS에 $0.99 개인 판매 플랜까지 넣어 개당 순마진과 월·연 이익을 계산합니다. 아마존 물류(FBA)와 직접 배송(FBM) 중 어느 쪽이 유리한지, 손익분기 판매가까지 나란히 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">FBA·FBM 비교 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/fba-carrier-claim-calculator.html">
+        <div class="ico" aria-hidden="true">📦</div>
+        <span class="tag">떼인 돈 · FBA · 특송</span>
+        <h3>FBA 오과금·특송 지연 클레임</h3>
+        <p>아마존은 청구마다 시계를 걸어 둡니다. 중량·치수가 잘못 청구된 수수료는 결제일부터 90일, 창고 분실은 신고일부터 60일, 고객 반품은 환불 후 60~120일, 반출 중 분실은 15~75일입니다. UPS는 예정 배송일부터, FedEx는 인보이스일부터 15일. 청구를 하나씩 넣으면 제출 기한·남은 날짜·회수 가능액을 계산해 줍니다.</p>
+        <span class="go">클레임 계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/snowflake-cost-calculator.html">
+        <div class="ico" aria-hidden="true">❄️</div>
+        <span class="tag">Snowflake · FinOps · 24개 리전</span>
+        <h3>Snowflake Auto-Suspend 절감 계산기</h3>
+        <p>Snowflake 웨어하우스의 기본 자동 정지 시간은 600초라, 5분마다 조회하는 대시보드는 하루 종일 크레딧을 씁니다. 웨어하우스 크기·에디션·리전·쿼리 주기를 넣으면 2026년 11월 20일 단가 기준 월 비용과 60초 설정 시 절감액을, 재개 최소 60초 과금까지 반영해 계산합니다. 오히려 손해가 되는 쿼리 주기까지 표시합니다.</p>
+        <span class="go">절감액 계산하기 →</span>
+      </a>
+      <a class="card" href="/aicalc/b2b-automation-roi.html">
+        <div class="ico" aria-hidden="true">⚙️</div>
+        <span class="tag">자동화 · ROI</span>
+        <h3>Workflow Automation ROI</h3>
+        <p>반복 업무에 드는 인건비(급여의 1.2~1.4배 로드 코스트)와 자동화 구독료를 나란히 놓고, 1년에 얼마가 남는지·구독료가 몇 달이면 회수되는지 계산합니다. 커버리지를 ±15%p 흔들어도 남는지까지 보여 줍니다.</p>
+        <span class="go">ROI 계산하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="eu">
+    <h2>EU regulation &amp; compliance</h2>
+    <p class="sub">CBAM, EUDR, battery passport, CRA SBOM, PPWR, EU AI Act Article 50 and EAA/ADA accessibility.</p>
+    <div class="grid">
+      <a class="card" href="/eu-trade-calc/">
+        <div class="ico" aria-hidden="true">🇪🇺</div>
+        <span class="tag">EU · 통관·규제</span>
+        <h3>Trade Lab — EU 규제 계산기 5종</h3>
+        <p>CBAM 탄소세·EUDR 산지 지도 검증에 이어, 2027년 2월 의무화되는 배터리 여권(QR·JSON-LD), 2027년 12월 CRA 소프트웨어 SBOM, PPWR 포장 빈공간 50%·EPR 27개국까지 한 사이트에 모았습니다. 영어·독일어·프랑스어·스페인어.</p>
+        <span class="go">EU 도구 5종 보기 →</span>
+      </a>
+      <a class="card" href="/eu-trade-calc/battery-dpp-generator.html">
+        <div class="ico" aria-hidden="true">🔋</div>
+        <span class="tag">배터리 여권 · 2027.02.18</span>
+        <h3>EU 배터리 여권 생성기</h3>
+        <p>LMT·2kWh 초과 산업용·EV 배터리는 2027년 2월 18일부터 QR로 접근하는 전자 여권이 필요합니다. Annex XIII 공개 데이터 입력 → 고유식별자 검증, 브라우저에서 바로 만드는 스캔 가능한 QR(PNG/SVG), 리졸버용 JSON-LD까지. 탄소발자국·재활용 함량은 별도 일정으로 구분 표시.</p>
+        <span class="go">여권 만들기 →</span>
+      </a>
+      <a class="card" href="/eu-trade-calc/cra-sbom-generator.html">
+        <div class="ico" aria-hidden="true">📦</div>
+        <span class="tag">CRA · SBOM 2027.12.11</span>
+        <h3>CRA SBOM 생성기</h3>
+        <p>EU 사이버복원력법(CRA)은 최소 상위 의존성에 대한 기계판독 가능 SBOM을 요구합니다. package.json·lockfile·requirements.txt·pyproject.toml·composer.json·go.mod를 붙여 넣으면 CycloneDX 1.6과 SPDX 2.3으로 변환하고, 직접/간접 의존성과 5년 지원기간까지 계산합니다. 코드는 전송되지 않습니다.</p>
+        <span class="go">SBOM 만들기 →</span>
+      </a>
+      <a class="card" href="/eu-trade-calc/ppwr-packaging-checker.html">
+        <div class="ico" aria-hidden="true">📮</div>
+        <span class="tag">PPWR · 포장 2030</span>
+        <h3>PPWR 포장 빈공간·EPR 진단기</h3>
+        <p>2025/40 포장규정의 빈공간 상한은 40%가 아니라 <b>50%</b>, 시점도 2026년 8월이 아니라 2030년 1월입니다. 완충재까지 빈공간으로 계산하는 Art. 24 방식, 2028년부터의 판매포장 규칙, 27개 회원국 EPR 등록기관·운영기구 표를 한 번에 확인합니다.</p>
+        <span class="go">포장 계산하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/eu-ai-act-checker.html">
+        <div class="ico" aria-hidden="true">⚖️</div>
+        <span class="tag">EU AI Act · 투명성 고지</span>
+        <h3>EU AI Act Article 50 Checker</h3>
+        <p>챗봇·음성 에이전트·AI 콘텐츠에 어떤 투명성 의무가 적용되는지 8문항 3분으로 확인합니다. 2026년 12월 2일 기계판독 마킹 유예 종료를 반영하고, 무료 고지 문구를 영·독·프·스페인어로 제공합니다.</p>
+        <span class="go">3분 진단하기 →</span>
+      </a>
+      <a class="card" href="/b2b-calc/eaa-ada-accessibility-checker.html">
+        <div class="ico" aria-hidden="true">♿</div>
+        <span class="tag">EAA · ADA · WCAG 2.1 AA</span>
+        <h3>EAA &amp; ADA Accessibility Checker</h3>
+        <p>HTML 소스를 붙여넣으면 규제기관·원고 측 변호사가 가장 먼저 지적하는 접근성 오류 10가지를 즉시 찾아내고, 고칠 코드를 함께 보여줍니다. 이어서 EU EAA·미국 ADA용 접근성 선언문을 영·독·프·스페인어로 생성합니다. 브라우저에서만 처리됩니다.</p>
+        <span class="go">내 페이지 검사하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="creators">
+    <h2>Creators &amp; AI tools</h2>
+    <p class="sub">Platform payouts, AI production costs, short-form safe zones and thumbnails.</p>
+    <div class="grid">
+      <a class="card" href="/microcalc/youtube-rpm-calculator.html">
+        <div class="ico" aria-hidden="true">🧮</div>
+        <span class="tag">크리에이터 · 수익 계산</span>
+        <h3>MicroCalc</h3>
+        <p>Etsy 수수료와 프린트온디맨드 마진, 트위치 비트·구독 정산, 틱톡 코인, 유튜브 RPM(쇼츠 vs 롱폼)까지 — 온라인에서 팔고 만드는 사람을 위한 계산기 5종. 영어로 제공되며 모든 수치는 페이지에서 직접 바꿔 볼 수 있습니다.</p>
+        <span class="go">YouTube RPM 계산하기 →</span>
+      </a>
+      <a class="card" href="/microcalc/youtube-shorts-payout-calculator.html" data-keywords="쇼츠 수익, Shorts, YouTube, 유튜브, 정산, 원천징수, 송금 수수료, 환전">
+        <div class="ico" aria-hidden="true">💵</div>
+        <span class="tag">신규 · 크리에이터 · 쇼츠 정산</span>
+        <h3>쇼츠 수익 → 은행 입금액 계산기</h3>
+        <p>월 조회수를 넣으면 45% 크리에이터 배분, 미국 원천징수, 송금 수수료, 환전 스프레드를 차례로 빼고 실제로 입금되는 원화를 계산합니다. $100 지급 기준선과, 송금 수수료를 건지기 위해 필요한 최소 조회수까지 함께 보여 줍니다. 영어로 제공됩니다.</p>
+        <span class="go">입금액 계산 →</span>
+      </a>
+      <a class="card" href="/aicalc/">
+        <div class="ico" aria-hidden="true">🤖</div>
+        <span class="tag">AI cost · credits · API bills</span>
+        <h3>AI Calc Lab</h3>
+        <p>Turn AI subscription credits into real money: ElevenLabs characters, HeyGen vs D-ID avatar video, OpusClip vs Vizard clipping plans, Runway vs Kling video credits, GPT vs Claude vs Gemini token bills, and workflow automation ROI.</p>
+        <span class="go">Open AI calculators &rarr;</span>
+      </a>
+      <a class="card" href="/aicalc/ai-voice-cost-calculator.html">
+        <div class="ico" aria-hidden="true">💸</div>
+        <span class="tag">AI 비용 · 계산기</span>
+        <h3>AI Calc Lab</h3>
+        <p>AI 음성·더빙, 쇼츠 클리핑, 영상 생성, LLM API 토큰 비용을 각 벤더의 공식 가격표 기준으로 비교합니다. 가격 확인 날짜와 출처 링크가 페이지마다 붙어 있어, 무엇을 기준으로 계산했는지 바로 확인할 수 있습니다.</p>
+        <span class="go">음성 비용 계산하기 →</span>
+      </a>
+      <a class="card" href="/aicalc/ai-api-token-cost-calculator.html">
+        <div class="ico" aria-hidden="true">🪙</div>
+        <span class="tag">AI API · 캐싱·배치</span>
+        <h3>AI API 토큰·캐싱 비용 계산기</h3>
+        <p>월 요청 수, 요청당 입력·출력 토큰, 시스템 프롬프트 비율, 캐시 적중률을 넣으면 GPT·Claude·Gemini 19개 모델의 실제 월 청구액이 나옵니다. 캐시 쓰기·읽기 단가와 배치 50% 할인까지 반영하고, 캐싱이 이득이 되는 적중률(손익분기)을 함께 알려 줍니다. 가격은 2026년 12월 4일 공식 페이지 기준입니다.</p>
+        <span class="go">토큰 비용 계산하기 →</span>
+      </a>
+      <a class="card" href="/aicalc/llms-txt-generator.html">
+        <div class="ico" aria-hidden="true">🤖</div>
+        <span class="tag">AI 검색 · GEO</span>
+        <h3>llms.txt 생성·진단기</h3>
+        <p>ChatGPT·퍼플렉시티·클로드가 내 사이트를 읽을 수 있는지 1초 만에 확인합니다. llmstxt.org v2.1 규격에 맞는 /llms.txt를 만들고, 붙여넣은 robots.txt에서 GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended 차단 여부를 가장 긴 경로 규칙까지 따져 판정합니다.</p>
+        <span class="go">AI 검색 점검하기 →</span>
+      </a>
+      <a class="card" href="/shortsafe/">
+        <div class="ico" aria-hidden="true">📱</div>
+        <span class="tag">숏폼 · 제작 도구</span>
+        <h3>ShortSafe</h3>
+        <p>유튜브 쇼츠, 틱톡, 인스타그램 릴스, 네이버 클립에서 UI가 가리는 영역을 내 9:16 영상 위에 그대로 겹쳐 봅니다. 훅과 자막이 잘리지 않는지 확인하고 1080×1920 세이프존 PNG로 내려받을 수 있습니다.</p>
+        <span class="go">세이프존 확인하기 →</span>
+      </a>
+      <a class="card" href="/voiceready/">
+        <div class="ico" aria-hidden="true">🎙️</div>
+        <span class="tag">AI 보이스 · 대본</span>
+        <h3>VoiceReady</h3>
+        <p>TTS 대본에서 로봇처럼 읽히는 숫자·약어·브랜드명·긴 문장을 미리 찾아 줍니다. 고친 대본, 쉼 표시, 예상 재생 시간과 ElevenLabs 크레딧 소모까지 한 번에 확인하세요.</p>
+        <span class="go">대본 점검하기 →</span>
+      </a>
+      <a class="card" href="/thumbcheck/">
+        <div class="ico" aria-hidden="true">🖼️</div>
+        <span class="tag">크롬 확장 · 썸네일</span>
+        <h3>ThumbCheck</h3>
+        <p>유튜브 썸네일을 실제 모바일 피드 크기(168×94)로 줄여 보여 주고, 그 위에 올릴 훅 문구가 배경 픽셀과 얼마나 대비되는지 WCAG 수치로 재어 줍니다. 파일을 끌어다 놓거나 지금 보고 있는 탭의 썸네일을 한 번에 불러옵니다.</p>
+        <span class="go">썸네일 점검하기 →</span>
+      </a>
+      <a class="card" href="/quickcalc/">
+        <div class="ico" aria-hidden="true">🕒</div>
+        <span class="tag">크롬 확장 · 프리랜서</span>
+        <h3>QuickCalc</h3>
+        <p>해외 클라이언트와 회의 시간을 서울·뉴욕·런던·도쿄 기준으로 한눈에 맞추고(서머타임 자동 반영), Stripe·PayPal·Fiverr 수수료와 원천징수를 뺀 실제 시급·마진까지 계산합니다. 권한은 저장소 하나뿐입니다.</p>
+        <span class="go">시차·정산 계산하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2>2026 report</h2>
+    <p class="sub">A single table of 2026 freelancer tax and e-invoicing rules across seven countries, with official sources on every number.</p>
+    <div class="grid">
+      <a class="card" href="/2026-freelance-tax-index.html" style="grid-column:1/-1">
+        <div class="ico" aria-hidden="true">📊</div>
+        <span class="tag">신규 · 2026 리포트 · 영어</span>
+        <h3>프리랜서가 2026년에 실제로 내는 돈 — 7개국 비교</h3>
+        <p>한국 3.3%는 세금이 아니라 선납이고, 독일의 2만 5천 유로는 부가세만 면제하며, 일본의 인보이스 2할 특례는 2026년이 마지막입니다. 미국 1099·S-Corp(자영업세 15.3%, 2026년 상한 18만 4,500달러), 한국 3.3%·5월 종합소득세·건보 7.19%, 일본 2할→3할 특례와 178만 엔 벽, 독일 Kleinunternehmer와 E-Rechnung 2027·2028, 스페인 Verifactu 2028-10-06, 프랑스 2026-09-01 전자세금계산서 의무화, EU AI Act 제50조·EAA까지 — 국가별 표·체크리스트·인용 복사 버튼과 해당 계산기 15개 링크를 담았습니다.</p>
+        <span class="go">리포트 열기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Tools Lab · rulecalc.io</div>
+    <div>
+      <a href="/">한국어 홈</a> ·
+      <a href="/data/">Open data</a> ·
+      <a href="/finds-en/">Finds (EN)</a> ·
+      <a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">Blog</a> ·
+      <a href="https://7118239603124.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/ads.txt">ads.txt</a> ·
+      <a href="mailto:jwrkh0943@gmail.com">Contact</a>
+    </div>
+    <nav data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="/about.html">About</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/contact.html">Contact</a></nav>
+  </footer>
+
+</div>
+</body>
+</html>

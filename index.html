@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>툴랩 — 브라우저에서 바로 쓰는 무료 세금·급여·B2B 계산기 100개</title>
-<meta name="description" content="연말정산 환급액 계산기 세금체크 KR, 쇼츠·릴스 세이프존 체커 ShortSafe, AI 보이스 대본 점검기 VoiceReady, 크리에이터 수익 계산기 MicroCalc, AI 비용 계산기 AI Calc Lab, 일본어·독일어·포르투갈어·스웨덴어·덴마크어 계산기, 그리고 사업주를 위한 급여·오버타임, 해외 채용 비용, 현장 견적 마진 계산기까지. 설치도 회원가입도 없이 브라우저에서만 동작하는 무료 도구 모음입니다.">
+<title>연말정산 환급금·연봉 실수령액 계산기 2026 | 세금체크 KR · 툴랩</title>
+<meta name="description" content="로그인·설치 없이 브라우저에서 1분 만에 계산하는 2026년 세법 기준 연말정산, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여 계산기.">
 <link rel="canonical" href="https://rulecalc.io/">
 <link rel="describedby" href="https://rulecalc.io/llms.txt" type="text/plain">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0f1220">
+<meta name="theme-color" content="#0b0e17">
 <meta name="naver-site-verification" content="db32ba3fe5f7b1eee301ce1bb5d571631f062938">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <meta name="p:domain_verify" content="274d837435173381892ef36c36e5b54a">
@@ -16,461 +16,172 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="툴랩 Tools Lab">
-<meta property="og:title" content="툴랩 — 브라우저에서 바로 쓰는 무료 세금·급여·B2B 계산기 100개">
-<meta property="og:description" content="연말정산 환급액, 쇼츠 세이프존, AI 보이스 대본 점검, 크리에이터 수익·AI 비용, 급여·오버타임·해외채용·현장견적 계산기. 설치·가입 없이 브라우저에서만 동작합니다.">
+<meta property="og:title" content="연말정산 환급금·연봉 실수령액 계산기 2026 | 툴랩">
+<meta property="og:description" content="2026년 세법 기준 연말정산 환급금, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여를 설치·로그인 없이 1분 만에 계산합니다.">
 <meta property="og:url" content="https://rulecalc.io/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-
 <style>
   :root{
-    --bg:#0f1220; --panel:#171b2e; --panel2:#1d2238; --line:#2a3050;
-    --text:#e8ebf5; --muted:#9aa3c0; --accent:#6c8bff; --accent2:#41d8b0;
+    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
+    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0; --warn:#ffc266;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   html,body{margin:0;padding:0}
   body{
     background:
-      radial-gradient(900px 500px at 12% -8%, #23306b55, transparent 60%),
-      radial-gradient(700px 420px at 92% 0%, #1c5e5266, transparent 60%),
+      radial-gradient(900px 520px at 10% -10%, #23306b55, transparent 62%),
+      radial-gradient(720px 420px at 94% -2%, #11594c66, transparent 60%),
       var(--bg);
     color:var(--text);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
-    line-height:1.65; -webkit-font-smoothing:antialiased;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    line-height:1.68; -webkit-font-smoothing:antialiased; word-break:keep-all;
   }
   a{color:inherit}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
-  header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;text-decoration:none}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
   .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-  nav.top a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
   nav.top a:hover{color:var(--text)}
-  .hero{padding:64px 0 40px}
-  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:18px}
-  h1{font-size:clamp(28px,4.4vw,44px);line-height:1.24;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+  nav.top a.ext{color:var(--accent2);font-weight:700}
+  .hero{padding:52px 0 30px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(27px,4.6vw,44px);line-height:1.26;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
   h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:clamp(15px,1.6vw,18px);color:#c3cae0;max-width:640px;margin:0}
-  h2{font-size:22px;letter-spacing:-.02em;margin:56px 0 6px}
-  .sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
-  .cards{display:grid;gap:16px;grid-template-columns:1fr}
-  .cards>.card{min-width:0}
-  .cards>.card p,.cards>.card h3{overflow-wrap:anywhere}
-  @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
-  .card{
-    display:block;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));
-    border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;
-    transition:transform .15s ease,border-color .15s ease;
-  }
+  .lead{font-size:clamp(15px,1.7vw,17.5px);color:#c6cde2;max-width:720px;margin:0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:12px;border:1px solid transparent;transition:transform .14s ease,border-color .14s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#4fc4d8);color:#08101f}
+  .btn.ghost{background:#ffffff08;border-color:var(--line);color:var(--text)}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+  .trust li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:6px}
+  h2{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.025em;margin:54px 0 6px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+  /* quick calculators */
+  .qc{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px}
+  .qc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .qc-tab{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:#ffffff06;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .qc-tab.is-on{color:#08101f;background:linear-gradient(135deg,var(--accent2),#66e0c4);border-color:transparent}
+  .qc-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .qc-row label{flex:0 0 96px;font-size:14px;color:var(--muted)}
+  .qc-row input{flex:1 1 120px;min-width:0;font:inherit;font-size:15px;font-weight:700;color:var(--text);background:#0d1220;border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-align:right}
+  .qc-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .qc-unit{flex:0 0 auto;color:var(--muted);font-size:13.5px;min-width:28px}
+  .qc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;background:#0d1220;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .qc-out span{display:block;color:var(--muted);font-size:12.5px}
+  .qc-out strong{display:block;font-size:17px;letter-spacing:-.01em;color:var(--text)}
+  .qc-note{margin:12px 0 0;color:var(--muted);font-size:13px}
+  .qc-note a{color:var(--accent)}
+  /* cards */
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .card{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
   .card:hover{transform:translateY(-2px);border-color:#3b4778}
-  .card .ico{font-size:22px;margin-bottom:8px}
-  .card h3{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
-  .card .tag{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
-  .card p{margin:8px 0 14px;color:#b9c1d9;font-size:14.5px}
-  .card .go{font-size:14px;font-weight:700;color:var(--accent)}
-  .note{margin-top:14px;font-size:13px;color:var(--muted)}
-  .prose p{color:#c3cae0;font-size:15.5px}
-  .prose ul{color:#c3cae0;font-size:15.5px;padding-left:20px}
-  .prose li{margin:6px 0}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
-  details summary{cursor:pointer;font-weight:700;font-size:15px}
-  details p{margin:10px 0 0;color:#b9c1d9;font-size:14.5px}
-  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card .ico{font-size:21px;margin-bottom:8px}
+  .card .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em}
+  .card h3{margin:6px 0 8px;font-size:17.5px;letter-spacing:-.02em;line-height:1.42}
+  .card p{margin:0 0 14px;color:#b6bfd6;font-size:14px;line-height:1.66}
+  .card .go{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--accent)}
+  /* link chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .chips a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13.5px;color:#cdd5ea;background:#ffffff06;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+  .chips a:hover{border-color:#3b4778;color:#fff}
+  .chips small{color:var(--muted);font-size:12px}
+  /* two column info */
+  .cols{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:820px){.cols{grid-template-columns:1.05fr .95fr}}
+  .panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .panel h3{margin:0 0 12px;font-size:16px;letter-spacing:-.015em}
+  .panel p{margin:0 0 10px;color:#b6bfd6;font-size:14px}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{position:relative;padding:0 0 14px 34px;color:#c3cbe0;font-size:14px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:7px;background:#6c8bff22;border:1px solid #6c8bff55;color:#b9c8ff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .steps li:last-child{padding-bottom:0}
+  .steps strong{color:#fff}
+  .steps a{color:var(--accent)}
+  .facts{margin:0;padding:0 0 0 18px;color:#c3cbe0;font-size:14px}
+  .facts li{margin:0 0 8px}
+  .facts li:last-child{margin:0}
+  .facts b{color:#fff;font-weight:700}
+  /* faq */
+  details{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋";color:var(--accent2);font-weight:800;margin-right:8px}
+  details[open] summary::before{content:"－"}
+  details p{margin:10px 0 0;color:#b6bfd6;font-size:14px}
+  details a{color:var(--accent)}
+  /* links list */
+  .links{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  @media(min-width:640px){.links{grid-template-columns:1fr 1fr}}
+  .links li{display:flex;gap:8px;align-items:baseline;font-size:14px;color:#c3cbe0}
+  .links a{color:#dbe2f2;text-decoration:none;border-bottom:1px solid #2d3654;padding-bottom:1px}
+  .links a:hover{border-color:var(--accent);color:#fff}
+  .links span{color:var(--muted);font-size:12.5px}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:space-between}
   footer a{color:var(--muted);text-decoration:none}
   footer a:hover{color:var(--text);text-decoration:underline}
-  /* responsive header */
-  header.top{flex-wrap:nowrap;gap:12px}
-  .brand{flex:0 0 auto;white-space:nowrap}
-  nav.top{display:flex;flex-wrap:wrap;justify-content:flex-end;flex:1 1 auto;min-width:0;row-gap:4px}
-  nav.top a{margin-left:0;padding:4px 0 4px 14px}
-  @media(max-width:680px){
-    header.top{padding:16px 0 12px}
-    nav.top{flex:1 1 100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
-    nav.top::-webkit-scrollbar{display:none}
-    nav.top a{padding:4px 14px 4px 0;flex:0 0 auto}
+  footer nav a{white-space:nowrap}
+  @media(max-width:520px){
+    .qc-row label{flex-basis:78px}
+    .qc-out{grid-template-columns:1fr}
   }
-  /* quick calculator */
-  .qc{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
-  .qc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .qc-tab{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-  .qc-tab:hover{color:var(--text);border-color:#3b4778}
-  .qc-tab.is-on{background:var(--accent);border-color:var(--accent);color:#0b1020}
-  .qc-body{display:grid;gap:14px}
-  .qc-panel{margin:0}
-  .qc-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-  .qc-row label{flex:0 0 96px;font-size:13.5px;color:var(--muted);font-weight:700}
-  .qc-row input{flex:1 1 160px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;font-weight:700;padding:10px 12px;font-variant-numeric:tabular-nums}
-  .qc-row input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-  .qc-unit{font-size:13px;color:var(--muted);flex:0 0 auto}
-  .qc-out{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:4px}
-  @media(max-width:560px){.qc-out{grid-template-columns:1fr}.qc-row label{flex-basis:100%}}
-  .qc-out>div{background:#0c101d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
-  .qc-out span{display:block;font-size:12px;color:var(--muted);font-weight:700}
-  .qc-out strong{display:block;margin-top:3px;font-size:19px;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .qc-note{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
-  .qc-note a{color:var(--accent)}
-  /* region recommendation */
-  .rrec{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;background:linear-gradient(160deg,#1b2140,#141828)}
-  .rrec h2{font-size:19px;margin:0 0 6px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .rrec-badge{max-width:100%;overflow-wrap:anywhere;font-size:11.5px;font-weight:800;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:3px 9px;border-radius:999px;letter-spacing:.01em;text-transform:none}
-  .rrec .sub{margin:0 0 14px;font-size:13.5px;line-height:1.6}
-  .rrec .cards{gap:12px}
-  .rrec .card{padding:16px 16px 14px;border-radius:14px;background:linear-gradient(160deg,#202640,#171c2e)}
-  .rrec .card .ico{font-size:19px;margin-bottom:5px}
-  .rrec .card h3{font-size:16px;margin-bottom:4px}
-  .rrec .card p{font-size:13.5px;margin:6px 0 10px}
-  .rrec .card .go{font-size:13px}
-  .rrec-switch{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-  .rrec-switch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-  .rrec-switch-label{display:block;font-size:11.5px;color:var(--muted);font-weight:800;letter-spacing:.03em;text-transform:uppercase;margin:0}
-  .rrec-chips{display:flex;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;max-width:100%}
-  .rrec-chips::-webkit-scrollbar{display:none}
-  .rrec-chip,.rrec-select{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap;line-height:1.2}
-  .rrec-chip:hover{border-color:#3b4778;color:var(--text)}
-  .rrec-chip.is-on{background:#6c8bff26;border-color:var(--accent);color:var(--text)}
-  .rrec-select{background:var(--bg);color:var(--text);max-width:190px;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 15px,calc(100% - 11px) 15px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
-  .rrec-select:focus,.rrec-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-  @media(max-width:560px){
-    .rrec{padding:16px 14px 12px}
-    .rrec h2{display:block;font-size:18px;line-height:1.35}
-    .rrec-badge{display:inline-block;margin-top:8px}
-    .rrec-switch-top{flex-wrap:wrap}
-    .rrec-select{max-width:100%}
-  }
-  /* ── 허브 검색 ─────────────────────────────────────────────── */
-  section[id]{scroll-margin-top:82px}
-  .card[hidden]{display:none}
-  .hsearch{position:sticky;top:0;z-index:40;margin:0 -20px 4px;padding:10px 20px 10px;
-    background:rgba(15,18,32,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    border-bottom:1px solid transparent;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
-  .hsearch.is-stuck{border-bottom-color:var(--line);box-shadow:0 14px 26px -22px #000;background:rgba(15,18,32,.95)}
-  .hsearch-field{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 8px 0 14px;
-    background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;
-    transition:border-color .15s ease,box-shadow .15s ease}
-  .hsearch-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #6c8bff2b}
-  .hsearch-field .hsearch-ico{flex:0 0 auto;width:19px;height:19px;color:var(--muted)}
-  .hsearch-field:focus-within .hsearch-ico{color:var(--accent)}
-  .hsearch-field input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);
-    font:inherit;font-size:16px;font-weight:700;letter-spacing:-.01em;padding:15px 0;margin:0;appearance:none;-webkit-appearance:none}
-  .hsearch-field input:focus{outline:none}
-  .hsearch-field input::placeholder{color:#7d87a8;font-weight:600;letter-spacing:0}
-  .hsearch-field input::-webkit-search-cancel-button,.hsearch-field input::-webkit-search-decoration{-webkit-appearance:none;display:none}
-  .hsearch-x{flex:0 0 auto;display:none;place-items:center;width:38px;height:38px;padding:0;border-radius:999px;
-    border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:14px;line-height:1;cursor:pointer}
-  .hsearch-x:hover{color:var(--text);border-color:#3b4778}
-  .hsearch-x:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-  .hsearch.has-q .hsearch-x{display:grid}
-  .hsearch-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 2px 0;font-size:12.5px;color:var(--muted);min-height:17px;line-height:1.5}
-  .hsearch-count{font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums}
-  .hsearch-count:empty{display:none}
-  .hsearch-key{font-size:12px;color:#7d87a8}
-  .hsearch-key kbd{display:inline-block;min-width:18px;padding:0 5px;border:1px solid var(--line);border-radius:5px;
-    background:var(--panel);color:#c3cae0;font-family:inherit;font-size:11.5px;font-weight:700;text-align:center;line-height:17px}
-  .hsearch-empty{margin:14px 0 0;padding:16px 16px 14px;border:1px dashed #3b4778;border-radius:14px;background:#141828}
-  .hsearch-empty p{margin:0;font-size:14.5px;color:#c3cae0;line-height:1.6}
-  .hsearch-empty .hsearch-empty-title{font-size:15.5px;color:var(--text)}
-  .hsearch-empty .hsearch-empty-sub{margin-top:5px;font-size:13px;color:var(--muted)}
-  .hsearch-empty .hsearch-empty-label{margin:12px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-  .hsearch-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .hsearch-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);
-    font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
-  .hsearch-chip:hover{border-color:var(--accent);background:#6c8bff1f}
-  .hsearch-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-  .hsearch-empty[hidden]{display:none}
-  mark{background:#6c8bff33;color:#fff;border-radius:4px;padding:0 1px;box-shadow:inset 0 -2px 0 #41d8b059}
-  .card:focus{outline:none}
-  .card.is-kb{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent);transform:translateY(-2px)}
-
 </style>
-  <script async src="https://rulecalc.io/ga4.js"></script>
+<script async src="https://rulecalc.io/ga4.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"필요할 때 바로 여는 세금·급여·B2B 계산기 100개","url":"https://rulecalc.io/","description":"연말정산 환급액 계산기 세금체크 KR, 쇼츠·릴스 세이프존 체커 ShortSafe, AI 보이스 대본 점검기 VoiceReady, 크리에이터 수익 계산기 MicroCalc, AI 비용 계산기 AI Calc Lab, 일본어·독일어·포르투갈어·스웨덴어·덴마크어 계산기, 그리고 사업주를 위한 급여·오버타임, 해외 채용 비용, 현장 견적 마진 계산기까지. 설치도 회원가입도 없이 브라우저에서만 동작하는 무료 도구 모음입니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"툴랩 Tools Lab","alternateName":"rulecalc.io","url":"https://rulecalc.io/","inLanguage":"ko-KR","description":"2026년 세법 기준 연말정산 환급금·연봉 실수령액·카드 공제·퇴직금 계산기. 설치와 로그인 없이 브라우저에서 바로 계산합니다.","publisher":{"@type":"Organization","name":"툴랩 Tools Lab","url":"https://rulecalc.io/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 모든 도구는 무료로 제공되며 회원가입이나 결제 정보 입력을 요구하지 않습니다. 사이트 운영 비용은 페이지에 표시되는 광고로 충당합니다."}},{"@type":"Question","name":"입력한 자료가 저장되거나 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계산과 미리보기는 모두 방문자의 브라우저에서 실행됩니다. 서버로 업로드되는 파일이나 입력값은 없으며, 페이지를 닫으면 남지 않습니다. 자세한 내용은 개인정보처리방침을 참고하세요."}},{"@type":"Question","name":"영어·일본어·독일어 도구도 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. MicroCalc와 AI Calc Lab은 영어, JP-Calc는 일본어, DE-Rechner는 독일어로 제공됩니다. 각 도구의 계산 기준(수수료율, 세율, 가격표)은 해당 국가·플랫폼의 공개 자료를 기준으로 하며, 페이지마다 기준 시점을 적어 두었습니다."}},{"@type":"Question","name":"휴대폰에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"모든 도구는 모바일 화면에 맞춰 제작되었습니다. 아이폰·안드로이드 브라우저에서 주소만 열면 바로 사용할 수 있습니다."}},{"@type":"Question","name":"세금체크 KR의 결과를 신고에 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다."}},{"@type":"Question","name":"광고가 표시되나요?","acceptedAnswer":{"@type":"Answer","text":"사이트 운영을 위해 Google AdSense 광고가 표시될 수 있습니다. 광고는 페이지 콘텐츠와 별개이며, 도구의 계산 결과에는 영향을 주지 않습니다."}}]}
+{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연말정산 환급금·연봉 실수령액 무료 계산기","url":"https://rulecalc.io/","description":"로그인·설치 없이 브라우저에서 1분 만에 계산하는 2026년 세법 기준 연말정산, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여 계산기 모음입니다.","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·급여 계산기","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["2026년 귀속 연말정산 환급금 계산","연봉 실수령액 4대보험·소득세 계산","12월 신용카드·체크카드 공제 황금비율","퇴직금·실업급여·연차수당 계산","부동산 취득세·양도소득세 계산","상속세·증여세 계산"],"publisher":{"@type":"Organization","name":"툴랩 Tools Lab","url":"https://rulecalc.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 연말정산 환급금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 여기에서 신용카드·월세·연금저축·의료비 같은 세액공제를 뺀 뒤 이미 낸 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금, 적으면 추가납부액입니다. 세금체크 KR 연말정산 계산기는 이 순서를 그대로 계산해 2026년 귀속 예상 환급액을 보여줍니다."}},{"@type":"Question","name":"연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 근로소득 간이세액표로 계산한 소득세와 그 10%인 지방소득세가 더해집니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월급이 그보다 높아도 보험료가 더 늘지 않습니다."}},{"@type":"Question","name":"12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 그 다음 기본한도(총급여 7천만원 이하 300만원)가 남아 있어야 합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)을 쓰는 편이 유리합니다. 전통시장·대중교통(40%)은 별도 한도로 계산됩니다."}},{"@type":"Question","name":"계산 결과를 신고에 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"툴랩 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"한국 세금·급여 계산기","item":"https://rulecalc.io/#tax"},{"@type":"ListItem","position":3,"name":"연말정산 환급금·연봉 실수령액 계산기 2026","item":"https://rulecalc.io/#tax"}]}
 </script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
-    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>툴랩 <span style="color:var(--muted);font-weight:600;font-size:13px">Tools Lab</span></a>
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>툴랩 <small>Tools Lab</small></a>
     <nav class="top" aria-label="주요 링크">
-      <a href="#tools">도구</a>
+      <a href="#tax">세금·급여</a>
       <a href="#quick">바로 계산</a>
-      <a href="#guides">활용 가이드</a>
-      <a href="/finds/">쇼츠 꿀템</a>
-      <a href="/2026-freelance-tax-index.html">2026 리포트</a>
-        <a href="/data/">오픈 데이터</a>
-      <a href="#about">소개</a>
-      <a href="#more">블로그·키트</a>
+      <a href="#when">쓰는 순서</a>
       <a href="#faq">자주 묻는 질문</a>
-      <a href="/privacy.html">개인정보처리방침</a>
+      <a class="ext" href="/global.html">Global Tools →</a>
     </nav>
   </header>
 
   <section class="hero">
-    <span class="badge">설치 없음 · 회원가입 없음 · 무료</span>
-    <h1>필요할 때 바로 여는<br><em>세금·급여·B2B 계산기 <span style="white-space:nowrap">100개</span></em></h1>
-
+    <span class="badge">2026년 세법 기준 · 설치 없음 · 회원가입 없음</span>
+    <h1>2026 <em>연말정산 환급금·연봉 실수령액</em> 무료 계산기</h1>
     <p class="lead">
-      연봉 실수령액과 연말정산 환급액, 미국 주별 오버타임과 1099 vs W-2 인건비, 유럽 규제 진단과 크리에이터 수익 계산까지.
-      설치도 회원가입도 없이 브라우저에서 바로 계산되고, 입력한 내용은 어디로도 전송되지 않습니다.
+      총급여와 기납부세액만 넣으면 올해 예상 환급금이, 연봉만 넣으면 4대보험과 소득세를 뺀 월 실수령액이 1분 안에 나옵니다.
+      12월 카드 공제 비율, 퇴직금과 실업급여까지 같은 방식으로 계산합니다.
     </p>
+    <div class="cta">
+      <a class="btn primary" href="/taxcheck-kr/">연말정산 환급금 계산하기</a>
+      <a class="btn ghost" href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 보기</a>
+    </div>
+    <ul class="trust">
+      <li>2026년 4대보험 요율·간이세액표 반영</li>
+      <li>입력한 금액은 서버로 전송되지 않음</li>
+      <li>앱 설치·로그인 필요 없음</li>
+    </ul>
   </section>
-
-
-  <section class="hsearch" id="hub-search" role="search" aria-label="계산기 검색">
-    <div class="hsearch-field">
-      <svg class="hsearch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
-      <input id="hub-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="계산기 검색 — 예: 연봉, 부가세, VAT, 1099" aria-label="계산기 검색" aria-describedby="hub-count">
-      <button type="button" class="hsearch-x" id="hub-clear" aria-label="검색어 지우기">✕</button>
-    </div>
-    <div class="hsearch-meta">
-      <span class="hsearch-count" id="hub-count" role="status" aria-live="polite"></span>
-      <span class="hsearch-key" id="hub-key"><kbd>/</kbd> 검색 열기 · <kbd>Esc</kbd> 초기화 · 초성(ㅅㄱ)도 됩니다</span>
-    </div>
-  </section>
-
-  <div class="hsearch-empty" id="hub-empty" hidden>
-    <p class="hsearch-empty-title">‘<span id="hub-empty-term"></span>’ 검색 결과가 없어요.</p>
-    <p class="hsearch-empty-sub">계산기 이름이나 분야(연봉·부가세·수수료), 국가 이름(독일·일본)으로 다시 찾아보세요. 초성 검색(예: ㅅㄱ)도 됩니다.</p>
-    <p class="hsearch-empty-label">인기 검색어</p>
-    <div class="hsearch-chips" id="hub-chips">
-      <button type="button" class="hsearch-chip" data-q="연봉">연봉</button>
-      <button type="button" class="hsearch-chip" data-q="부가세">부가세</button>
-      <button type="button" class="hsearch-chip" data-q="수수료">수수료</button>
-      <button type="button" class="hsearch-chip" data-q="VAT">VAT</button>
-      <button type="button" class="hsearch-chip" data-q="1099">1099</button>
-      <button type="button" class="hsearch-chip" data-q="연말정산">연말정산</button>
-      <button type="button" class="hsearch-chip" data-q="퇴직금">퇴직금</button>
-      <button type="button" class="hsearch-chip" data-q="독일">독일</button>
-    </div>
-  </div>
-
-  <div id="region-rec" hidden></div>
-  <script>
-  /* Region-tailored calculator cards. Built only in the browser: the static HTML above stays
-     exactly as crawled (empty, hidden div), no redirects, no storage, no href changes. */
-  (function(){
-  'use strict';
-  var TOOLS = [
-    {h:'/taxcheck-kr/', i:'🧾', l:'ko', t:'연말정산 환급액 계산기', d:'총급여·기납부세액·신용카드·월세·연금저축으로 2026년 귀속 예상 환급액을 계산합니다.', T:'Year-end tax refund calculator (Korea)', D:'Gross salary, withholding, card, rent and pension inputs for an estimated 2026 Korean refund.'},
-    {h:'/taxcheck-kr/annual-salary-net-pay-calculator.html', i:'💰', l:'ko', t:'연봉 실수령액 계산기', d:'2026년 4대보험 요율과 근로소득 간이세액표로 연봉별 월 실수령액을 계산합니다.', T:'Annual salary net pay (Korea)', D:'Monthly take-home pay from the 2026 Korean social insurance rates and withholding table.'},
-    {h:'/taxcheck-kr/real-estate-tax-calculator.html', i:'🏠', l:'ko', t:'부동산 양도·취득세 계산기', d:'2026년 양도소득세·취득세·중개보수를 한 화면에서 계산합니다.', T:'Korean property gains and acquisition tax', D:'2026 capital gains tax, acquisition tax and broker fee for a Korean property sale in one screen.'},
-    {h:'/taxcheck-kr/inheritance-gift-tax-calculator.html', i:'📜', l:'ko', t:'상속세·증여세 계산기', d:'2026년 상속·증여세 공제와 세율로 예상 세액을 계산합니다.', T:'Korean inheritance and gift tax', D:'Estimated tax from the 2026 Korean inheritance and gift tax deductions and rates.'},
-    {h:'/jp-calc/', i:'🧮', l:'ja', t:'手取り計算ラボ', d:'額面の給与から社会保険料と所得税・住民税を引いた手取りを計算します。', T:'Take-home pay calculator (Japan)', D:'Take-home pay after Japanese social insurance, income tax and resident tax.'},
-    {h:'/jp-calc/furusato-nozei-calculator.html', i:'🎁', l:'ja', t:'ふるさと納税 控除上限額', d:'2026年の給与収入から、ふるさと納税の控除上限額の目安を計算します。', T:'Furusato Nozei donation limit (Japan)', D:'The 2026 deductible limit for furusato nozei donations based on salary income.'},
-    {h:'/jp-calc/shin-nisa-simulator.html', i:'📈', l:'ja', t:'新NISA 積立・複利シミュレーター', d:'毎月の積立額と想定利回りから、20年後の資産を試算します。', T:'New NISA growth simulator (Japan)', D:'Project 20-year New NISA assets from a monthly contribution and an assumed return.'},
-    {h:'/jp-calc/nenshu-no-kabe-calculator.html', i:'🚧', l:'ja', t:'年収の壁 2026 手取り', d:'106万・130万円の壁を超えたときの手取りの変化を計算します。', T:'The income wall in 2026 (Japan)', D:'How take-home pay changes when you cross the 1.06 and 1.3 million yen thresholds.'},
-    {h:'/jp-calc/souzoku-touki-checker.html', i:'🗂️', l:'ja', t:'相続登記 期限チェッカー', d:'相続登記の申請期限と過料のリスクを確認します。', T:'Inheritance registration deadline (Japan)', D:'Check the Japanese inheritance registration deadline and the penalty risk.'},
-    {h:'/de-rechner/', i:'🧮', l:'de', t:'Rechenwerk — Brutto-Netto', d:'Bruttogehalt, Steuerklasse und Sozialabgaben eingeben und das Netto für 2026 sehen.', T:'German gross-to-net calculator', D:'Enter gross salary, tax class and social contributions to see the 2026 net pay.'},
-    {h:'/de-rechner/kleinunternehmer-rechner.html', i:'🧾', l:'de', t:'Kleinunternehmer §19 UStG', d:'Umsatzgrenzen 2026 (25.000 € / 100.000 €) und Umsatzsteuerpflicht prüfen.', T:'Small business VAT rule §19 (Germany)', D:'Check the 2026 thresholds (EUR 25,000 / 100,000) for the German small-business VAT exemption.'},
-    {h:'/de-rechner/xrechnung-checker.html', i:'📄', l:'de', t:'XRechnung / ZUGFeRD Checker', d:'E-Rechnungen auf Pflichtfelder und Formate prüfen — direkt im Browser.', T:'XRechnung / ZUGFeRD e-invoice checker', D:'Validate German e-invoices against the mandatory fields and formats, in the browser.'},
-    {h:'/de-rechner/minijob-603-rechner.html', i:'⏱️', l:'de', t:'Minijob 603 € · Midijob 2.000 €', d:'Verdienstgrenzen 2026 und Abgaben für Minijob und Übergangsbereich.', T:'Minijob 603 EUR / Midijob 2,000 EUR (Germany)', D:'2026 earnings limits and contributions for minijobs and the transition range.'},
-    {h:'/de-rechner/saeule-3a-nachzahlung-ch.html', i:'🏦', l:'de', t:'Säule 3a Nachzahlung 2026', d:'Nachzahlung in die Säule 3a und die Steuerersparnis für 2026 berechnen.', T:'Swiss pillar 3a catch-up 2026', D:'Calculate a pillar 3a catch-up contribution and the resulting Swiss tax saving.'},
-    {h:'/de-rechner/elterngeld-175k-rechner.html', i:'👶', l:'de', t:'Elterngeld 2026 · 175.000 €', d:'Einkommensgrenze 175.000 € prüfen und Basiselterngeld oder Elterngeld Plus berechnen.', T:'Elterngeld 175,000 EUR limit and monthly amount (Germany)', D:'Check the 175,000 EUR taxable income limit for parental allowance and calculate the monthly amount including sibling and multiple-birth supplements.'},
-    {h:'/de-rechner/quellensteuer-nov-rechner-ch.html', i:'💸', l:'de', t:'Quellensteuer oder NOV 2026', d:'Quellensteuer gegen NOV: Was der Antrag auf ordentliche Veranlagung 2026 bringt oder kostet.', T:'Swiss withholding tax vs NOV 2026', D:'Compare Swiss withholding tax with the ordinary assessment (NOV) for 2026 across all 26 cantons.'},
-    {h:'/at-calc/', i:'🇦🇹', l:'de', t:'Überstunden & Aktivpension', d:'Überstunden, Zuschläge und Aktivpension nach österreichischen Regeln.', T:'Austrian overtime and Aktivpension', D:'Overtime, surcharges and Aktivpension under Austrian rules.'},
-    {h:'/es-calc/', i:'🧮', l:'es', t:'Cifra Lab — nómina neta', d:'Sueldo bruto, IRPF y cotizaciones: el neto mensual y anual para 2026.', T:'Spanish net pay calculator', D:'Gross salary, IRPF and social security to monthly and annual net pay for 2026.'},
-    {h:'/es-calc/autonomo-cuota-real-2026.html', i:'📊', l:'es', t:'Autónomo: cuota real', d:'Cuota por tramos de ingresos y regularización anual del autónomo.', T:'Autónomo contributions and settlement (Spain)', D:'Spanish self-employed contributions by income bracket and the annual settlement.'},
-    {h:'/es-calc/verifactu-checker.html', i:'📄', l:'es', t:'Verificador Verifactu', d:'Comprueba si tu facturación cumple Verifactu y Facturae.', T:'Verifactu invoice checker (Spain)', D:'Check whether your invoicing complies with the Spanish Verifactu and Facturae rules.'},
-    {h:'/es-calc/calculadora-iva-margen.html', i:'🏷️', l:'es', t:'IVA y margen', d:'Precio sin IVA, IVA y margen comercial en una pantalla.', T:'VAT and margin calculator (Spain)', D:'Price before VAT, the VAT amount and the trading margin in one screen.'},
-    {h:'/es-calc/aguinaldo-finiquito-mexico.html', i:'💵', l:'es', t:'Aguinaldo y finiquito (México)', d:'Aguinaldo proporcional, prima vacacional y finiquito con ISR.', T:'Mexican aguinaldo and severance', D:'Proportional aguinaldo, vacation premium and severance with Mexican income tax.'},
-    {h:'/es-calc/prima-servicios-2026-colombia.html', i:'🇨🇴', l:'es', t:'Prima de servicios 2026', d:'Prima proporcional y la jornada de 42 horas en Colombia.', T:'Colombian prima de servicios 2026', D:'Proportional prima de servicios and the 42-hour week in Colombia.'},
-    {h:'/es-calc/boleta-honorarios-chile.html', i:'🇨🇱', l:'es', t:'Boleta de honorarios', d:'Retención de boletas de honorarios 2026-2028 en Chile.', T:'Chilean honorarios withholding', D:'Withholding on Chilean honorarios invoices for 2026 to 2028.'},
-    {h:'/fr-calc/', i:'🧮', l:'fr', t:'Chiffre Lab — micro-entrepreneur', d:'Cotisations URSSAF 2026, ACRE et revenu net après impôt.', T:'French micro-entrepreneur contributions', D:'URSSAF 2026 contributions, ACRE and net income after tax.'},
-    {h:'/fr-calc/calculateur-tjm-freelance.html', i:'📆', l:'fr', t:'Calculateur de TJM freelance', d:'Du net visé au tarif journalier HT et TTC.', T:'Freelance day rate (France)', D:'Work back from a target net income to a day rate excluding and including VAT.'},
-    {h:'/fr-calc/factur-x-checker.html', i:'📄', l:'fr', t:'Vérificateur Factur-X', d:'Contrôle des factures électroniques Factur-X pour la réforme 2026.', T:'Factur-X e-invoice checker (France)', D:'Check French Factur-X electronic invoices for the 2026 reform.'},
-    {h:'/fr-calc/dpe-renovation-roi.html', i:'🏠', l:'fr', t:'DPE : louer ou rénover', d:'Calendrier d’interdiction G/F/E, MaPrimeRénov’ 2026 et retour sur investissement.', T:'DPE rental ban and renovation payback (France)', D:'The G/F/E ban calendar, MaPrimeRenov 2026 and the payback period.'},
-    {h:'/fr-calc/calculateur-plus-value-lmnp.html', i:'🏘️', l:'fr', t:'Plus-value LMNP', d:'Réintégration des amortissements dans la plus-value depuis février 2025.', T:'LMNP capital gains (France)', D:'Amortisation added back into the capital gain for sales from 15 February 2025.'},
-    {h:'/be-calc/', i:'🇧🇪', l:'fr', t:'Meerwaardebelasting 2026', d:'Taxe de 10 % sur les plus-values et abattement, en NL et FR.', T:'Belgian capital gains tax 2026', D:'The new 10 per cent capital gains tax with the allowance, in Dutch and French.'},
-    {h:'/b2b-calc/quarterly-estimated-tax-calculator.html', i:'📅', l:'en', T:'1099 quarterly estimated tax (US)', D:'Form 1040-ES safe harbour for 2026-2027 self-employment income, with state top-ups.'},
-    {h:'/b2b-calc/us-overtime-pay-calculator.html', i:'🇺🇸', l:'en', T:'US overtime pay by state', D:'California daily overtime against the 40-hour states, with FICA and state income tax.'},
-    {h:'/b2b-calc/payment-fee-calculator.html', i:'💳', l:'en', T:'Payment fee and reverse pricing', D:'Stripe, PayPal and marketplace fees, or the price to charge for a target payout.'},
-    {h:'/b2b-calc/s-corp-tax-savings-calculator.html', i:'🏢', l:'en', T:'S-Corp tax savings (US)', D:'Reasonable salary against distributions, with the break-even point.'},
-    {h:'/b2b-calc/uk-mtd-2027-checker.html', i:'🇬🇧', l:'en', T:'UK Making Tax Digital 2027', D:'Whether MTD for Income Tax applies to you from April 2027 and what it costs.'},
-    {h:'/b2b-calc/uk-dividend-cgt-tax-calculator.html', i:'📈', l:'en', T:'UK dividend tax & CGT 2026/27', D:'Dividends at 10.75% / 35.75% / 39.35% above £500 and CGT at 18% / 24% above £3,000.'},
-    {h:'/b2b-calc/social-security-break-even-calculator.html', i:'⏳', l:'en', T:'Social Security 62 vs 67 vs 70 break-even', D:'Monthly benefit at each claiming age, the age your cumulative total flips, and the 2027 earnings test.'},
-    {h:'/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html', i:'🛒', l:'en', T:'FBA vs FBM margin 2026', D:'Referral fees, seasonal FBA fees, storage, aged-inventory surcharge and the 3.5% fuel surcharge, side by side with self-fulfilment.'},
-    {h:'/b2b-calc/payment-processor-comparison-2026.html', i:'⚖️', l:'en', T:'Payment processor comparison 2026', D:'Stripe, Gumroad, Paddle and Lemon Squeezy on one sale, with the merchant-of-record premium.'},
-    {h:'/b2b-calc/saas-annual-billing-calculator.html', i:'📊', l:'en', T:'SaaS annual billing: 2 months free vs 20% off', D:'Day-one cash, 12- and 24-month net cash after fees, the break-even churn and LTV per customer.'},
-    {h:'/b2b-calc/eor-vs-entity-vs-contractor-calculator.html', i:'🌍', l:'en', T:'EOR vs local entity vs contractor', D:'One hire three ways with 2026 employer rates for eight countries, one- and three-year totals and the headcount where an entity beats the EOR fee.'},
-    {h:'/b2b-calc/saas-exit-valuation-calculator.html', i:'🏆', l:'en', T:'SaaS exit valuation & 90-day plan', D:'2026 SDE and ARR multiples, a 0–100 exit score, net proceeds after marketplace fees and escrow, and the 90-day list ranked by dollars.'},
-    {h:'/microcalc/', i:'🎬', l:'en', T:'MicroCalc — creator income', D:'Etsy, Twitch, TikTok, POD and YouTube RPM take-home pay.'},
-    {h:'/microcalc/youtube-shorts-payout-calculator.html', i:'💵', l:'en', T:'YouTube Shorts payout to bank', D:'Views → 45% share → US withholding → wire fee → FX → the won that lands, with the $100 threshold and break-even views.'},
-    {h:'/finds-en/', i:'🇺🇸', l:'en', T:'1Min Finds Lab — English product hub', D:'English write-ups of 10 products from the 1Min Finds Lab shorts channel: full spec, the drawback owners repeat and who should skip it.'},
-    {h:'/shortsafe/', i:'📱', l:'en', T:'ShortSafe — shorts safe zones', D:'Check captions and hooks against the Reels, TikTok, Shorts and Clip safe zones.'},
-    {h:'/au-calc/payday-super-calculator.html', i:'🇦🇺', l:'en', T:'Payday Super (Australia)', D:'Super guarantee deadlines and penalties from July 2026.'},
-    {h:'/ca-calc/', i:'🇨🇦', l:'en', T:'Canada short-term rental rules', D:'Airbnb licence rules and the risk of losing expense deductions.'},
-    {h:'/b2b-calc/tfsa-rrsp-calculator.html', i:'🍁', l:'en', T:'Canada TFSA & RRSP calculator 2026', D:'TFSA room since 2009, the RRSP refund at your provincial rate, and the retirement rate where the RRSP stops winning.'},
-    {h:'/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html', i:'🏠', l:'en', T:'Canada FHSA vs Home Buyers\' Plan 2026', D:'$8,000 a year to $40,000 tax-free against a $60,000 HBP loan repaid over 15 years, with the refund and the repayment schedule.'},
-    {h:'/b2b-calc/529-to-roth-ira-calculator.html', i:'🎓', l:'en', T:'529 to Roth IRA rollover (US)', D:'$7,500 a year and $35,000 for life out of a 15-year-old college account, limited by earned income and the five-year rule, with the year-by-year schedule.'},
-    {h:'/nz-calc/', i:'🇳🇿', l:'en', T:'KiwiSaver at 3.5% (New Zealand)', D:'Take-home pay and KiwiSaver balances for 2026-27.'},
-    {h:'/sg-calc/', i:'🇸🇬', l:'en', T:'Singapore CPF $8,000 ceiling', D:'CPF contributions on the higher salary ceiling from January 2026.'},
-    {h:'/ph-calc/', i:'🇵🇭', l:'en', T:'Philippines stock transaction tax', D:'The 0.1 per cent PSE stock transaction tax inside the cost of a trade.'},
-    {h:'/in-calc/', i:'🇮🇳', l:'en', T:'India old vs new tax regime', D:'Which regime costs less under the 2026 income tax rules.'},
-    {h:'/ie-calc/', i:'🇮🇪', l:'en', T:'Ireland MyFutureFund', D:'Auto-enrolment contributions and the retirement balance from 2026.'},
-    {h:'/ae-calc/', i:'🇦🇪', l:'en', T:'UAE corporate tax: SBR vs 9%', D:'Small Business Relief against the 9 per cent rate, with the 2029 extension.'},
-    {h:'/sa-calc/', i:'🇸🇦', l:'en', T:'Saudi GOSI and ZATCA phase 2', D:'Contribution shares and e-invoicing readiness.'},
-    {h:'/my-calc/', i:'🇲🇾', l:'en', T:'Malaysia MyInvois e-invoice', D:'The RM 3 million threshold, deadlines and penalties.'},
-    {h:'/pt-calc/', i:'🇵🇹', l:'en', T:'Portugal IRS Jovem 2026', D:'The ten-year youth exemption and net pay after the 55 IAS cap.'},
-    {h:'/br-calc/', i:'🇧🇷', l:'en', T:'Brazil CBS/IBS reform', D:'The tax burden in the 2027 transition to CBS and IBS.'},
-    {h:'/it-calc/', i:'🇮🇹', l:'en', T:'Italy Forfettario 2027', D:'Flat-rate regime thresholds, ATECO coefficients and INPS contributions.'},
-    {h:'/nl-calc/', i:'🇳🇱', l:'en', T:'Netherlands Wet DBA check', D:'The sham self-employment test before enforcement in 2027.'},
-    {h:'/se-calc/', i:'🇸🇪', l:'en', T:'Sweden ISK allowance', D:'The tax-free ISK allowance for 2026 to 2027.'},
-    {h:'/dk-calc/', i:'🇩🇰', l:'en', T:'Denmark three-bracket income tax', D:'Net pay under the 2026 three-bracket system.'},
-    {h:'/no-calc/', i:'🇳🇴', l:'en', T:'Norway Norgespris vs stromstotte', D:'Which electricity support scheme costs less in 2026.'},
-    {h:'/fi-calc/', i:'🇫🇮', l:'en', T:'Finland net pay 2026', D:'Take-home pay with the 2026 tax changes.'},
-    {h:'/pl-ksef/', i:'🇵🇱', l:'en', T:'Poland KSeF 2.0', D:'When KSeF applies to you, with FA(3) XML validation.'},
-    {h:'/ro-calc/', i:'🇷🇴', l:'en', T:'Romania micro-enterprise 1%', D:'Micro-enterprise tax and e-Factura for B2C sales.'},
-    {h:'/id-calc/', i:'🇮🇩', l:'en', T:'Indonesia seller fees', D:'Shopee and TikTok GOX fees at the December 2025 rates.'},
-    {h:'/tw-calc/', i:'🇹🇼', l:'en', T:'Taiwan year-end bonus', D:'Bonus withholding and the second-generation NHI supplement.'},
-    {h:'/eu-trade-calc/', i:'🇪🇺', l:'en', T:'EU trade compliance', D:'CBAM, EUDR, battery passport, CRA SBOM and packaging checks.'},
-    {h:'/cz-calc/', i:'🇨🇿', l:'cs', t:'Paušální daň vs. výdajové paušály', d:'Pevná paušální daň 2027 (9 661 / 16 745 / 27 139 Kč měsíčně) proti výdajovým paušálům 80, 60 a 40 % — daň, sociální a zdravotní pojištění, děti i manželka.', T:'Czech flat tax vs. expense lump sums', D:'Czech 2027 flat tax (CZK 9,661 / 16,745 / 27,139 a month) against the 80, 60 and 40 per cent expense lump sums, with income tax, social and health insurance, children and spouse credits.'}
-  ];
-  var REGIONS = {
-    kr:{f:'🇰🇷', n:'대한민국', l:'ko', t:['/taxcheck-kr/','/taxcheck-kr/annual-salary-net-pay-calculator.html','/taxcheck-kr/real-estate-tax-calculator.html','/taxcheck-kr/inheritance-gift-tax-calculator.html','/b2b-calc/payment-processor-comparison-2026.html','/microcalc/youtube-shorts-payout-calculator.html']},
-    jp:{f:'🇯🇵', n:'日本', l:'ja', t:['/jp-calc/','/jp-calc/furusato-nozei-calculator.html','/jp-calc/shin-nisa-simulator.html','/jp-calc/nenshu-no-kabe-calculator.html']},
-    de:{f:'🇩🇪', n:'Deutschland', l:'de', t:['/de-rechner/','/de-rechner/elterngeld-175k-rechner.html','/de-rechner/kleinunternehmer-rechner.html','/de-rechner/xrechnung-checker.html','/de-rechner/minijob-603-rechner.html']},
-    at:{f:'🇦🇹', n:'Österreich', l:'de', t:['/at-calc/','/de-rechner/','/de-rechner/xrechnung-checker.html']},
-    cz:{f:'🇨🇿', n:'Česko', l:'cs', t:['/cz-calc/']},
-    ch:{f:'🇨🇭', n:'Schweiz', l:'de', t:['/de-rechner/quellensteuer-nov-rechner-ch.html','/de-rechner/saeule-3a-nachzahlung-ch.html','/de-rechner/','/de-rechner/xrechnung-checker.html']},
-    es:{f:'🇪🇸', n:'España', l:'es', t:['/es-calc/','/es-calc/autonomo-cuota-real-2026.html','/es-calc/verifactu-checker.html','/es-calc/calculadora-iva-margen.html']},
-    mx:{f:'🇲🇽', n:'México', l:'es', t:['/es-calc/aguinaldo-finiquito-mexico.html','/es-calc/','/es-calc/calculadora-iva-margen.html']},
-    fr:{f:'🇫🇷', n:'France', l:'fr', t:['/fr-calc/','/fr-calc/calculateur-tjm-freelance.html','/fr-calc/factur-x-checker.html','/fr-calc/dpe-renovation-roi.html']},
-    be:{f:'🇧🇪', n:'Belgique', l:'fr', t:['/be-calc/','/fr-calc/','/fr-calc/factur-x-checker.html']},
-    us:{f:'🇺🇸', n:'United States', l:'en', t:['/b2b-calc/529-to-roth-ira-calculator.html','/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/us-overtime-pay-calculator.html','/b2b-calc/payment-fee-calculator.html','/b2b-calc/s-corp-tax-savings-calculator.html','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
-    gb:{f:'🇬🇧', n:'United Kingdom', l:'en', t:['/b2b-calc/uk-dividend-cgt-tax-calculator.html','/b2b-calc/uk-mtd-2027-checker.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
-    au:{f:'🇦🇺', n:'Australia', l:'en', t:['/au-calc/payday-super-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
-    ca:{f:'🇨🇦', n:'Canada', l:'en', t:['/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html','/b2b-calc/tfsa-rrsp-calculator.html','/ca-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/','/b2b-calc/social-security-break-even-calculator.html','/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html','/b2b-calc/payment-processor-comparison-2026.html']},
-    nz:{f:'🇳🇿', n:'New Zealand', l:'en', t:['/nz-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    sg:{f:'🇸🇬', n:'Singapore', l:'en', t:['/sg-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    ph:{f:'🇵🇭', n:'Philippines', l:'en', t:['/ph-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    'in':{f:'🇮🇳', n:'India', l:'en', t:['/in-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    ie:{f:'🇮🇪', n:'Ireland', l:'en', t:['/ie-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    ae:{f:'🇦🇪', n:'UAE', l:'en', t:['/ae-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    sa:{f:'🇸🇦', n:'Saudi Arabia', l:'en', t:['/sa-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    my:{f:'🇲🇾', n:'Malaysia', l:'en', t:['/my-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    pt:{f:'🇵🇹', n:'Portugal', l:'en', t:['/pt-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    br:{f:'🇧🇷', n:'Brasil', l:'en', t:['/br-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    it:{f:'🇮🇹', n:'Italia', l:'en', t:['/it-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    nl:{f:'🇳🇱', n:'Nederland', l:'en', t:['/nl-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    se:{f:'🇸🇪', n:'Sverige', l:'en', t:['/se-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    dk:{f:'🇩🇰', n:'Danmark', l:'en', t:['/dk-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    no:{f:'🇳🇴', n:'Norge', l:'en', t:['/no-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    fi:{f:'🇫🇮', n:'Suomi', l:'en', t:['/fi-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    pl:{f:'🇵🇱', n:'Polska', l:'en', t:['/pl-ksef/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    ro:{f:'🇷🇴', n:'România', l:'en', t:['/ro-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    id:{f:'🇮🇩', n:'Indonesia', l:'en', t:['/id-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    tw:{f:'🇹🇼', n:'台灣', l:'en', t:['/tw-calc/','/b2b-calc/payment-fee-calculator.html','/microcalc/']},
-    global:{f:'🌐', n:'Global', l:'en', t:['/b2b-calc/quarterly-estimated-tax-calculator.html','/b2b-calc/payment-fee-calculator.html','/microcalc/','/shortsafe/']}
-  };
-  var ORDER = ['kr','jp','de','at','cz','ch','es','mx','fr','be','us','gb','au','ca','nz','sg','ph','in','ie','ae','sa','my','pt','br','it','nl','se','dk','no','fi','pl','ro','id','tw','global'];
-  var CORE = ['kr','jp','de','es','fr','us','gb','au'];
-  var L10N = {
-    ko:{title:'내 지역 맞춤 계산기', badge:'자동 감지', sub:'브라우저 언어와 시간대를 이 기기에서만 읽어 {r} 계산기를 먼저 골라 두었습니다. 페이지 이동도, 저장도 없습니다.', other:'다른 지역 계산기', more:'더 많은 지역', go:'바로 계산 →'},
-    en:{title:'Calculators for your region', badge:'Auto-detected', sub:'We read your browser language and time zone on this device only and put {r} calculators first. Nothing is redirected or stored.', other:'Other regions', more:'More regions', go:'Open calculator →'},
-    ja:{title:'お住まいの地域の計算機', badge:'自動判定', sub:'ブラウザの言語とタイムゾーンをこの端末内だけで読み取り、{r}の計算機を先に表示しています。転送や保存はありません。', other:'他の地域の計算機', more:'その他の地域', go:'計算する →'},
-    de:{title:'Rechner für Ihre Region', badge:'Automatisch erkannt', sub:'Sprache und Zeitzone Ihres Browsers werden nur auf diesem Gerät gelesen; Rechner für {r} stehen zuerst. Keine Weiterleitung, keine Speicherung.', other:'Andere Regionen', more:'Weitere Regionen', go:'Rechner öffnen →'},
-    es:{title:'Calculadoras de tu región', badge:'Detección automática', sub:'Leemos el idioma y la zona horaria de tu navegador solo en este dispositivo y mostramos primero las calculadoras de {r}. Sin redirecciones ni almacenamiento.', other:'Otras regiones', more:'Más regiones', go:'Abrir calculadora →'},
-    fr:{title:'Calculateurs de votre région', badge:'Détection automatique', sub:'La langue et le fuseau horaire de votre navigateur sont lus uniquement sur cet appareil ; les calculateurs pour {r} passent en premier. Aucune redirection, aucun stockage.', other:'Autres régions', more:'Plus de régions', go:'Ouvrir le calculateur →'}
-  };
-  var TZ = {
-    'Asia/Seoul':'kr','Asia/Pyongyang':'kr','Asia/Tokyo':'jp','Asia/Taipei':'tw','Asia/Singapore':'sg','Asia/Manila':'ph','Asia/Kolkata':'in','Asia/Calcutta':'in','Asia/Dubai':'ae','Asia/Muscat':'ae','Asia/Riyadh':'sa','Asia/Kuala_Lumpur':'my','Asia/Jakarta':'id','Asia/Pontianak':'id','Asia/Makassar':'id','Asia/Jayapura':'id',
-    'Europe/Berlin':'de','Europe/Vienna':'at','Europe/Prague':'cz','Europe/Zurich':'ch','Europe/Vaduz':'ch','Europe/Luxembourg':'de','Europe/Paris':'fr','Europe/Monaco':'fr','Europe/Brussels':'be','Europe/Madrid':'es','Atlantic/Canary':'es','Europe/Lisbon':'pt','Atlantic/Madeira':'pt','Atlantic/Azores':'pt','Europe/London':'gb','Europe/Dublin':'ie','Europe/Rome':'it','Europe/Amsterdam':'nl','Europe/Stockholm':'se','Europe/Copenhagen':'dk','Europe/Oslo':'no','Europe/Helsinki':'fi','Europe/Warsaw':'pl','Europe/Bucharest':'ro',
-    'America/New_York':'us','America/Detroit':'us','America/Chicago':'us','America/Denver':'us','America/Phoenix':'us','America/Los_Angeles':'us','America/Anchorage':'us','Pacific/Honolulu':'us','America/Boise':'us','America/Juneau':'us','America/Indiana/Indianapolis':'us','America/Kentucky/Louisville':'us',
-    'America/Toronto':'ca','America/Vancouver':'ca','America/Edmonton':'ca','America/Winnipeg':'ca','America/Halifax':'ca','America/St_Johns':'ca','America/Regina':'ca','America/Montreal':'ca','America/Whitehorse':'ca','America/Yellowknife':'ca',
-    'Australia/Sydney':'au','Australia/Melbourne':'au','Australia/Brisbane':'au','Australia/Perth':'au','Australia/Adelaide':'au','Australia/Hobart':'au','Australia/Darwin':'au','Australia/Canberra':'au','Pacific/Auckland':'nz',
-    'America/Mexico_City':'mx','America/Monterrey':'mx','America/Tijuana':'mx','America/Cancun':'mx','America/Mazatlan':'mx','America/Chihuahua':'mx','America/Hermosillo':'mx','America/Merida':'mx',
-    'America/Sao_Paulo':'br','America/Bahia':'br','America/Fortaleza':'br','America/Manaus':'br','America/Recife':'br','America/Belem':'br','America/Cuiaba':'br','America/Campo_Grande':'br','America/Porto_Velho':'br','America/Boa_Vista':'br','America/Rio_Branco':'br',
-    'America/Bogota':'es','America/Lima':'es','America/Santiago':'es','America/Argentina/Buenos_Aires':'es','America/Caracas':'es','America/Guayaquil':'es','America/La_Paz':'es','America/Montevideo':'es','America/Asuncion':'es','America/Panama':'es','America/Guatemala':'es','America/El_Salvador':'es','America/Tegucigalpa':'es','America/Managua':'es','America/Costa_Rica':'es','America/Havana':'es','America/Santo_Domingo':'es','America/Puerto_Rico':'es'
-  };
-  var SUBTAG = {US:'us',CZ:'cz',GB:'gb',AU:'au',CA:'ca',NZ:'nz',SG:'sg',PH:'ph',IN:'in',IE:'ie',AE:'ae',SA:'sa',MY:'my',KR:'kr',JP:'jp',DE:'de',AT:'at',CH:'ch',ES:'es',MX:'mx',FR:'fr',BE:'be',BR:'br',PT:'pt',IT:'it',NL:'nl',SE:'se',DK:'dk',NO:'no',FI:'fi',PL:'pl',RO:'ro',ID:'id',TW:'tw'};
-  var LANGRI = {ko:'kr',ja:'jp',de:'de',cs:'cz',es:'es',fr:'fr',pt:'pt',it:'it',nl:'nl',sv:'se',da:'dk',nb:'no',no:'no',fi:'fi',pl:'pl',ro:'ro',id:'id',zh:'global'};
-  var CORELANG = {ko:1,ja:1,de:1,es:1,fr:1};
-
-  function hostEl(){ return document.getElementById('region-rec'); }
-  function browserLang(){
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    return String(l).toLowerCase();
-  }
-  function tzName(){
-    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){ return ''; }
-  }
-  function detect(){
-    var tag = browserLang(), lang = tag.split('-')[0], cc = (tag.split('-')[1] || '').toUpperCase(), tz = tzName();
-    var byTz = TZ[tz] || null;
-    var langR = LANGRI[lang] || null;
-    if (CORELANG[lang] && REGIONS[langR]) {
-      if (byTz && REGIONS[byTz] && REGIONS[byTz].l === lang) return byTz;
-      return langR;
-    }
-    if (byTz && REGIONS[byTz]) return byTz;
-    if (SUBTAG[cc] && REGIONS[SUBTAG[cc]]) return SUBTAG[cc];
-    if (langR && REGIONS[langR]) return langR;
-    return 'global';
-  }
-  function forced(){
-    var m = /[?&]r=([a-zA-Z]{2,8})(?:&|$)/.exec(location.search || '');
-    if (m) { var k = m[1].toLowerCase(); if (REGIONS[k]) return k; }
-    return null;
-  }
-
-  function cardHTML(tool, ui, go){
-    if (!tool) return '';
-    var native = tool.l === ui && tool.t;
-    var title = native ? tool.t : (tool.T || tool.t);
-    var desc = native ? (tool.d || tool.D) : (tool.D || tool.d);
-    return '<a class="card" href="' + tool.h + '">' +
-      '<div class="ico" aria-hidden="true">' + (tool.i || '📊') + '</div>' +
-      '<h3>' + title + '</h3>' +
-      '<p>' + desc + '</p>' +
-      '<span class="go">' + go + '</span></a>';
-  }
-
-  function render(regionKey){
-    var el = hostEl(); if (!el) return;
-    var R = REGIONS[regionKey] || REGIONS.global;
-    var ui = L10N[browserLang().split('-')[0]] ? browserLang().split('-')[0] : 'en';
-    var L = L10N[ui];
-    var byHref = {};
-    TOOLS.forEach(function(t){ byHref[t.h] = t; });
-    var cards = R.t.map(function(h){ return cardHTML(byHref[h], ui, L.go); }).join('');
-    var chipKeys = CORE.slice();
-    if (chipKeys.indexOf(regionKey) < 0) chipKeys.unshift(regionKey);
-    var chips = chipKeys.map(function(k){
-      var C = REGIONS[k];
-      return '<button type="button" class="rrec-chip' + (k === regionKey ? ' is-on' : '') + '" data-r="' + k + '" aria-pressed="' + (k === regionKey ? 'true' : 'false') + '">' + C.f + ' ' + C.n + '</button>';
-    }).join('');
-    var opts = ORDER.map(function(k){
-      var C = REGIONS[k];
-      return '<option value="' + k + '"' + (k === regionKey ? ' selected' : '') + '>' + C.f + ' ' + C.n + '</option>';
-    }).join('');
-    el.innerHTML =
-      '<h2>' + L.title + ' <span class="rrec-badge">' + L.badge + ' · ' + R.f + ' ' + R.n + '</span></h2>' +
-      '<p class="sub">' + L.sub.replace('{r}', R.n) + '</p>' +
-      '<div class="cards">' + cards + '</div>' +
-      '<div class="rrec-switch"><div class="rrec-switch-top"><span class="rrec-switch-label">' + L.other + '</span>' +
-      '<select class="rrec-select" aria-label="' + L.more + '">' + opts + '</select></div>' +
-      '<div class="rrec-chips">' + chips + '</div></div>';
-    el.hidden = false;
-    Array.prototype.forEach.call(el.querySelectorAll('.rrec-chip'), function(b){
-      b.addEventListener('click', function(){ render(b.getAttribute('data-r')); });
-    });
-    var sel = el.querySelector('.rrec-select');
-    if (sel) sel.addEventListener('change', function(){ if (sel.value) render(sel.value); });
-  }
-
-  try {
-    var el = hostEl(); if (!el) return;
-    render(forced() || detect());
-  } catch (err) { /* keep the static hub untouched on any failure */ }
-  })();
-  </script>
 
   <section id="quick" aria-labelledby="quick-title">
-    <h2 id="quick-title" style="margin-top:34px">바로 계산해 보기</h2>
+    <h2 id="quick-title" style="margin-top:24px">바로 계산해 보기</h2>
     <p class="sub">탭을 고르고 숫자만 바꾸면 결과가 즉시 바뀝니다. 모든 계산은 이 브라우저 안에서만 이뤄집니다.</p>
 
     <div class="qc">
@@ -536,942 +247,158 @@
     </div>
   </section>
 
-  <section id="report">
-    <h2>2026 글로벌 프리랜서 세금·규제 비교 리포트</h2>
-    <p class="sub">미국·한국·일본·독일·스페인·프랑스의 2026년 세금·사회보험·전자세금계산서 규칙을 한 표로. 모든 수치에 공식 출처 링크가 붙어 있습니다.</p>
-    <div class="cards">
-      <a class="card" href="/2026-freelance-tax-index.html" style="grid-column:1/-1">
-        <div class="ico" aria-hidden="true">📊</div>
-        <span class="tag">신규 · 2026 리포트 · 영어</span>
-        <h3>프리랜서가 2026년에 실제로 내는 돈 — 7개국 비교</h3>
-        <p>한국 3.3%는 세금이 아니라 선납이고, 독일의 2만 5천 유로는 부가세만 면제하며, 일본의 인보이스 2할 특례는 2026년이 마지막입니다. 미국 1099·S-Corp(자영업세 15.3%, 2026년 상한 18만 4,500달러), 한국 3.3%·5월 종합소득세·건보 7.19%, 일본 2할→3할 특례와 178만 엔 벽, 독일 Kleinunternehmer와 E-Rechnung 2027·2028, 스페인 Verifactu 2028-10-06, 프랑스 2026-09-01 전자세금계산서 의무화, EU AI Act 제50조·EAA까지 — 국가별 표·체크리스트·인용 복사 버튼과 해당 계산기 15개 링크를 담았습니다.</p>
-        <span class="go">리포트 열기 →</span>
-      </a>
-    </div>
-  </section>
+  <section id="tax" aria-labelledby="tax-title">
+    <h2 id="tax-title">연말정산·연봉·퇴직·부동산 대표 계산기</h2>
+    <p class="sub">세금체크 KR의 계산기는 모두 2026년 기준 세법과 요율을 쓰고, 화면마다 적용한 공제와 한도를 함께 보여줍니다.</p>
 
-  <section id="tools">
-    <h2>지금 쓸 수 있는 도구</h2>
-    <p class="sub">카드를 누르면 해당 도구로 바로 이동합니다. 위쪽 카드는 한국어, 나머지는 영어·일본어·독일어·스페인어·프랑스어·네덜란드어·포르투갈어·스웨덴어·덴마크어로 되어 있습니다.</p>
-
-    <div class="cards">
-      <a class="card" href="/taxcheck-kr/annual-salary-net-pay-calculator.html" data-keywords="연봉, 월급, 실수령액, 4대보험, salary, net pay, 手取り, 給与">
-        <div class="ico" aria-hidden="true">💰</div>
-        <span class="tag">한국어 · 급여 · 4대보험</span>
-        <h3>연봉 실수령액 계산기 (2026)</h3>
-        <p>연봉과 비과세 식대 20만원, 부양가족 수를 넣으면 2026년 요율(국민연금 4.75%·건강보험 3.595%·고용보험 0.9%)과 2026년 근로소득 간이세액표로 월 실수령액을 계산합니다. 연봉 2,400만~2억 원 구간별 비교표와 공제 내역을 한 화면에서.</p>
-        <span class="go">실수령액 계산 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/us-overtime-pay-calculator.html">
-        <div class="ico" aria-hidden="true">🇺🇸</div>
-        <span class="tag">영어 · 미국 · 오버타임</span>
-        <h3>미국 주별 오버타임·실수령 계산기</h3>
-        <p>캘리포니아의 일 8시간·12시간 규칙과 뉴욕·텍사스·플로리다·일리노이·워싱턴의 주 40시간 규칙을 같은 근무시간으로 나란히 비교합니다. 2026년 최저임금·면제 연봉 기준과 연방·주 소득세, FICA를 뺀 예상 실수령액까지.</p>
-        <span class="go">주별 오버타임 계산 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/" data-keywords="연말정산, 환급, 종합소득세, 원천징수, year-end tax refund, 年末調整, 소득세">
+    <div class="grid three">
+      <a class="card" href="/taxcheck-kr/" data-keywords="연말정산, 환급, 환급금, 13월의 월급, 종합소득세, 원천징수">
         <div class="ico" aria-hidden="true">🧾</div>
-        <span class="tag">세금 · 계산기</span>
-        <h3>세금체크 KR</h3>
-        <p>2026년 귀속 연말정산 환급액 계산기. 총급여·기납부세액·신용카드·월세·연금저축만 넣으면 근로소득공제와 카드·월세·연금 세액공제를 반영해 예상 환급액 또는 추가납부액을 보여줍니다.</p>
-        <span class="go">계산해 보기 →</span>
+        <span class="tag">세금체크 KR · 연말정산</span>
+        <h3>연말정산 환급금 계산기 (2026년 귀속)</h3>
+        <p>총급여와 기납부세액, 신용카드·월세·연금저축 납입액만 넣으면 근로소득공제와 카드·월세·연금 세액공제를 반영해 예상 환급액 또는 추가납부액을 보여줍니다. 2027년 1~2월 정산 기준입니다.</p>
+        <span class="go">환급금 계산하기 →</span>
       </a>
 
-      <a class="card" href="/taxcheck-kr/yearend-card-golden-ratio.html">
-        <div class="ico" aria-hidden="true">💳</div>
-        <span class="tag">12월 · 연말정산</span>
-        <h3>12월 카드 황금비율</h3>
-        <p>2026년 12월 남은 4주 동안 신용카드·체크카드·현금영수증을 어떤 비율로 써야 연말정산 환급이 최대인지 계산합니다. 총급여 25% 문턱, 카드 공제 한도, 전통시장·대중교통 추가한도, 월세 세액공제와 현금영수증 유불리까지 반영합니다.</p>
-        <span class="go">황금비율 계산 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/severance-unemployment-calculator.html">
-        <div class="ico" aria-hidden="true">📄</div>
-        <span class="tag">한국어 · 퇴직 · 실업급여</span>
-        <h3>퇴직금·실업급여·연차수당 계산기</h3>
-        <p>퇴직금을 평균임금과 통상임금 중 큰 금액으로 계산하고 퇴직소득세·지방소득세를 떼 세후 실수령액을 보여줍니다. 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 나이와 피보험기간에 따른 소정급여일수 120~270일, 미사용 연차수당까지 한 화면에서.</p>
-        <span class="go">퇴직금 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/freelancer-bookkeeping-vs-expense-rate.html">
-        <div class="ico" aria-hidden="true">📚</div>
-        <span class="tag">한국어 · 프리랜서 세금</span>
-        <h3>경비율 vs 간편장부 계산기</h3>
-        <p>프리랜서가 단순·기준경비율(추계)로 신고할 때와 간편장부(실제 경비)로 신고할 때 2027년 5월 종합소득세가 얼마나 달라지는지 비교합니다. 직전 연도 수입으로 단순경비율·복식부기 의무를 판정하고, 무기장가산세 20%와 기장세액공제 20%(한도 100만원)까지 반영합니다.</p>
-        <span class="go">비교 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/inheritance-gift-tax-calculator.html">
-        <div class="ico" aria-hidden="true">🏛️</div>
-        <span class="tag">한국어 · 상속 · 증여세</span>
-        <h3>상속세·증여세 계산기</h3>
-        <p>2026년 기준 증여재산공제(배우자 6억·성년 자녀 5천만)와 혼인·출산 공제 1억을 반영해 증여세를 계산하고, 일괄공제 5억·배우자공제 5억~30억·금융재산공제·동거주택공제로 상속세를 계산합니다. 10년 합산, 세대생략 할증 30/40%, 신고세액공제 3%까지 한 화면에서.</p>
-        <span class="go">상속·증여세 계산 →</span>
-      </a>
-
-      <a class="card" href="/shortsafe/">
-        <div class="ico" aria-hidden="true">📱</div>
-        <span class="tag">숏폼 · 제작 도구</span>
-        <h3>ShortSafe</h3>
-        <p>유튜브 쇼츠, 틱톡, 인스타그램 릴스, 네이버 클립에서 UI가 가리는 영역을 내 9:16 영상 위에 그대로 겹쳐 봅니다. 훅과 자막이 잘리지 않는지 확인하고 1080×1920 세이프존 PNG로 내려받을 수 있습니다.</p>
-        <span class="go">세이프존 확인하기 →</span>
-      </a>
-
-      <a class="card" href="/voiceready/">
-        <div class="ico" aria-hidden="true">🎙️</div>
-        <span class="tag">AI 보이스 · 대본</span>
-        <h3>VoiceReady</h3>
-        <p>TTS 대본에서 로봇처럼 읽히는 숫자·약어·브랜드명·긴 문장을 미리 찾아 줍니다. 고친 대본, 쉼 표시, 예상 재생 시간과 ElevenLabs 크레딧 소모까지 한 번에 확인하세요.</p>
-        <span class="go">대본 점검하기 →</span>
-      </a>
-
-      <a class="card" href="/microcalc/youtube-rpm-calculator.html">
-        <div class="ico" aria-hidden="true">🧮</div>
-        <span class="tag">크리에이터 · 수익 계산</span>
-        <h3>MicroCalc</h3>
-        <p>Etsy 수수료와 프린트온디맨드 마진, 트위치 비트·구독 정산, 틱톡 코인, 유튜브 RPM(쇼츠 vs 롱폼)까지 — 온라인에서 팔고 만드는 사람을 위한 계산기 5종. 영어로 제공되며 모든 수치는 페이지에서 직접 바꿔 볼 수 있습니다.</p>
-        <span class="go">YouTube RPM 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/microcalc/youtube-shorts-payout-calculator.html" data-keywords="쇼츠 수익, Shorts, YouTube, 유튜브, 정산, 원천징수, 송금 수수료, 환전">
-        <div class="ico" aria-hidden="true">💵</div>
-        <span class="tag">신규 · 크리에이터 · 쇼츠 정산</span>
-        <h3>쇼츠 수익 → 은행 입금액 계산기</h3>
-        <p>월 조회수를 넣으면 45% 크리에이터 배분, 미국 원천징수, 송금 수수료, 환전 스프레드를 차례로 빼고 실제로 입금되는 원화를 계산합니다. $100 지급 기준선과, 송금 수수료를 건지기 위해 필요한 최소 조회수까지 함께 보여 줍니다. 영어로 제공됩니다.</p>
-        <span class="go">입금액 계산 →</span>
-      </a>
-
-      <a class="card" href="/aicalc/ai-voice-cost-calculator.html">
-        <div class="ico" aria-hidden="true">💸</div>
-        <span class="tag">AI 비용 · 계산기</span>
-        <h3>AI Calc Lab</h3>
-        <p>AI 음성·더빙, 쇼츠 클리핑, 영상 생성, LLM API 토큰 비용을 각 벤더의 공식 가격표 기준으로 비교합니다. 가격 확인 날짜와 출처 링크가 페이지마다 붙어 있어, 무엇을 기준으로 계산했는지 바로 확인할 수 있습니다.</p>
-        <span class="go">음성 비용 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/aicalc/ai-api-token-cost-calculator.html">
-        <div class="ico" aria-hidden="true">🪙</div>
-        <span class="tag">AI API · 캐싱·배치</span>
-        <h3>AI API 토큰·캐싱 비용 계산기</h3>
-        <p>월 요청 수, 요청당 입력·출력 토큰, 시스템 프롬프트 비율, 캐시 적중률을 넣으면 GPT·Claude·Gemini 19개 모델의 실제 월 청구액이 나옵니다. 캐시 쓰기·읽기 단가와 배치 50% 할인까지 반영하고, 캐싱이 이득이 되는 적중률(손익분기)을 함께 알려 줍니다. 가격은 2026년 12월 4일 공식 페이지 기준입니다.</p>
-        <span class="go">토큰 비용 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/jp-calc/">
-        <div class="ico" aria-hidden="true">🇯🇵</div>
-        <span class="tag">日本語 · 計算機</span>
-        <h3>手取り計算ラボ (JP-Calc)</h3>
-        <p>メルカリの販売手数料10%・送料・原価から手取りと利益率を、フリーランス報酬の源泉徴収10.21%と消費税、インボイス後の納税額まで日本語で計算できます。登録不要、ブラウザだけで完結します。</p>
-        <span class="go">メルカリ利益を計算する →</span>
-      </a>
-
-      <a class="card" href="/jp-calc/souzoku-touki-checker.html">
-        <div class="ico" aria-hidden="true">🏠</div>
-        <span class="tag">日本語 · 相続登記 · 期限</span>
-        <h3>相続登記 期限チェッカー (JP)</h3>
-        <p>2027年3月31日が期限。상속 개시일만 넣으면 신청 기한, 과태료(10만 엔 이하) 리스크, 상속인 신고등기(相続人申告登記) 가능 여부를 바로 판정합니다. 고정자산세 평가액으로 등록면허세 0.4%도 자동 계산하며, 100만 엔 이하 토지의 비과세까지 반영합니다. 일본어 UI, 브라우저 안에서만 계산.</p>
-        <span class="go">期限を判定する →</span>
-      </a>
-
-      <a class="card" href="/jp-calc/nenshu-no-kabe-calculator.html">
-        <div class="ico" aria-hidden="true">🧱</div>
-        <span class="tag">日本語 · 年収の壁 · 手取り</span>
-        <h3>年収の壁 2026 手取りシミュレーター (JP)</h3>
-        <p>2026年12月の制度で、パート・アルバイトの手取りと「働き損ゾーン」を判定します。所得税178万円・住民税119万円・扶養130万円、そして2026年10月に撤廃された106万円の賃金要件まで反映。時給×週の時間と従業員数から社会保険の加入を判定し、損を取り戻す目標年収を逆算します。일본어 UI,ブラウザ 안에서만 계산.</p>
-        <span class="go">手取りを判定する →</span>
-      </a>
-
-      <a class="card" href="/jp-calc/furusato-nozei-calculator.html">
-        <div class="ico" aria-hidden="true">🎁</div>
-        <span class="tag">日本語 · ふるさと納税 · 2026</span>
-        <h3>ふるさと納税 2026 控除上限額シミュレーター</h3>
-        <p>年収・配偶者・扶養・iDeCo・医療費控除・住宅ローン控除から、2026年分の控除上限額を日本語で計算します。返礼品3割ルールと自己負担2,000円を入れた実質お得額、上限を超えたときの損、12月31日23:59の決済期限とワンストップ特例（2027年1月10日必着）までまとめて確認できます。</p>
-        <span class="go">上限額を計算する →</span>
-      </a>
-
-      <a class="card" href="/jp-calc/shin-nisa-simulator.html">
-        <div class="ico" aria-hidden="true">📈</div>
-        <span class="tag">日本語 · 新NISA · 積立複利</span>
-        <h3>新NISA 積立・複利シミュレーター (JP)</h3>
-        <p>2024年開始・恒久化した新NISAの年間360万円（つみたて120万円＋成長240万円）・生涯1,800万円の非課税枠で、毎月の積立と利回りから資産がいくらになるかを日本語で計算。課税口座20.315%との節税額、夫婦2人分（3,600万円）、4%ルールの取り崩し、売却した枠が翌年以降に戻る簿価ベースの再利用まで確認できます。</p>
-        <span class="go">いくらになるか計算する →</span>
-      </a>
-
-      <a class="card" href="/jp-calc/invoice-3wari-tokurei.html">
-        <div class="ico" aria-hidden="true">🧮</div>
-        <span class="tag">日本語 · インボイス · 消費税</span>
-        <h3>インボイス 2割→3割特例・簡易・本則 比較</h3>
-        <p>2割特例は2026年分まで。2027年分からの3割特例（個人のみ）、簡易課税6区分、本則課税を4方式で並べ、売上と仕入から納付税額がいちばん安い申告方法を判定します。免税事業者からの仕入れの70%控除と年1億円上限にも対応。</p>
-        <span class="go">4方式を比べる →</span>
-      </a>
-
-      <a class="card" href="/de-rechner/">
-        <div class="ico" aria-hidden="true">🇩🇪</div>
-        <span class="tag">Deutsch · Rechner</span>
-        <h3>Rechenwerk (DE-Rechner)</h3>
-        <p>Kleinunternehmer nach § 19 UStG und Honorare mit Umsatzsteuer — zwei Rechner auf Deutsch, inklusive der ab 2025 geltenden E-Rechnung-Regeln. Ohne Anmeldung, alle Eingaben bleiben im Browser.</p>
-        <span class="go">Kleinunternehmer-Rechner öffnen →</span>
-      </a>
-
-      <a class="card" href="/es-calc/">
-        <div class="ico" aria-hidden="true">🇪🇸</div>
-        <span class="tag">Español · Calculadora</span>
-        <h3>Cifra Lab (ES-Calc)</h3>
-        <p>Cuota de autónomos 2026 por tramos de rendimientos, IRPF de la actividad, tarifa plana y neto real al mes; y una segunda calculadora para quitar o añadir el IVA de una factura, el modelo 303 del trimestre y el margen de un presupuesto con horas y retención. Sin registro.</p>
-        <span class="go">Calcular mi neto →</span>
-      </a>
-
-      <a class="card" href="/id-calc/">
-        <div class="ico" aria-hidden="true">🇮🇩</div>
-        <span class="tag">Bahasa Indonesia · Kalkulator</span>
-        <h3>UntungLab (ID-Calc)</h3>
-        <p>Biaya admin Shopee per kategori 2,5–10% (Mall 2,5–11,7%) plus Gratis Ongkir XTRA tarif baru 1 Desember 2026, dan komisi TikTok Shop/Tokopedia 2,5–12,2% + komisi dinamis 3–8%. Hitung dana diterima, laba bersih, harga BEP, dan bandingkan kedua platform per pesanan.</p>
-        <span class="go">Hitung untung per pesanan →</span>
-      </a>
-
-      <a class="card" href="/fr-calc/">
-        <div class="ico" aria-hidden="true">🇫🇷</div>
-        <span class="tag">Français · Calculateur</span>
-        <h3>Chiffre Lab (FR-Calc)</h3>
-        <p>Cotisations URSSAF 2026 du micro-entrepreneur (12,3 % / 21,2 % / 25,6 % / 23,2 %), ACRE, versement libératoire et revenu net après impôt; et un calculateur de TJM freelance qui remonte du net visé au tarif journalier HT et TTC. Sans inscription.</p>
-        <span class="go">Calculer mon TJM →</span>
-      </a>
-
-      <a class="card" href="/fr-calc/dpe-renovation-roi.html">
-        <div class="ico" aria-hidden="true">🏠</div>
-        <span class="tag">프랑스 · DPE 임대금지 · 수익률</span>
-        <h3>DPE 리모델링 수익률 계산기 (FR)</h3>
-        <p>프랑스는 2025년 1월부터 DPE G 주택 임대가 금지됐고 F는 2028년, E는 2034년에 막힙니다. 임대료 손실, MaPrimeRénov' 2026 보조금(2클래스 3만 유로·3클래스 4만 유로 한도, 소득 4구간 10~80%), 남은 자기부담, 에너지 절감, 매도 시 회복되는 패수아르 가치 할인, 투자 회수 기간까지 계산합니다. 2027년 1월 전기 환산계수 1.9→1.7로 등급이 오르는 효과도 진단합니다.</p>
-        <span class="go">수익률 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/fr-calc/calculateur-plus-value-lmnp.html">
-        <div class="ico" aria-hidden="true">🏘️</div>
-        <span class="tag">프랑스 · LMNP · 양도세</span>
-        <h3>LMNP 감가상각 환입 양도세 계산기 (FR)</h3>
-        <p>2025년 2월 15일 이후 매각분부터 프랑스 가구임대(LMNP) 실비제에서 공제한 감가상각이 매각가액에서 빼서 양도차익을 키웁니다(CGI 150 VB III). 매각 전후 세금을 나란히 비교하고, IR 19%·사회보장세 17.2%의 보유기간 감면(6~22년·6~30년), 5만 유로 초과 추가세(surtaxe), 학생·노인·장애인 거주시설 예외, 39C 한도까지 반영한 감가상각 추정치를 계산합니다.</p>
-        <span class="go">양도세 비교하기 →</span>
-      </a>
-
-      <a class="card" href="/de-rechner/xrechnung-checker.html">
-        <div class="ico" aria-hidden="true">🇩🇪</div>
-        <span class="tag">E-Rechnung · XML-Prüfung</span>
-        <h3>XRechnung &amp; ZUGFeRD Checker</h3>
-        <p>독일 전자인보이스(XRechnung·ZUGFeRD, UBL/CII) XML을 브라우저에서 검사합니다. 인보이스 번호·발행일·타입코드·Leitweg-ID·VAT ID·세율 합계까지 확인하고, 2027/2028 발행 의무 일정을 진단합니다. 예시 XML 원클릭 테스트 포함.</p>
-        <span class="go">E-Rechnung prüfen →</span>
-      </a>
-
-      <a class="card" href="/de-rechner/saeule-3a-nachzahlung-ch.html">
-        <div class="ico" aria-hidden="true">🇨🇭</div>
-        <span class="tag">Säule 3a · Nachzahlung 2026</span>
-        <h3>Säule-3a-Nachzahlung 2026 (CH)</h3>
-        <p>스위스 개인연금 3a 첫 소급납입(Einkauf) 계산기. 2025년 미납분을 2026년에 최대 7'258 CHF 추가 납입(총 14'516 CHF 공제)할 때 26개 주 한계세율로 절세액과 실질 부담을 계산합니다. 2035년까지 소급 가능 연도표·12월 31일 카운트다운·서류 체크리스트 포함, 독일어·프랑스어·이탈리아어.</p>
-        <span class="go">절세액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/de-rechner/quellensteuer-nov-rechner-ch.html">
-        <div class="ico" aria-hidden="true">💸</div>
-        <span class="tag">Quellensteuer · NOV 2026</span>
-        <h3>Quellensteuer oder NOV 2026 (CH)</h3>
-        <p>스위스 원천징수(Quellensteuer)와 사후 정기신고(NOV) 유불리 판정기. 26개 주 공식 원천세 Tarif 2026과 연방+주+시군 일반세율을 나란히 계산해, 연 12만 CHF 이상 의무 전환·추가소득·자산에 따른 의무 신고, 3월 31일 마감과 한 번 선택하면 계속되는 구속력을 안내합니다. Säule 3a·출퇴근비·보육비·부채이자 공제 반영, 독일어.</p>
-        <span class="go">유불리 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/fr-calc/factur-x-checker.html">
-        <div class="ico" aria-hidden="true">🇫🇷</div>
-        <span class="tag">Factur-X · 2026 réforme</span>
-        <h3>Vérificateur Factur-X</h3>
-        <p>프랑스 Factur-X/CII·UBL XML 검사와 2026년 9월~2027년 9월 의무화 대비 자가진단. SIREN, 배송지 주소, 거래 유형(재화/용역), VAT 납부 옵션 4대 추가 항목과 세율·합계 검증을 한 화면에서.</p>
-        <span class="go">Vérifier une facture →</span>
-      </a>
-
-      <a class="card" href="/es-calc/verifactu-checker.html">
-        <div class="ico" aria-hidden="true">🇪🇸</div>
-        <span class="tag">Verifactu · Facturae</span>
-        <h3>Verificador Verifactu</h3>
-        <p>스페인 Verifactu 등록부의 SHA-256 해시를 다시 계산해 대조하고 QR 세금 코드 URL을 생성합니다. Facturae 3.2 XML의 NIF·합계·세금도 검증하며, 2027~2029 적용 일정을 두 문항으로 진단합니다.</p>
-        <span class="go">Comprobar una factura →</span>
-      </a>
-
-      <a class="card" href="/pl-ksef/">
-        <div class="ico" aria-hidden="true">🇵🇱</div>
-        <span class="tag">폴란드 · KSeF 2.0 · 2027.01</span>
-        <h3>KSeF 2.0 의무 시점 진단·XML FA(3) 검증기 (PL)</h3>
-        <p>2027년 1월 1일부터 폴란드에서는 매출 규모와 관계없이 모든 사업자가 전자세금계산서(KSeF 2.0)를 발행해야 합니다. 세 문항으로 의무 시작일을 판정하고, 2026년 말까지 적용되는 월 10,000zł 한도와 100% VAT 상당 과태료(art. 106ni) 노출액을 계산하며, 보내기 전 FA(3) XML의 NIP·합계·행 구조를 브라우저에서 검사합니다. 폴란드어.</p>
-        <span class="go">의무·XML 진단하기 →</span>
-      </a>
-
-      <a class="card" href="/es-calc/prima-servicios-2026-colombia.html">
-        <div class="ico" aria-hidden="true">🇨🇴</div>
-        <span class="tag">콜롬비아 · Prima · 42시간</span>
-        <h3>Prima de servicios 2026</h3>
-        <p>콜롬비아 12월 상여금(二차분, 12월 20일 마감)을 최저임금 $1,750,905·교통보조금 $249,095·반기 180일 기준으로 계산합니다. 2026년 7월 15일 시행된 주 42시간(월 210시간) 기준 시급 상승분과 야간 35 %·휴일 90 %·연장 25 %/75 % 수당, 미지급 시 노동법 제65조 지연배상까지 한 화면에 정리했습니다.</p>
-        <span class="go">프리마 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/es-calc/boleta-honorarios-chile.html">
-        <div class="ico" aria-hidden="true">🇨🇱</div>
-        <span class="tag">Español · Chile · Honorarios</span>
-        <h3>Boleta de honorarios 2026-2028</h3>
-        <p>Retención del 15,25 % en 2026, 16 % en 2027 y 17 % en 2028 según la Ley 21.133. Calcula el líquido de una boleta, cuánto emitir si acordaste un monto líquido, y la diferencia de un año completo de 12 boletas cuando sube la tasa.</p>
-        <span class="go">Calcular mi boleta →</span>
-      </a>
-
-      <a class="card" href="/es-calc/autonomo-cuota-real-2026.html">
-        <div class="ico" aria-hidden="true">📮</div>
-        <span class="tag">스페인 · Autónomo · 연말 정산</span>
-        <h3>Autónomo 사회보장료 정산 계산기</h3>
-        <p>스페인 자영업자는 2026년 한 해 동안 예상 소득으로 정한 잠정 base로 보험료를 냈고, 이듬해 국세청이 실제 소득을 통보하면 TGSS가 15개 구간과 비교해 차액을 청구하거나 환급합니다. 매출·경비·기납부 base를 넣으면 실제 순소득(7% 일반경비 차감), 월평균(365일 기준), 확정 base, 추납·환급액과 기한까지 나옵니다. 신규 사업자 tarifa plana(80유로+MEI)는 첫 12개월 정산 제외.</p>
-        <span class="go">정산액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/au-calc/payday-super-calculator.html">
-        <div class="ico" aria-hidden="true">🇦🇺</div>
-        <span class="tag">호주 · Payday Super · SGC</span>
-        <h3>Payday Super 마감·가산금 계산기</h3>
-        <p>호주는 2026년 7월 1일부터 급여일마다 12% super를 7영업일 안에 직원 계좌로 보내야 합니다. 다른 주 공휴일까지 반영한 정확한 마감일과, 놓쳤을 때의 SGC(미납액 + 일일 복리 이자 + 최대 60% 행정 가산금 + 25% choice loading)를 호주 달러로 계산합니다. 신규 직원 첫 납입 20영업일 규칙도 포함.</p>
-        <span class="go">마감일·벌금 계산하기 →</span>
-      </a>
-
-
-      <a class="card" href="/b2b-calc/fba-carrier-claim-calculator.html">
-        <div class="ico" aria-hidden="true">📦</div>
-        <span class="tag">떼인 돈 · FBA · 특송</span>
-        <h3>FBA 오과금·특송 지연 클레임</h3>
-        <p>아마존은 청구마다 시계를 걸어 둡니다. 중량·치수가 잘못 청구된 수수료는 결제일부터 90일, 창고 분실은 신고일부터 60일, 고객 반품은 환불 후 60~120일, 반출 중 분실은 15~75일입니다. UPS는 예정 배송일부터, FedEx는 인보이스일부터 15일. 청구를 하나씩 넣으면 제출 기한·남은 날짜·회수 가능액을 계산해 줍니다.</p>
-        <span class="go">클레임 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/in-calc/">
-        <div class="ico" aria-hidden="true">🇮🇳</div>
-        <span class="tag">인도 · 2026 신소득세법</span>
-        <h3>인도 구제도 vs 신제도 세금 비교</h3>
-        <p>2026년 4월 1일부터 인도는 1961년 법 대신 소득세법(Income-tax Act, 2025)으로 과세합니다. 기본 제도(202조)의 4·8·12·16·20·24 lakh 구간과 12 lakh까지 6만 루피 리베이트·한계 구제, 75,000루피 표준공제를 옛 제도(80C·80D·HRA·주택이자)와 나란히 계산합니다. 서차지 25% 상한과 4% cess까지 반영합니다.</p>
-        <span class="go">세금 비교하기 →</span>
-      </a>
-
-      <a class="card" href="/ca-calc/">
-        <div class="ico" aria-hidden="true">🇨🇦</div>
-        <span class="tag">캐나다 · 단기임대 67.7조</span>
-        <h3>Airbnb 라이선스 없으면 경비 전액 박탈</h3>
-        <p>2024년 이후 캐나다는 지자체 등록·허가가 없는 단기임대(90일 미만 연속)의 경비를 A×B÷C로 부인합니다. 이자·재산세·보험·ACC까지 사라질 때 늘어나는 세금을 2026년 연방·주 세율로 계산하고, 90일 이상 장기임대와 세후 결과를 비교합니다. 등록비 대비 회수액과 손익분기 월세도 보여 줍니다.</p>
-        <span class="go">비교 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/ie-calc/">
-        <div class="ico" aria-hidden="true">🇮🇪</div>
-        <span class="tag">아일랜드 · 2026 자동연금</span>
-        <h3>MyFutureFund 급여·은퇴금 계산기</h3>
-        <p>2026년 1월 1일 출범한 아일랜드 첫 자동연금. 2026~28년 근로자 1.5%·사용자 1.5%·정부 0.5%에서 2035년 6%·6%·2%까지 단계 인상되는 요율, 연 8만 유로 상한, 주 55센트 관리수수료를 반영해 급여명세별 공제액과 66세 적립액을 계산합니다.</p>
-        <span class="go">계산해 보기 →</span>
-      </a>
-
-      <a class="card" href="/fi-calc/">
-        <div class="ico" aria-hidden="true">🇫🇮</div>
-        <span class="tag">핀란드 · 2026 세제개편</span>
-        <h3>핀란드 실수령 2026 — 최고한계세율 52%</h3>
-        <p>2026년 핀란드의 최고 한계세율이 약 59%에서 52%로 내려가고, 53~62세의 추가 연금보험료가 사라지며, 재택근무 공제(980/490/245유로)와 노조비 공제가 폐지됩니다. 2026년 세율표·근로소득세액공제 3,430유로·기초공제 4,265유로·근로자 보험료 10.17%를 반영해 월 실수령액과 2025년 대비 차액을 핀란드어로 계산합니다.</p>
-        <span class="go">계산하기 →</span>
-      </a>
-
-      <a class="card" href="/ro-calc/">
-        <div class="ico" aria-hidden="true">🇷🇴</div>
-        <span class="tag">루마니아 · 마이크로 1% · e-Factura</span>
-        <h3>루마니아 마이크로기업 1% &amp; e-Factura B2C</h3>
-        <p>2026년부터 루마니아 마이크로기업 세율은 1% 단일로 통합되고(3% 폐지), 매출 상한은 25만→10만 유로(509,850레이)로 낮아졌습니다. 법인세 16%·배당세 16%와 나란히 비교하고, e-Factura B2C의 5영업일 기한과 1,000~10,000레이 벌금 구간을 루마니아어로 진단합니다.</p>
-        <span class="go">계산하기 →</span>
-      </a>
-
-      <a class="card" href="/nz-calc/">
-        <div class="ico" aria-hidden="true">🇳🇿</div>
-        <span class="tag">뉴질랜드 · KiwiSaver 3.5%</span>
-        <h3>KiwiSaver 2026~27 실수령·적립 계산기</h3>
-        <p>2026년 4월 1일부터 KiwiSaver 기본 기여율이 3%에서 3.5%로 오르고 2028년 4%가 됩니다. PAYE 2026~27 구간, ACC 1.75%, ESCT 5단계, 정부 지원 25%(최대 $260.72, 소득 $180,000 이하)를 반영해 실수령액과 퇴직계좌에 들어가는 총액을 영어로 계산합니다.</p>
-        <span class="go">계산하기 →</span>
-      </a>
-
-      <a class="card" href="/my-calc/">
-        <div class="ico" aria-hidden="true">🇲🇾</div>
-        <span class="tag">말레이시아 · MyInvois RM300만</span>
-        <h3>MyInvois 전자인보이스 의무화·벌금 진단기</h3>
-        <p>2026년 9월 1일부터 연매출 RM300만 미만은 e-Invoice 의무에서 제외됩니다(2025년 말 RM100만에서 상향). 매출·개업연도·그룹 관계를 넣으면 의무 시작일(D-day), 예외 해당 여부, 통합 e-Invoice 7일 기한, 위반당 RM200~20,000 벌금 노출액을 영어·말레이어로 보여 줍니다.</p>
-        <span class="go">진단하기 →</span>
-      </a>
-      <a class="card" href="/tw-calc/">
-        <div class="ico" aria-hidden="true">🇹🇼</div>
-        <span class="tag">대만 · 연말보너스 · 2세대 건보료</span>
-        <h3>연말보너스 실수령 계산기 (TW)</h3>
-        <p>대만 직장인·HR용 번체 중국어 계산기. 연말보너스(年終獎金)에 붙는 5% 원천징수(115년 기산점 90,501 TWD, 1원 차이 함정)와 2.11% 2세대 건보료(월 보험금액 4배 초과분)를 한 화면에서 계산합니다. 실수령액, 남은 면제 여유, 분할 지급 비교, 58단계 4배 기준표까지 포함.</p>
-        <span class="go">계산하기 →</span>
-      </a>
-
-      <a class="card" href="/be-calc/">
-        <div class="ico" aria-hidden="true">🇧🇪</div>
-        <span class="tag">벨기에 · 자본이득세 10% · NL/FR</span>
-        <h3>Meerwaardebelasting 2026 계산기</h3>
-        <p>벨기에는 2026년 1월 1일부터 주식·ETF·채권·코인 매도 차익에 10% 자본이득세를 처음 매깁니다. 1인당 €10,000 비과세(부부 각자 적용), 같은 해 손실 상계, 2025-12-31 기준가(포토모멘트)와 2030년까지 선택 가능한 실제 매수가, 그리고 은행이 과다 원천징수한 10%를 신고로 돌려받는 금액까지 네덜란드어·프랑스어로 계산합니다.</p>
-        <span class="go">세금·환급 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/pt-calc/">
-        <div class="ico" aria-hidden="true">🇵🇹</div>
-        <span class="tag">포르투갈 · IRS Jovem · 10년</span>
-        <h3>IRS Jovem 실수령 계산기 (PT)</h3>
-        <p>포르투갈 만 35세 이하 10년 소득세 감면 계산기. 1년 차 100%, 2~4년 차 75%, 5~7년 차 50%, 8~10년 차 25%에 연 55×IAS(2026년 29,542.15€) 한도를 적용하고, 감면분도 과세표준에 포함해 세율을 정하는 실제 방식(평균세율)으로 IRS와 월 실수령액을 계산합니다. 2026년 개정세율(DL 212/2026)과 10년치 비교표 포함.</p>
+      <a class="card" href="/taxcheck-kr/annual-salary-net-pay-calculator.html" data-keywords="연봉, 월급, 실수령액, 4대보험, 국민연금, 건강보험">
+        <div class="ico" aria-hidden="true">💰</div>
+        <span class="tag">급여 · 4대보험</span>
+        <h3>연봉 실수령액 2026 (2027년 요율 비교)</h3>
+        <p>연봉과 비과세 식대 20만원, 부양가족 수만 넣으면 2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 0.9448%·고용보험 0.9%)과 간이세액표로 월 실수령액을 계산합니다. 2027년 요율과 나란히 비교할 수도 있습니다.</p>
         <span class="go">실수령액 계산하기 →</span>
       </a>
 
-      <a class="card" href="/it-calc/">
-        <div class="ico" aria-hidden="true">🇮🇹</div>
-        <span class="tag">이탈리아 · Forfettario · 2027</span>
-        <h3>Forfettario 2027 시뮬레이터 (IT)</h3>
-        <p>이탈리아 2027년 예산안(DDL Bilancio 2027, 12/3 현재 미확정)의 '이중 한도'를 반영했습니다. 소득세 기준 10만 유로, 부가세 기준 8만 5천 유로, 11만 5천 유로 초과 시 즉시 탈퇴. 업종 계수(40~86%), 5%/15% 대체세, INPS 2026(별도관리 26.07%·장인 4,521.36€ 고정+24%), 35% 감면, 지방세까지 넣어 실수령과 목표 netto 역산을 계산합니다.</p>
-        <span class="go">순수령 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/nl-calc/">
-        <div class="ico" aria-hidden="true">🇳🇱</div>
-        <span class="tag">네덜란드 · Wet DBA · 2027</span>
-        <h3>Wet DBA 위장자영업 진단기 (NL)</h3>
-        <p>네덜란드는 2027년 1월 1일부로 '소프트 랜딩'이 끝나 지각·미납 과태료가 다시 부과되고, 세무조사가 사업장 방문 없이 시작될 수 있습니다. 12문항으로 지휘·자기계산위험·조직내재성 점수를 내고, 2026년 12월 31일 발효되는 저시급 추정조항(시간당 약 €38~39, 법정 €36)을 대조하며, 추징세액과 25/50/100% 가산세 시나리오를 보여 줍니다.</p>
-        <span class="go">리스크 진단하기 →</span>
-      </a>
-
-      <a class="card" href="/br-calc/">
-        <div class="ico" aria-hidden="true">🇧🇷</div>
-        <span class="tag">브라질 · CBS/IBS · 2027</span>
-        <h3>브라질 세제개혁 전환 시뮬레이터 (PT)</h3>
-        <p>2027년 1월 PIS/Cofins가 끝나고 CBS 11,2% + IBS 0,1%가 시작됩니다. 매출·매입과 업종별 30/60% 감면을 넣어 2026 vs 2027 부담, 가격 인상 필요율, 손익분기 매입 비중까지 계산합니다. 포르투갈어.</p>
-        <span class="go">2027 부담 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/se-calc/">
-        <div class="ico" aria-hidden="true">🇸🇪</div>
-        <span class="tag">스웨덴 · ISK · 2026→2027</span>
-        <h3>스웨덴 ISK 30만 크로나 비과세 계산기 (SV)</h3>
-        <p>2027년 ISK 세율이 1.164%로 오릅니다(2026년 1.065%). 4분기 평가액과 입금액으로 자본기반을 구하고, 30만 크로나 비과세, 1월 vs 12월 입금 효과, 주식·펀드 계좌와의 손익분기를 비교합니다.</p>
-        <span class="go">ISK 세금 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/sg-calc/">
-        <div class="ico" aria-hidden="true">🇸🇬</div>
-        <span class="tag">싱가포르 · CPF · 2026.01</span>
-        <h3>싱가포르 CPF $8,000 상한 급여 계산기 (EN)</h3>
-        <p>2026년 1월부터 CPF는 월 $8,000까지, 55~65세는 1.5%p 인상(55~60세 34%, 60~65세 25%). 직원·고용주 CPF, 실수령, 고용주 총비용, $102,000 연간 상한, 2025년 대비 차액과 CPF Transition Offset까지.</p>
-        <span class="go">CPF·실수령 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/dk-calc/">
-        <div class="ico" aria-hidden="true">🇩🇰</div>
-        <span class="tag">덴마크 · 3단계 소득세 · 2026</span>
-        <h3>덴마크 2026 3단계 소득세 실수령 계산기 (DA)</h3>
-        <p>멜렘스카트 7.5%(641,200), 톱스카트 7.5%(777,900), 톱톱스카트 5%(2,592,700). 98개 지방세율과 교회세, 스카텔로프트를 반영해 실수령·한계세율을 계산하고 2025년과 비교합니다.</p>
-        <span class="go">실수령 계산하기 →</span>
-      </a>
-
-
-      <a class="card" href="/no-calc/">
-        <div class="ico" aria-hidden="true">🇳🇴</div>
-        <span class="tag">노르웨이 · Norgespris vs strømstøtte · 2026</span>
-        <h3>Norgespris 40øre vs strømstøtte 계산기 (NO)</h3>
-        <p>노르웨이는 2026년 말까지 전기 40øre/kWh 고정가(Norgespris)와 77øre 초과분 90% 보조(Strømstøtte) 중 하나를 고릅니다. 월 사용량·평균 스팟가·시간 변동을 넣으면 두 제도의 월 청구액과 연간 차액, 손익분기 스팟가(40øre)를 계산합니다. 5,000kWh 상한, 전력세 7,13øre, Enova 1øre, 25% VAT와 2027년 제안(45øre/79øre)까지 반영.</p>
-        <span class="go">전기요금 비교하기 →</span>
-      </a>
-
-      <a class="card" href="/at-calc/">
-        <div class="ico" aria-hidden="true">🇦🇹</div>
-        <span class="tag">오스트리아 · 초과근무 비과세 · Aktivpension 2027</span>
-        <h3>초과근무·Aktivpension 계산기 (DE)</h3>
-        <p>2026년 첫 15시간 초과근무 수당 최대 170€ 비과세(2027년 10시간·120€), 일·공휴일·야간 수당 400€ 풀. 2027년부터 정년 이후 계속근로자는 월 1,250€ 소득공제와 연금보험료 10.25% 면제를 받습니다. 월급·초과근무·가산율을 넣으면 비과세액, 사회보험, 소득세, 실수령과 2026 vs 2027 비교가 나옵니다.</p>
-        <span class="go">실수령 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/ph-calc/">
-        <div class="ico" aria-hidden="true">🇵🇭</div>
-        <span class="tag">필리핀 · CMEPA 주식거래세 0.1%</span>
-        <h3>PSE 주식거래세 원가 계산기 (EN)</h3>
-        <p>2025년 7월 1일부터 필리핀 주식거래세가 0.6%에서 0.1%로 내렸습니다(RA 12214, CMEPA). 매수·매도 수수료 0.25%+12% VAT, PSE 0.005%, SCCP 0.01%, SEC 0.005%, 매도 STT 0.1%를 모두 넣어 왕복 원가, 손익분기 매도가, 0.6% 대비 절감액, 배당 10% 원천세와 미상장주 15% 양도세까지 계산합니다.</p>
-        <span class="go">거래 원가 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/sa-calc/">
-        <div class="ico" aria-hidden="true">🇸🇦</div>
-        <span class="tag">사우디 · GOSI 2026 · ZATCA 2단계</span>
-        <h3>GOSI·ZATCA 2단계 계산기 (EN/AR)</h3>
-        <p>2026년 7월부터 신규가입자 GOSI가 23.5%(직원 10.75%+고용주 12.75%)로 오르고 2028년 25.5%까지 단계 인상됩니다. 45,000리얄 상한, 구·신 트랙, 비사우디 2%를 계산하고, 같은 페이지에서 2022~2025년 VAT 매출로 ZATCA 2단계 통합 웨이브(25차, 2027-02-01)와 벌금표를 확인합니다. 영어·아랍어.</p>
-        <span class="go">급여·웨이브 확인하기 →</span>
-      </a>
-
-      <a class="card" href="/ae-calc/">
-        <div class="ico" aria-hidden="true">🇦🇪</div>
-        <span class="tag">UAE · 법인세 · SBR · EN/AR</span>
-        <h3>UAE Small Business Relief vs 9% 계산기 (EN/AR)</h3>
-        <p>매출이 AED 300만 이하인 UAE 기업·개인사업자는 2029년 12월 31일까지 끝나는 과세기간에 Small Business Relief를 선택하면 과세소득을 0으로 볼 수 있습니다. 표준세율(AED 375,000까지 0%, 초과분 9%)과 나란히 비교하고, 손실 연도에 선택해 잃는 결손금과 프리존 기업의 de minimis(매출 5% 또는 AED 500만 중 작은 금액) 한도까지 영어·아랍어로 계산합니다.</p>
-        <span class="go">법인세 비교하기 →</span>
-      </a>
-
-      <a class="card" href="/thumbcheck/">
-        <div class="ico" aria-hidden="true">🖼️</div>
-        <span class="tag">크롬 확장 · 썸네일</span>
-        <h3>ThumbCheck</h3>
-        <p>유튜브 썸네일을 실제 모바일 피드 크기(168×94)로 줄여 보여 주고, 그 위에 올릴 훅 문구가 배경 픽셀과 얼마나 대비되는지 WCAG 수치로 재어 줍니다. 파일을 끌어다 놓거나 지금 보고 있는 탭의 썸네일을 한 번에 불러옵니다.</p>
-        <span class="go">썸네일 점검하기 →</span>
-      </a>
-
-      <a class="card" href="/quickcalc/">
-        <div class="ico" aria-hidden="true">🕒</div>
-        <span class="tag">크롬 확장 · 프리랜서</span>
-        <h3>QuickCalc</h3>
-        <p>해외 클라이언트와 회의 시간을 서울·뉴욕·런던·도쿄 기준으로 한눈에 맞추고(서머타임 자동 반영), Stripe·PayPal·Fiverr 수수료와 원천징수를 뺀 실제 시급·마진까지 계산합니다. 권한은 저장소 하나뿐입니다.</p>
-        <span class="go">시차·정산 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/aicalc/llms-txt-generator.html">
-        <div class="ico" aria-hidden="true">🤖</div>
-        <span class="tag">AI 검색 · GEO</span>
-        <h3>llms.txt 생성·진단기</h3>
-        <p>ChatGPT·퍼플렉시티·클로드가 내 사이트를 읽을 수 있는지 1초 만에 확인합니다. llmstxt.org v2.1 규격에 맞는 /llms.txt를 만들고, 붙여넣은 robots.txt에서 GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended 차단 여부를 가장 긴 경로 규칙까지 따져 판정합니다.</p>
-        <span class="go">AI 검색 점검하기 →</span>
-      </a>
-
-      <a class="card" href="#about">
-        <div class="ico" aria-hidden="true">🧭</div>
-        <span class="tag">사이트 안내</span>
-        <h3>이 사이트는 무엇인가요?</h3>
-        <p>반복되는 작은 계산과 확인 작업을 매번 새로 만들지 않으려고 모아 둔 개인 프로젝트 페이지입니다. 서버 없이 정적 파일로만 돌아가서 느리지도, 로그인이 필요하지도 않습니다.</p>
-        <span class="go">소개 읽기 →</span>
-      </a>
-    </div>
-
-    <p class="note">※ 모든 도구는 무료이며, 결과는 참고용입니다. B2B 계산기는 영어로 제공됩니다. 세금 계산 결과는 실제 신고·정산 금액과 다를 수 있습니다. 도구끼리는 서로의 페이지 하단에서 연결되어 있으니, 필요할 때 바로 옮겨 다닐 수 있습니다. AI Calc Lab 계산기 전체 목록은 <a href="/aicalc/">AI Calc Lab 허브</a>에서, 사업 운영 계산기는 <a href="/b2b-calc/">B2B Calc Lab</a>에서 한 번에 볼 수 있습니다. 스페인어·프랑스어 계산기는 <a href="/es-calc/">Cifra Lab</a>과 <a href="/fr-calc/">Chiffre Lab</a>에, 벨기에 네덜란드어·프랑스어 계산기는 <a href="/be-calc/">Meerwaarde Lab</a>에, 노르웨이·오스트리아·필리핀·사우디 계산기는 <a href="/no-calc/">Kraftpris Lab</a>·<a href="/at-calc/">AktivPlus Rechner</a>·<a href="/ph-calc/">PSE Cost Lab</a>·<a href="/sa-calc/">GOSI &amp; Fatoora Lab</a>에 있고, 브라질·스웨덴·싱가포르·덴마크 계산기는 각각 <a href="/br-calc/">Simulador 2027</a>·<a href="/se-calc/">ISK-kollen</a>·<a href="/sg-calc/">SG CPF Desk</a>·<a href="/dk-calc/">Lønklar</a>에 있습니다.</p>
-  </section>
-
-  <section id="finds">
-    <h2>쇼츠에서 소개한 꿀템 링크</h2>
-    <p class="sub">유튜브 <b>1분 꿀템연구소</b> 영상 속 상품을 번호로 찾아 쿠팡에서 한 번에 여는 링크 모음입니다.</p>
-    <div class="cards">
-      <a class="card" href="/finds/">
-        <div class="ico" aria-hidden="true">🛍️</div>
-        <span class="tag">쇼츠 · 꿀템 링크</span>
-        <h3>Finds — 1분 꿀템연구소</h3>
-        <p>미니가습기, 전기방석, 손난로, 에그쿠커, 텀블러까지. 영상에 나온 번호(#12)를 검색창에 넣으면 그 상품의 쿠팡 링크로 바로 이동합니다. 영상 공개 당시 가격과 리뷰 수도 함께 정리했습니다.</p>
-        <span class="go">꿀템 링크 모음 보기 →</span>
-      </a>
-
-      <a class="card" href="/finds-en/" data-keywords="finds-en, 1Min Finds Lab, 영어, English, 아마존, Amazon, 상품 리뷰, 데스크">
-        <div class="ico" aria-hidden="true">🇺🇸</div>
-        <span class="tag">신규 · 영어 · 유튜브 · 상품 리뷰</span>
-        <h3>1Min Finds Lab — 영어 상품 허브</h3>
-        <p>영어 쇼츠 채널 1Min Finds Lab에서 소개한 상품 10종을 영어로 다시 쓴 페이지입니다. 영상 60초에 담지 못한 전체 스펙, 구매자가 반복해서 말하는 단점, "사지 말아야 할 사람"까지 적었습니다. 좁은 원룸과 데스크 셋업용 아이템 위주입니다.</p>
-        <span class="go">영어 리뷰 보기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="b2b">
-    <h2>B2B · 사업 운영 계산기 (영문)</h2>
-    <p class="sub">직원 급여와 오버타임, 해외 채용, 현장 견적 마진 — 사업을 운영하는 사람이 매주 다시 계산하는 항목과, 반복 업무를 자동화했을 때 실제로 남는지 계산하는 ROI 계산기를 영어로 만들었습니다. 2026년 요율과 각 벤더의 공개 가격표를 기준으로 하고, 기준 날짜와 출처를 페이지마다 적어 두었습니다.</p>
-
-    <div class="cards">
-      <a class="card" href="/b2b-calc/payment-fee-calculator.html">
+      <a class="card" href="/taxcheck-kr/yearend-card-golden-ratio.html" data-keywords="12월, 카드, 신용카드, 체크카드, 소득공제, 황금비율, 연말정산">
         <div class="ico" aria-hidden="true">💳</div>
-        <span class="tag">영어 · 결제 수수료 · 가격 역산</span>
-        <h3>Payment Fee &amp; Reverse Pricing</h3>
-        <p>Stripe·PayPal·Gumroad·Paddle·Lemon Squeezy 8가지 결제 방식을 같은 판매 건에 나란히 놓고 2026년 공개 요율로 수수료·실수령액·실효 요율을 계산합니다. 해외 카드 비중, 구독 청구 수수료, 원가·월 판매량·고정비까지 반영하고, "N달러를 남기려면 얼마를 받아야 하나"를 결제 방식별로 역산해 줍니다.</p>
-        <span class="go">수수료·역산 계산 →</span>
+        <span class="tag">12월 · 카드 공제</span>
+        <h3>12월 카드 황금비율 계산기</h3>
+        <p>총급여 25% 문턱을 넘겼는지 확인하고, 남은 12월에 신용카드(15%)·체크카드·현금영수증(30%)·전통시장·대중교통(40%) 가운데 어디에 얼마를 써야 소득공제가 가장 커지는지 계산합니다.</p>
+        <span class="go">황금비율 계산하기 →</span>
       </a>
 
-      <a class="card" href="/b2b-calc/saas-annual-billing-calculator.html">
-        <div class="ico" aria-hidden="true">📊</div>
-        <span class="tag">영어 · SaaS 연간결제 · 손익분기 이탈률</span>
-        <h3>SaaS Annual Billing &amp; Break-even Churn</h3>
-        <p>월 구독 $49 고객에게 "2개월 무료"와 "20% 할인" 중 무엇이 유리한지, 월간 이탈률을 기준으로 계산합니다. 연간 전환 첫날 들어오는 현금, Stripe 수수료를 뺀 12·24개월 누적 실수령액, 할인별 손익분기 이탈률, 고객당 LTV와 CAC 회수 시점, 12개월 현금흐름 차트까지 한 화면에 보여 줍니다.</p>
-        <span class="go">연간결제 시뮬레이션 →</span>
+      <a class="card" href="/taxcheck-kr/severance-unemployment-calculator.html" data-keywords="퇴직금, 실업급여, 구직급여, 연차수당, 퇴사, 이직">
+        <div class="ico" aria-hidden="true">📄</div>
+        <span class="tag">퇴직 · 실업급여 · 연차수당</span>
+        <h3>퇴직금·실업급여·연차수당 계산기</h3>
+        <p>평균임금과 근속연수로 퇴직금을, 이직 전 평균임금과 고용보험 가입기간으로 구직급여(일 하한 68,480원)를, 미사용 연차로 연차수당을 한 번에 계산합니다. 퇴사·이직 전에 미리 확인하세요.</p>
+        <span class="go">퇴직 정산 계산하기 →</span>
       </a>
 
-
-      <a class="card" href="/b2b-calc/saas-exit-valuation-calculator.html">
-        <div class="ico" aria-hidden="true">🏆</div>
-        <span class="tag">영어 · SaaS 매각 밸류에이션 · 2026 마켓 기준</span>
-        <h3>SaaS Exit Valuation &amp; 90-Day Plan</h3>
-        <p>MRR과 SDE, 성장률, 월 이탈률, 트래픽 채널, 창업자 주당 투입시간을 넣으면 2026년 실제 거래 배수(SDE 2.5~4배, ARR 배수 함께 표시)로 매각가를 보수·기준·상단 세 구간으로 계산합니다. 0~100점 밸류에이션 점수와 항목별 가점·감점, Acquire.com·Flippa·Quiet Light·FE International의 중개 수수료와 에스크로를 뺀 실수령액, 가격을 끌어올리는 90일 체크리스트를 달러 금액순으로 보여 줍니다.</p>
-        <span class="go">매각가 진단 →</span>
-      </a>
-      <a class="card" href="/b2b-calc/no-tax-tips-overtime-calculator.html">
-        <div class="ico" aria-hidden="true">💵</div>
-        <span class="tag">미국 · 2026 팁·초과근무 비과세</span>
-        <h3>Tips &amp; Overtime Tax Saver</h3>
-        <p>2025~2028년에 적용되는 팁 공제(최대 $25,000)와 초과근무 공제(최대 $12,500, 부부 합산 $25,000)로 연방 소득세가 실제로 얼마나 줄어드는지 계산합니다. MAGI $150,000($300,000)을 넘으면 $1,000당 $100씩 줄어드는 축소 구간, 초과근무 수당 전체가 아니라 1.5배 중 할증 0.5배만 공제된다는 규칙, 그리고 FICA 7.65%와 대부분의 주세는 그대로라는 점까지 함께 보여 줍니다.</p>
-        <span class="go">절세액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/payroll-overtime-calculator.html">
-        <div class="ico" aria-hidden="true">🧾</div>
-        <span class="tag">급여 · 오버타임</span>
-        <h3>Payroll &amp; Overtime Cost</h3>
-        <p>시급과 주당 근무·오버타임 시간을 넣으면 주·월·연 급여와 고용주 부담(FICA 7.65%, FUTA, 주 실업보험)까지 계산합니다. 오버타임 한 시간이 실제로 얼마인지, 파트타임 채용과 비교하면 어느 쪽이 싼지도 보여 줍니다.</p>
-        <span class="go">계산해 보기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/global-hire-cost-calculator.html">
-        <div class="ico" aria-hidden="true">🌏</div>
-        <span class="tag">해외 채용 · EOR</span>
-        <h3>Global Hire Cost</h3>
-        <p>필리핀·인도·브라질·멕시코·미국·영국·독일 7개국의 2026년 고용주 부담률과 EOR 수수료($599/인·월)를 더해 한 명을 채용하는 실제 연간 비용을 계산합니다. 현지 법인을 세웠을 때와 비교해 손익분기 인원까지 보여 줍니다.</p>
-        <span class="go">비용 비교하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/eor-vs-entity-vs-contractor-calculator.html">
-        <div class="ico" aria-hidden="true">🌍</div>
-        <span class="tag">해외 채용 · 3가지 방식 비교</span>
-        <h3>EOR vs Local Entity vs Contractor</h3>
-        <p>같은 한 명을 세 가지 방식으로 채용했을 때의 1년·3년 총비용을 나란히 계산합니다. 독일·영국·캐나다·미국·인도·브라질·멕시코·필리핀 8개국의 2026년 고용주 부담률(브라질 62%, 멕시코 32%, 독일 21.3%), EOR 수수료 $599, 현지 법인 설립비·연간 유지비, 계약직 프리미엄을 반영합니다. 현지 법인이 EOR보다 싸지는 손익분기 인원(기본값 3년 3.2명)과 1~10명 표, "계약직이 EOR와 같아지는 프리미엄"까지 보여 주고, 오분류 리스크·상시거점·해지 비용을 8행 체크표로 정리했습니다.</p>
-        <span class="go">세 방식 비교하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/field-service-margin-calculator.html">
-        <div class="ico" aria-hidden="true">🔧</div>
-        <span class="tag">현장 서비스 · 견적</span>
-        <h3>Field Service Margin</h3>
-        <p>자재비, 현장 작업 시간, 이동 시간, 인건비, 월 고정비를 넣으면 목표 마진을 남기는 견적가와 손익분기 가격을 계산합니다. 마크업 35%가 마진 25.9%에 불과하다는 함정도 숫자로 확인할 수 있습니다.</p>
-        <span class="go">견적 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/aicalc/b2b-automation-roi.html">
-        <div class="ico" aria-hidden="true">⚙️</div>
-        <span class="tag">자동화 · ROI</span>
-        <h3>Workflow Automation ROI</h3>
-        <p>반복 업무에 드는 인건비(급여의 1.2~1.4배 로드 코스트)와 자동화 구독료를 나란히 놓고, 1년에 얼마가 남는지·구독료가 몇 달이면 회수되는지 계산합니다. 커버리지를 ±15%p 흔들어도 남는지까지 보여 줍니다.</p>
-        <span class="go">ROI 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/eu-ai-act-checker.html">
-        <div class="ico" aria-hidden="true">⚖️</div>
-        <span class="tag">EU AI Act · 투명성 고지</span>
-        <h3>EU AI Act Article 50 Checker</h3>
-        <p>챗봇·음성 에이전트·AI 콘텐츠에 어떤 투명성 의무가 적용되는지 8문항 3분으로 확인합니다. 2026년 12월 2일 기계판독 마킹 유예 종료를 반영하고, 무료 고지 문구를 영·독·프·스페인어로 제공합니다.</p>
-        <span class="go">3분 진단하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/eaa-ada-accessibility-checker.html">
-        <div class="ico" aria-hidden="true">♿</div>
-        <span class="tag">EAA · ADA · WCAG 2.1 AA</span>
-        <h3>EAA &amp; ADA Accessibility Checker</h3>
-        <p>HTML 소스를 붙여넣으면 규제기관·원고 측 변호사가 가장 먼저 지적하는 접근성 오류 10가지를 즉시 찾아내고, 고칠 코드를 함께 보여줍니다. 이어서 EU EAA·미국 ADA용 접근성 선언문을 영·독·프·스페인어로 생성합니다. 브라우저에서만 처리됩니다.</p>
-        <span class="go">내 페이지 검사하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/property-tax-appeal-calculator.html">
-        <div class="ico" aria-hidden="true">🏡</div>
-        <span class="tag">미국 재산세 · 50개 주</span>
-        <h3>재산세 이의신청 절세 계산기</h3>
-        <p>고지서의 공시가와 주변 실거래 3건만 넣으면 평당 단가 기준 적정 시장가치, 과다평가 금액, 요청할 공시가, 연간·3년 절세액이 바로 나옵니다. 세무 대행사 수수료(25~50%)와 $29 DIY 비용도 나란히 비교하고, 50개 주별 이의신청 기관·마감 시점·평가율 안내와 무료 이의신청 요지 문단까지 제공합니다. 영어·스페인어 지원.</p>
-        <span class="go">내 재산세 점검하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/security-deposit-damages-calculator.html">
-        <div class="ico" aria-hidden="true">🔑</div>
-        <span class="tag">미국 · 보증금 미반환 · 50개 주</span>
-        <h3>보증금 미반환 배상 계산기</h3>
-        <p>미국은 주마다 집주인이 보증금을 돌려주거나 항목별 정산서를 보내야 하는 기한이 14~60일로 다르고, 대부분 주가 기한을 넘기면 2배 또는 3배의 법정 배상을 더합니다. 이사 날짜와 못 받은 금액을 넣으면 기한 날짜, 며칠 지났는지, 인용할 법조문과 함께 2·3배 배상 상한, 소액재판 한도, 그리고 바로 보낼 수 있는 내용증명 문안까지 나옵니다.</p>
-        <span class="go">배상액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/snowflake-cost-calculator.html">
-        <div class="ico" aria-hidden="true">❄️</div>
-        <span class="tag">Snowflake · FinOps · 24개 리전</span>
-        <h3>Snowflake Auto-Suspend 절감 계산기</h3>
-        <p>Snowflake 웨어하우스의 기본 자동 정지 시간은 600초라, 5분마다 조회하는 대시보드는 하루 종일 크레딧을 씁니다. 웨어하우스 크기·에디션·리전·쿼리 주기를 넣으면 2026년 11월 20일 단가 기준 월 비용과 60초 설정 시 절감액을, 재개 최소 60초 과금까지 반영해 계산합니다. 오히려 손해가 되는 쿼리 주기까지 표시합니다.</p>
-        <span class="go">절감액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/quarterly-estimated-tax-calculator.html">
-        <div class="ico" aria-hidden="true">🗓️</div>
-        <span class="tag">미국 · 1099 · 2026~2027</span>
-        <h3>1099 분기별 예납세 계산기</h3>
-        <p>1099 소득에는 원천징수가 없어 4월 15일·6월 15일·9월 15일·익년 1월 15일, 네 번 나눠 냅니다. 순이익을 넣으면 자영업세(92.35%×15.3%), 199A QBI 공제 후 연방소득세, 안전항(올해 90% vs 작년 100%/110%), 분기별 납부액, 그리고 1월 15일 4분기 마감까지 남은 날짜를 계산합니다.</p>
-        <span class="go">분기 납부액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/s-corp-tax-savings-calculator.html">
-        <div class="ico" aria-hidden="true">🏦</div>
-        <span class="tag">미국 · S-Corp · 2026~2027</span>
-        <h3>S-Corp 절세액·손익분기 계산기</h3>
-        <p>S-법인은 이익의 15.3%를 아껴 주지 않습니다. 아껴 주는 것은 급여분의 15.3%뿐입니다. 순이익·합리적 급여·배우자 등 다른 W-2 소득·주를 넣으면 자영업세(92.35% 기준)가 FICA로 바뀌면서 줄어드는 세금, 199A QBI 공제의 임금 한도와 서비스업 단계적 소멸, 캘리포니아 1.5%·일리노이 1.5%·뉴욕·뉴저지·매사추세츠의 법인 단계 세금, 회계·급여 비용까지 반영한 순절세액과 손익분기 이익을 계산합니다.</p>
-        <span class="go">절세액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/uk-mtd-2027-checker.html">
-        <div class="ico" aria-hidden="true">🇬🇧</div>
-        <span class="tag">영국 · HMRC MTD · 2026~2028</span>
-        <h3>영국 Making Tax Digital 2027 판정기</h3>
-        <p>2027년 4월 6일부터 2025/26년 매출 3만 파운드 초과 개인사업자·집주인은 디지털 장부와 분기 4회 신고가 의무입니다. 3개년 소득을 넣으면 시작일과 남은 날짜, 4개 분기 마감일(8/7·11/7·2/7·5/7), 2027년 4월에 끝나는 면제 사유, 첫해 벌점 유예까지 한 번에 확인합니다.</p>
-        <span class="go">대상 여부 확인하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/uk-dividend-cgt-tax-calculator.html" data-keywords="영국, 배당세, 양도소득세, CGT, dividend tax, capital gains tax, ISA, 2026/27, HMRC">
-        <div class="ico" aria-hidden="true">📈</div>
-        <span class="tag">영국 · HMRC · 2026/27</span>
-        <h3>영국 배당세·양도차익(CGT) 계산기</h3>
-        <p>2026년 4월 6일부터 배당 기본세율이 8.75%에서 10.75%, 고세율이 33.75%에서 35.75%로 올랐고 £500 배당 공제는 그대로입니다. 연봉·배당·양도차익을 넣으면 소득세와 CGT를 따로 계산하고, £3,000 연간 공제를 넘는 부분의 18%/24% 구간, £100,000~£125,140의 60% 테이퍼, ISA에 담았다면 아꼈을 세금까지 보여 줍니다.</p>
-        <span class="go">계산하기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/social-security-break-even-calculator.html" data-keywords="사회보장, 사회보장연금, social security, 수령나이, 62세, 67세, 70세, 은퇴, 연금, earnings test">
-        <div class="ico" aria-hidden="true">⏳</div>
-        <span class="tag">신규 · 미국 · 사회보장 · 수령 나이</span>
-        <h3>미국 사회보장 62·67·70세 손익분기 계산기</h3>
-        <p>완전 은퇴 연령(FRA) 수령액을 넣으면 62세·67세·70세의 월 수령액과, 두 나이의 누적 수령액이 역전되는 시점(62 vs 67은 78년 8개월)을 월 단위로 계산합니다. 예상 수명까지 받는 총액, 수령 중 일할 때 소득이 깎이는 2027년 소득 시험까지 함께 보여 줍니다. 영어로 제공됩니다.</p>
-        <span class="go">손익분기 확인 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/amazon-fba-vs-fbm-margin-calculator.html" data-keywords="FBA, FBM, 아마존, Amazon, 셀러, 마진, 물류비, 보관료, referral fee">
-        <div class="ico" aria-hidden="true">🛒</div>
-        <span class="tag">신규 · 미국 · 아마존 · 2026 요금표</span>
-        <h3>Amazon FBA vs FBM 마진 계산기 (2026)</h3>
-        <p>2026년 미국 요금표로 추천 수수료(referral fee), 성수기·비수기 처리비와 3.5% 연료 할증, 월 보관료, 장기 재고 할증, 반품, ACOS에 $0.99 개인 판매 플랜까지 넣어 개당 순마진과 월·연 이익을 계산합니다. 아마존 물류(FBA)와 직접 배송(FBM) 중 어느 쪽이 유리한지, 손익분기 판매가까지 나란히 보여 줍니다. 영어로 제공됩니다.</p>
-        <span class="go">FBA·FBM 비교 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/payment-processor-comparison-2026.html" data-keywords="Stripe, Gumroad, Paddle, Lemon Squeezy, 결제 수수료, MoR, merchant of record, 실효 요율">
-        <div class="ico" aria-hidden="true">⚖️</div>
-        <span class="tag">신규 · 결제 수수료 · 2026 요율</span>
-        <h3>결제 대행사 비교 2026 — Stripe·Gumroad·Paddle·Lemon Squeezy</h3>
-        <p>같은 한 건의 판매를 네 결제 대행사에 넣어 센트 단위 수수료와 실효 요율을 나란히 비교합니다. Gumroad의 10% + 50¢에 카드 처리비, Paddle의 세금 포함 금액 기준 과금, Lemon Squeezy 정리(wind-down) 일정까지 2026년 공개 요율로 반영하고, 판매자 대신 세금을 신고하는 MoR 프리미엄이 얼마인지 보여 줍니다. 영어로 제공됩니다.</p>
-        <span class="go">수수료 비교 →</span>
-      </a>
-
-      <a class="card" href="/eu-trade-calc/">
-        <div class="ico" aria-hidden="true">🇪🇺</div>
-        <span class="tag">EU · 통관·규제</span>
-        <h3>Trade Lab — EU 규제 계산기 5종</h3>
-        <p>CBAM 탄소세·EUDR 산지 지도 검증에 이어, 2027년 2월 의무화되는 배터리 여권(QR·JSON-LD), 2027년 12월 CRA 소프트웨어 SBOM, PPWR 포장 빈공간 50%·EPR 27개국까지 한 사이트에 모았습니다. 영어·독일어·프랑스어·스페인어.</p>
-        <span class="go">EU 도구 5종 보기 →</span>
-      </a>
-
-      <a class="card" href="/eu-trade-calc/battery-dpp-generator.html">
-        <div class="ico" aria-hidden="true">🔋</div>
-        <span class="tag">배터리 여권 · 2027.02.18</span>
-        <h3>EU 배터리 여권 생성기</h3>
-        <p>LMT·2kWh 초과 산업용·EV 배터리는 2027년 2월 18일부터 QR로 접근하는 전자 여권이 필요합니다. Annex XIII 공개 데이터 입력 → 고유식별자 검증, 브라우저에서 바로 만드는 스캔 가능한 QR(PNG/SVG), 리졸버용 JSON-LD까지. 탄소발자국·재활용 함량은 별도 일정으로 구분 표시.</p>
-        <span class="go">여권 만들기 →</span>
-      </a>
-
-      <a class="card" href="/eu-trade-calc/cra-sbom-generator.html">
-        <div class="ico" aria-hidden="true">📦</div>
-        <span class="tag">CRA · SBOM 2027.12.11</span>
-        <h3>CRA SBOM 생성기</h3>
-        <p>EU 사이버복원력법(CRA)은 최소 상위 의존성에 대한 기계판독 가능 SBOM을 요구합니다. package.json·lockfile·requirements.txt·pyproject.toml·composer.json·go.mod를 붙여 넣으면 CycloneDX 1.6과 SPDX 2.3으로 변환하고, 직접/간접 의존성과 5년 지원기간까지 계산합니다. 코드는 전송되지 않습니다.</p>
-        <span class="go">SBOM 만들기 →</span>
-      </a>
-
-      <a class="card" href="/eu-trade-calc/ppwr-packaging-checker.html">
-        <div class="ico" aria-hidden="true">📮</div>
-        <span class="tag">PPWR · 포장 2030</span>
-        <h3>PPWR 포장 빈공간·EPR 진단기</h3>
-        <p>2025/40 포장규정의 빈공간 상한은 40%가 아니라 <b>50%</b>, 시점도 2026년 8월이 아니라 2030년 1월입니다. 완충재까지 빈공간으로 계산하는 Art. 24 방식, 2028년부터의 판매포장 규칙, 27개 회원국 EPR 등록기관·운영기구 표를 한 번에 확인합니다.</p>
-        <span class="go">포장 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/de-rechner/minijob-603-rechner.html">
-        <div class="ico" aria-hidden="true">💶</div>
-        <span class="tag">독일 · 2026 최저임금</span>
-        <h3>Minijob 603 € · Midijob 2,000 € 계산기</h3>
-        <p>2026년 최저임금 13.90 €로 Minijob 상한이 603 €(연 7,236 €)로 올랐습니다. 실수령액, 근로자 부담, 사업주 부담(상업 31.17%·가정 14.62%), Übergangsbereich 603.01~2,000 €의 축소 기여 기준액(§20 Abs. 2a SGB IV)까지 독일어로 계산합니다.</p>
-        <span class="go">독일어 계산기 열기 →</span>
-      </a>
-
-      <a class="card" href="/de-rechner/elterngeld-175k-rechner.html">
-        <div class="ico" aria-hidden="true">👶</div>
-        <span class="tag">독일 · 2026 · 175,000 € 한도</span>
-        <h3>Elterngeld 2026 · 175,000 € 판정 계산기</h3>
-        <p>2025년 4월 1일 이후 출생아부터 부부·단독 모두 전년 과세소득(zu versteuerndes Einkommen) 175,000 € 이하면 Elterngeld를 받습니다. 1 €만 넘어도 전액 0원이 되는 조건을 먼저 판정하고, 출산 전 월 순소득의 65~67%(최소 300 €·최대 1,800 €), 형제 보너스(10%·최소 75 €), 다태아 가산(추가 아이당 300 €), Basiselterngeld와 Elterngeld Plus(최대 24개월·900 €)를 독일어로 계산합니다.</p>
-        <span class="go">독일어 계산기 열기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/529-to-roth-ira-calculator.html" data-keywords="529, 로스 IRA, 롤오버, 대학저축, 교육비, 은퇴, 절세, 35,000달러, roth ira, 529 plan, rollover, college savings, education, retirement, backdoor">
-        <div class="ico" aria-hidden="true">🎓</div>
-        <span class="tag">미국 · 2026 · $35,000 평생 한도</span>
-        <h3>529 → Roth IRA Rollover</h3>
-        <p>15년 이상 유지한 529 교육저축의 오래된 자금을 수혜자 본인의 Roth IRA로 옮기는 계산기입니다. 2026년 한도는 $7,500(50세 이상 $8,600), 평생 $35,000이고, 수혜자의 근로소득과 최근 5년 납입액이 한도를 다시 줄입니다. 올해 옮길 수 있는 금액, $35,000을 채우는 연도별 일정, 은퇴 시 비과세 자산, 비적격 인출 때의 10% 페널티와 소득세까지 한 번에 보여 줍니다.</p>
-        <span class="go">미국 529 롤오버 계산기 열기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/tfsa-rrsp-calculator.html" data-keywords="캐나다, TFSA, RRSP, 테파, 알알에스피, 노후, 은퇴, 연금, 절세, 저축, canada, tfsa, rrsp, retirement, pension, savings">
-        <div class="ico" aria-hidden="true">🍁</div>
-        <span class="tag">캐나다 · 2026 · TFSA 누적한도 · RRSP 환급</span>
-        <h3>Canada TFSA &amp; RRSP Calculator</h3>
-        <p>2026년 TFSA 한도는 $7,000, 2009년부터 18세 이상 거주자였다면 누적 $109,000입니다. 18세가 된 해와 거주 시작 연도, 기납입액·인출액을 넣으면 남은 한도를 계산하고, RRSP 한도(전년 소득의 18%, 상한 $33,810)와 연방·주 합산 한계세율로 환급액을 보여 줍니다. 환급금을 TFSA에 재투자했을 때 RRSP가 유리한 은퇴 세율 손익분기점까지 10개 주 세율로 계산합니다.</p>
-        <span class="go">캐나다 절세 계산기 열기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html" data-keywords="캐나다, FHSA, HBP, 주택구입, 생애최초, RRSP, 다운페이, 집, 절세, canada, fhsa, home buyers plan, hbp, down payment, first home">
+      <a class="card" href="/taxcheck-kr/real-estate-tax-calculator.html" data-keywords="부동산, 취득세, 양도세, 양도소득세, 중개보수, 장기보유특별공제">
         <div class="ico" aria-hidden="true">🏠</div>
-        <span class="tag">캐나다 · 2026 · FHSA $40,000 · HBP $60,000</span>
-        <h3>Canada FHSA vs Home Buyers' Plan</h3>
-        <p>생애최초 주택저축계좌(FHSA)는 연 $8,000·평생 $40,000까지 넣고 적격 인출은 세금도, 상환 의무도 없습니다. RRSP 주택구입자금제도(HBP)는 $60,000까지 빌려주는 대신 15년간 갚아야 합니다. 소득·주·매입 시점·연간 저축액을 넣으면 FHSA 단독 / HBP 단독 / 병행 세 가지 경로의 다운페이 금액, 연방·주 합산 한계세율 기준 소득공제 환급액, 상환 시작 연도와 연간 상환액을 비교합니다.</p>
-        <span class="go">캐나다 FHSA 계산기 열기 →</span>
+        <span class="tag">부동산 · 취득·양도세</span>
+        <h3>부동산 취득세·양도소득세 계산기</h3>
+        <p>살 때의 취득세·지방교육세·농어촌특별세(생애최초 감면 포함)와 팔 때의 양도소득세(12억 비과세·고가주택 안분·장기보유특별공제·다주택 중과 2026~2029년 비교), 중개보수를 한 화면에서 계산합니다.</p>
+        <span class="go">부동산 세금 계산하기 →</span>
       </a>
 
-      <a class="card" href="/cz-calc/" data-keywords="체코, 체코어, czech, cz, cs, pausalni dan, 단일정액세, 정액세, 실비경비, vydajove pausaly, osvc, 개인사업자, 자영업, 사회보험, 건강보험, 2027, 2026">
-        <div class="ico" aria-hidden="true">🇨🇿</div>
-        <span class="tag">체코 · Paušální daň · 2027.01.10</span>
-        <h3>체코 단일정액세(paušální daň) vs. 80/60/40 % 실비경비 (CS)</h3>
-        <p>체코 개인사업자(OSVČ)가 2027년 1월 10일까지 골라야 하는 단일정액세와 실비경비 공제 중 유리한 쪽을 한 화면에서 비교합니다. 2027년 월 정액 I. pásmo 9,661 Kč·II. 16,745 Kč·III. 27,139 Kč, 소득세 15/23 %·기본공제 30,840 Kč·자녀 15,204/22,320/27,840 Kč·배우자 24,840 Kč, 사회보험 29.2 %(55 %)·건강보험 13.5 %(50 %)와 최저 납부액, 매출 구간별 손익분기를 반영했고 2026년 7월 I. pásmo 소급 인하(9,984 → 9,162 Kč)도 표시합니다. 체코어.</p>
-        <span class="go">계산해 보기 →</span>
-      </a>
-
-      <a class="card" href="/b2b-calc/">
-        <div class="ico" aria-hidden="true">🧮</div>
-        <span class="tag">전체 보기</span>
-        <h3>B2B Calc Lab</h3>
-        <p>급여·오버타임, 해외 채용, 현장 견적부터 2026년 팁·초과근무 공제, EU AI Act, 접근성 검사, 재산세 이의신청, 미국 보증금 배상, Snowflake 비용, 영국 MTD까지 한 페이지에 모아 둔 허브입니다. 각 계산기의 기준 연도와 출처, 어떤 상황에 쓰는지도 함께 정리해 두었습니다.</p>
-        <span class="go">세 계산기 한 번에 보기 →</span>
+      <a class="card" href="/taxcheck-kr/inheritance-gift-tax-calculator.html" data-keywords="상속세, 증여세, 배우자공제, 혼인공제, 출산공제, 사전증여">
+        <div class="ico" aria-hidden="true">📜</div>
+        <span class="tag">상속 · 증여세</span>
+        <h3>상속세·증여세 계산기</h3>
+        <p>배우자공제 5억~30억, 혼인·출산 공제 1억, 10년간 증여 합산과 5단계 세율로 상속·증여세를 계산합니다. 증여 시점을 바꾸면 세액이 얼마나 달라지는지도 비교할 수 있습니다.</p>
+        <span class="go">상속·증여세 계산하기 →</span>
       </a>
     </div>
   </section>
 
+  <section id="more-tax" aria-labelledby="more-tax-title">
+    <h2 id="more-tax-title">상황별 세금 계산기 — 내 경우에 맞는 것부터</h2>
+    <p class="sub">대표 계산기로 갈래를 잡았다면, 아래에서 내 상황에 맞는 계산기로 바로 들어가세요.</p>
 
-  <section id="guides" class="prose">
-    <h2>분야별 활용 가이드 — 무엇을 언제 써야 하나</h2>
-    <p>도구가 100개나 되면 오히려 고르기 어려울 수 있습니다. 아래 네 묶음만 기억하면 필요한 계산기를 바로 찾을 수 있습니다. 각 묶음의 2026~2027년 변경점도 함께 정리했습니다.</p>
-
-    <h3>1. 한국 세금·노동 — 월급과 1년 정산이 걸린 계산</h3>
-    <p>직장인이라면 1년에 두 번, 12월과 2월에 이 묶음을 씁니다. 12월에는 카드 사용 비율과 연금저축 납입액을 조정해 과세표준을 낮추고, 2월 연말정산에서는 실제 환급액을 확인합니다. 이직·퇴사를 앞두면 퇴직금과 실업급여를, 프리랜서로 일한다면 3.3% 원천징수와 5월 종합소득세를 같은 묶음에서 계산합니다.</p>
-    <p>2026년에 가장 크게 바뀐 것은 4대보험입니다. 국민연금 보험료율이 9%에서 9.5%로 올라 근로자 부담이 4.5%에서 4.75%가 됐고, 건강보험료율도 7.09%에서 7.19%, 장기요양보험료율이 0.9182%에서 0.9448%로 인상됐습니다. 고용보험은 1.8%(근로자 0.9%)로 동결이지만, 연봉 5,000만원 기준으로 4대보험이 한 달 1만원 안팎 더 빠집니다. 소득세는 2026년 2월 27일 개정된 근로소득 간이세액표를 그대로 쓰므로, 급여명세서의 소득세와 계산 결과가 거의 일치합니다.</p>
-    <ul>
-      <li><strong>2026~2027 체크포인트:</strong> 연봉 실수령액은 2026년 요율·간이세액표, 연말정산은 2026년 귀속(2027년 1~2월 정산) 기준입니다.</li>
-      <li>국민연금 기준소득월액 상한은 2026년 7월~2027년 6월 659만원이라, 월급이 그보다 높으면 국민연금은 더 늘지 않습니다.</li>
-      <li>프리랜서 경비율은 2025년 귀속 고시를, 2026년 귀속 신고는 2027년 3월 고시를 적용해야 합니다.</li>
+    <ul class="chips">
+      <li><a href="/taxcheck-kr/yearend-refund-calculator.html">13월의 월급 <small>환급금·지급 시기</small></a></li>
+      <li><a href="/taxcheck-kr/card-deduction-calculator.html">신용카드 소득공제 <small>25% 문턱·한도</small></a></li>
+      <li><a href="/taxcheck-kr/medical-expense-deduction.html">의료비 세액공제 <small>3% 문턱·700만원</small></a></li>
+      <li><a href="/taxcheck-kr/midyear-joiner-yearend.html">중도입사자 연말정산 <small>전 직장 합산</small></a></li>
+      <li><a href="/taxcheck-kr/salary-5000-yearend.html">총급여 5,000만원 <small>환급액 시뮬레이션</small></a></li>
+      <li><a href="/taxcheck-kr/yearend-tax-credit-guide.html">월세·카드 공제 <small>얼마 돌려받나</small></a></li>
+      <li><a href="/taxcheck-kr/33-percent-refund-calculator.html">3.3% 프리랜서 <small>5월 종합소득세</small></a></li>
+      <li><a href="/taxcheck-kr/freelancer-bookkeeping-vs-expense-rate.html">경비율 vs 간편장부 <small>프리랜서 세금</small></a></li>
+      <li><a href="/taxcheck-kr/side-job.html">N잡러 부가세 <small>간이 vs 일반</small></a></li>
+      <li><a href="/taxcheck-kr/creator.html">크리에이터 실수령 <small>애드센스·쿠팡</small></a></li>
+      <li><a href="/taxcheck-kr/margin.html">셀러 마진 <small>쿠팡·스마트스토어</small></a></li>
     </ul>
-
-    <h3>2. 미국 B2B·인건비 — 채용과 급여의 실제 원가</h3>
-    <p>미국에서 사람을 쓰거나 미국 팀과 일한다면, 법정 최저선을 먼저 확인해야 합니다. 오버타임은 연방법(FLSA)이 주 40시간 초과분에 1.5배를 요구하고, 캘리포니아는 여기에 하루 기준을 더해 8시간 초과 1.5배·12시간 초과 2배를 적용합니다. 같은 44시간이라도 캘리포니아는 12시간, 텍사스는 4시간이 오버타임이 되어 주급이 달라집니다. 채용을 결정할 때는 급여 자체보다 4대보험·고용세·복지까지 포함한 총원가로 비교해야 하고, 1099 계약자와 W-2 직원은 세금 부담 주체가 달라 같은 금액으로 비교할 수 없습니다.</p>
-    <p>2026년 기준으로 연방 면제(화이트칼라) 연봉 기준은 주당 684달러(연 35,568달러)로 유지됐습니다. 2024년 인상 규정이 법원에서 무효가 된 뒤 이 수준이 그대로 이어지고 있습니다. 반면 캘리포니아는 연 70,304달러, 뉴욕은 뉴욕시·롱아일랜드·웨스트체스터 66,300달러, 워싱턴은 80,168.40달러로 주별 기준이 훨씬 높습니다. 직함이 매니저여도 이 기준을 못 넘으면 오버타임을 지급해야 합니다.</p>
-    <ul>
-      <li><strong>2026~2027 체크포인트:</strong> 2026년부터 미국 브로커는 가상자산 거래를 1099-DA로 국세청에 보고합니다. 2026년 이전에 매수한 자산은 취득원가가 비어 있어, 그대로 두면 양도차익이 과대 계상됩니다.</li>
-      <li>팁·오버타임 소득 공제(IRC §224·§225)는 2025~2028년 적용되며, 팁 최대 25,000달러·오버타임 최대 12,500달러(부부 25,000달러) 한도와 고소득 구간 감액이 붙습니다.</li>
-      <li>주별 최저임금은 인상 시기가 달라(대부분 1월, 플로리다처럼 9월인 곳도 있음) 인건비 계산 전에 해당 주 노동부 고시를 확인하세요.</li>
-    </ul>
-
-    <h3>3. 유럽·글로벌 규제 — 2026년에 문이 닫히는 것들</h3>
-    <p>유럽은 2026년을 기점으로 규제가 ‘선언’에서 ‘집행’으로 넘어갑니다. EU 탄소국경조정제도(CBAM)는 2026년 1월 1일부터 확정 체계로 전환되어, 철강·알루미늄·시멘트·비료·전력·수소를 EU로 들여오는 기업은 배출량 산정과 인증서 비용을 준비해야 합니다. EU AI Act 제50조의 투명성 의무도 2026년 8월 2일부터 적용되어, 챗봇·생성형 콘텐츠·딥페이크에 AI 사용 사실을 표시해야 합니다. 전자세금계산서 의무화도 국가별로 시차를 두고 시행 중이라, 독일·프랑스·스페인·폴란드에 거래처가 있다면 발행·수취 형식(XRechnung, Factur-X, Verifactu, KSeF)을 미리 맞춰야 합니다.</p>
-    <p>이 묶음의 계산기는 “우리 회사가 대상인가”를 먼저 판정하고, 대상이면 필요한 수치(배출량, 매출 비중, 접근성 위반 항목)를 계산하는 순서로 쓰면 됩니다. 대상 여부를 잘못 판단하면 과태료보다 거래 중단이 먼저 오기 때문에, 진단기를 통과한 결과를 증빙 자료로 남겨 두는 편이 안전합니다.</p>
-    <ul>
-      <li><strong>2026~2027 체크포인트:</strong> CBAM 확정 체계 개시(2026년 1월), EU AI Act 제50조 적용(2026년 8월), 폴란드 KSeF·프랑스 Factur-X 등 전자세금계산서 단계적 의무화.</li>
-      <li>유럽접근성법(EAA)은 2025년 6월부터 시행 중이라, 2026년에는 이미 ‘신규 서비스’가 아니라 ‘기존 서비스’까지 점검 대상입니다.</li>
-      <li>일본은 2026년 ‘연수입의 벽’ 제도 변경으로 사회보험 가입 기준이 달라져, 파트타임 인건비 계산에 영향을 줍니다.</li>
-    </ul>
-
-    <h3>4. 크리에이터·콘텐츠 수익 — 플랫폼이 떼고 남는 돈</h3>
-    <p>유튜브·틱톡·트위치·Etsy 같은 플랫폼의 수익은 ‘조회수 × 단가’로 끝나지 않습니다. 광고 단가(RPM)는 국가·카테고리·시청 시간에 따라 달라지고, 플랫폼 수수료와 환율, 원천징수가 차례로 빠집니다. 쇼츠·릴스는 세이프존 밖에 자막이 걸리면 노출이 줄어들기 때문에, 제작 단계에서 안전 영역을 확인하는 것만으로도 같은 영상의 성과가 달라집니다. AI 보이스나 영상 생성 도구를 쓴다면 크레딧 단가와 재생성 비용까지 원가에 넣어야 실제 마진이 보입니다.</p>
-    <p>이 묶음은 “이번 달 얼마 벌었나”보다 “다음 달에 무엇을 바꿔야 하나”를 보는 데 씁니다. 수익 계산기로 채널별 실수령을 비교하고, 세이프존 체커로 제작 규격을 맞추고, AI 비용 계산기로 제작 원가를 확인하는 순서입니다.</p>
-    <ul>
-      <li><strong>2026~2027 체크포인트:</strong> 플랫폼 수수료와 광고 단가는 수시로 바뀌므로 분기마다 계산기를 다시 돌려 비교하세요.</li>
-      <li>달러 수익은 환율과 원천징수(미국 30%, 조약 적용 시 10~15%)를 함께 반영해야 실제 입금액과 맞습니다.</li>
-      <li>AI 생성물을 상업적으로 쓸 때는 각 도구의 라이선스와 플랫폼의 AI 콘텐츠 표시 정책을 함께 확인하세요.</li>
-    </ul>
-
-    <h2>어떤 순서로 쓰면 좋나</h2>
-    <p>처음 방문했다면 위의 ‘바로 계산해 보기’에서 시급·퍼센트·마진을 한 번 계산해 보고, 관심 분야의 카드로 들어가 상세 계산기를 쓰는 흐름을 권합니다. 계산 결과는 화면에만 남고 저장되지 않으므로, 필요한 숫자는 각 페이지의 ‘결과 복사’ 버튼으로 옮겨 두세요.</p>
   </section>
 
-  <section id="about" class="prose">
-    <h2>소개</h2>
-    <p>
-      툴랩은 일상에서 자주 마주치는 계산과 확인 작업을 브라우저에서 바로 끝낼 수 있게 만든 도구 모음입니다.
-      연말정산처럼 한 해에 한 번이지만 금액이 큰 계산, 숏폼 영상처럼 매일 올리지만 잘리는 부분을 매번 눈으로 짐작해야 하는 작업,
-      AI 보이스로 녹음하기 전 대본을 다듬는 일 — 이런 것들을 각각 하나의 페이지로 정리했습니다.
-    </p>
-    <p>도구를 만들 때 지킨 원칙은 세 가지입니다.</p>
-    <ul>
-      <li><strong>서버로 보내지 않습니다.</strong> 입력한 급여, 영상, 대본은 브라우저 메모리 안에서만 처리되고 저장되지 않습니다.</li>
-      <li><strong>가입을 요구하지 않습니다.</strong> 열면 바로 쓰고, 닫으면 끝입니다.</li>
-      <li><strong>계산 근거를 숨기지 않습니다.</strong> 어떤 공제와 한도를 적용했는지 화면에서 바로 확인할 수 있게 했습니다.</li>
-    </ul>
-    <p>
-      각 도구의 자세한 사용법과 적용 기준은 해당 페이지에서 확인할 수 있습니다.
-      오류 제보나 개선 제안은 <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a>으로 보내 주세요.
-    </p>
-  </section>
+  <section id="when" aria-labelledby="when-title">
+    <h2 id="when-title">12월과 2월, 이 순서로 쓰면 됩니다</h2>
+    <p class="sub">연말정산은 12월에 조정하고, 2월에 확정됩니다. 순서만 알면 놓치는 공제가 줄어듭니다.</p>
 
-  <section id="more" class="prose">
-    <h2>함께 보면 좋은 곳</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>한 해 세금 일정</h3>
+        <ol class="steps">
+          <li><strong>12월 — 카드·연금저축·월세 조정</strong><br>총급여 25% 문턱을 넘겼는지 보고 남은 달의 결제 수단을 정합니다. <a href="/taxcheck-kr/yearend-card-golden-ratio.html">12월 카드 황금비율 계산기</a>로 확인하세요.</li>
+          <li><strong>1~2월 — 회사에 제출하는 연말정산</strong><br>총급여·기납부세액과 공제 항목을 넣어 환급액을 미리 계산합니다. <a href="/taxcheck-kr/">연말정산 환급금 계산기</a>가 같은 순서로 계산합니다.</li>
+          <li><strong>2월 말~3월 — 입금 확인</strong><br>회사가 정산을 마치면 환급금이 급여 계좌로 들어옵니다. 금액이 예상과 다르면 공제 누락을 먼저 확인하세요.</li>
+        </ol>
+      </div>
 
-    <div class="cards" style="margin-top:18px">
-      <a class="card" href="https://www.amazon.com/dp/B0H2Q6L377" target="_blank" rel="noopener">
-        <div class="ico" aria-hidden="true">📕</div>
-        <span class="tag">Kindle · $3.99</span>
-        <h3>The 3-Second Hook &amp; Safe-Zone Playbook</h3>
-        <p>쇼츠·릴스·틱톡에서 3초를 버티게 하는 훅 공식 50개와 1080×1920 세이프존 실측 마진, 30일 리텐션 시스템. ShortSafe와 함께 쓰도록 만든 실전 매뉴얼입니다.</p>
-        <span class="go">아마존에서 보기 →</span>
-      </a>
-
-      <a class="card" href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">
-        <div class="ico" aria-hidden="true">📘</div>
-        <span class="tag">Kindle · $4.99</span>
-        <h3>The Solopreneur AI Workflow Recipe Book</h3>
-        <p>복사해 붙이면 바로 돌아가는 AI 자동화 레시피 35개 — 콘텐츠, 인박스, 리서치, SOP, 재무까지. 코드 없이 일주일 안에 설치하는 7일 롤아웃 플랜이 들어 있습니다.</p>
-        <span class="go">아마존에서 보기 →</span>
-      </a>
-
-      <a class="card" href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">
-        <div class="ico" aria-hidden="true">📝</div>
-        <span class="tag">블로그</span>
-        <h3>AI 툴 연구소</h3>
-        <p>새로 나온 AI 툴과 무료 도구를 실제로 써 보고 정리하는 티스토리 블로그입니다. 위 계산기들을 어떤 상황에서 쓰면 좋은지, 대안은 무엇인지 글로 풀어 둡니다.</p>
-        <span class="go">rkh0943.tistory.com →</span>
-      </a>
-
-      <a class="card" href="https://7118239603124.gumroad.com/l/faceless-ai-os/LAUNCH20" target="_blank" rel="noopener">
-        <div class="ico" aria-hidden="true">🎬</div>
-        <span class="tag">가이드 · $24 (LAUNCH20 → $18)</span>
-        <h3>The Faceless AI Production OS (2026)</h3>
-        <p>얼굴을 드러내지 않고 내레이션 영상을 만드는 워크플로 — 대본, 음성, 편집, 업로드까지 한 시스템으로 정리한 Gumroad 가이드입니다. 위 무료 도구들과 같은 사람이 만들었습니다.</p>
-        <span class="go">구성 살펴보기 →</span>
-      </a>
+      <div class="panel">
+        <h3>2026년에 달라진 것</h3>
+        <ul class="facts">
+          <li><b>국민연금 9.5%</b>(근로자 4.75%) — 2025년 9%에서 인상, 2033년까지 매년 0.5%p씩 오릅니다.</li>
+          <li><b>건강보험 7.19% · 장기요양 0.9448%</b> — 같은 연봉이라도 지난해보다 4대보험이 조금 더 빠집니다.</li>
+          <li><b>국민연금 기준소득월액 상한 659만원</b>(2026년 7월~2027년 6월) — 월급이 이보다 높아도 연금 보험료는 더 늘지 않습니다.</li>
+          <li><b>다주택 양도세 중과 재개</b> — 유예가 2026년 5월 9일 끝났고, 2026년 양도분은 12월 2일 통과한 개정안에 따라 완화 세율이 적용됩니다.</li>
+          <li><b>전통시장·대중교통 40% 공제</b> — 2026년 사용분까지 적용됩니다(별도 한도 연 300만원).</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section id="faq" class="prose">
-    <h2>자주 묻는 질문</h2>
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
 
     <details>
-      <summary>정말 무료인가요?</summary>
-      <p>네. 모든 도구는 무료로 제공되며 회원가입이나 결제 정보 입력을 요구하지 않습니다. 사이트 운영 비용은 페이지에 표시되는 광고로 충당합니다.</p>
+      <summary>2026년 연말정산 환급금은 어떻게 계산하나요?</summary>
+      <p>총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 여기에서 신용카드·월세·연금저축·의료비 같은 세액공제를 뺀 뒤 이미 낸 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금, 적으면 추가납부액입니다. <a href="/taxcheck-kr/">세금체크 KR 연말정산 계산기</a>는 이 순서를 그대로 계산해 2026년 귀속 예상 환급액을 보여줍니다.</p>
     </details>
 
     <details>
-      <summary>입력한 자료가 저장되거나 전송되나요?</summary>
-      <p>아니요. 계산과 미리보기는 모두 방문자의 브라우저에서 실행됩니다. 서버로 업로드되는 파일이나 입력값은 없으며, 페이지를 닫으면 남지 않습니다. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 참고하세요.</p>
+      <summary>연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?</summary>
+      <p>2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 근로소득 간이세액표로 계산한 소득세와 그 10%인 지방소득세가 더해집니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월급이 그보다 높아도 보험료가 더 늘지 않습니다. <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 연봉과 부양가족 수를 넣어 직접 확인할 수 있습니다.</p>
     </details>
 
     <details>
-      <summary>영어·일본어·독일어 도구도 있나요?</summary>
-      <p>네. MicroCalc와 AI Calc Lab은 영어, JP-Calc는 일본어, DE-Rechner는 독일어로 제공됩니다. 각 도구의 계산 기준(수수료율, 세율, 가격표)은 해당 국가·플랫폼의 공개 자료를 기준으로 하며, 페이지마다 기준 시점을 적어 두었습니다.</p>
+      <summary>12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?</summary>
+      <p>먼저 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 그 다음 기본한도(총급여 7천만원 이하 300만원)가 남아 있어야 합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)을 쓰는 편이 유리합니다. 전통시장·대중교통(40%)은 별도 한도로 계산됩니다.</p>
     </details>
 
     <details>
-      <summary>휴대폰에서도 쓸 수 있나요?</summary>
-      <p>모든 도구는 모바일 화면에 맞춰 제작되었습니다. 아이폰·안드로이드 브라우저에서 주소만 열면 바로 사용할 수 있습니다.</p>
-    </details>
-
-    <details>
-      <summary>세금체크 KR의 결과를 신고에 그대로 써도 되나요?</summary>
+      <summary>계산 결과를 신고에 그대로 써도 되나요?</summary>
       <p>참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다.</p>
     </details>
 
     <details>
-      <summary>광고가 표시되나요?</summary>
-      <p>사이트 운영을 위해 Google AdSense 광고가 표시될 수 있습니다. 광고는 페이지 콘텐츠와 별개이며, 도구의 계산 결과에는 영향을 주지 않습니다.</p>
+      <summary>정말 무료인가요? 입력한 금액이 저장되나요?</summary>
+      <p>모든 계산기는 무료이고 회원가입이나 결제 정보를 요구하지 않습니다. 입력한 연봉·세액·카드 사용액은 브라우저 안에서만 계산되고 서버로 전송되거나 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 사이트 운영 비용은 페이지에 표시되는 광고로 충당합니다.</p>
     </details>
+  </section>
+
+  <section id="elsewhere" aria-labelledby="elsewhere-title">
+    <h2 id="elsewhere-title">이어서 보기</h2>
+    <p class="sub">세금·급여 계산기와 함께 쓰는 자료와 도구입니다.</p>
+
+    <ul class="links">
+      <li><a href="/2026-freelance-tax-index.html">2026 프리랜서 세금·규제 7개국 비교</a> <span>한국 3.3%·미국 1099·일본 인보이스</span></li>
+      <li><a href="/taxcheck-kr/about.html">세금체크 KR 소개</a> <span>적용 기준과 출처</span></li>
+      <li><a href="/shortsafe/">ShortSafe</a> <span>쇼츠·릴스 세이프존 체커</span></li>
+      <li><a href="/voiceready/">VoiceReady</a> <span>AI 보이스 대본 점검</span></li>
+      <li><a href="/microcalc/youtube-rpm-calculator.html">MicroCalc</a> <span>유튜브·쇼츠 수익 계산</span></li>
+      <li><a href="/aicalc/">AI Calc Lab</a> <span>AI 크레딧·API 원가</span></li>
+      <li><a href="/thumbcheck/">ThumbCheck</a> <span>썸네일 점검 확장</span></li>
+      <li><a href="/finds/">쇼츠에서 소개한 꿀템</a> <span>제품 링크 모음</span></li>
+      <li><a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">AI 툴 연구소</a> <span>블로그</span></li>
+      <li><a href="/data/">오픈 데이터</a> <span>2026 글로벌 세율 JSON</span></li>
+    </ul>
   </section>
 
   <footer>
     <div>© 2026 툴랩 Tools Lab · rulecalc.io</div>
     <div>
+      <a href="/global.html">Global Tools</a> ·
       <a href="https://www.amazon.com/dp/B0H2Q6L377" target="_blank" rel="noopener">Kindle 1호</a> ·
       <a href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">Kindle 2호</a> ·
       <a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">AI 툴 연구소</a> ·
@@ -1487,7 +414,7 @@
       <a href="mailto:jwrkh0943@gmail.com">문의</a>
     </div>
     <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
-</footer>
+  </footer>
 
 </div>
 <script>
@@ -1550,569 +477,5 @@
   render();
 })();
 </script>
-<script>
-/* ── 허브 계산기 검색 ─────────────────────────────────────────────────────────
-   이 페이지에 있는 계산기 카드를 제목·태그·설명·언어/지역·경로로 찾는다.
-   카드는 화면의 DOM에서 그대로 색인하므로, 카드를 새로 추가하면 따로 손대지 않아도 검색된다.
-   특정 카드에 동의어를 더 붙이고 싶으면 그 카드에 data-keywords="연봉, salary, 手取り" 처럼 적으면 된다.
-   외부 라이브러리·네트워크 요청 없음. 문서 파싱이 끝난 뒤 한 번만 실행된다. */
-(function () {
-  'use strict';
-
-  var bar = document.getElementById('hub-search');
-  var input = document.getElementById('hub-q');
-  if (!bar || !input) { return; }
-  var clearBtn = document.getElementById('hub-clear');
-  var countEl = document.getElementById('hub-count');
-  var keyEl = document.getElementById('hub-key');
-  var emptyEl = document.getElementById('hub-empty');
-  var emptyTermEl = document.getElementById('hub-empty-term');
-  var chipsEl = document.getElementById('hub-chips');
-
-  var SEARCHABLE = ['tools', 'b2b', 'finds'];          /* 카드가 있는 섹션 */
-  var IDLE_HIDDEN = ['region-rec', 'quick', 'report', 'guides', 'about', 'more', 'faq'];  /* 검색 중에는 접어 두는 블록 */
-
-  /* ── 문자열 정리 ───────────────────────────────────────────────────────── */
-  var PUNCT = /[·・,.;:!?\/\\|_'"`~^*+=<>()\[\]{}@#$%&—–\-]+/g;
-  function norm(s) {
-    return String(s == null ? '' : s).toLowerCase().replace(/[\s\u00a0\u3000]+/g, '').replace(PUNCT, '');
-  }
-  function words(s) {
-    return String(s == null ? '' : s).toLowerCase().replace(PUNCT, ' ').replace(/[\s\u00a0\u3000]+/g, ' ').trim();
-  }
-  var ASCII = /^[a-z0-9]+$/;
-  /* 라틴 문자는 단어 경계에서만 맞춘다 — 'vat'이 renovation 안에서 걸리는 식의 오탐 방지.
-     2자 이하는 단어 전체가 같아야 하고, 3자 이상은 단어의 앞부분이면 된다(fee → fees). */
-  function hasWord(str, alt) {
-    var whole = alt.length <= 2, i = str.indexOf(alt);
-    while (i >= 0) {
-      var before = i === 0 ? ' ' : str.charAt(i - 1);
-      var after = str.charAt(i + alt.length);
-      if (!/[a-z0-9]/.test(before) && (!whole || after === '' || !/[a-z0-9]/.test(after))) { return true; }
-      i = str.indexOf(alt, i + 1);
-    }
-    return false;
-  }
-
-  /* ── 동의어 사전: 한 줄에 있는 말들은 서로 같은 뜻으로 본다 ─────────────── */
-  var GROUPS = [
-    ['tax', '세금', '세액', 'taxes', '税金', 'impuesto', 'impuestos', 'steuer', 'impot', 'impôt', 'tasse', 'tribut'],
-    ['vat', '부가세', '부가가치세', '소비세', '消費税', 'iva', 'ust', 'mwst', 'tva', 'gst', 'salestax', 'umsatzsteuer'],
-    ['incometax', '소득세', '所得税', 'incometax', 'irpf', 'irs', 'einkommensteuer', 'impotsurlesrevenus'],
-    ['salary', '연봉', '급여', '월급', '임금', '봉급', '급료', 'salary', 'wage', 'wages', 'payroll', '給与', '年収', 'sueldo', 'salario', 'gehalt', 'salaire', 'brutto', 'gross', 'nómina', 'nomina'],
-    ['netpay', '실수령', '실수령액', '수령액', 'netpay', 'neto', 'netto', 'nettolohn', '手取り', 'takehome'],
-    ['withholding', '원천징수', '源泉徴収', 'withholding', 'retencion', 'retención'],
-    ['insurance', '사대보험', '4대보험', '국민연금', '건강보험', '고용보험', 'socialsecurity', 'socialinsurance', '社会保険', 'cotizacion', 'cotización'],
-    ['yearend', '연말정산', '환급', '환급액', 'year-end', 'yearend', 'refund', '年末調整'],
-    ['severance', '퇴직금', '퇴직', 'severance', '退職', 'finiquito', 'liquidacion', 'liquidación', 'abfindung'],
-    ['overtime', '오버타임', '초과근무', '잔업', 'overtime', '残業', 'horasextra', 'überstunden', 'uberstunden'],
-    ['fee', '수수료', '수수', 'fee', 'fees', 'commission', '手数料', 'comision', 'comisión', 'gebühr', 'gebuhr', 'frais', 'charge', 'charges'],
-    ['invoice', '인보이스', '세금계산서', '계산서', '증빙', 'invoice', 'einvoice', 'efactura', 'factura', 'facture', 'rechnung', '請求書', 'faktur', 'xrechnung', 'factur-x', 'verifactu', 'ksef'],
-    ['freelance', '프리랜서', '자영업', '자영', '개인사업', 'freelance', 'freelancer', 'self-employed', 'autónomo', 'autonomo', 'selbständig', 'selbstandig', 'micro-entrepreneur', 'microentrepreneur', 'forfettario', 'tjm'],
-    ['pension', '연금', '노후', '은퇴', 'pension', '年金', 'retirement', '401k', 'nisa', 'kiwisaver', 'cpf', 'isk', 'säule3a', 'saule3a', 'säule', 'myfuturefund', 'aktivpension'],
-    ['property', '부동산', '양도세', '양도', '취득세', '집값', 'property', 'realestate', '不動産', '譲渡', 'inmueble', 'immobilier', 'immobile', 'woning', 'lmnp', 'dpe', '재산세'],
-    ['inheritance', '상속', '증여', '상속세', '증여세', 'inheritance', 'gifttax', '相続', '贈与', 'herencia', 'succession', 'erbschaft', 'souzoku'],
-    ['margin', '원가', '마진', '마크업', '견적', 'cost', 'margin', 'markup', '原価', '利益', 'costo', 'kosten', 'marge', 'prix', 'quote'],
-    ['currency', '환율', '환전', 'convert', 'exchange', 'currency', '為替', 'divisa', 'devises', 'währung', 'wahrung', 'conversion'],
-    ['customs', '관세', '통관', '수출', '수입', 'customs', 'tariff', 'zoll', 'douane', 'aduana', 'cbam', 'trade'],
-    ['bonus', '보너스', '상여', '상여금', 'bonus', '賞与', 'aguinaldo', 'prima', '보너스'],
-    ['revenue', '수익', '매출', '정산금', 'revenue', 'earnings', 'rpm', 'royalty', 'payout', 'creator', '크리에이터', 'youtube', '유튜브'],
-    ['ai', 'ai', '인공지능', 'gpt', 'llm', '토큰', 'token', 'elevenlabs', 'voice', '보이스'],
-    ['safe', '세이프존', 'safezone', '쇼츠', 'shorts', '릴스', 'reels', '틱톡', 'tiktok', '클립', '숏폼'],
-    ['accessibility', '접근성', 'accessibility', 'eaa', 'ada', 'wcag', '배리어프리'],
-    ['tip', '팁', 'tip', 'tips', '봉사료', 'gratuity'],
-    ['deposit', '보증금', 'deposit', '임대', '전세', '월세', 'rent'],
-    ['payday', 'payday', 'super', '퇴직연금', 'sgc', '연금보험'],
-    ['eori', 'eor', '해외채용', '채용', 'hire', 'hiring', '인건비', 'employer'],
-    ['ppwr', '포장', 'packaging', 'ppwr', 'epr', '배터리', 'battery', 'sbom', 'cra']
-  ];
-
-  var SYN = {};
-  (function () {
-    for (var i = 0; i < GROUPS.length; i++) {
-      var g = GROUPS[i], keys = [];
-      for (var j = 0; j < g.length; j++) { var k = norm(g[j]); if (k && keys.indexOf(k) < 0) { keys.push(k); } }
-      for (var m = 0; m < keys.length; m++) {
-        if (!SYN[keys[m]]) { SYN[keys[m]] = []; }
-        for (var n = 0; n < keys.length; n++) { if (n !== m) { SYN[keys[m]].push(keys[n]); } }
-      }
-    }
-  }());
-
-  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-  var JAMO = /^[ㄱ-ㅎ]+$/;
-  function chosung(str) {
-    var out = '';
-    for (var i = 0; i < str.length; i++) {
-      var c = str.charCodeAt(i);
-      out += (c >= 0xAC00 && c <= 0xD7A3) ? CHO.charAt(Math.floor((c - 0xAC00) / 588)) : ' ';
-    }
-    return out;
-  }
-  function choWords(text) {
-    var words = String(text).split(/[^가-힣]+/), out = [];
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i];
-      if (!w) { continue; }
-      var c = chosung(w);
-      if (c && out.indexOf(c) < 0) { out.push(c); }
-    }
-    return out;
-  }
-
-  /* ── 언어·지역 라벨 (카드 태그에 없을 때를 채운다) ─────────────────────── */
-  var PATHS = [
-    ['/taxcheck-kr/', '한국 한국어 korea korean kr'],
-    ['/b2b-calc/', '영어 english en 미국 america us b2b 사업'],
-    ['/jp-calc/', '일본 일본어 日本語 japan japanese ja 日本'],
-    ['/de-rechner/', '독일 독일어 독어 deutsch germany german de ドイツ'],
-    ['/es-calc/', '스페인 스페인어 español espanol spain spanish es スペイン'],
-    ['/fr-calc/', '프랑스 프랑스어 français francais france french fr'],
-    ['/id-calc/', '인도네시아 인도네시아어 indonesia bahasa id'],
-    ['/pl-ksef/', '폴란드 폴란드어 polska poland pl'],
-    ['/cz-calc/', '체코 체코어 česky čeština czech cs česko prague praha'],
-    ['/au-calc/', '호주 오스트레일리아 australia au'],
-    ['/in-calc/', '인도 india in'],
-    ['/ca-calc/', '캐나다 canada ca'],
-    ['/ie-calc/', '아일랜드 ireland ie'],
-    ['/fi-calc/', '핀란드 finland fi'],
-    ['/ro-calc/', '루마니아 romania ro'],
-    ['/nz-calc/', '뉴질랜드 newzealand nz'],
-    ['/my-calc/', '말레이시아 malaysia my'],
-    ['/tw-calc/', '대만 taiwan tw'],
-    ['/be-calc/', '벨기에 belgium be'],
-    ['/pt-calc/', '포르투갈 portugal pt'],
-    ['/it-calc/', '이탈리아 italy it'],
-    ['/nl-calc/', '네덜란드 netherlands nl'],
-    ['/br-calc/', '브라질 brazil br'],
-    ['/se-calc/', '스웨덴 sweden se'],
-    ['/sg-calc/', '싱가포르 singapore sg'],
-    ['/dk-calc/', '덴마크 denmark dk'],
-    ['/no-calc/', '노르웨이 norway no'],
-    ['/at-calc/', '오스트리아 austria at'],
-    ['/ph-calc/', '필리핀 philippines ph'],
-    ['/sa-calc/', '사우디 사우디아라비아 saudi arabia sa'],
-    ['/ae-calc/', 'uae 아랍에미리트 두바이 emirates ae'],
-    ['/eu-trade-calc/', 'eu 유럽 유럽연합 europe'],
-    ['/aicalc/', 'ai 인공지능'],
-    ['/microcalc/', '크리에이터 creator'],
-    ['/shortsafe/', '쇼츠 shorts'],
-    ['/voiceready/', '보이스 voice tts 대본'],
-    ['/thumbcheck/', '썸네일 thumbnail'],
-    ['/quickcalc/', '크롬 확장 chrome extension'],
-    ['/finds/', '쇼츠 꿀템 finds'],
-    ['/finds-en/', '영어 english en 미국 usa 상품 허브 finds-en']
-  ];
-  function langFor(href) {
-    for (var i = 0; i < PATHS.length; i++) {
-      if (href.indexOf(PATHS[i][0]) === 0) { return PATHS[i][1]; }
-    }
-    return '';
-  }
-  function pathWords(href) {
-    return href.replace(/^\/+/, '').replace(/\.html?$/i, '').replace(/[\/\-_.]+/g, ' ');
-  }
-
-  /* ── 카드 색인 ─────────────────────────────────────────────────────────── */
-  var recs = [], extras = [], boxes = [];
-  function boxFor(el) {
-    for (var i = 0; i < boxes.length; i++) { if (boxes[i].el === el) { return boxes[i]; } }
-    var b = { el: el, nodes: [] };
-    boxes.push(b);
-    return b;
-  }
-  (function collect() {
-    var all = document.querySelectorAll('a.card[href]');
-    for (var i = 0; i < all.length; i++) {
-      var a = all[i];
-      var sec = a.closest('section');
-      if (!sec || SEARCHABLE.indexOf(sec.id) < 0) { continue; }   /* 결과를 보여 줄 섹션의 카드만 다룬다 */
-      var href = a.getAttribute('href') || '';
-      boxFor(a.parentNode).nodes.push(a);
-      if (!href || href.charAt(0) === '#') { extras.push(a); continue; }   /* 소개 카드처럼 검색 대상이 아닌 카드 */
-      var h3 = a.querySelector('h3');
-      var tag = a.querySelector('.tag');
-      var p = a.querySelector('p');
-      var go = a.querySelector('.go');
-      var title = h3 ? h3.textContent : '';
-      var tagText = tag ? tag.textContent : '';
-      var desc = p ? p.textContent : '';
-      var kw = a.getAttribute('data-keywords') || '';
-      recs.push({
-        el: a,
-        box: a.parentNode,
-        h3: h3, tag: tag, p: p,
-        orig: i,
-        title: title,
-        html: {
-          h3: h3 ? h3.innerHTML : '',
-          tag: tag ? tag.innerHTML : '',
-          p: p ? p.innerHTML : ''
-        },
-        hay: {
-          t: norm(title),
-          g: norm(tagText),
-          d: norm(desc),
-          k: norm([kw, go ? go.textContent : '', pathWords(href)].join(' ')),
-          l: norm(langFor(href) + ' ' + href)
-        },
-        wrd: {
-          t: words(title),
-          g: words(tagText),
-          d: words(desc),
-          k: words([kw, go ? go.textContent : '', pathWords(href)].join(' ')),
-          l: words(langFor(href) + ' ' + href)
-        },
-        cho: {
-          t: choWords(title),
-          g: choWords(tagText),
-          d: choWords(desc + ' ' + kw)
-        }
-      });
-    }
-  }());
-
-  /* ── 점수 ─────────────────────────────────────────────────────────────── */
-  var W = { t: 100, k: 70, g: 62, d: 32, l: 14 };
-  var FIELDS = ['t', 'k', 'g', 'd', 'l'];
-  function fieldHit(rec, f, alt) {
-    if (ASCII.test(alt)) { return hasWord(rec.wrd[f], alt); }
-    return rec.hay[f].indexOf(alt) >= 0;
-  }
-  function score(rec, toks) {
-    var total = 0;
-    for (var i = 0; i < toks.length; i++) {
-      var tok = toks[i], best = 0;
-      if (JAMO.test(tok)) {
-        var tiers = [['t', 96], ['g', 60], ['d', 30]];
-        for (var q = 0; q < tiers.length && !best; q++) {
-          var list = rec.cho[tiers[q][0]];
-          for (var c = 0; c < list.length; c++) {
-            if (list[c].indexOf(tok) === 0) { best = tiers[q][1]; break; }
-          }
-        }
-      } else {
-        var alts = [tok].concat(SYN[tok] || []);
-        for (var a = 0; a < alts.length; a++) {
-          var alt = alts[a];
-          if (!alt || (alt.length < 2 && !/\d/.test(alt))) { continue; }
-          var exact = (alt === tok ? 10 : 0);          /* 사용자가 친 말 그대로면 살짝 우선 */
-          for (var f = 0; f < FIELDS.length; f++) {
-            if (f > 0 && best >= W[FIELDS[f]]) { continue; }
-            if (!fieldHit(rec, FIELDS[f], alt)) { continue; }
-            var bonus = (FIELDS[f] === 't' && rec.hay.t.indexOf(alt) === 0) ? 12 : 0;
-            best = Math.max(best, W[FIELDS[f]] + exact + bonus);
-          }
-        }
-      }
-      if (!best) { return 0; }
-      total += best;
-    }
-    return total;
-  }
-
-  /* ── 하이라이트 ───────────────────────────────────────────────────────── */
-  function tokenRe(tok) {
-    var parts = [];
-    for (var i = 0; i < tok.length; i++) {
-      var ch = tok.charAt(i);
-      if (/\s/.test(ch)) { continue; }
-      if (ch === 'ㄱ' || ch === 'ㄲ') { parts.push('[ㄱㄲ]'); continue; }
-      parts.push(ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    }
-    if (!parts.length) { return null; }
-    return new RegExp(parts.join('\\s*'), 'gi');
-  }
-  function markTree(node, re) {
-    if (!node || !re) { return; }
-    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null, false);
-    var nodes = [], n;
-    while ((n = walker.nextNode())) { nodes.push(n); }
-    for (var i = 0; i < nodes.length; i++) {
-      var tn = nodes[i], text = tn.nodeValue, frag = null, last = 0, m;
-      re.lastIndex = 0;
-      while ((m = re.exec(text))) {
-        if (!m[0].length) { re.lastIndex++; continue; }
-        if (!frag) { frag = document.createDocumentFragment(); }
-        if (m.index > last) { frag.appendChild(document.createTextNode(text.slice(last, m.index))); }
-        var mk = document.createElement('mark');
-        mk.textContent = m[0];
-        frag.appendChild(mk);
-        last = m.index + m[0].length;
-      }
-      if (frag) {
-        if (last < text.length) { frag.appendChild(document.createTextNode(text.slice(last))); }
-        tn.parentNode.replaceChild(frag, tn);
-      }
-    }
-  }
-  function resetCard(rec) {
-    if (rec.h3) { rec.h3.innerHTML = rec.html.h3; }
-    if (rec.tag) { rec.tag.innerHTML = rec.html.tag; }
-    if (rec.p) { rec.p.innerHTML = rec.html.p; }
-  }
-
-  /* ── 상태 ─────────────────────────────────────────────────────────────── */
-  var idle = [], visible = [], lastKey = '', tracking = 0, filterTimer = 0, gaTimer = 0, boxList = [], secNotes = [];
-
-  (function snapshot() {
-    for (var i = 0; i < IDLE_HIDDEN.length; i++) {
-      var el = document.getElementById(IDLE_HIDDEN[i]);
-      if (el) { idle.push({ el: el, hidden: el.hidden }); }
-    }
-    for (var j = 0; j < SEARCHABLE.length; j++) {
-      var sec = document.getElementById(SEARCHABLE[j]);
-      if (!sec) { continue; }
-      boxList.push(sec);
-      var notes = sec.querySelectorAll('.sub, .note');
-      for (var k = 0; k < notes.length; k++) { secNotes.push(notes[k]); }
-    }
-  }());
-
-  function setUrl(q) {
-    try {
-      var u = new URL(location.href);
-      if (q) { u.searchParams.set('q', q); } else { u.searchParams.delete('q'); }
-      history.replaceState(null, '', u.pathname + u.search + u.hash);
-    } catch (e) {}
-  }
-
-  function track(q, n) {
-    var term = String(q || '').trim();
-    var key = term + '|' + n;
-    if (key === lastKey) { return; }
-    lastKey = key;
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'hub_search', { search_term: term, results: n, search_length: term.length });
-    }
-  }
-
-  function apply(q, opts) {
-    opts = opts || {};
-    var raw = String(q == null ? input.value : q);
-    var trimmed = raw.trim();
-    var active = trimmed.length > 0;
-    bar.classList.toggle('has-q', active);
-
-    var i, rec;
-    if (!active) {
-      for (i = 0; i < recs.length; i++) { resetCard(recs[i]); recs[i].el.hidden = false; recs[i].el.classList.remove('is-kb'); }
-      for (i = 0; i < extras.length; i++) { extras[i].hidden = false; extras[i].classList.remove('is-kb'); }
-      for (i = 0; i < boxes.length; i++) {
-        for (var bq = 0; bq < boxes[i].nodes.length; bq++) { boxes[i].el.appendChild(boxes[i].nodes[bq]); }
-      }
-      for (i = 0; i < boxList.length; i++) { boxList[i].hidden = false; }
-      for (i = 0; i < secNotes.length; i++) { secNotes[i].hidden = false; }
-      for (i = 0; i < idle.length; i++) { idle[i].el.hidden = idle[i].hidden; }
-      countEl.textContent = '';
-      keyEl.hidden = false;
-      emptyEl.hidden = true;
-      visible = [];
-      setUrl('');
-      return;
-    }
-
-    for (i = 0; i < extras.length; i++) { extras[i].hidden = true; extras[i].classList.remove('is-kb'); }
-
-    var tokens = trimmed.split(/\s+/).filter(function (t) { return norm(t).length > 0; });
-    var toks = tokens.map(norm);
-    var hits = [];
-    for (i = 0; i < recs.length; i++) {
-      rec = recs[i];
-      var s = score(rec, toks);
-      if (s > 0) { hits.push({ rec: rec, s: s }); }
-    }
-    hits.sort(function (x, y) { return y.s - x.s || x.rec.orig - y.rec.orig; });
-
-    var hitMap = {};
-    for (i = 0; i < hits.length; i++) { hitMap[hits[i].rec.orig] = hits[i].s; }
-
-    var res = tokens.map(tokenRe).filter(Boolean);
-
-    for (i = 0; i < recs.length; i++) {
-      rec = recs[i];
-      var on = Object.prototype.hasOwnProperty.call(hitMap, rec.orig);
-      resetCard(rec);
-      if (on) {
-        for (var r = 0; r < res.length; r++) { markTree(rec.h3, res[r]); markTree(rec.tag, res[r]); markTree(rec.p, res[r]); }
-      }
-      rec.el.hidden = !on;
-      rec.el.classList.remove('is-kb');
-    }
-
-    /* 관련도 순으로 카드 재배치 (섹션 안에서만) */
-    var groups = {};
-    for (i = 0; i < hits.length; i++) {
-      var bx = hits[i].rec.box;
-      if (!groups[bx.id || (bx.id = 'hsbox' + i)]) { groups[bx.id] = { box: bx, items: [] }; }
-      groups[bx.id].items.push(hits[i].rec);
-    }
-    for (var gk in groups) {
-      if (!Object.prototype.hasOwnProperty.call(groups, gk)) { continue; }
-      for (i = 0; i < groups[gk].items.length; i++) { groups[gk].box.appendChild(groups[gk].items[i].el); }
-    }
-
-    /* 섹션: 맞는 카드가 없으면 접는다 */
-    for (i = 0; i < boxList.length; i++) {
-      var sec = boxList[i];
-      var any = sec.querySelector('a.card:not([hidden])') !== null;
-      sec.hidden = !any;
-    }
-    for (i = 0; i < idle.length; i++) { idle[i].el.hidden = true; }
-    for (i = 0; i < secNotes.length; i++) { secNotes[i].hidden = true; }
-
-    countEl.textContent = '계산기 ' + hits.length + '개';
-    keyEl.hidden = true;
-    if (hits.length === 0) {
-      emptyTermEl.textContent = trimmed;
-      emptyEl.hidden = false;
-    } else {
-      emptyEl.hidden = true;
-    }
-    /* ←·→ 이동은 화면에 보이는 순서를 따른다 (섹션 순서 그대로, 섹션 안은 관련도 순) */
-    var walk = document.querySelectorAll('#tools, #b2b, #finds'), vis = [];
-    for (i = 0; i < walk.length; i++) {
-      var inSec = walk[i].querySelectorAll('a.card');
-      for (var w = 0; w < inSec.length; w++) { if (!inSec[w].hidden) { vis.push(inSec[w]); } }
-    }
-    visible = vis;
-    setUrl(trimmed);
-
-    if (!opts.silent) { scheduleTrack(trimmed, hits.length); }
-  }
-
-  function scheduleTrack(q, n) {
-    clearTimeout(gaTimer);
-    gaTimer = setTimeout(function () { track(q, n); }, 900);
-  }
-
-  /* ── 입력 이벤트 ──────────────────────────────────────────────────────── */
-  input.addEventListener('input', function () {
-    var v = input.value;
-    bar.classList.toggle('has-q', v.trim().length > 0);
-    clearTimeout(filterTimer);
-    filterTimer = setTimeout(function () { apply(v); }, 100);
-  });
-  input.addEventListener('compositionend', function () {
-    clearTimeout(filterTimer);
-    filterTimer = setTimeout(function () { apply(input.value); }, 60);
-  });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.isComposing) {
-      if (visible.length) {
-        e.preventDefault();
-        window.location.href = visible[0].href;
-      }
-      return;
-    }
-    if (e.key === 'ArrowDown') {
-      if (visible.length) { e.preventDefault(); focusCard(0); }
-      return;
-    }
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      resetAndBlur();
-    }
-  });
-
-  function resetAndBlur() {
-    input.value = '';
-    apply('');
-    input.blur();
-  }
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', function () {
-      resetAndBlur();
-      track('', 0);
-      input.focus();
-    });
-  }
-
-  if (chipsEl) {
-    chipsEl.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('.hsearch-chip') : null;
-      if (!btn) { return; }
-      var q = btn.getAttribute('data-q') || '';
-      input.value = q;
-      apply(q);
-      track(q, visible.length);
-      input.focus();
-    });
-  }
-
-  /* ── 키보드 이동 ──────────────────────────────────────────────────────── */
-  function focusCard(i) {
-    var el = visible[i];
-    if (!el) { return; }
-    for (var k = 0; k < visible.length; k++) { visible[k].classList.remove('is-kb'); }
-    el.classList.add('is-kb');
-    el.focus();
-    if (el.scrollIntoView) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-  }
-  function cardIndex(node) { return visible.indexOf(node); }
-
-  document.addEventListener('keydown', function (e) {
-    var t = e.target;
-    var typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-    var idx = cardIndex(t);
-
-    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      e.preventDefault();
-      input.focus();
-      input.select();
-      return;
-    }
-    if (e.key === 'Escape') {
-      if (typing) { return; }                    /* 입력창 안에서는 그 창의 핸들러가 처리한다 */
-      if (idx >= 0) { e.preventDefault(); input.focus(); return; }   /* 카드에서 한 번이면 검색창으로 */
-      if (visible.length || input.value) { e.preventDefault(); resetAndBlur(); }  /* ?q=로 열린 화면도 초기화 */
-      return;
-    }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (!visible.length) { return; }
-      if (idx >= 0) {
-        e.preventDefault();
-        var next = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
-        if (next < 0) { input.focus(); return; }
-        focusCard(Math.min(next, visible.length - 1));
-        return;
-      }
-      if (t === input && e.key === 'ArrowDown') { e.preventDefault(); focusCard(0); }
-    }
-  });
-
-  /* ── sticky 그림자 ────────────────────────────────────────────────────── */
-  (function stickyShadow() {
-    var onScroll = function () {
-      var top = bar.getBoundingClientRect().top;
-      bar.classList.toggle('is-stuck', top <= 0 && window.pageYOffset > 8);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }());
-
-  /* ── URL 진입 (?q=연봉) ──────────────────────────────────────────────── */
-  function urlQuery() {
-    try {
-      return new URLSearchParams(location.search).get('q') || '';
-    } catch (e) { return ''; }
-  }
-  window.addEventListener('popstate', function () {
-    var q = urlQuery();
-    input.value = q;
-    apply(q, { silent: true });
-  });
-
-  var initial = urlQuery();
-  if (initial) {
-    input.value = initial;
-    apply(initial);
-    scheduleTrack(initial.trim(), visible.length);
-  }
-})();
-</script>
-<script data-cta-label="상점에서 키트·퍼즐북 보기" src="https://rulecalc.io/report-share.js" data-lang="ko" data-cta-href="https://7118239603124.gumroad.com/" data-cta-note="Gumroad"></script>
-
 </body>
 </html>

@@ -14,6 +14,10 @@ Pages are published in English, Korean, Japanese, German, Spanish, French, Dutch
 
 Each page carries the date its prices or legal rules were checked and links the source. Where a figure is an estimate, the page says so in the same paragraph. Nothing here is tax, legal or financial advice.
 
+## Where to start
+
+- [Global Tax & B2B Calculators — 20+ countries](global.html): English. The index of every non-Korean calculator: country payroll and tax hubs, US/UK/Canada tax, B2B pricing and hiring, EU regulation, creator and AI tools.
+
 ## Korean-language tools
 
 Everyday money and content tasks in Korean.
