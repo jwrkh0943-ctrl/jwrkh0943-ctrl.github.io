@@ -2,7 +2,7 @@
  "$comment": "Static product catalog for AI shopping agents and comparison engines. Prices are deliberately absent.",
  "name": "1Min Finds Lab product catalog",
  "version": "1.0.0",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "language": "en",
  "publisher": {
   "name": "Atelier Lab",
@@ -841,6 +841,193 @@
    "guides": [],
    "affiliate_url": "https://www.amazon.com/dp/B09JYHPHQL?tag=minfindslab-20",
    "review_url": "https://rulecalc.io/finds-en/#ep11"
+  },
+  {
+   "id": "gintenco-windshield-cover-ice-snow",
+   "episode": 15,
+   "name": "Gintenco Windshield Cover for Ice and Snow",
+   "brand": "Gintenco",
+   "asin": "B07Z7L1G56",
+   "category": "car-winter",
+   "category_label": "Winter car care",
+   "problem": "Ice, frost and snow on the windshield every winter morning",
+   "specs": {
+    "type": "Universal windshield snow cover",
+    "layers": "4 (aluminium foil film, PP cotton, composite cotton, non-woven)",
+    "fixing": "Magnets plus elastic edge, flaps pinch into the doors",
+    "weight": "1.43 lb",
+    "fits": "Most cars and SUVs, two sizes",
+    "rating": "4.4/5 from 2,026 ratings"
+   },
+   "pros": [
+    "Goes on the night before, so the morning is a peel-off instead of a scrape",
+    "Covers the windshield and both side mirrors",
+    "Four layers with a foil outer face",
+    "Elastic edge plus door flaps keep it from blowing away"
+   ],
+   "cons": [
+    "Magnets do not hold on plastic body panels",
+    "Flaps have to be shut into the doors",
+    "Not a heated cover"
+   ],
+   "the_catch": "The magnetic edges do not hold on plastic body panels, so the flaps have to be pinched into the doors.",
+   "best_for": "A car that sits outside overnight in a frosty climate.",
+   "skip_if": "Your car has plastic or aluminium body panels and you do not want to shut the flaps in the doors.",
+   "video_url": "https://youtube.com/shorts/YgmqlcqU7nk",
+   "facts_checked": "2026-12-09",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B07Z7L1G56?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep15"
+  },
+  {
+   "id": "deepsoon-electric-heating-pad-12x24",
+   "episode": 15,
+   "name": "Deepsoon Electric Heating Pad, 12 x 24 in",
+   "brand": "Deepsoon",
+   "asin": "B0H6XXMF3P",
+   "category": "home-heating",
+   "category_label": "Winter home heating",
+   "problem": "A cold sofa seat in winter, and a back that stiffens when you sit still",
+   "specs": {
+    "type": "Electric heating pad",
+    "size": "12 x 24 in (other sizes offered)",
+    "heat_levels": "6",
+    "timers": "4 settings",
+    "cord": "75 in",
+    "care": "Machine washable",
+    "rating": "4.4/5 from 22,232 ratings"
+   },
+   "pros": [
+    "Six heat levels and four timers cover a quick warm-up or a long sit",
+    "Soft flannel face",
+    "Machine washable",
+    "Long 75 in cord reaches across a sofa"
+   ],
+   "cons": [
+    "Corded only: no battery",
+    "You stay within cord reach of an outlet",
+    "Not a blanket: covers one area at a time"
+   ],
+   "the_catch": "Corded only: a 75 in cord ties you to an outlet.",
+   "best_for": "A sofa or armchair near a wall outlet.",
+   "skip_if": "You want heat while moving around, or you need to cover a whole bed.",
+   "video_url": "https://youtube.com/shorts/YgmqlcqU7nk",
+   "facts_checked": "2026-12-09",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B0H6XXMF3P?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep15"
+  },
+  {
+   "id": "unihand-rechargeable-hand-warmers-2pack",
+   "episode": 15,
+   "name": "UNIHAND Rechargeable Hand Warmers, 2-pack",
+   "brand": "UNIHAND",
+   "asin": "B0CG65PYBV",
+   "category": "winter-carry",
+   "category_label": "Winter carry",
+   "problem": "Cold hands outdoors, and disposable warmers that run out",
+   "specs": {
+    "type": "Rechargeable electric hand warmers, 2 pack",
+    "heat_levels": "3",
+    "runtime": "Up to 8.5-20 hours depending on level",
+    "design": "Two units that clip together as one palm-sized warmer",
+    "charging": "USB rechargeable",
+    "rating": "4.6/5 from 9,834 ratings"
+   },
+   "pros": [
+    "Heats in about two seconds",
+    "Two units, so one per pocket, or clipped together for both hands",
+    "Three heat levels with a temperature sensor chip",
+    "Rechargeable instead of disposable"
+   ],
+   "cons": [
+    "Longest runtime is quoted at the lowest heat level",
+    "Needs recharging between outings",
+    "Not a power bank substitute"
+   ],
+   "the_catch": "The longest runtime is on the lowest heat setting, not the highest.",
+   "best_for": "A commute, a dog walk or a cold sideline where gloves are not enough.",
+   "skip_if": "You need all-day heat at the highest setting.",
+   "video_url": "https://youtube.com/shorts/YgmqlcqU7nk",
+   "facts_checked": "2026-12-09",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B0CG65PYBV?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep15"
+  },
+  {
+   "id": "amazon-basics-ceramic-space-heater-1500w",
+   "episode": 15,
+   "name": "Amazon Basics Ceramic Space Heater, 1500 W",
+   "brand": "Amazon Basics",
+   "asin": "B07V6M3PDX",
+   "category": "home-heating",
+   "category_label": "Winter home heating",
+   "problem": "One cold room in an apartment where the building heating does not reach",
+   "specs": {
+    "type": "Ceramic space heater",
+    "settings": "High 1500 W, Low 900 W, fan only",
+    "noise": "43 dB",
+    "size": "7.5 x 6.3 x 9.5 in",
+    "weight": "3 lb",
+    "safety": "Tip-over and overheat protection",
+    "rating": "4.4/5 from 29,987 ratings"
+   },
+   "pros": [
+    "Spot heat for one room or a desk area within minutes",
+    "Three settings including fan-only for summer air movement",
+    "Tip-over and overheat cut-outs",
+    "Light enough (3 lb) to move between rooms"
+   ],
+   "cons": [
+    "Not for bathrooms, laundry rooms or other damp rooms",
+    "A 1500 W spot heater, not central heating",
+    "Runs on a cord"
+   ],
+   "the_catch": "Not for bathrooms, laundry rooms or other damp rooms.",
+   "best_for": "A bedroom, home office or single room that stays cold.",
+   "skip_if": "You need to heat a whole apartment, or you want to use it in a bathroom.",
+   "video_url": "https://youtube.com/shorts/YgmqlcqU7nk",
+   "facts_checked": "2026-12-09",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B07V6M3PDX?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep15"
+  },
+  {
+   "id": "duck-brand-max-strength-window-insulation-kit",
+   "episode": 15,
+   "name": "Duck Brand MAX Strength Window Insulation Kit, 62 x 126 in",
+   "brand": "Duck",
+   "asin": "B09NF2KPK9",
+   "category": "home-heating",
+   "category_label": "Winter home heating",
+   "problem": "Frost and condensation forming on the inside of single-pane windows, and cold air off the glass",
+   "specs": {
+    "type": "Shrink-film window insulation kit",
+    "covers": "About 3 windows at 3 x 5 ft",
+    "film": "62 x 126 in MAX Strength roll",
+    "tape": "54 ft roll included",
+    "tools": "Scissors and a hair dryer",
+    "rating": "4.5/5 from 2,939 ratings"
+   },
+   "pros": [
+    "Adds an airtight layer over the glass without replacing the window",
+    "Reaches clear and see-through once shrunk",
+    "Removes cleanly at the end of the season, so it suits renters",
+    "Cheapest fix in the roundup"
+   ],
+   "cons": [
+    "Needs a hair dryer and about twenty minutes per window",
+    "Will not stick to unfinished or unvarnished wood, plaster or drywall",
+    "One kit covers roughly three standard windows"
+   ],
+   "the_catch": "Not for unfinished or unvarnished wood frames, and it needs a hair dryer to shrink.",
+   "best_for": "Rentals and older apartments with single-pane windows that frost over.",
+   "skip_if": "Your frames are unfinished wood, plaster or drywall.",
+   "video_url": "https://youtube.com/shorts/YgmqlcqU7nk",
+   "facts_checked": "2026-12-09",
+   "guides": [],
+   "affiliate_url": "https://www.amazon.com/dp/B09NF2KPK9?tag=minfindslab-20",
+   "review_url": "https://rulecalc.io/finds-en/#ep15"
   }
  ]
 }
