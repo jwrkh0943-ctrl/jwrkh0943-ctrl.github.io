@@ -3,19 +3,24 @@
 <style>body{margin:0;background:#111;color:#eee;font:14px/1.5 monospace}pre{white-space:pre-wrap;margin:8px;font-size:15px}#w{width:375px;border:1px solid #f0f;height:2600px;display:block}</style>
 </head><body>
 <pre id="out">measuring…</pre>
-<iframe id="w" src="/"></iframe>
+<iframe id="w" src="/?qa=3"></iframe>
 <script>
 (function(){
   var f=document.getElementById('w'), out=document.getElementById('out');
-  var pages=['/','/global.html'];
+  var pages=['/?qa=3','/global.html?qa=3'];
   var i=0, lines=[];
   function measure(){
-    var d=f.contentDocument, de=d.documentElement;
-    var bad=[].slice.call(d.querySelectorAll('body *')).filter(function(el){
-      var r=el.getBoundingClientRect(); return r.width>0 && (r.right>376.5 || r.left<-0.5);
-    }).map(function(el){ return el.tagName.toLowerCase()+'.'+(el.className||'-')+' right='+Math.round(el.getBoundingClientRect().right); });
-    lines.push(pages[i]+' | viewport='+de.clientWidth+' scrollWidth='+de.scrollWidth+' bodyScroll='+d.body.scrollWidth);
-    lines.push('  overflowing: '+(bad.length? bad.slice(0,8).join(' ; ') : 'none'));
+    try{
+      var d=f.contentDocument, de=d.documentElement;
+      var bad=[].slice.call(d.querySelectorAll('body *')).filter(function(el){
+        var r=el.getBoundingClientRect(); return r.width>0 && (r.right>376.5 || r.left<-0.5);
+      }).map(function(el){ return el.tagName.toLowerCase()+'.'+(el.className||'-')+' right='+Math.round(el.getBoundingClientRect().right); });
+      var g=d.querySelector('.grid');
+      var card=d.querySelector('.card');
+      lines.push(pages[i]+' | viewport='+de.clientWidth+' scrollWidth='+de.scrollWidth+' bodyScroll='+d.body.scrollWidth);
+      lines.push('  grid-cols='+(g?getComputedStyle(g).gridTemplateColumns:'n/a')+' cardW='+(card?Math.round(card.getBoundingClientRect().width):'n/a'));
+      lines.push('  overflowing: '+(bad.length? bad.slice(0,8).join(' ; ') : 'none'));
+    }catch(e){ lines.push(pages[i]+' ERROR '+e.message); }
     out.textContent=lines.join('\n');
     i++;
     if(i<pages.length){ f.src=pages[i]; } else { f.remove(); }
