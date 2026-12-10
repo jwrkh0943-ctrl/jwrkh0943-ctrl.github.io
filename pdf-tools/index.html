@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이미지 PDF 변환 · PDF 합치기 (서버 전송 0%) | 툴랩</title>
+<meta name="description" content="JPG·PNG 사진 여러 장을 A4 PDF 한 개로 묶고, 나눠진 PDF 여러 개를 하나로 합칩니다. 페이지 순서 바꾸기·빼기도 같은 화면에서. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="keywords" content="이미지 PDF 변환, 사진 PDF 만들기, PDF 합치기, PDF 병합, PDF 페이지 삭제, PDF 순서 변경, JPG PDF 변환, 스캔본 PDF, 신분증 PDF 제출">
+<link rel="canonical" href="https://rulecalc.io/pdf-tools/">
+<link rel="alternate" hreflang="ko" href="https://rulecalc.io/pdf-tools/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/pdf-tools/en.html">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/pdf-tools/en.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0e17">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="툴랩 Tools Lab">
+<meta property="og:title" content="이미지 PDF 변환 · PDF 합치기 (서버 전송 0%)">
+<meta property="og:description" content="사진을 A4 PDF로 묶고, PDF를 합치고, 페이지를 빼거나 순서를 바꿉니다. 파일은 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:url" content="https://rulecalc.io/pdf-tools/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
+    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0; --warn:#ffc266; --bad:#ff8a8a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -10%, #23306b55, transparent 62%),
+      radial-gradient(720px 420px at 96% -2%, #11594c66, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    line-height:1.68; -webkit-font-smoothing:antialiased; word-break:keep-all;
+  }
+  a{color:inherit}
+  img,canvas{max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  nav.top a.on{color:var(--text);font-weight:750}
+  nav.top a.ext{color:var(--accent2);font-weight:700}
+  @media (max-width:640px){
+    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
+    nav.top a{font-size:13px}
+  }
+  .hero{padding:44px 0 26px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.28;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.7vw,17px);color:#c6cde2;max-width:720px;margin:0}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+  .trust li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:6px}
+  h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.025em;margin:56px 0 6px}
+  h3{font-size:17.5px;letter-spacing:-.02em;margin:0 0 6px}
+  p{margin:10px 0}
+  section > p, .prose p{color:#c6cde2}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  .tool{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 60px #00000040}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed #33406b;border-radius:16px;padding:34px 18px;cursor:pointer;transition:.18s;background:#0f1526}
+  .drop:hover,.drop.over{border-color:var(--accent);background:#131c33}
+  .drop .big{font-size:30px;line-height:1}
+  .drop b{font-size:15.5px}
+  .drop span{color:var(--muted);font-size:12.8px;max-width:520px}
+  .drop input{display:none}
+  .opts{display:flex;flex-wrap:wrap;gap:14px 22px;margin:18px 0 0}
+  .opt{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .opt label{font-size:12.5px;color:var(--muted);font-weight:700}
+  .opt select{background:#0f1526;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;min-width:130px;max-width:100%}
+  .opt .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#dbe2f4}
+  .opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+  .listwrap{margin:18px 0 0}
+  .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .listhead b{font-size:14.5px}
+  .listhead .meta{color:var(--muted);font-size:12.8px}
+  ul.pages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;overflow-x:hidden}
+  ul.pages li{display:flex;align-items:center;gap:10px;background:#0f1526;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+  ul.pages li.drag{opacity:.45}
+  ul.pages li.over{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .thumb{width:44px;height:56px;flex:0 0 auto;border-radius:6px;background:#1b2338;border:1px solid #2a3350;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ic{font-size:18px;color:var(--muted)}
+  .pinfo{flex:1 1 auto;min-width:0}
+  .pinfo .nm{font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .pinfo .tag{font-size:11.8px;color:var(--muted)}
+  .pbtns{display:flex;gap:4px;flex:0 0 auto}
+  .pbtns button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#161d31;color:#dbe2f4;font-size:13px;cursor:pointer;line-height:1}
+  .pbtns button:hover:not(:disabled){border-color:var(--accent);color:#fff}
+  .pbtns button:disabled{opacity:.35;cursor:default}
+  .pbtns .del:hover{border-color:var(--bad);color:var(--bad)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  .btn{appearance:none;border:1px solid var(--line);background:#161d31;color:var(--text);font:inherit;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:12px;cursor:pointer;transition:.16s;min-height:46px}
+  .btn:hover:not(:disabled){border-color:var(--accent)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#8ea6ff);border-color:transparent;color:#0b0e17}
+  .btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+  .btn.ghost{background:transparent}
+  .result{margin:18px 0 0;border:1px solid #2a4a44;background:#0f2420;border-radius:14px;padding:14px 16px}
+  .result.ok{border-color:#2a4a44}
+  .result .big{font-size:15.5px;font-weight:800;margin:0 0 4px}
+  .result .meta{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .result .btn{background:var(--accent2);border-color:transparent;color:#06231c}
+  .msg{margin:14px 0 0;font-size:13.5px;border-radius:10px;padding:10px 12px;display:none}
+  .msg.show{display:block}
+  .msg.err{background:#2a1418;border:1px solid #5c2630;color:#ffb9c0}
+  .msg.info{background:#131c33;border:1px solid #27335a;color:#cdd7f4}
+  .msg.warn{background:#2a2113;border:1px solid #5c4a26;color:#ffe0ad}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:#41d8b01f;color:var(--accent2);font-weight:800;font-size:13px;margin-bottom:8px}
+  .steps b{display:block;font-size:15px;margin-bottom:3px}
+  .steps p{margin:0;color:var(--muted);font-size:13.5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0 0;padding:0;list-style:none}
+  .cards li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .cards b{display:block;font-size:14.8px;margin-bottom:4px}
+  .cards p{margin:0;color:var(--muted);font-size:13.4px}
+  .cards a{color:var(--accent2);text-decoration:none;font-weight:700}
+  .cards a:hover{text-decoration:underline}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";float:right;color:var(--muted);font-weight:700}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:#c6cde2;font-size:14px}
+  .note{background:#131c33;border:1px solid #27335a;border-radius:12px;padding:14px 16px;color:#cdd7f4;font-size:13.6px}
+  .note b{color:#fff}
+  .prose ul{padding-left:20px;color:#c6cde2}
+  .prose li{margin:6px 0}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+  .tools li a{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;font-size:13.8px;color:#dbe2f4}
+  .tools li a:hover{border-color:var(--accent)}
+  .tools li span{color:var(--muted);font-size:12.4px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  @media (max-width:600px){
+    .wrap{padding:0 14px 56px}
+    .tool{padding:14px;border-radius:16px}
+    .drop{padding:26px 12px}
+    .opt select{min-width:0;width:100%}
+    .opt{flex:1 1 140px}
+    .bar .btn{flex:1 1 100%}
+    .pbtns button{width:34px;height:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>툴랩 <small>Tools Lab</small></a>
+    <nav class="top" aria-label="주요 도구">
+      <a href="/taxcheck-kr/">세금체크</a>
+      <a href="/redact/">서류 가리기</a>
+      <a href="/pdf-tools/" class="on" aria-current="page">PDF 도구</a>
+      <a href="/image-compress/">사진 용량·EXIF</a>
+      <a href="/global.html">글로벌</a>
+      <a href="/pdf-tools/en.html">EN</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">서버 전송 0% · 설치·로그인 없음</span>
+    <h1>사진은 <em>PDF 한 장씩</em>, 서류는 <em>하나로</em> — 이미지 PDF 변환·PDF 합치기</h1>
+    <p class="lead">JPG·PNG 사진 여러 장을 A4 PDF 한 개로 묶고, 나눠져 있는 PDF를 하나로 합칩니다. 올린 순서를 바꾸거나 필요 없는 페이지를 빼는 일도 같은 화면에서 끝납니다. 파일은 어느 서버로도 전송되지 않고, 브라우저 안에서만 PDF가 만들어집니다.</p>
+    <ul class="trust">
+      <li>파일이 외부로 전송되지 않습니다 (0바이트)</li>
+      <li>가입·설치·워터마크 없음</li>
+      <li>페이지 수 제한 없이 무료</li>
+    </ul>
+    <div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600">🔒 100% 브라우저에서 처리 · 파일을 서버에 저장하지 않습니다</div>
+  </section>
+
+  <main>
+  <section aria-labelledby="tool-title">
+    <h2 id="tool-title" style="margin-top:8px">PDF 만들기 · 합치기</h2>
+    <p class="sub">사진과 PDF를 함께 넣어도 됩니다. 목록에 보이는 순서 그대로 PDF가 만들어집니다.</p>
+
+    <div class="tool">
+      <label class="drop" id="drop" for="files">
+        <span class="big" aria-hidden="true">🗂️</span>
+        <b>사진이나 PDF를 끌어놓거나 · 눌러서 선택</b>
+        <span>JPG · PNG · WebP · PDF · 여러 개 한 번에 · HEIC는 브라우저가 읽을 수 있을 때만 됩니다</span>
+        <input id="files" type="file" accept="image/*,application/pdf,.pdf,.heic,.heif" multiple>
+      </label>
+
+      <div class="opts">
+        <div class="opt">
+          <label for="orient">사진 방향</label>
+          <select id="orient">
+            <option value="auto" selected>자동 (가로 사진은 가로로)</option>
+            <option value="portrait">항상 세로 (A4)</option>
+            <option value="landscape">항상 가로 (A4 가로)</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="margin">여백</label>
+          <select id="margin">
+            <option value="0" selected>없음 (사진이 꽉 차게)</option>
+            <option value="10">10mm</option>
+            <option value="20">20mm</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="fit">맞춤</label>
+          <select id="fit">
+            <option value="contain" selected>전체 보이게 (잘리지 않음)</option>
+            <option value="cover">꽉 채우기 (가장자리 잘림)</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="pagenum">페이지 번호</label>
+          <label class="chk"><input id="pagenum" type="checkbox"> 오른쪽 아래에 1 / 3</label>
+        </div>
+      </div>
+
+      <div class="listwrap" id="listwrap" hidden>
+        <div class="listhead">
+          <b>페이지 <span id="count">0</span>장</b>
+          <span class="meta" id="estimate"></span>
+        </div>
+        <ul class="pages" id="pagelist" aria-label="PDF 페이지 순서"></ul>
+      </div>
+
+      <div class="bar">
+        <button class="btn primary" id="build" type="button" disabled>PDF 만들기</button>
+        <button class="btn ghost" id="clear" type="button" disabled>모두 지우기</button>
+      </div>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <p class="big" id="result-title">PDF가 준비되었습니다</p>
+        <p class="meta" id="result-meta"></p>
+        <a class="btn" id="download" href="#" download>PDF 내려받기</a>
+      </div>
+
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>이렇게 하면 됩니다</h2>
+    <ul class="steps">
+      <li><span class="n">1</span><b>사진·PDF 올리기</b><p>스캔 앱으로 찍은 사진, 카톡으로 받은 계약서 PDF, 홈택스에서 내려받은 서류 PDF를 그대로 넣으세요.</p></li>
+      <li><span class="n">2</span><b>순서·페이지 정리</b><p>↑ ↓ 로 순서를 바꾸고, ✕ 로 필요 없는 페이지를 뺍니다. PDF는 한 장씩 따로 들어와 페이지 단위로 정리됩니다.</p></li>
+      <li><span class="n">3</span><b>PDF로 저장</b><p>‘PDF 만들기’를 누르면 내려받기 버튼이 나옵니다. 파일은 그때 브라우저 메모리에서만 만들어집니다.</p></li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2>왜 서버로 보내지 않아도 되나</h2>
+    <p>PDF를 만들고 합치려면 원래는 서버에서 처리하는 프로그램이 필요했습니다. 이 페이지는 <b>pdf-lib</b>라는 브라우저용 PDF 라이브러리를 여러분의 기기에서 실행합니다. 사진은 파일 선택창을 거쳐 브라우저 메모리로만 들어 오고, PDF로 묶이는 일도 같은 메모리 안에서 끝납니다. 그래서</p>
+    <ul>
+      <li>신분증·통장사본·계약서처럼 남에게 보이면 안 되는 서류도 <b>업로드 대기열에 남지 않습니다.</b></li>
+      <li>사내 문서나 개인 서류를 외부 저장소에 복사하지 않습니다. 서버에는 파일이 갈 곳 자체가 없습니다.</li>
+      <li>인터넷이 느리거나 비행기 모드여도, 페이지를 한 번 열어 두었다면 계속 쓸 수 있습니다.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:13.5px">※ 이 페이지에는 광고(Google AdSense) 스크립트가 붙어 있습니다. 광고는 페이지가 열릴 때 한 번 로드되지만, 여러분이 고른 사진·PDF 파일은 광고를 포함한 어떤 곳으로도 전송되지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>이럴 때 씁니다</h2>
+    <ul class="cards">
+      <li><b>가린 신분증을 PDF로</b><p><a href="/redact/">개인정보 가리기</a>에서 주민등록번호·계좌번호를 지운 사진을 저장한 뒤, 여기로 올려 한 개의 PDF로 묶어 제출하세요. 사진 여러 장을 하나씩 보내는 것보다 담당자가 확인하기 쉽습니다.</p></li>
+      <li><b>휴대폰으로 찍은 서류 정리</b><p>여러 장을 찍었을 때 장마다 따로 보내면 순서가 섞입니다. 한 PDF로 묶으면 쪽 번호까지 붙여 보낼 수 있습니다.</p></li>
+      <li><b>나눠 받은 계약서 합치기</b><p>서명 페이지와 특약 페이지가 따로 온 경우, 필요한 페이지만 남기고 순서를 맞춰 하나로 만드세요.</p></li>
+      <li><b>제출용 스캔본 만들기</b><p>관공서·학교·회사 제출은 사진 파일보다 PDF를 요구하는 곳이 많습니다. A4 기준으로 정리해 두면 인쇄했을 때 여백이 어긋나지 않습니다.</p></li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2>알아 두면 좋은 점</h2>
+    <ul>
+      <li><b>사진은 자동으로 줄여 넣습니다.</b> 긴 변 2,400px을 넘는 사진은 비율을 유지한 채 줄여 PDF에 넣습니다. 휴대폰 원본을 그대로 넣으면 PDF가 수십 MB가 되기 쉬운데, 이렇게 하면 제출용으로 적당한 크기가 됩니다.</li>
+      <li><b>PDF 페이지는 원래 크기 그대로 들어갑니다.</b> 이미 합쳐진 PDF를 다시 넣어도 용지 크기를 A4로 강제로 바꾸지 않습니다. 원본 서식이 유지됩니다.</li>
+      <li><b>암호가 걸린 PDF는 열 수 없습니다.</b> 비밀번호를 아는 PDF라면 먼저 잠금을 해제한 사본으로 저장한 뒤 올려 주세요.</li>
+      <li><b>스캔 앱의 ‘문서 모드’가 낫습니다.</b> 휴대폰 기본 카메라보다 스캔 앱으로 찍으면 기울기와 그림자가 줄어 글자가 또렷합니다.</li>
+      <li><b>만든 PDF는 내 기기에만 남습니다.</b> 내려받은 파일은 다운로드 폴더에 저장되고, 브라우저를 닫으면 이 페이지의 목록도 사라집니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>사진 여러 장을 한 개의 PDF로 만들 수 있나요?</summary>
+      <p>네. JPG·PNG·WebP 사진을 한 번에 여러 장 올리면 사진 한 장이 A4 한 쪽이 됩니다. 세로 사진은 A4 세로, 가로 사진은 A4 가로로 자동 배치되고(방향 설정에서 고정 가능), ‘전체 보이게’를 고르면 사진이 잘리지 않고 여백에 맞춰 들어갑니다. 페이지 수 제한은 따로 두지 않았지만 아주 많은 수(100장 이상)를 한 번에 넣으면 기기 메모리에 따라 느려질 수 있으니 나눠서 만드는 편이 안전합니다.</p>
+    </details>
+    <details>
+      <summary>PDF에서 페이지를 빼거나 순서를 바꿀 수 있나요?</summary>
+      <p>가능합니다. PDF를 올리면 쪽마다 목록 한 줄로 들어오고, ↑ ↓ 버튼으로 순서를 바꾸고 ✕ 로 뺄 수 있습니다. 사진과 PDF를 섞어도 목록에 보이는 순서 그대로 PDF가 만들어지므로, ‘표지 사진 → 계약서 3쪽 → 서명 사진’처럼 원하는 구성을 한 번에 만들 수 있습니다. 원본 파일은 전혀 바뀌지 않고, 새 PDF만 내려받습니다.</p>
+    </details>
+    <details>
+      <summary>파일이 서버로 전송되나요? 회사 서류를 넣어도 되나요?</summary>
+      <p>전송되지 않습니다. 이 도구는 pdf-lib로 브라우저 안에서만 동작하고, 파일을 받아 두는 서버가 없습니다. 개발자 도구의 네트워크 탭을 열어 두고 PDF를 만들어 보면 파일 내용이 오가는 요청이 없다는 것을 직접 확인할 수 있습니다. 다만 공용 PC나 다른 사람이 쓰는 브라우저라면 작업 후 내려받은 파일과 다운로드 기록을 지워 주세요. 민감한 서류라면 <a href="/redact/">개인정보 가리기</a>로 주민등록번호·계좌번호를 먼저 지우고 여기로 가져오는 순서를 권합니다.</p>
+    </details>
+    <details>
+      <summary>용량이 큰 PDF나 암호가 걸린 PDF도 되나요?</summary>
+      <p>암호(비밀번호)가 걸린 PDF는 열리지 않습니다. PDF의 보안 설정을 유지한 채 합치는 것은 이 도구가 하지 않는 일이라, 잠금을 해제한 사본을 준비해 주세요. 용량은 수십 MB까지는 보통 처리되지만, 기기 메모리가 적은 휴대폰에서는 아주 큰 파일이 열리지 않을 수 있습니다. 그럴 때는 PC에서 시도하거나, 먼저 <a href="/image-compress/">사진 용량 줄이기</a>로 사진을 줄여 만든 PDF를 올려 보세요.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>함께 쓰면 좋은 도구</h2>
+    <ul class="tools">
+      <li><a href="/redact/">개인정보 가리기 <span>주민번호·계좌·워터마크</span></a></li>
+      <li><a href="/image-compress/">사진 용량 줄이기 <span>500KB·EXIF 삭제</span></a></li>
+      <li><a href="/thumbcheck/">ThumbCheck <span>썸네일·이미지 점검</span></a></li>
+      <li><a href="/taxcheck-kr/checklist-contract.html">계약서 제출 체크리스트 <span>등기부·특약</span></a></li>
+      <li><a href="/">툴랩 홈 <span>무료 도구 전체 보기</span></a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>
+    <div>© 2026 툴랩 Tools Lab · rulecalc.io</div>
+    <div>
+      <a href="/">홈</a> ·
+      <a href="/about.html">소개</a> ·
+      <a href="/privacy.html">개인정보처리방침</a> ·
+      <a href="/pdf-tools/en.html">English</a> ·
+      <a href="mailto:jwrkh0943@gmail.com">문의</a>
+    </div>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 PDF 변환 · PDF 합치기",
+  "url": "https://rulecalc.io/pdf-tools/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "JPG·PNG 사진 여러 장을 A4 PDF 한 개로 묶고, 여러 PDF를 합치며, 페이지 순서를 바꾸거나 빼는 무료 도구. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리된다.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "featureList": [
+    "사진 여러 장을 A4 PDF로 변환",
+    "PDF 여러 개 합치기",
+    "페이지 순서 변경과 삭제",
+    "페이지 번호 삽입",
+    "서버 전송 0바이트"
+  ],
+  "publisher": {"@type": "Organization", "name": "툴랩 Tools Lab", "url": "https://rulecalc.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사진 여러 장을 한 개의 PDF로 만들 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. JPG·PNG·WebP 사진을 한 번에 여러 장 올리면 사진 한 장이 A4 한 쪽이 됩니다. 세로 사진은 A4 세로, 가로 사진은 A4 가로로 자동 배치되고, '전체 보이게'를 고르면 사진이 잘리지 않고 여백에 맞춰 들어갑니다. 100장 이상을 한 번에 넣으면 기기 메모리에 따라 느려질 수 있으니 나눠서 만드는 편이 안전합니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "PDF에서 페이지를 빼거나 순서를 바꿀 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "가능합니다. PDF를 올리면 쪽마다 목록 한 줄로 들어오고, 위·아래 버튼으로 순서를 바꾸고 삭제 버튼으로 뺄 수 있습니다. 사진과 PDF를 섞어도 목록에 보이는 순서 그대로 PDF가 만들어지며, 원본 파일은 바뀌지 않고 새 PDF만 내려받습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 서버로 전송되나요? 회사 서류를 넣어도 되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "전송되지 않습니다. 이 도구는 pdf-lib로 브라우저 안에서만 동작하고 파일을 받아 두는 서버가 없습니다. 브라우저 개발자 도구의 네트워크 탭을 열어 두고 PDF를 만들어 보면 파일 내용이 오가는 요청이 없는 것을 직접 확인할 수 있습니다. 공용 PC에서는 작업 후 내려받은 파일과 다운로드 기록을 지워 주세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "용량이 큰 PDF나 암호가 걸린 PDF도 되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "암호(비밀번호)가 걸린 PDF는 열리지 않습니다. 잠금을 해제한 사본을 준비해 주세요. 용량은 수십 MB까지는 보통 처리되지만 기기 메모리가 적은 휴대폰에서는 아주 큰 파일이 열리지 않을 수 있습니다. 사진을 먼저 줄여 만든 PDF를 올리면 훨씬 가볍습니다."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "툴랩", "item": "https://rulecalc.io/"},
+    {"@type": "ListItem", "position": 2, "name": "이미지 PDF 변환 · PDF 합치기", "item": "https://rulecalc.io/pdf-tools/"}
+  ]
+}
+</script>
+
+<script src="pdf-lib.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  if (!window.PDFLib) {
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+    s.onload = function(){ window.__pdfLibReady = true; };
+    document.head.appendChild(s);
+  } else {
+    window.__pdfLibReady = true;
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var A4 = [595.28, 841.89];
+  var MAXSIDE = 2400;
+  var MAXPAGES = 300;
+  var $ = function(id){ return document.getElementById(id); };
+  var items = [];        // 출력 페이지 목록 (순서 그대로)
+  var nextId = 1;
+  var pdfCache = new Map();  // fileKey -> {doc, name, pageCount}
+  var busy = false;
+  var lastUrl = null;
+
+  function fmtBytes(n){
+    if (!n && n !== 0) return "";
+    if (n < 1024) return n + "B";
+    if (n < 1024*1024) return (n/1024).toFixed(1) + "KB";
+    return (n/1024/1024).toFixed(2) + "MB";
+  }
+  function msg(text, cls){
+    var el = $("msg");
+    el.textContent = text || "";
+    el.className = "msg" + (text ? " show " + (cls || "info") : "");
+  }
+
+  function $$(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  async function waitForPdfLib(){
+    for (var i = 0; i < 120; i++){
+      if (window.PDFLib) return true;
+      await new Promise(function(r){ setTimeout(r, 100); });
+    }
+    return !!window.PDFLib;
+  }
+
+  function addThumbFromImage(img){
+    var c = document.createElement("canvas");
+    var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    var s = Math.min(88 / w, 112 / h);
+    c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.7);
+  }
+
+  function addImageItem(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){
+        items.push({ id: nextId++, type: "image", name: file.name, img: im, size: file.size });
+        URL.revokeObjectURL(url);
+        resolve(true);
+      };
+      im.onerror = function(){
+        URL.revokeObjectURL(url);
+        resolve(false);
+      };
+      im.src = url;
+    });
+  }
+
+  async function addPdfFile(file){
+    if (!(await waitForPdfLib())) { msg("PDF 엔진을 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.", "err"); return; }
+    var buf = await file.arrayBuffer();
+    var doc;
+    try {
+      doc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: false, updateMetadata: false });
+    } catch (e) {
+      msg("‘" + file.name + "’ PDF를 열 수 없습니다. 비밀번호가 걸려 있다면 잠금을 해제한 사본으로 다시 시도해 주세요.", "err");
+      return;
+    }
+    var n = doc.getPageCount();
+    var key = file.name + "|" + file.size + "|" + file.lastModified;
+    pdfCache.set(key, doc);
+    if (!n) return;
+    for (var i = 0; i < n; i++){
+      items.push({ id: nextId++, type: "pdf", name: file.name, doc: doc, pageIndex: i, pageCount: n, size: file.size });
+    }
+  }
+
+  async function handleFiles(fileList){
+    if (busy) return;
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    busy = true;
+    msg("");
+    try {
+      var fail = [];
+      for (var i = 0; i < files.length; i++){
+        var f = files[i];
+        var isPdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
+        if (isPdf) {
+          await addPdfFile(f);
+        } else if (/^image\//i.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name)) {
+          var ok = await addImageItem(f);
+          if (!ok) fail.push(f.name);
+        } else {
+          fail.push(f.name);
+        }
+        if (items.length > MAXPAGES) break;
+      }
+      if (items.length > MAXPAGES){
+        items = items.slice(0, MAXPAGES);
+        msg("한 번에 " + MAXPAGES + "쪽까지만 목록에 담습니다. 초과분은 빼 두었으니 나눠서 만들어 주세요.", "warn");
+      }
+      if (fail.length) {
+        msg("읽을 수 없는 파일이 있습니다: " + fail.slice(0,3).join(", ") + (fail.length > 3 ? " 외 " + (fail.length-3) + "개" : "") + " · HEIC는 아이폰 사진 앱에서 JPG로 변환해 주세요.", "warn");
+      }
+      render();
+    } catch (err) {
+      msg("파일을 읽는 중 문제가 생겼습니다: " + (err && err.message ? err.message : err), "err");
+    } finally {
+      busy = false;
+    }
+  }
+
+  function thumbFor(it){
+    if (it.type === "image"){
+      if (!it.thumb) it.thumb = addThumbFromImage(it.img);
+      return '<img src="' + it.thumb + '" alt="">';
+    }
+    return '<span class="ic" aria-hidden="true">📄</span>';
+  }
+
+  function render(){
+    var list = $("pagelist");
+    $("listwrap").hidden = items.length === 0;
+    $("build").disabled = items.length === 0 || busy;
+    $("clear").disabled = items.length === 0 || busy;
+    $("count").textContent = items.length;
+
+    var imgCount = items.filter(function(x){ return x.type === "image"; }).length;
+    var pdfCount = items.filter(function(x){ return x.type === "pdf"; }).length;
+    $("estimate").textContent = items.length ? (imgCount + "장 사진 · " + pdfCount + "쪽 PDF") : "";
+
+    var html = "";
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      var tag = it.type === "image" ? "사진 · A4 한 쪽" : ("PDF " + (it.pageIndex+1) + " / " + it.pageCount + "쪽");
+      html += '<li draggable="true" data-i="' + i + '">'
+        + '<span class="thumb">' + thumbFor(it) + '</span>'
+        + '<span class="pinfo"><span class="nm">' + escapeHtml(it.name) + '</span><span class="tag">' + tag + '</span></span>'
+        + '<span class="pbtns">'
+        + '<button type="button" data-move="up" data-i="' + i + '" aria-label="위로" ' + (i === 0 ? "disabled" : "") + '>↑</button>'
+        + '<button type="button" data-move="down" data-i="' + i + '" aria-label="아래로" ' + (i === items.length-1 ? "disabled" : "") + '>↓</button>'
+        + '<button type="button" class="del" data-del="' + i + '" aria-label="이 페이지 빼기">✕</button>'
+        + '</span></li>';
+    }
+    list.innerHTML = html;
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+
+  async function normalizeImage(img){
+    var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    var s = Math.min(1, MAXSIDE / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    var blob = await new Promise(function(r){ c.toBlob(r, "image/jpeg", 0.92); });
+    if (!blob) throw new Error("사진 변환 실패");
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), w: cw, h: ch };
+  }
+
+  async function build(){
+    if (busy || !items.length) return;
+    if (!(await waitForPdfLib())) { msg("PDF 엔진을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.", "err"); return; }
+    busy = true;
+    $("build").disabled = true; $("clear").disabled = true;
+    $("build").textContent = "만드는 중…";
+    msg("");
+    if (lastUrl) { URL.revokeObjectURL(lastUrl); lastUrl = null; }
+    try {
+      var PDFDocument = window.PDFLib.PDFDocument;
+      var out = await PDFDocument.create();
+      var orient = $("orient").value;
+      var marginPt = Number($("margin").value) * 72 / 25.4;
+      var fit = $("fit").value;
+      var wantNum = $("pagenum").checked;
+      var font = wantNum ? await out.embedFont(window.PDFLib.StandardFonts.Helvetica) : null;
+      var total = items.length;
+      var list = items.slice();
+
+      for (var i = 0; i < list.length; i++){
+        var it = list[i];
+        if (it.type === "pdf"){
+          var copied = await out.copyPages(it.doc, [it.pageIndex]);
+          out.addPage(copied[0]);
+        } else {
+          var norm = await normalizeImage(it.img);
+          var landscape = orient === "landscape" || (orient === "auto" && norm.w > norm.h);
+          var pw = landscape ? A4[1] : A4[0];
+          var ph = landscape ? A4[0] : A4[1];
+          var page = out.addPage([pw, ph]);
+          var emb = await out.embedJpg(norm.bytes);
+          var aw = Math.max(1, pw - marginPt * 2), ah = Math.max(1, ph - marginPt * 2);
+          var sc = fit === "cover" ? Math.max(aw / norm.w, ah / norm.h) : Math.min(aw / norm.w, ah / norm.h);
+          var dw = norm.w * sc, dh = norm.h * sc;
+          page.drawImage(emb, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+        }
+        if (i % 8 === 7) await new Promise(function(r){ setTimeout(r, 0); });
+      }
+
+      if (wantNum && font){
+        var pages = out.getPages();
+        for (var p = 0; p < pages.length; p++){
+          var size = pages[p].getSize();
+          pages[p].drawText((p + 1) + " / " + pages.length, {
+            x: size.width - 34, y: 16, size: 9, font: font,
+            color: window.PDFLib.rgb(0.45, 0.45, 0.45)
+          });
+        }
+      }
+
+      var bytes = await out.save();
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      lastUrl = URL.createObjectURL(blob);
+      var d = new Date();
+      var stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+      $("download").href = lastUrl;
+      $("download").download = "rulecalc-" + stamp + ".pdf";
+      $("result-title").textContent = "PDF가 준비되었습니다 · " + total + "쪽";
+      $("result-meta").textContent = "용량 " + fmtBytes(blob.size) + " · 파일은 내 기기에서만 만들어졌습니다. 내려받으면 브라우저를 닫아도 남습니다.";
+      $("result").hidden = false;
+      $("result").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      msg("");
+    } catch (err) {
+      msg("PDF를 만드는 중 문제가 생겼습니다: " + (err && err.message ? err.message : err) + " · 쪽 수를 줄이거나 사진을 나눠서 다시 시도해 주세요.", "err");
+    } finally {
+      busy = false;
+      $("build").textContent = "PDF 만들기";
+      $("build").disabled = items.length === 0;
+      $("clear").disabled = items.length === 0;
+    }
+  }
+
+  function move(i, dir){
+    var j = dir === "up" ? i - 1 : i + 1;
+    if (j < 0 || j >= items.length) return;
+    var t = items[i]; items[i] = items[j]; items[j] = t;
+    render();
+  }
+
+  // events
+  $("files").addEventListener("change", function(e){
+    handleFiles(e.target.files);
+    e.target.value = "";
+  });
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  });
+
+  $("pagelist").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.del !== undefined) {
+      items.splice(Number(b.dataset.del), 1);
+      render();
+      return;
+    }
+    var mv = b.dataset.move, idx = Number(b.dataset.i);
+    if (mv) move(idx, mv);
+  });
+
+  // drag reorder (desktop)
+  var dragFrom = null;
+  $("pagelist").addEventListener("dragstart", function(e){
+    var li = e.target.closest("li"); if (!li) return;
+    dragFrom = Number(li.dataset.i);
+    li.classList.add("drag");
+    try { e.dataTransfer.setData("text/plain", String(dragFrom)); e.dataTransfer.effectAllowed = "move"; } catch(_){}
+  });
+  $("pagelist").addEventListener("dragend", function(e){
+    var li = e.target.closest("li"); if (li) li.classList.remove("drag");
+    $$("#pagelist li.over").forEach(function(x){ x.classList.remove("over"); });
+    dragFrom = null;
+  });
+  $("pagelist").addEventListener("dragover", function(e){
+    if (dragFrom === null) return;
+    var li = e.target.closest("li"); if (!li) return;
+    e.preventDefault();
+    $$("#pagelist li.over").forEach(function(x){ if (x !== li) x.classList.remove("over"); });
+    li.classList.add("over");
+  });
+  $("pagelist").addEventListener("drop", function(e){
+    if (dragFrom === null) return;
+    var li = e.target.closest("li"); if (!li) return;
+    e.preventDefault();
+    var to = Number(li.dataset.i);
+    var moved = items.splice(dragFrom, 1)[0];
+    items.splice(to, 0, moved);
+    dragFrom = null;
+    render();
+  });
+
+  $("build").addEventListener("click", build);
+  $("clear").addEventListener("click", function(){
+    items = []; pdfCache.clear();
+    $("result").hidden = true;
+    if (lastUrl) { URL.revokeObjectURL(lastUrl); lastUrl = null; }
+    render(); msg("");
+  });
+
+  window.addEventListener("paste", function(e){
+    var f = [];
+    if (e.clipboardData && e.clipboardData.items){
+      for (var i = 0; i < e.clipboardData.items.length; i++){
+        var it = e.clipboardData.items[i];
+        if (it.kind === "file"){
+          var ff = it.getAsFile();
+          if (ff) f.push(ff);
+        }
+      }
+    }
+    if (f.length) { e.preventDefault(); handleFiles(f); }
+  });
+
+  render();
+})();
+</script>
+<script src="/bookmark.js" defer></script>
+</body>
+</html>

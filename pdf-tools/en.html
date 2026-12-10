@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Images to PDF &amp; Merge PDFs (0 bytes uploaded) | Tools Lab</title>
+<meta name="description" content="Turn JPG and PNG photos into one A4 PDF, merge several PDFs into a single file, reorder or delete pages. Files never leave your browser — nothing is uploaded to a server.">
+<meta name="keywords" content="images to PDF, JPG to PDF, merge PDF, combine PDF files, delete PDF pages, reorder PDF pages, scan to PDF, free PDF tool no upload">
+<link rel="canonical" href="https://rulecalc.io/pdf-tools/en.html">
+<link rel="alternate" hreflang="ko" href="https://rulecalc.io/pdf-tools/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/pdf-tools/en.html">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/pdf-tools/en.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0e17">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="Images to PDF &amp; Merge PDFs (0 bytes uploaded)">
+<meta property="og:description" content="Photos into one A4 PDF, several PDFs into one file, pages reordered or removed. Files stay in your browser.">
+<meta property="og:url" content="https://rulecalc.io/pdf-tools/en.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
+    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0; --warn:#ffc266; --bad:#ff8a8a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -10%, #23306b55, transparent 62%),
+      radial-gradient(720px 420px at 96% -2%, #11594c66, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.68; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img,canvas{max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  nav.top a.on{color:var(--text);font-weight:750}
+  nav.top a.ext{color:var(--accent2);font-weight:700}
+  @media (max-width:640px){
+    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
+    nav.top a{font-size:13px}
+  }
+  .hero{padding:44px 0 26px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.28;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.7vw,17px);color:#c6cde2;max-width:720px;margin:0}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+  .trust li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:6px}
+  h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.025em;margin:56px 0 6px}
+  h3{font-size:17.5px;letter-spacing:-.02em;margin:0 0 6px}
+  p{margin:10px 0}
+  section > p, .prose p{color:#c6cde2}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  .tool{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 60px #00000040}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed #33406b;border-radius:16px;padding:34px 18px;cursor:pointer;transition:.18s;background:#0f1526}
+  .drop:hover,.drop.over{border-color:var(--accent);background:#131c33}
+  .drop .big{font-size:30px;line-height:1}
+  .drop b{font-size:15.5px}
+  .drop span{color:var(--muted);font-size:12.8px;max-width:520px}
+  .drop input{display:none}
+  .opts{display:flex;flex-wrap:wrap;gap:14px 22px;margin:18px 0 0}
+  .opt{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .opt label{font-size:12.5px;color:var(--muted);font-weight:700}
+  .opt select{background:#0f1526;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;min-width:130px;max-width:100%}
+  .opt .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#dbe2f4}
+  .opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+  .listwrap{margin:18px 0 0}
+  .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .listhead b{font-size:14.5px}
+  .listhead .meta{color:var(--muted);font-size:12.8px}
+  ul.pages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;overflow-x:hidden}
+  ul.pages li{display:flex;align-items:center;gap:10px;background:#0f1526;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+  ul.pages li.drag{opacity:.45}
+  ul.pages li.over{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .thumb{width:44px;height:56px;flex:0 0 auto;border-radius:6px;background:#1b2338;border:1px solid #2a3350;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ic{font-size:18px;color:var(--muted)}
+  .pinfo{flex:1 1 auto;min-width:0}
+  .pinfo .nm{font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .pinfo .tag{font-size:11.8px;color:var(--muted)}
+  .pbtns{display:flex;gap:4px;flex:0 0 auto}
+  .pbtns button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#161d31;color:#dbe2f4;font-size:13px;cursor:pointer;line-height:1}
+  .pbtns button:hover:not(:disabled){border-color:var(--accent);color:#fff}
+  .pbtns button:disabled{opacity:.35;cursor:default}
+  .pbtns .del:hover{border-color:var(--bad);color:var(--bad)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  .btn{appearance:none;border:1px solid var(--line);background:#161d31;color:var(--text);font:inherit;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:12px;cursor:pointer;transition:.16s;min-height:46px}
+  .btn:hover:not(:disabled){border-color:var(--accent)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#8ea6ff);border-color:transparent;color:#0b0e17}
+  .btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+  .btn.ghost{background:transparent}
+  .result{margin:18px 0 0;border:1px solid #2a4a44;background:#0f2420;border-radius:14px;padding:14px 16px}
+  .result .big{font-size:15.5px;font-weight:800;margin:0 0 4px}
+  .result .meta{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .result .btn{background:var(--accent2);border-color:transparent;color:#06231c}
+  .msg{margin:14px 0 0;font-size:13.5px;border-radius:10px;padding:10px 12px;display:none}
+  .msg.show{display:block}
+  .msg.err{background:#2a1418;border:1px solid #5c2630;color:#ffb9c0}
+  .msg.info{background:#131c33;border:1px solid #27335a;color:#cdd7f4}
+  .msg.warn{background:#2a2113;border:1px solid #5c4a26;color:#ffe0ad}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:#41d8b01f;color:var(--accent2);font-weight:800;font-size:13px;margin-bottom:8px}
+  .steps b{display:block;font-size:15px;margin-bottom:3px}
+  .steps p{margin:0;color:var(--muted);font-size:13.5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0 0;padding:0;list-style:none}
+  .cards li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .cards b{display:block;font-size:14.8px;margin-bottom:4px}
+  .cards p{margin:0;color:var(--muted);font-size:13.4px}
+  .cards a{color:var(--accent2);text-decoration:none;font-weight:700}
+  .cards a:hover{text-decoration:underline}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";float:right;color:var(--muted);font-weight:700}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:#c6cde2;font-size:14px}
+  .prose ul{padding-left:20px;color:#c6cde2}
+  .prose li{margin:6px 0}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+  .tools li a{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;font-size:13.8px;color:#dbe2f4}
+  .tools li a:hover{border-color:var(--accent)}
+  .tools li span{color:var(--muted);font-size:12.4px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  @media (max-width:600px){
+    .wrap{padding:0 14px 56px}
+    .tool{padding:14px;border-radius:16px}
+    .drop{padding:26px 12px}
+    .opt select{min-width:0;width:100%}
+    .opt{flex:1 1 140px}
+    .bar .btn{flex:1 1 100%}
+    .pbtns button{width:34px;height:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>rulecalc.io</small></a>
+    <nav class="top" aria-label="Main tools">
+      <a href="/taxcheck-kr/">Tax calculators</a>
+      <a href="/redact/en.html">Redact ID</a>
+      <a href="/pdf-tools/en.html" class="on" aria-current="page">PDF tools</a>
+      <a href="/image-compress/en.html">Photo size &amp; EXIF</a>
+      <a href="/global.html">Global</a>
+      <a href="/pdf-tools/">한국어</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">0 bytes uploaded · no sign-up</span>
+    <h1>Photos into <em>one PDF page each</em>, papers into <em>one file</em></h1>
+    <p class="lead">Turn several JPG or PNG photos into a single A4 PDF, merge separate PDFs into one, and drop or reorder pages in the same window. Your files never go to a server — the PDF is assembled inside your browser.</p>
+    <ul class="trust">
+      <li>Nothing is uploaded (0 bytes)</li>
+      <li>No account, no install, no watermark</li>
+      <li>Free, no page limit</li>
+    </ul>
+    <div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600">🔒 100% client-side · your files are never stored on a server</div>
+  </section>
+
+  <main>
+  <section aria-labelledby="tool-title">
+    <h2 id="tool-title" style="margin-top:8px">Build a PDF · merge PDFs</h2>
+    <p class="sub">Images and PDFs can be mixed. The PDF follows the order you see in the list.</p>
+
+    <div class="tool">
+      <label class="drop" id="drop" for="files">
+        <span class="big" aria-hidden="true">🗂️</span>
+        <b>Drop photos or PDFs here, or click to choose</b>
+        <span>JPG · PNG · WebP · PDF · several at once · HEIC only if your browser can read it</span>
+        <input id="files" type="file" accept="image/*,application/pdf,.pdf,.heic,.heif" multiple>
+      </label>
+
+      <div class="opts">
+        <div class="opt">
+          <label for="orient">Page orientation</label>
+          <select id="orient">
+            <option value="auto" selected>Auto (wide photos on landscape)</option>
+            <option value="portrait">Always portrait (A4)</option>
+            <option value="landscape">Always landscape (A4)</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="margin">Margin</label>
+          <select id="margin">
+            <option value="0" selected>None (photo fills page)</option>
+            <option value="10">10 mm</option>
+            <option value="20">20 mm</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="fit">Fit</label>
+          <select id="fit">
+            <option value="contain" selected>Show all (no cropping)</option>
+            <option value="cover">Fill page (edges cropped)</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="pagenum">Page numbers</label>
+          <label class="chk"><input id="pagenum" type="checkbox"> bottom right, 1 / 3</label>
+        </div>
+      </div>
+
+      <div class="listwrap" id="listwrap" hidden>
+        <div class="listhead">
+          <b><span id="count">0</span> pages</b>
+          <span class="meta" id="estimate"></span>
+        </div>
+        <ul class="pages" id="pagelist" aria-label="PDF page order"></ul>
+      </div>
+
+      <div class="bar">
+        <button class="btn primary" id="build" type="button" disabled>Create PDF</button>
+        <button class="btn ghost" id="clear" type="button" disabled>Clear all</button>
+      </div>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <p class="big" id="result-title">Your PDF is ready</p>
+        <p class="meta" id="result-meta"></p>
+        <a class="btn" id="download" href="#" download>Download PDF</a>
+      </div>
+
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ul class="steps">
+      <li><span class="n">1</span><b>Add photos or PDFs</b><p>Scans from a phone scanner app, a contract PDF from a chat, or a form downloaded from a government portal — all work as they are.</p></li>
+      <li><span class="n">2</span><b>Fix order and pages</b><p>Use ↑ ↓ to reorder and ✕ to drop a page. Each page of a PDF arrives as its own row, so you can keep only the pages you need.</p></li>
+      <li><span class="n">3</span><b>Save the PDF</b><p>Press “Create PDF” and the download button appears. The file is assembled in your browser memory at that moment.</p></li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2>Why no server is involved</h2>
+    <p>Assembling or merging PDFs normally needs software running on a server. This page runs <b>pdf-lib</b>, a PDF library for browsers, on your own device. Photos enter browser memory through the file picker and the PDF is built in that same memory. That means</p>
+    <ul>
+      <li>ID cards, bank statements and contracts never sit in an upload queue.</li>
+      <li>Internal or personal documents are not copied to anyone else's storage. There is no server for them to go to.</li>
+      <li>Once the page has loaded, it keeps working on a slow connection or in airplane mode.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:13.5px">Note: this page loads a Google AdSense script. The ad loads once with the page, but the photos and PDFs you choose are never sent to the ad network or anywhere else.</p>
+  </section>
+
+  <section>
+    <h2>When people use it</h2>
+    <ul class="cards">
+      <li><b>Redacted ID as one PDF</b><p>Hide the ID number and account number in <a href="/redact/en.html">our redaction tool</a>, then add those saves here to hand over a single PDF instead of five photos.</p></li>
+      <li><b>Paperwork shot on a phone</b><p>Several photos sent one by one arrive out of order. One PDF keeps the sequence and can carry page numbers.</p></li>
+      <li><b>Contracts that came in pieces</b><p>When the signature page and the special terms arrive separately, keep only what is needed and put them in the right order.</p></li>
+      <li><b>Submissions that require PDF</b><p>Many offices, schools and employers ask for a PDF rather than image files. A4 layout keeps margins predictable when printed.</p></li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Photos are scaled down automatically.</b> Anything longer than 2,400 px on the long edge is reduced proportionally before it goes into the PDF, so a phone's full-size original does not turn into a 40 MB file.</li>
+      <li><b>PDF pages keep their own size.</b> An already-merged PDF is not forced onto A4, so the original layout is preserved.</li>
+      <li><b>Password-protected PDFs cannot be opened.</b> Save an unlocked copy first.</li>
+      <li><b>A scanner app beats the camera.</b> Document mode straightens edges and removes shadows, which keeps text readable.</li>
+      <li><b>The result stays on your device.</b> It goes to your downloads folder, and the page list disappears when you close the browser.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Can I turn several photos into one PDF?</summary>
+      <p>Yes. Add several JPG, PNG or WebP photos at once and each photo becomes one A4 page. Portrait photos go on portrait A4 and wide photos on landscape A4 automatically (or fix the orientation in the options). With “Show all” selected the whole photo fits inside the margin instead of being cropped. There is no hard page limit, but hundreds of pages at once can be slow on a phone, so build in batches.</p>
+    </details>
+    <details>
+      <summary>Can I remove or reorder pages in a PDF?</summary>
+      <p>Yes. Every page of an added PDF appears as its own row: move it with ↑ ↓ and remove it with ✕. Images and PDF pages can be mixed, and the result follows the visible order — for example “cover photo → three contract pages → signature photo”. The original file is untouched; you only download a new PDF.</p>
+    </details>
+    <details>
+      <summary>Is my file uploaded? Can I use company documents?</summary>
+      <p>No upload happens. The tool runs entirely on pdf-lib inside your browser and has no receiving server. You can confirm it yourself: open the browser's developer tools, watch the Network tab and create a PDF — no request carries your file. On a shared computer, download the result and clear your downloads afterwards. For sensitive documents, redact ID and account numbers first with <a href="/redact/en.html">the redaction tool</a>.</p>
+    </details>
+    <details>
+      <summary>What about very large or password-locked PDFs?</summary>
+      <p>A password-locked PDF will not open here; create an unlocked copy first. Files up to tens of megabytes usually work, but a phone with little memory may fail on very large ones — try a computer, or shrink the photos first with <a href="/image-compress/en.html">the photo compressor</a> and build the PDF from those.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>Works well with</h2>
+    <ul class="tools">
+      <li><a href="/redact/en.html">Redact ID photos <span>black out, watermark</span></a></li>
+      <li><a href="/image-compress/en.html">Compress photos <span>500 KB target, EXIF off</span></a></li>
+      <li><a href="/thumbcheck/">ThumbCheck <span>image &amp; thumbnail audit</span></a></li>
+      <li><a href="/">Tools Lab home <span>all free tools</span></a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Tools Lab · rulecalc.io</div>
+    <div>
+      <a href="/">Home</a> ·
+      <a href="/about.html">About</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/pdf-tools/">한국어</a> ·
+      <a href="mailto:jwrkh0943@gmail.com">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Images to PDF & Merge PDFs",
+  "url": "https://rulecalc.io/pdf-tools/en.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "description": "Turn JPG and PNG photos into one A4 PDF, merge several PDFs, reorder or delete pages. Files are processed in the browser and never uploaded.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": ["Images to A4 PDF", "Merge PDF files", "Reorder and delete pages", "Page numbers", "0 bytes uploaded"],
+  "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can I turn several photos into one PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add several JPG, PNG or WebP photos at once and each photo becomes one A4 page. Portrait photos go on portrait A4 and wide photos on landscape A4 automatically. With 'Show all' selected the whole photo fits inside the margin instead of being cropped. Hundreds of pages at once can be slow on a phone, so build in batches."}},
+    {"@type": "Question", "name": "Can I remove or reorder pages in a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every page of an added PDF appears as its own row: move it with the up and down buttons and remove it with the delete button. Images and PDF pages can be mixed and the result follows the visible order. The original file is untouched; you only download a new PDF."}},
+    {"@type": "Question", "name": "Is my file uploaded? Can I use company documents?", "acceptedAnswer": {"@type": "Answer", "text": "No upload happens. The tool runs entirely on pdf-lib inside your browser and has no receiving server. Open the browser developer tools, watch the Network tab and create a PDF: no request carries your file. On a shared computer, clear your downloads afterwards."}},
+    {"@type": "Question", "name": "What about very large or password-locked PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "A password-locked PDF will not open here; create an unlocked copy first. Files up to tens of megabytes usually work, but a phone with little memory may fail on very large ones. Try a computer, or shrink photos first with the photo compressor."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Tools Lab", "item": "https://rulecalc.io/"},
+    {"@type": "ListItem", "position": 2, "name": "Images to PDF & Merge PDFs", "item": "https://rulecalc.io/pdf-tools/en.html"}
+  ]
+}
+</script>
+
+<script src="pdf-lib.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  if (!window.PDFLib) {
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+    s.onload = function(){ window.__pdfLibReady = true; };
+    document.head.appendChild(s);
+  } else {
+    window.__pdfLibReady = true;
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var A4 = [595.28, 841.89];
+  var MAXSIDE = 2400;
+  var MAXPAGES = 300;
+  var $ = function(id){ return document.getElementById(id); };
+  var items = [];
+  var nextId = 1;
+  var busy = false;
+  var lastUrl = null;
+
+  function fmtBytes(n){
+    if (!n && n !== 0) return "";
+    if (n < 1024) return n + "B";
+    if (n < 1024*1024) return (n/1024).toFixed(1) + "KB";
+    return (n/1024/1024).toFixed(2) + "MB";
+  }
+  function msg(text, cls){
+    var el = $("msg");
+    el.textContent = text || "";
+    el.className = "msg" + (text ? " show " + (cls || "info") : "");
+  }
+  function $$(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  async function waitForPdfLib(){
+    for (var i = 0; i < 120; i++){
+      if (window.PDFLib) return true;
+      await new Promise(function(r){ setTimeout(r, 100); });
+    }
+    return !!window.PDFLib;
+  }
+
+  function thumbFromImage(img){
+    var c = document.createElement("canvas");
+    var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    var s = Math.min(88 / w, 112 / h);
+    c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.7);
+  }
+
+  function addImageItem(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){
+        items.push({ id: nextId++, type: "image", name: file.name, img: im, size: file.size });
+        URL.revokeObjectURL(url);
+        resolve(true);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); resolve(false); };
+      im.src = url;
+    });
+  }
+
+  async function addPdfFile(file){
+    if (!(await waitForPdfLib())) { msg("Could not load the PDF engine. Reload the page and try again.", "err"); return; }
+    var buf = await file.arrayBuffer();
+    var doc;
+    try {
+      doc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: false, updateMetadata: false });
+    } catch (e) {
+      msg("Could not open “" + file.name + "”. If it is password protected, save an unlocked copy and try again.", "err");
+      return;
+    }
+    var n = doc.getPageCount();
+    if (!n) return;
+    for (var i = 0; i < n; i++){
+      items.push({ id: nextId++, type: "pdf", name: file.name, doc: doc, pageIndex: i, pageCount: n, size: file.size });
+    }
+  }
+
+  async function handleFiles(fileList){
+    if (busy) return;
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    busy = true; msg("");
+    try {
+      var fail = [];
+      for (var i = 0; i < files.length; i++){
+        var f = files[i];
+        var isPdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
+        if (isPdf) await addPdfFile(f);
+        else if (/^image\//i.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name)){
+          var ok = await addImageItem(f);
+          if (!ok) fail.push(f.name);
+        } else fail.push(f.name);
+        if (items.length > MAXPAGES) break;
+      }
+      if (items.length > MAXPAGES){
+        items = items.slice(0, MAXPAGES);
+        msg("Only the first " + MAXPAGES + " pages are kept in the list. Build the rest separately.", "warn");
+      }
+      if (fail.length) msg("Could not read: " + fail.slice(0,3).join(", ") + (fail.length > 3 ? " and " + (fail.length-3) + " more" : "") + " · For HEIC, export as JPG from your photo app first.", "warn");
+      render();
+    } catch (err) {
+      msg("Something went wrong reading the files: " + (err && err.message ? err.message : err), "err");
+    } finally { busy = false; }
+  }
+
+  function thumbFor(it){
+    if (it.type === "image"){
+      if (!it.thumb) it.thumb = thumbFromImage(it.img);
+      return '<img src="' + it.thumb + '" alt="">';
+    }
+    return '<span class="ic" aria-hidden="true">📄</span>';
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+
+  function render(){
+    var list = $("pagelist");
+    $("listwrap").hidden = items.length === 0;
+    $("build").disabled = items.length === 0 || busy;
+    $("clear").disabled = items.length === 0 || busy;
+    $("count").textContent = items.length;
+    var imgCount = items.filter(function(x){ return x.type === "image"; }).length;
+    var pdfCount = items.filter(function(x){ return x.type === "pdf"; }).length;
+    $("estimate").textContent = items.length ? (imgCount + " photo · " + pdfCount + " PDF page") : "";
+    var html = "";
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      var tag = it.type === "image" ? "Photo · one A4 page" : ("PDF page " + (it.pageIndex+1) + " of " + it.pageCount);
+      html += '<li draggable="true" data-i="' + i + '">'
+        + '<span class="thumb">' + thumbFor(it) + '</span>'
+        + '<span class="pinfo"><span class="nm">' + esc(it.name) + '</span><span class="tag">' + tag + '</span></span>'
+        + '<span class="pbtns">'
+        + '<button type="button" data-move="up" data-i="' + i + '" aria-label="Move up" ' + (i === 0 ? "disabled" : "") + '>↑</button>'
+        + '<button type="button" data-move="down" data-i="' + i + '" aria-label="Move down" ' + (i === items.length-1 ? "disabled" : "") + '>↓</button>'
+        + '<button type="button" class="del" data-del="' + i + '" aria-label="Remove page">✕</button>'
+        + '</span></li>';
+    }
+    list.innerHTML = html;
+  }
+
+  async function normalizeImage(img){
+    var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    var s = Math.min(1, MAXSIDE / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    var blob = await new Promise(function(r){ c.toBlob(r, "image/jpeg", 0.92); });
+    if (!blob) throw new Error("image conversion failed");
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), w: cw, h: ch };
+  }
+
+  async function build(){
+    if (busy || !items.length) return;
+    if (!(await waitForPdfLib())) { msg("Could not load the PDF engine. Reload and try again.", "err"); return; }
+    busy = true;
+    $("build").disabled = true; $("clear").disabled = true;
+    $("build").textContent = "Building…";
+    msg("");
+    if (lastUrl) { URL.revokeObjectURL(lastUrl); lastUrl = null; }
+    try {
+      var PDFDocument = window.PDFLib.PDFDocument;
+      var out = await PDFDocument.create();
+      var orient = $("orient").value;
+      var marginPt = Number($("margin").value) * 72 / 25.4;
+      var fit = $("fit").value;
+      var wantNum = $("pagenum").checked;
+      var font = wantNum ? await out.embedFont(window.PDFLib.StandardFonts.Helvetica) : null;
+      var total = items.length;
+      var list = items.slice();
+
+      for (var i = 0; i < list.length; i++){
+        var it = list[i];
+        if (it.type === "pdf"){
+          var copied = await out.copyPages(it.doc, [it.pageIndex]);
+          out.addPage(copied[0]);
+        } else {
+          var norm = await normalizeImage(it.img);
+          var landscape = orient === "landscape" || (orient === "auto" && norm.w > norm.h);
+          var pw = landscape ? A4[1] : A4[0];
+          var ph = landscape ? A4[0] : A4[1];
+          var page = out.addPage([pw, ph]);
+          var emb = await out.embedJpg(norm.bytes);
+          var aw = Math.max(1, pw - marginPt * 2), ah = Math.max(1, ph - marginPt * 2);
+          var sc = fit === "cover" ? Math.max(aw / norm.w, ah / norm.h) : Math.min(aw / norm.w, ah / norm.h);
+          var dw = norm.w * sc, dh = norm.h * sc;
+          page.drawImage(emb, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+        }
+        if (i % 8 === 7) await new Promise(function(r){ setTimeout(r, 0); });
+      }
+
+      if (wantNum && font){
+        var pages = out.getPages();
+        for (var p = 0; p < pages.length; p++){
+          var size = pages[p].getSize();
+          pages[p].drawText((p + 1) + " / " + pages.length, {
+            x: size.width - 34, y: 16, size: 9, font: font,
+            color: window.PDFLib.rgb(0.45, 0.45, 0.45)
+          });
+        }
+      }
+
+      var bytes = await out.save();
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      lastUrl = URL.createObjectURL(blob);
+      var d = new Date();
+      var stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+      $("download").href = lastUrl;
+      $("download").download = "rulecalc-" + stamp + ".pdf";
+      $("result-title").textContent = "Your PDF is ready · " + total + " pages";
+      $("result-meta").textContent = fmtBytes(blob.size) + " · assembled on your device only. It stays in your downloads folder after you close the tab.";
+      $("result").hidden = false;
+      $("result").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      msg("");
+    } catch (err) {
+      msg("Could not build the PDF: " + (err && err.message ? err.message : err) + " · Try fewer pages or smaller photos.", "err");
+    } finally {
+      busy = false;
+      $("build").textContent = "Create PDF";
+      $("build").disabled = items.length === 0;
+      $("clear").disabled = items.length === 0;
+    }
+  }
+
+  function move(i, dir){
+    var j = dir === "up" ? i - 1 : i + 1;
+    if (j < 0 || j >= items.length) return;
+    var t = items[i]; items[i] = items[j]; items[j] = t;
+    render();
+  }
+
+  $("files").addEventListener("change", function(e){ handleFiles(e.target.files); e.target.value = ""; });
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+
+  $("pagelist").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.del !== undefined) { items.splice(Number(b.dataset.del), 1); render(); return; }
+    var mv = b.dataset.move;
+    if (mv) move(Number(b.dataset.i), mv);
+  });
+
+  var dragFrom = null;
+  $("pagelist").addEventListener("dragstart", function(e){
+    var li = e.target.closest("li"); if (!li) return;
+    dragFrom = Number(li.dataset.i);
+    li.classList.add("drag");
+    try { e.dataTransfer.setData("text/plain", String(dragFrom)); e.dataTransfer.effectAllowed = "move"; } catch(_){}
+  });
+  $("pagelist").addEventListener("dragend", function(e){
+    var li = e.target.closest("li"); if (li) li.classList.remove("drag");
+    $$("#pagelist li.over").forEach(function(x){ x.classList.remove("over"); });
+    dragFrom = null;
+  });
+  $("pagelist").addEventListener("dragover", function(e){
+    if (dragFrom === null) return;
+    var li = e.target.closest("li"); if (!li) return;
+    e.preventDefault();
+    $$("#pagelist li.over").forEach(function(x){ if (x !== li) x.classList.remove("over"); });
+    li.classList.add("over");
+  });
+  $("pagelist").addEventListener("drop", function(e){
+    if (dragFrom === null) return;
+    var li = e.target.closest("li"); if (!li) return;
+    e.preventDefault();
+    var to = Number(li.dataset.i);
+    var moved = items.splice(dragFrom, 1)[0];
+    items.splice(to, 0, moved);
+    dragFrom = null;
+    render();
+  });
+
+  $("build").addEventListener("click", build);
+  $("clear").addEventListener("click", function(){
+    items = [];
+    $("result").hidden = true;
+    if (lastUrl) { URL.revokeObjectURL(lastUrl); lastUrl = null; }
+    render(); msg("");
+  });
+
+  window.addEventListener("paste", function(e){
+    var f = [];
+    if (e.clipboardData && e.clipboardData.items){
+      for (var i = 0; i < e.clipboardData.items.length; i++){
+        var it = e.clipboardData.items[i];
+        if (it.kind === "file"){ var ff = it.getAsFile(); if (ff) f.push(ff); }
+      }
+    }
+    if (f.length) { e.preventDefault(); handleFiles(f); }
+  });
+
+  render();
+})();
+</script>
+<script src="/bookmark.js" defer></script>
+</body>
+</html>
