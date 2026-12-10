@@ -481,7 +481,7 @@
       render();
     } catch (err) {
       msg("Something went wrong reading the files: " + (err && err.message ? err.message : err), "err");
-    } finally { busy = false; }
+    } finally { busy = false; render(); }
   }
 
   function thumbFor(it){

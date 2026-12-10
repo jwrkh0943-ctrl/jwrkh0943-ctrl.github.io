@@ -522,6 +522,7 @@
       msg("파일을 읽는 중 문제가 생겼습니다: " + (err && err.message ? err.message : err), "err");
     } finally {
       busy = false;
+      render();
     }
   }
 
