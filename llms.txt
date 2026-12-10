@@ -30,6 +30,8 @@ Everyday money and content tasks in Korean.
 - [상속세·증여세 계산기](taxcheck-kr/inheritance-gift-tax-calculator.html): Korean. 2026 Korean inheritance and gift tax: 10-year gift deductions (spouse 600m, adult child 50m KRW), the extra 100m KRW marriage/childbirth gift deduction, inheritance lump-sum deduction 500m, spouse deduction 500m-3b, financial-asset deduction, generation-skipping surcharge 30/40% and the 3% filing credit.
 - [숏폼 세이프존 체커 ShortSafe](shortsafe/): Korean. Overlay YouTube Shorts, TikTok, Reels and Naver Clip UI on a 9:16 video before export.
 - [AI 보이스 대본 점검 VoiceReady](voiceready/): Korean. Flags numbers, acronyms and long sentences that a TTS voice reads wrong, with estimated ElevenLabs credits.
+- [개인정보 가리기 & 제출용 워터마크](redact/): Korean. Black out or mosaic ID numbers, account numbers and licence details on a photo, add a diagonal submission watermark, and download a PNG/JPG with EXIF location data removed. 100% in the browser.
+- [Redact & Submission Watermark (English)](redact/en.html): English. Same tool for ID cards, bank statements and contracts with English watermark presets such as “For Verification Only” and “For Rental Application”.
 
 ## English-language tools
 
