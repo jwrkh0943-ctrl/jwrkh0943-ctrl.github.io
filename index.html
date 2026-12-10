@@ -193,6 +193,18 @@
     </nav>
   </header>
 
+  <section class="search" id="search" aria-label="도구 검색">
+    <div class="srch">
+      <span class="ic" aria-hidden="true">🔍</span>
+      <input id="srch-input" type="search" autocomplete="off" enterkeyhint="search"
+             placeholder="도구·계산기 검색 — 신분증, PDF, 연봉, 용량, 글로벌"
+             aria-label="도구·계산기 검색" aria-describedby="srch-hint" aria-controls="srch-res">
+      <button type="button" id="srch-clear" hidden aria-label="검색어 지우기">✕</button>
+    </div>
+    <p class="srch-hint" id="srch-hint">예: <b>신분증</b> · <b>모자이크</b> · <b>PDF</b> · <b>용량</b> · <b>연봉</b> · <b>연말정산</b> · <b>글로벌</b> <span id="srch-status" role="status"></span></p>
+    <ul class="srch-res" id="srch-res" hidden></ul>
+  </section>
+
   <section class="hero">
     <span class="badge">2026년 세법 기준 · 설치 없음 · 회원가입 없음</span>
     <h1>2026 <em>연말정산 환급금·연봉 실수령액</em> 무료 계산기</h1>
@@ -209,18 +221,6 @@
       <li>입력한 금액은 서버로 전송되지 않음</li>
       <li>앱 설치·로그인 필요 없음</li>
     </ul>
-  </section>
-
-  <section class="search" id="search" aria-label="도구 검색">
-    <div class="srch">
-      <span class="ic" aria-hidden="true">🔍</span>
-      <input id="srch-input" type="search" autocomplete="off" enterkeyhint="search"
-             placeholder="도구·계산기 검색 — 신분증, PDF, 연봉, 용량, 글로벌"
-             aria-label="도구·계산기 검색" aria-describedby="srch-hint" aria-controls="srch-res">
-      <button type="button" id="srch-clear" hidden aria-label="검색어 지우기">✕</button>
-    </div>
-    <p class="srch-hint" id="srch-hint">예: <b>신분증</b> · <b>모자이크</b> · <b>PDF</b> · <b>용량</b> · <b>연봉</b> · <b>연말정산</b> · <b>글로벌</b> <span id="srch-status" role="status"></span></p>
-    <ul class="srch-res" id="srch-res" hidden></ul>
   </section>
 
   <section id="quick" aria-labelledby="quick-title">
@@ -576,6 +576,8 @@
   var clearBtn = document.getElementById('srch-clear');
   var res = document.getElementById('srch-res');
   var status = document.getElementById('srch-status');
+  var hint = document.getElementById('srch-hint');
+  var HINT_DEFAULT = hint ? hint.innerHTML : '';
   if (!input || !res) { return; }
 
   var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -623,7 +625,7 @@
     var q = norm(raw);
     if (q.length < 1){
       res.hidden = true; res.innerHTML = '';
-      status.textContent = '';
+      if (hint) hint.innerHTML = HINT_DEFAULT;
       clearDim();
       return;
     }
@@ -647,7 +649,7 @@
     if (!found.length){
       res.innerHTML = '<li class="srch-none">‘' + raw.replace(/</g, '&lt;') + '’에 맞는 도구가 없습니다.<br>다른 낱말로 찾아보시거나 아래 계산기 목록을 둘러보세요.</li>';
       res.hidden = false;
-      status.textContent = ' · 0개';
+      if (hint) hint.innerHTML = '‘' + raw.replace(/</g, '&lt;') + '’ <b>0개</b>';
       dimPageCards(q);
       return;
     }
@@ -658,7 +660,7 @@
     }
     res.innerHTML = html;
     res.hidden = false;
-    status.textContent = ' · ' + found.length + '개';
+    if (hint) hint.innerHTML = '‘' + raw.replace(/</g, '&lt;') + '’ <b>' + found.length + '개</b>';
     dimPageCards(q);
   }
 
