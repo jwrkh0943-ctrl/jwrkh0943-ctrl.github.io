@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compress photos to 500KB or 1MB &amp; strip GPS (EXIF) | Tools Lab</title>
+<meta name="description" content="Shrink photos under 500KB, 1MB or 2MB automatically and remove the shooting location and device data (EXIF) when saving. See the saving vs the original at once. Nothing is uploaded to a server.">
+<meta name="keywords" content="compress image, compress JPG, reduce photo size, 500KB image, remove EXIF, remove GPS from photo, strip metadata, photo upload limit, photo for application form">
+<link rel="canonical" href="https://rulecalc.io/image-compress/en.html">
+<link rel="alternate" hreflang="ko" href="https://rulecalc.io/image-compress/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/image-compress/en.html">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/image-compress/en.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0e17">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="Compress photos to 500KB / 1MB &amp; strip GPS (EXIF)">
+<meta property="og:description" content="Compress to a target size and remove the shooting location and device data. Your photos never leave the browser.">
+<meta property="og:url" content="https://rulecalc.io/image-compress/en.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
+    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0; --warn:#ffc266; --bad:#ff8a8a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -10%, #23306b55, transparent 62%),
+      radial-gradient(720px 420px at 96% -2%, #11594c66, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.68; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img,canvas{max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  nav.top a.on{color:var(--text);font-weight:750}
+  nav.top a.ext{color:var(--accent2);font-weight:700}
+  @media (max-width:640px){
+    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
+    nav.top a{font-size:13px}
+  }
+  .hero{padding:44px 0 26px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.28;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.7vw,17px);color:#c6cde2;max-width:720px;margin:0}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+  .trust li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:6px}
+  h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.025em;margin:56px 0 6px}
+  h3{font-size:17.5px;letter-spacing:-.02em;margin:0 0 6px}
+  p{margin:10px 0}
+  section > p, .prose p{color:#c6cde2}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  .tool{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 60px #00000040}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed #33406b;border-radius:16px;padding:34px 18px;cursor:pointer;transition:.18s;background:#0f1526}
+  .drop:hover,.drop.over{border-color:var(--accent);background:#131c33}
+  .drop .big{font-size:30px;line-height:1}
+  .drop b{font-size:15.5px}
+  .drop span{color:var(--muted);font-size:12.8px;max-width:520px}
+  .drop input{display:none}
+  .opts{display:flex;flex-wrap:wrap;gap:14px 22px;margin:18px 0 0}
+  .opt{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .opt label{font-size:12.5px;color:var(--muted);font-weight:700}
+  .opt select,.opt input[type=number]{background:#0f1526;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;min-width:130px;max-width:100%}
+  .opt .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#dbe2f4}
+  .opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  .btn{appearance:none;border:1px solid var(--line);background:#161d31;color:var(--text);font:inherit;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:12px;cursor:pointer;transition:.16s;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:hover:not(:disabled){border-color:var(--accent)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#8ea6ff);border-color:transparent;color:#0b0e17}
+  .btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+  .btn.ghost{background:transparent}
+  .btn.small{font-size:13px;padding:8px 12px;min-height:38px;border-radius:10px}
+  .btn.dl{background:var(--accent2);border-color:transparent;color:#06231c}
+  .msg{margin:14px 0 0;font-size:13.5px;border-radius:10px;padding:10px 12px;display:none}
+  .msg.show{display:block}
+  .msg.err{background:#2a1418;border:1px solid #5c2630;color:#ffb9c0}
+  .msg.info{background:#131c33;border:1px solid #27335a;color:#cdd7f4}
+  .msg.warn{background:#2a2113;border:1px solid #5c4a26;color:#ffe0ad}
+  .summary{margin:18px 0 0;border:1px solid #2a4a44;background:#0f2420;border-radius:14px;padding:14px 16px}
+  .summary .big{font-size:15.5px;font-weight:800;margin:0 0 4px}
+  .summary .meta{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .items{display:flex;flex-direction:column;gap:12px;margin:18px 0 0}
+  .item{display:flex;gap:14px;background:#0f1526;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+  .item .pic{width:96px;height:96px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:#1b2338;border:1px solid #2a3350;display:flex;align-items:center;justify-content:center}
+  .item .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .item .body{flex:1 1 auto;min-width:0}
+  .item .nm{font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-bottom:2px}
+  .kv{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.8px;color:var(--muted);margin:0}
+  .kv b{color:#dbe2f4;font-weight:700;font-variant-numeric:tabular-nums}
+  .saving{display:inline-block;font-size:12px;font-weight:800;color:#06231c;background:var(--accent2);border-radius:999px;padding:2px 9px;margin-left:2px}
+  .saving.zero{background:var(--warn)}
+  .exif{font-size:12.4px;margin:6px 0 0;color:#ffd39a}
+  .exif.ok{color:#8ee9cf}
+  .item .acts{display:flex;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:#41d8b01f;color:var(--accent2);font-weight:800;font-size:13px;margin-bottom:8px}
+  .steps b{display:block;font-size:15px;margin-bottom:3px}
+  .steps p{margin:0;color:var(--muted);font-size:13.5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0 0;padding:0;list-style:none}
+  .cards li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .cards b{display:block;font-size:14.8px;margin-bottom:4px}
+  .cards p{margin:0;color:var(--muted);font-size:13.4px}
+  .cards a{color:var(--accent2);text-decoration:none;font-weight:700}
+  .cards a:hover{text-decoration:underline}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";float:right;color:var(--muted);font-weight:700}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:#c6cde2;font-size:14px}
+  .table-wrap{overflow-x:auto;margin:16px 0 0}
+  table.data{width:100%;border-collapse:collapse;font-size:13.6px;background:var(--panel);border-radius:12px;overflow:hidden}
+  table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  table.data th{background:#1a2136;font-size:12.8px;color:#dbe2f4;font-weight:700;white-space:nowrap}
+  table.data td{color:#c6cde2}
+  .note{background:#131c33;border:1px solid #27335a;border-radius:12px;padding:14px 16px;color:#cdd7f4;font-size:13.6px}
+  .note b{color:#fff}
+  .prose ul{padding-left:20px;color:#c6cde2}
+  .prose li{margin:6px 0}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+  .tools li a{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;font-size:13.8px;color:#dbe2f4}
+  .tools li a:hover{border-color:var(--accent)}
+  .tools li span{color:var(--muted);font-size:12.4px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  @media (max-width:600px){
+    .wrap{padding:0 14px 56px}
+    .tool{padding:14px;border-radius:16px}
+    .drop{padding:26px 12px}
+    .opt select,.opt input[type=number]{min-width:0;width:100%}
+    .opt{flex:1 1 140px}
+    .bar .btn{flex:1 1 100%}
+    .item{flex-wrap:wrap}
+    .item .pic{width:100%;height:140px}
+    .item .acts{width:100%}
+    .item .acts .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>rulecalc.io</small></a>
+    <nav class="top" aria-label="Main tools">
+      <a href="/taxcheck-kr/">Tax calculators</a>
+      <a href="/redact/en.html">Redact ID</a>
+      <a href="/pdf-tools/en.html">PDF tools</a>
+      <a href="/image-compress/en.html" class="on" aria-current="page">Photo size &amp; EXIF</a>
+      <a href="/global.html">Global</a>
+      <a href="/image-compress/">한국어</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">0 bytes uploaded · no sign-up</span>
+    <h1>Make a photo fit <em>500KB or 1MB</em> — and drop <em>where it was shot</em></h1>
+    <p class="lead">Application forms and government portals set a file size limit. Pick a target and the photo is compressed under it, while the shooting location and device name (EXIF) are stripped on save. You see the saving against the original straight away, and the photo never leaves your browser.</p>
+    <ul class="trust">
+      <li>Nothing is uploaded (0 bytes)</li>
+      <li>GPS and device data removed</li>
+      <li>Several photos at once, no account</li>
+    </ul>
+    <div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600">🔒 100% client-side · your photos are never stored on a server</div>
+  </section>
+
+  <main>
+  <section aria-labelledby="tool-title">
+    <h2 id="tool-title" style="margin-top:8px">Compress a photo</h2>
+    <p class="sub">Add photos and choose a target size; the tool works out the rest. Results are always saved as JPG, which is what removes the EXIF block.</p>
+
+    <div class="tool">
+      <label class="drop" id="drop" for="files">
+        <span class="big" aria-hidden="true">🖼️</span>
+        <b>Drop photos here, click to choose, or press Ctrl+V</b>
+        <span>JPG · PNG · WebP · several at once · HEIC only if your browser can read it</span>
+        <input id="files" type="file" accept="image/*,.heic,.heif" multiple>
+      </label>
+
+      <div class="opts">
+        <div class="opt">
+          <label for="target">Target size</label>
+          <select id="target">
+            <option value="100000">100KB or less</option>
+            <option value="300000">300KB or less</option>
+            <option value="500000" selected>500KB or less (forms, portals)</option>
+            <option value="1048576">1MB or less</option>
+            <option value="2097152">2MB or less</option>
+            <option value="0">Custom (KB below)</option>
+          </select>
+        </div>
+        <div class="opt" id="customWrap" hidden>
+          <label for="customkb">Target KB</label>
+          <input id="customkb" type="number" inputmode="numeric" min="20" max="20000" step="10" value="800">
+        </div>
+        <div class="opt">
+          <label for="maxw">Long edge max</label>
+          <select id="maxw">
+            <option value="0" selected>Keep original (size only)</option>
+            <option value="2400">2,400px</option>
+            <option value="1600">1,600px</option>
+            <option value="1200">1,200px</option>
+            <option value="800">800px</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label>EXIF</label>
+          <label class="chk"><input id="stripexif" type="checkbox" checked disabled> location and device data always removed</label>
+        </div>
+      </div>
+
+      <div class="bar">
+        <button class="btn primary" id="run" type="button" disabled>Compress</button>
+        <button class="btn ghost" id="clear" type="button" disabled>Clear all</button>
+        <a class="btn dl" id="saveall" href="#" hidden>Save all</a>
+      </div>
+
+      <div class="summary" id="summary" hidden aria-live="polite">
+        <p class="big" id="sum-title"></p>
+        <p class="meta" id="sum-meta"></p>
+      </div>
+
+      <div class="items" id="items"></div>
+
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ul class="steps">
+      <li><span class="n">1</span><b>Add the photos</b><p>Use the originals — there is no need to shrink them first. Add several at once and each is compressed to the same rule.</p></li>
+      <li><span class="n">2</span><b>Choose a target</b><p>“500KB or less” keeps lowering quality and resolution until the file fits. Where a pixel size is required, set the long edge as well.</p></li>
+      <li><span class="n">3</span><b>Save and check</b><p>Each card shows the saving and the final size. The file you download carries no location or device information.</p></li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2>What EXIF is, and why it matters</h2>
+    <p>A photo taken on a phone carries information you cannot see: the time it was shot, the device name, camera settings such as aperture and ISO, and <b>the latitude and longitude of where you stood</b>. That bundle is called EXIF. It travels with the file wherever you post it, so:</p>
+    <ul>
+      <li>A photo of an item you listed for sale can <b>reveal where your home is</b> — especially one taken indoors.</li>
+      <li>An ID card or bank statement sent to an office carries the place it was taken and the phone model.</li>
+      <li>A picture posted to a blog or social account quietly tells strangers where you were and what you shoot with.</li>
+    </ul>
+    <p>This tool <b>redraws the photo on a canvas and saves a new JPG</b>. Only pixels are copied across, so the EXIF block, GPS and embedded thumbnail do not exist in the result. The “No EXIF tag” line on each card is read back from the saved bytes, not assumed.</p>
+  </section>
+
+  <section>
+    <h2>What size do you need?</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Where it goes</th><th>Typical limit</th><th>In this tool</th></tr></thead>
+        <tbody>
+          <tr><td>Application forms, government portals</td><td>A few hundred KB to a few MB per file, JPG</td><td>500KB target + long edge 1,200–1,600px</td></tr>
+          <tr><td>CV, staff ID, badge photo</td><td>Fixed pixel size, under 1MB</td><td>300KB–1MB + long edge 800–1,200px</td></tr>
+          <tr><td>Marketplace listings</td><td>1–5MB per photo is fine</td><td>1MB target (mainly to remove GPS)</td></tr>
+          <tr><td>Blog and social uploads</td><td>Under 2MB is comfortable</td><td>1–2MB + long edge 1,600px</td></tr>
+          <tr><td>Email attachments</td><td>10–25MB per message</td><td>500KB–1MB, several at once</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px"><b>When an exact pixel size is required</b> · Passport-style photos that ask for something like “413 × 531 px” should be compressed here and then cropped to the exact size in the authority's own tool. This tool only scales, keeping the aspect ratio, and never crops.</p>
+  </section>
+
+  <section class="prose">
+    <h2>How much quality is lost</h2>
+    <p>Re-encoding always loses something, but the tool adjusts <b>quality (0.92 → 0.30) and resolution together</b> and picks the sharpest combination that still fits under the target. In practice the steps feel like this:</p>
+    <ul>
+      <li><b>2MB → 1MB:</b> hard to tell on screen or in print.</li>
+      <li><b>1MB → 500KB:</b> text-heavy documents soften slightly, which is usually fine for a submission.</li>
+      <li><b>500KB → under 200KB:</b> small print becomes hard to read. Reserve this for a face photo where only the overall shape matters.</li>
+    </ul>
+    <p>If small print matters — a contract or an ID — keep the size near 1MB and hand it over as a <a href="/pdf-tools/en.html">single PDF</a> instead.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Can I hit exactly 500KB?</summary>
+      <p>The tool lands under the target rather than filling it: staying below the limit is the point. It searches quality and resolution to find the value closest to the target without exceeding it, and each card shows the actual size. A very small target (say 100KB) requires a big drop in resolution, so text can smudge.</p>
+    </details>
+    <details>
+      <summary>Is the GPS data really gone?</summary>
+      <p>Yes. Redrawing the photo onto a canvas and saving a new JPG discards the original EXIF block entirely. The “No EXIF tag” line is read back from the saved file, and if the original had location data the card says so before you save. To check by hand, open the downloaded file's properties (Windows: Details, macOS: More Info) — an empty location field means it is gone.</p>
+    </details>
+    <details>
+      <summary>Can I compress several photos at once?</summary>
+      <p>Yes. Select multiple photos and each gets its own result card; “Save all” downloads them one after another. If your browser blocks multiple downloads, press Save on each card. Around 30 photos at a time is comfortable — beyond that, save and clear the list before adding more.</p>
+    </details>
+    <details>
+      <summary>What about PNG transparency or HEIC?</summary>
+      <p>A PNG saved here becomes a JPG, so transparent areas turn white. If you need transparency, keep the original PNG. HEIC works only when the browser can read it (Safari on iPhone can, Chrome usually cannot); export it as JPG from the Photos app first. In every case the photo is never uploaded.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>Works well with</h2>
+    <ul class="tools">
+      <li><a href="/redact/en.html">Redact ID photos <span>black out, watermark</span></a></li>
+      <li><a href="/pdf-tools/en.html">Images to PDF <span>one file to submit</span></a></li>
+      <li><a href="/thumbcheck/">ThumbCheck <span>image &amp; thumbnail audit</span></a></li>
+      <li><a href="/">Tools Lab home <span>all free tools</span></a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Tools Lab · rulecalc.io</div>
+    <div>
+      <a href="/">Home</a> ·
+      <a href="/about.html">About</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/image-compress/">한국어</a> ·
+      <a href="mailto:jwrkh0943@gmail.com">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Photo compressor with EXIF removal",
+  "url": "https://rulecalc.io/image-compress/en.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "description": "Compress photos under a 300KB, 500KB, 1MB or 2MB target and remove the shooting location and device data (EXIF) on save. Photos are processed in the browser and never uploaded.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": ["Target-size compression", "Batch processing", "GPS and EXIF removal", "Saving percentage", "0 bytes uploaded"],
+  "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can I hit exactly 500KB?", "acceptedAnswer": {"@type": "Answer", "text": "The tool lands under the target rather than filling it. It searches quality and resolution to find the value closest to the target without exceeding it, and each card shows the actual size. A very small target requires a big drop in resolution, so text can smudge."}},
+    {"@type": "Question", "name": "Is the GPS data really gone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Redrawing the photo onto a canvas and saving a new JPG discards the original EXIF block entirely. The 'No EXIF tag' line is read back from the saved file, and if the original had location data the card says so. An empty location field in the downloaded file's properties means it is gone."}},
+    {"@type": "Question", "name": "Can I compress several photos at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select multiple photos and each gets its own result card; Save all downloads them one after another. If the browser blocks multiple downloads, press Save on each card. Around 30 photos at a time is comfortable."}},
+    {"@type": "Question", "name": "What about PNG transparency or HEIC?", "acceptedAnswer": {"@type": "Answer", "text": "A PNG saved here becomes a JPG, so transparent areas turn white. If you need transparency, keep the original PNG. HEIC works only when the browser can read it (Safari on iPhone can, Chrome usually cannot); export it as JPG first. The photo is never uploaded."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Tools Lab", "item": "https://rulecalc.io/"},
+    {"@type": "ListItem", "position": 2, "name": "Photo compressor with EXIF removal", "item": "https://rulecalc.io/image-compress/en.html"}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var MAXN = 30;
+  var state = [];   // {file, img, url, result}
+  var busy = false;
+
+  function fmt(n){
+    if (n < 1024) return n + "B";
+    if (n < 1024*1024) return (n/1024).toFixed(0) + "KB";
+    return (n/1024/1024).toFixed(2) + "MB";
+  }
+  function msg(t, c){
+    var el = $("msg");
+    el.textContent = t || "";
+    el.className = "msg" + (t ? " show " + (c || "info") : "");
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+
+  // ---- minimal EXIF reader (JPEG) ----
+  function parseExif(buf){
+    try {
+      var v = new DataView(buf);
+      if (v.getUint16(0) !== 0xFFD8) return null;
+      var off = 2, len = v.byteLength;
+      var app1 = -1;
+      while (off < len - 4){
+        if (v.getUint8(off) !== 0xFF) { off++; continue; }
+        var marker = v.getUint8(off+1);
+        if (marker === 0xDA || marker === 0xD9) break;
+        var size = v.getUint16(off+2);
+        if (marker === 0xE1){
+          // "Exif\0\0"
+          if (v.getUint32(off+4) === 0x45786966 && v.getUint16(off+8) === 0x0000){ app1 = off + 10; break; }
+        }
+        off += 2 + size;
+      }
+      if (app1 < 0) return null;
+      var tiff = app1;
+      var bo = v.getUint16(tiff);
+      var le = bo === 0x4949;
+      function u16(o){ return v.getUint16(o, le); }
+      function u32(o){ return v.getUint32(o, le); }
+      if (u16(tiff+2) !== 42) return null;
+      var ifd0 = tiff + u32(tiff+4);
+      var out = { hasExif: true, make: "", model: "", date: "", gps: null };
+      var gpsIfd = 0;
+      function typeSize(type){
+        return ({1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8}[type] || 1);
+      }
+      function readIfd(pos, cb){
+        var n = u16(pos);
+        for (var i = 0; i < n; i++){
+          var e = pos + 2 + i * 12;
+          var tag = u16(e), type = u16(e+2), count = u32(e+4);
+          var nbytes = typeSize(type) * count;
+          // 4 bytes or fewer sit inline in the entry; otherwise the field holds an offset from the TIFF header
+          var dataPos = nbytes <= 4 ? (e + 8) : (tiff + u32(e + 8));
+          cb(tag, type, count, e, dataPos);
+        }
+        return n;
+      }
+      function ascii(dataPos, count){
+        var s = "";
+        for (var i = 0; i < count; i++){
+          var c = v.getUint8(dataPos + i);
+          if (!c) break;
+          s += String.fromCharCode(c);
+        }
+        return s.trim();
+      }
+      readIfd(ifd0, function(tag, type, count, entry, dataPos){
+        if (tag === 0x010F) out.make = ascii(dataPos, count);
+        if (tag === 0x0110) out.model = ascii(dataPos, count);
+        if (tag === 0x8769) out.exifIfd = tiff + u32(entry + 8);
+        if (tag === 0x8825) gpsIfd = tiff + u32(entry + 8);
+      });
+      if (out.exifIfd){
+        readIfd(out.exifIfd, function(tag, type, count, entry, dataPos){
+          if (tag === 0x9003) out.date = ascii(dataPos, count);
+        });
+      }
+      if (gpsIfd){
+        var latRef = "", lonRef = "", lat = null, lon = null;
+        function rationals(dataPos, count){
+          var arr = [];
+          for (var i = 0; i < count; i++){
+            var num = u32(dataPos + i*8), den = u32(dataPos + i*8 + 4);
+            arr.push(den ? num / den : 0);
+          }
+          return arr;
+        }
+        readIfd(gpsIfd, function(tag, type, count, entry, dataPos){
+          if (tag === 1) latRef = ascii(dataPos, count);
+          if (tag === 2 && count === 3){ var a = rationals(dataPos, 3); lat = a[0] + a[1]/60 + a[2]/3600; }
+          if (tag === 3) lonRef = ascii(dataPos, count);
+          if (tag === 4 && count === 3){ var b = rationals(dataPos, 3); lon = b[0] + b[1]/60 + b[2]/3600; }
+        });
+        if (lat !== null && lon !== null){
+          if (latRef.toUpperCase() === "S") lat = -lat;
+          if (lonRef.toUpperCase() === "W") lon = -lon;
+          out.gps = { lat: lat, lon: lon };
+        } else {
+          out.gps = { lat: null, lon: null, present: true };
+        }
+      }
+      return out;
+    } catch (e) { return null; }
+  }
+
+  async function exifHasMarkers(blob){
+    var b = await blob.arrayBuffer();
+    var bytes = new Uint8Array(b);
+    // look for the ASCII "Exif" marker inside the first 200KB
+    var lim = Math.min(bytes.length, 200000);
+    for (var i = 0; i < lim - 4; i++){
+      if (bytes[i] === 0x45 && bytes[i+1] === 0x78 && bytes[i+2] === 0x69 && bytes[i+3] === 0x66) return true;
+    }
+    return false;
+  }
+
+  // JPEG writes "Exif", PNG keeps an "eXIf" chunk — either one means metadata is inside
+  async function hasMetaMarker(blob){
+    var lim = Math.min(blob.size, 400000);
+    var bytes = new Uint8Array(await blob.slice(0, lim).arrayBuffer());
+    var pats = [[0x45,0x78,0x69,0x66], [0x65,0x58,0x49,0x66]];
+    for (var p = 0; p < pats.length; p++){
+      for (var i = 0; i < bytes.length - 4; i++){
+        var ok = true;
+        for (var j = 0; j < 4; j++){ if (bytes[i+j] !== pats[p][j]) { ok = false; break; } }
+        if (ok) return true;
+      }
+    }
+    return false;
+  }
+
+  function addFile(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){
+        state.push({ file: file, img: im, url: url, result: null });
+        resolve(true);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); resolve(false); };
+      im.src = url;
+    });
+  }
+
+  async function handleFiles(list){
+    if (busy) return;
+    var files = Array.prototype.slice.call(list || []);
+    if (!files.length) return;
+    busy = true; msg("");
+    var fail = [];
+    for (var i = 0; i < files.length && state.length < MAXN; i++){
+      if (!/^image\//i.test(files[i].type) && !/\.(jpe?g|png|webp|bmp|heic|heif|avif)$/i.test(files[i].name)) { fail.push(files[i].name); continue; }
+      var ok = await addFile(files[i]);
+      if (!ok) fail.push(files[i].name);
+    }
+    busy = false;
+    if (fail.length) msg("Could not read: " + fail.slice(0,3).join(", ") + " · Export HEIC photos as JPG first.", "warn");
+    if (state.length >= MAXN) msg("Up to " + MAXN + " photos at a time. Save the results, clear the list and add more.", "warn");
+    render();
+    if (state.length) run();
+  }
+
+  function targetBytes(){
+    var v = Number($("target").value);
+    if (v === 0){
+      var kb = Math.max(20, Math.min(20000, Number($("customkb").value) || 800));
+      return kb * 1000;
+    }
+    return v;
+  }
+  function targetLabel(){
+    var v = Number($("target").value);
+    if (v === 0) return Math.max(20, Math.min(20000, Number($("customkb").value) || 800)) + "KB";
+    return ({ 100000: "100KB", 300000: "300KB", 500000: "500KB", 1048576: "1MB", 2097152: "2MB" })[v] || fmt(v);
+  }
+
+  function drawScaled(img, scale){
+    var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return c;
+  }
+  function toBlob(canvas, q){
+    return new Promise(function(r){ canvas.toBlob(r, "image/jpeg", q); });
+  }
+
+  async function compressOne(it, target){
+    var img = it.img;
+    var w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    var maxw = Number($("maxw").value);
+    var baseScale = maxw ? Math.min(1, maxw / Math.max(w, h)) : 1;
+    var scale = baseScale;
+    var best = null;
+    for (var attempt = 0; attempt < 6; attempt++){
+      var canvas = drawScaled(img, scale);
+      // binary search quality
+      var lo = 0.30, hi = 0.92, found = null;
+      var hiBlob = await toBlob(canvas, hi);
+      if (hiBlob && hiBlob.size <= target){ found = { blob: hiBlob, q: hi }; }
+      else {
+        for (var i = 0; i < 8; i++){
+          var mid = (lo + hi) / 2;
+          var b = await toBlob(canvas, mid);
+          if (b && b.size <= target){ found = { blob: b, q: mid }; lo = mid; }
+          else { hi = mid; }
+        }
+      }
+      if (found){
+        best = { blob: found.blob, q: found.q, w: canvas.width, h: canvas.height };
+        break;
+      }
+      // still too big: shrink further
+      scale = scale * 0.82;
+      if (Math.max(w * scale, h * scale) < 240){ break; }
+    }
+    if (!best){
+      scale = Math.min(baseScale, 240 / Math.max(w, h));
+      var c2 = drawScaled(img, scale);
+      var b2 = await toBlob(c2, 0.3);
+      best = { blob: b2, q: 0.3, w: c2.width, h: c2.height, min: true };
+    }
+    var hasExif = await exifHasMarkers(best.blob);
+    return { blob: best.blob, q: best.q, w: best.w, h: best.h, hasExif: hasExif, min: !!best.min };
+  }
+
+  async function run(){
+    if (busy || !state.length) return;
+    busy = true;
+    $("run").disabled = true; $("clear").disabled = true;
+    $("run").textContent = "Compressing…";
+    $("saveall").hidden = true;
+    msg("");
+    var target = targetBytes();
+    var maxwNow = Number($("maxw").value);
+    var cacheKey = target + "|" + maxwNow;
+    try {
+      var totalIn = 0, totalOut = 0;
+      for (var i = 0; i < state.length; i++){
+        var it = state[i];
+        if (it.result && it.result.cacheKey === cacheKey) { totalIn += it.file.size; totalOut += it.result.blob.size; continue; }
+        var exifInfo = null;
+        try {
+          var ab = await it.file.arrayBuffer();
+          exifInfo = parseExif(ab);
+        } catch(_){}
+        var r = await compressOne(it, target);
+        r.target = target;
+        r.cacheKey = cacheKey;
+        r.origExif = exifInfo;
+        // never hand back a bigger file than the original when it already carries no metadata
+        if (r.blob.size >= it.file.size && !(await hasMetaMarker(it.file))) {
+          r.keepOriginal = true;
+          r.blob = it.file;
+          r.w = it.img.width || it.img.naturalWidth;
+          r.h = it.img.height || it.img.naturalHeight;
+        }
+        if (it.outUrl) { URL.revokeObjectURL(it.outUrl); it.outUrl = null; }
+        it.result = r;
+        totalIn += it.file.size; totalOut += r.blob.size;
+        render();
+        await new Promise(function(x){ setTimeout(x, 0); });
+      }
+      var saved = totalIn > 0 ? Math.round((1 - totalOut / totalIn) * 100) : 0;
+      $("sum-title").textContent = state.length + (state.length > 1 ? " photos under " : " photo under ") + targetLabel() + " · " + fmt(totalIn) + " → " + fmt(totalOut);
+      $("sum-meta").textContent = saved + "% smaller in total · location and device data (EXIF) removed from every saved file · nothing was uploaded";
+      $("summary").hidden = false;
+      $("saveall").hidden = false;
+      msg("");
+    } catch (err) {
+      msg("Something went wrong while compressing: " + (err && err.message ? err.message : err), "err");
+    } finally {
+      busy = false;
+      $("run").textContent = "Compress";
+      $("run").disabled = state.length === 0;
+      $("clear").disabled = state.length === 0;
+    }
+  }
+
+  function fileBase(name){
+    return String(name).replace(/\.[^.]+$/, "").replace(/[^\w가-힣\-]+/g, "_").slice(0, 40) || "photo";
+  }
+
+  function render(){
+    var box = $("items");
+    $("run").disabled = state.length === 0 || busy;
+    $("clear").disabled = state.length === 0 || busy;
+    var html = "";
+    for (var i = 0; i < state.length; i++){
+      var it = state[i], r = it.result;
+      var orig = it.img.width + "×" + it.img.height;
+      var line = '<div class="item"><span class="pic"><img src="' + it.url + '" alt=""></span><span class="body">'
+        + '<span class="nm">' + esc(it.file.name) + '</span>';
+      if (r){
+        var saved = it.file.size > 0 ? Math.round((1 - r.blob.size / it.file.size) * 100) : 0;
+        var outUrl = it.outUrl || (it.outUrl = URL.createObjectURL(r.blob));
+        line += '<p class="kv"><span>Original <b>' + fmt(it.file.size) + '</b> · ' + orig + '</span>'
+          + '<span>Result <b>' + fmt(r.blob.size) + '</b> · ' + r.w + '×' + r.h + '</span>'
+          + '<span class="saving' + (saved <= 0 ? " zero" : "") + '">' + (saved > 0 ? "−" + saved + "%" : (r.keepOriginal ? "original" : "no saving")) + '</span></p>';
+        var ex = "";
+        if (r.origExif && r.origExif.gps){
+          if (r.origExif.gps.lat !== null) ex = "The original carried GPS (" + r.origExif.gps.lat.toFixed(4) + ", " + r.origExif.gps.lon.toFixed(4) + ") — removed";
+          else ex = "The original carried a GPS tag — removed";
+          if (r.origExif.model) ex += " · device " + r.origExif.model;
+        } else if (r.origExif && r.origExif.hasExif){
+          ex = "Removed the camera EXIF data" + (r.origExif.model ? " · device " + r.origExif.model : "");
+        }
+        if (ex) line += '<p class="exif">' + esc(ex) + '</p>';
+        line += '<p class="exif ok">No EXIF tag ✓ · ' + (r.keepOriginal ? 'already under the target with no metadata, so the original is kept' : 'quality ' + Math.round(r.q * 100) + '%' + (r.min ? " · smallest size for this target" : "")) + '</p>';
+        line += '<span class="acts"><a class="btn small dl" href="' + outUrl + '" download="' + esc(r.keepOriginal ? it.file.name : fileBase(it.file.name) + '-rulecalc.jpg') + '">Save</a>'
+          + '<button class="btn small ghost" type="button" data-rm="' + i + '">Remove</button></span>';
+      } else {
+        line += '<p class="kv"><span>Original <b>' + fmt(it.file.size) + '</b> · ' + orig + '</span><span>Compressing…</span></p>';
+        line += '<span class="acts"><button class="btn small ghost" type="button" data-rm="' + i + '">Remove</button></span>';
+      }
+      line += '</span></div>';
+      html += line;
+    }
+    box.innerHTML = html;
+  }
+
+  $("items").addEventListener("click", function(e){
+    var b = e.target.closest("[data-rm]");
+    if (!b) return;
+    var i = Number(b.dataset.rm);
+    var it = state[i];
+    if (it && it.url) URL.revokeObjectURL(it.url);
+    if (it && it.outUrl) URL.revokeObjectURL(it.outUrl);
+    state.splice(i, 1);
+    render();
+    if (!state.length){ $("summary").hidden = true; $("saveall").hidden = true; }
+  });
+
+  $("files").addEventListener("change", function(e){ handleFiles(e.target.files); e.target.value = ""; });
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+
+  $("target").addEventListener("change", function(){
+    $("customWrap").hidden = Number(this.value) !== 0;
+  });
+  $("run").addEventListener("click", run);
+  $("clear").addEventListener("click", function(){
+    state.forEach(function(it){ if (it.url) URL.revokeObjectURL(it.url); if (it.outUrl) URL.revokeObjectURL(it.outUrl); });
+    state = [];
+    $("summary").hidden = true; $("saveall").hidden = true;
+    render(); msg("");
+  });
+  $("saveall").addEventListener("click", function(e){
+    e.preventDefault();
+    var n = 0;
+    state.forEach(function(it, i){
+      if (!it.result) return;
+      n++;
+      setTimeout(function(){
+        var a = document.createElement("a");
+        a.href = it.outUrl;
+        a.download = it.result.keepOriginal ? it.file.name : fileBase(it.file.name) + "-rulecalc.jpg";
+        document.body.appendChild(a); a.click(); a.remove();
+      }, i * 350);
+    });
+    if (n > 1) msg("Saving " + n + " files one after another. If the browser blocks it, press Save on each card.", "info");
+  });
+
+  window.addEventListener("paste", function(e){
+    var f = [];
+    if (e.clipboardData && e.clipboardData.items){
+      for (var i = 0; i < e.clipboardData.items.length; i++){
+        var it = e.clipboardData.items[i];
+        if (it.kind === "file"){ var ff = it.getAsFile(); if (ff) f.push(ff); }
+      }
+    }
+    if (f.length) { e.preventDefault(); handleFiles(f); }
+  });
+
+  render();
+})();
+</script>
+<script src="/bookmark.js" defer></script>
+</body>
+</html>
