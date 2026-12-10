@@ -44,10 +44,15 @@
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
   .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
   .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
-  nav.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  nav.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
   nav.top a:hover{color:var(--text)}
+  nav.top a.on{color:var(--text);font-weight:750}
   nav.top a.ext{color:var(--accent2);font-weight:700}
+  @media (max-width:640px){
+    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
+    nav.top a{font-size:13px}
+  }
   .hero{padding:44px 0 26px}
   .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
   h1{font-size:clamp(26px,4.4vw,40px);line-height:1.26;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
@@ -154,10 +159,13 @@
 
   <header class="top">
     <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>rulecalc.io</small></a>
-    <nav class="top" aria-label="Top navigation">
-      <a href="/">Calculators</a>
+    <nav class="top" aria-label="Main tools">
+      <a href="/taxcheck-kr/">Tax calculators</a>
+      <a href="/redact/en.html" class="on" aria-current="page">Redact ID</a>
+      <a href="/pdf-tools/en.html">PDF tools</a>
+      <a href="/image-compress/en.html">Photo size &amp; EXIF</a>
+      <a href="/global.html">Global</a>
       <a href="/redact/">한국어</a>
-      <a class="ext" href="/finds/">Product links →</a>
     </nav>
   </header>
 
@@ -882,5 +890,6 @@
 <!-- No affiliate or shop links on this page (brief: zero affiliate links).
      The report-share.js embed widget and the gumroad.com footer link do not belong on a file-redaction tool,
      so they are intentionally omitted; the names stay in this comment so the seo-funnel workflow does not re-add them. -->
+<script src="/bookmark.js" defer></script>
 </body>
 </html>

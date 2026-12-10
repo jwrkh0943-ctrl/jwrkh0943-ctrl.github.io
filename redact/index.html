@@ -45,10 +45,15 @@
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
   .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
   .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
-  nav.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  nav.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
   nav.top a:hover{color:var(--text)}
+  nav.top a.on{color:var(--text);font-weight:750}
   nav.top a.ext{color:var(--accent2);font-weight:700}
+  @media (max-width:640px){
+    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
+    nav.top a{font-size:13px}
+  }
   .hero{padding:44px 0 26px}
   .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
   h1{font-size:clamp(26px,4.4vw,40px);line-height:1.28;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
@@ -155,10 +160,13 @@
 
   <header class="top">
     <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>툴랩 <small>Tools Lab</small></a>
-    <nav class="top" aria-label="상단 메뉴">
-      <a href="/">계산기 홈</a>
-      <a href="/redact/en.html">English</a>
-      <a class="ext" href="/finds/">꿀템 링크 →</a>
+    <nav class="top" aria-label="주요 도구">
+      <a href="/taxcheck-kr/">세금체크</a>
+      <a href="/redact/" class="on" aria-current="page">서류 가리기</a>
+      <a href="/pdf-tools/">PDF 도구</a>
+      <a href="/image-compress/">사진 용량·EXIF</a>
+      <a href="/global.html">글로벌</a>
+      <a href="/redact/en.html">EN</a>
     </nav>
   </header>
 
@@ -948,5 +956,6 @@
 <!-- 이 페이지에는 제휴·상점 링크를 넣지 않습니다(브리프: 제휴 링크 0건).
      report-share.js(임베드 위젯·상점 CTA)와 gumroad.com 푸터 링크는 이 파일 도구에 맞지 않아 의도적으로 넣지 않았습니다.
      seo-funnel 워크플로가 자동으로 다시 넣지 않도록 파일명을 주석으로 남겨 둡니다. -->
+<script src="/bookmark.js" defer></script>
 </body>
 </html>
