@@ -23,6 +23,8 @@ Each page carries the date its prices or legal rules were checked and links the 
 Everyday money and content tasks in Korean.
 
 - [세금체크 KR — year-end refund calculator](taxcheck-kr/): Korean. Refund or extra payment estimate from salary, withheld tax, card and rent deductions.
+- [연말정산 제출 서류 체크리스트 22항목](taxcheck-kr/checklist-yearend.html): Korean. The 22 items people forget in the 2026-year settlement (2027 January-February filing): rent, glasses and contact lenses, donations, dual-income households, mid-year joiners, card and pension limits, what document each one needs and what changed for 2026.
+- [전월세·입사 계약서 체크리스트 24항목](taxcheck-kr/checklist-contract.html): Korean. Before signing a jeonse/wolse lease or an employment contract: registry certificate with cancelled entries, building ledger, special clauses that shift repair duty, ID and account masking with a submission watermark, deposit and move-in date checks, in 24 items.
 - [쿠팡·스마트스토어·크몽 실수령 마진 계산기](taxcheck-kr/margin.html): Korean. Take-home margin after platform fees, VAT and income tax for Coupang, Smart Store and Kmong sellers.
 - [크리에이터 실수령 계산기](taxcheck-kr/creator.html): Korean. AdSense and Coupang Partners income after tax and health-insurance contributions.
 - [퇴직금·실업급여·연차수당 계산기](taxcheck-kr/severance-unemployment-calculator.html): Korean. Severance pay after retirement income tax, 2026 job-seeker benefit (68,100/66,048 KRW per day, 120-270 days) and unused annual leave pay.
@@ -32,6 +34,10 @@ Everyday money and content tasks in Korean.
 - [AI 보이스 대본 점검 VoiceReady](voiceready/): Korean. Flags numbers, acronyms and long sentences that a TTS voice reads wrong, with estimated ElevenLabs credits.
 - [개인정보 가리기 & 제출용 워터마크](redact/): Korean. Black out or mosaic ID numbers, account numbers and licence details on a photo, add a diagonal submission watermark, and download a PNG/JPG with EXIF location data removed. 100% in the browser.
 - [Redact & Submission Watermark (English)](redact/en.html): English. Same tool for ID cards, bank statements and contracts with English watermark presets such as “For Verification Only” and “For Rental Application”.
+- [PDF 도구 — 사진을 A4 PDF로·PDF 합치기·페이지 정리](pdf-tools/): Korean. JPG and PNG photos into one A4 PDF, several PDFs merged into one, pages reordered or deleted on the same screen. Runs on pdf-lib inside the browser, with no upload (0 bytes leave the device).
+- [Images to PDF & merge PDFs](pdf-tools/en.html): English. The same PDF workbench in English: images to A4 PDF, merge, reorder and delete pages, nothing uploaded.
+- [사진 용량 줄이기 — 목표 용량 맞춤 압축 + EXIF·GPS 삭제](image-compress/): Korean. Compress a photo to a target size (300KB, 500KB, 1MB, 2MB), see the saving against the original, and strip camera model and GPS EXIF on save. Nothing is uploaded.
+- [Compress photos to 500KB or 1MB & strip GPS](image-compress/en.html): English. The same compressor in English, for job portals and forms with a size limit.
 
 ## English-language tools
 
