@@ -79,6 +79,7 @@
   .opt select,.opt input[type=number]{background:#0f1526;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;min-width:130px;max-width:100%}
   .opt .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#dbe2f4}
   .opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+  [hidden]{display:none!important} /* .opt/.btn 규칙이 hidden 속성을 덮어쓰지 않도록 */
   .bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
   .btn{appearance:none;border:1px solid var(--line);background:#161d31;color:var(--text);font:inherit;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:12px;cursor:pointer;transition:.16s;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
   .btn:hover:not(:disabled){border-color:var(--accent)}
