@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free tools that never upload your file — redact, PDF, compress | Tools Lab</title>
+<meta name="description" content="Redact an ID, turn photos into a PDF, or hit an exact photo size — all inside your browser, 0 bytes uploaded. Free, no account. Plus 20+ countries of tax and payroll calculators.">
+<link rel="canonical" href="https://rulecalc.io/en/">
+<link rel="alternate" hreflang="ko" href="https://rulecalc.io/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/en/">
+<link rel="describedby" href="https://rulecalc.io/llms.txt" type="text/plain">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0e17">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab · rulecalc.io">
+<meta property="og:title" content="Free tools that never upload your file">
+<meta property="og:description" content="Redact IDs, build or merge PDFs and compress photos without uploading anything. No account, no install, free.">
+<meta property="og:url" content="https://rulecalc.io/en/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
+    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 10% -10%, #23306b55, transparent 62%),
+      radial-gradient(720px 420px at 94% -2%, #11594c66, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.68; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none;min-width:0}
+  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:0 0 auto}
+  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav.top a:hover{color:var(--text)}
+  nav.top a.on{color:var(--text);font-weight:750}
+  .lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto}
+  .lang a{font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;color:var(--muted);text-decoration:none}
+  .lang a[aria-current]{background:#ffffff10;color:var(--text)}
+  .lang a:hover{color:var(--text)}
+  @media (max-width:640px){
+    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
+    nav.top a{font-size:13px}
+  }
+  .hero{padding:44px 0 8px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(27px,4.6vw,42px);line-height:1.24;letter-spacing:-.032em;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,1.7vw,17px);color:#c6cde2;max-width:730px;margin:0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:15px;font-weight:700;border-radius:12px;padding:13px 22px;border:1px solid var(--line);background:#ffffff08;color:var(--text);transition:border-color .14s ease,transform .14s ease}
+  .btn:hover{border-color:#3b4778;transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#4fc4d8);color:#08101f;border-color:transparent}
+  .btn.ghost{background:transparent}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+  .trust li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:6px}
+  .rc-local-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600}
+  h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.022em;margin:56px 0 6px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}
+  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-2px);border-color:#3b4778}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card .ico{font-size:22px;margin-bottom:8px;line-height:1.2}
+  .card .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+  .card h3{margin:6px 0 8px;font-size:17.5px;letter-spacing:-.02em;line-height:1.4;font-weight:800}
+  .card p{margin:0 0 14px;color:#b6bfd6;font-size:14px;line-height:1.66}
+  .card .go{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--accent)}
+  .card.lead-card{border-color:#2f3a63;background:linear-gradient(160deg,#1d2540,#141a2b)}
+  .zero{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#bfe9dd;background:#41d8b00f;border:1px solid #41d8b033;border-radius:999px;padding:4px 10px;margin:0 0 12px;width:fit-content}
+  .box{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px}
+  .box .ico{font-size:20px;margin-bottom:6px}
+  .box h3{font-size:15.5px;margin:0 0 6px;letter-spacing:-.01em}
+  .box p{margin:0;color:#b6bfd6;font-size:14px;line-height:1.66}
+  details{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 0}
+  details summary{cursor:pointer;font-weight:800;font-size:15px}
+  details p{margin:10px 0 0;color:#b6bfd6;font-size:14.5px}
+  .more{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .more a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13.5px;color:#cdd5ea;background:#ffffff06;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+  .more a:hover{border-color:#3b4778;color:var(--text)}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .grid,.grid.two{grid-template-columns:1fr}
+    h2{margin-top:44px}
+    .wrap{padding:0 16px 56px}
+    .hero{padding-top:32px}
+    .btn{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/en/"><span class="dot" aria-hidden="true"></span>Tools Lab <small>rulecalc.io</small></a>
+    <nav class="top" aria-label="Main">
+      <a href="/redact/en.html">Redact ID</a>
+      <a href="/pdf-tools/en.html">PDF tools</a>
+      <a href="/image-compress/en.html">Photo size &amp; EXIF</a>
+      <a href="#calculators">Calculators</a>
+      <span class="lang" aria-label="Language">
+        <a href="/" hreflang="ko" lang="ko">KO</a>
+        <a href="/en/" aria-current="page">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">0 bytes uploaded · no account · no install</span>
+    <h1>Free tools that keep your file <em>on your own device</em></h1>
+    <p class="lead">
+      Redact an ID card, turn photos into one PDF, or squeeze a photo down to the exact size a form asks for — then download it.
+      The file is opened and edited inside your browser, so there is no server copy to leak, no account to create and nothing to pay.
+      The same site holds 100+ free tax, payroll and creator calculators.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="/redact/en.html">Redact an ID or bank statement</a>
+      <a class="btn ghost" href="#tools">See every tool</a>
+    </div>
+    <ul class="trust">
+      <li>Your file is never uploaded</li>
+      <li>Location and camera data stripped</li>
+      <li>Works on a phone as well as a laptop</li>
+    </ul>
+    <div class="rc-local-badge" role="note">🔒 100% in your browser · no account · your file is never sent or stored</div>
+  </section>
+
+  <main>
+  <section id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">The privacy file tools</h2>
+    <p class="sub">Three things people are usually forced to hand to a random upload site. Here they run in the tab, and the page makes no upload request at all.</p>
+
+    <div class="grid">
+
+      <a class="card lead-card" href="/redact/en.html">
+        <div class="ico" aria-hidden="true">🖊️</div>
+        <span class="tag">Document redactor &amp; watermark</span>
+        <h3>Black out an ID card, then stamp it “For Verification Only”</h3>
+        <p>Drag over an ID number, account number or address and it is covered for good — opaque black or a strong mosaic. Add the diagonal submission watermark, and save a PNG or JPG with GPS and device data removed. Press Ctrl+V to paste a screenshot instead of finding the file.</p>
+        <span class="zero">0 bytes uploaded</span>
+        <span class="go">Redact a document →</span>
+      </a>
+
+      <a class="card" href="/pdf-tools/en.html">
+        <div class="ico" aria-hidden="true">📄</div>
+        <span class="tag">Local PDF merger &amp; splitter</span>
+        <h3>Photos into one PDF, or several PDFs into one file</h3>
+        <p>Drop JPG or PNG photos and they become a single A4 PDF in the order you arrange; drop PDFs to merge them, reorder pages or delete the ones you do not want. The PDF library is served from this site and does its work on your device.</p>
+        <span class="zero">0 bytes uploaded</span>
+        <span class="go">Open the PDF tools →</span>
+      </a>
+
+      <a class="card" href="/image-compress/en.html">
+        <div class="ico" aria-hidden="true">🖼️</div>
+        <span class="tag">Target-KB compressor &amp; EXIF stripper</span>
+        <h3>A photo under 500 KB, 1 MB or the exact limit a form gives</h3>
+        <p>Pick a preset or type any KB figure and the photo is re-encoded until it fits, with the saving shown next to the original. The shooting location and device tags (EXIF) are dropped on save, so the file you send carries only the picture.</p>
+        <span class="zero">0 bytes uploaded</span>
+        <span class="go">Compress a photo →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <h2 id="why-title">Why the file stays where it is</h2>
+    <p class="sub">Most “free online tools” work by sending your document to their computer. These do the opposite, and that is the whole design.</p>
+    <div class="grid">
+      <div class="box">
+        <div class="ico" aria-hidden="true">🚫</div>
+        <h3>No upload request</h3>
+        <p>Redaction, PDF writing and compression are done in JavaScript on the page. The file is read by the browser and written back to your device — it is never posted to a server.</p>
+      </div>
+      <div class="box">
+        <div class="ico" aria-hidden="true">🗝️</div>
+        <h3>Nothing stored, so no account</h3>
+        <p>There is no server copy to keep, which is also why there is nothing to sign up for, nothing to remember and nothing to bill. Open the page, finish the job, close it.</p>
+      </div>
+      <div class="box">
+        <div class="ico" aria-hidden="true">📱</div>
+        <h3>The same on a phone</h3>
+        <p>A photo taken on your phone can be redacted, compressed or turned into a PDF there, without first moving it to a computer or into a cloud drive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculators" aria-labelledby="calc-title">
+    <h2 id="calc-title">Calculators &amp; utilities</h2>
+    <p class="sub">The other half of Tools Lab: the numbers people look up once a year and then need in a hurry. Free as well, and every one of them runs in the browser.</p>
+
+    <div class="grid">
+      <a class="card" href="/global.html">
+        <div class="ico" aria-hidden="true">🌍</div>
+        <span class="tag">Global · 20+ countries</span>
+        <h3>Tax &amp; payroll calculators by country</h3>
+        <p>Income tax, payroll, self-employment and B2B calculators for the United States, the United Kingdom, Canada, Australia, Germany, Japan, Spain, France, Poland, Indonesia and more — each page showing the rates and year it used.</p>
+        <span class="go">Open the global calculators →</span>
+      </a>
+
+      <a class="card" href="/microcalc/">
+        <div class="ico" aria-hidden="true">🛍️</div>
+        <span class="tag">Creators &amp; sellers</span>
+        <h3>Etsy, print-on-demand, Twitch, TikTok, YouTube</h3>
+        <p>What a marketplace fee really takes, the margin left on a print-on-demand order, what Twitch bits and TikTok coins convert to, and how Shorts pay against long-form views.</p>
+        <span class="go">Open MicroCalc →</span>
+      </a>
+
+      <a class="card" href="/b2b-calc/">
+        <div class="ico" aria-hidden="true">💼</div>
+        <span class="tag">Small business</span>
+        <h3>Payroll, overtime and deposit rules</h3>
+        <p>Security-deposit deadlines and damages by US state, California overtime, 1099 versus W-2 cost, EOR versus opening an entity, warehouse cost and UK Making Tax Digital dates.</p>
+        <span class="go">Open B2B Calc Lab →</span>
+      </a>
+
+      <a class="card" href="/aicalc/">
+        <div class="ico" aria-hidden="true">🤖</div>
+        <span class="tag">AI costs</span>
+        <h3>What AI credits cost in real money</h3>
+        <p>ElevenLabs characters, HeyGen versus D-ID avatar video, a dubbing or voiceover job, clipping plans, and an LLM token bill — priced from each vendor’s published rates.</p>
+        <span class="go">Open AI Calc Lab →</span>
+      </a>
+
+      <a class="card" href="/voiceready/">
+        <div class="ico" aria-hidden="true">🎙️</div>
+        <span class="tag">Voice scripts</span>
+        <h3>Read a script before an AI voice does</h3>
+        <p>Paste a script and see the numbers, acronyms and long sentences that make a text-to-speech voice sound robotic, with the runtime and credit cost of the result.</p>
+        <span class="go">Open VoiceReady →</span>
+      </a>
+
+      <a class="card" href="/shortsafe/">
+        <div class="ico" aria-hidden="true">📐</div>
+        <span class="tag">Video · safe zones</span>
+        <h3>Find the clear area across Shorts, TikTok and Reels</h3>
+        <p>YouTube Shorts, TikTok, Instagram Reels and CapCut each cover a different part of a 1080×1920 frame. Compare the four and export a PNG guide for the box that clears them all.</p>
+        <span class="go">Open ShortSafe →</span>
+      </a>
+    </div>
+
+    <ul class="more" aria-label="More free tools">
+      <li><a href="/eu-trade-calc/">EU Trade Lab — CBAM, EUDR, battery passport</a></li>
+      <li><a href="/quickcalc/">QuickCalc — time zones and invoice fees</a></li>
+      <li><a href="/thumbcheck/">ThumbCheck — thumbnail at phone size</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">Common questions</h2>
+
+    <details>
+      <summary>Is anything uploaded when I use the file tools?</summary>
+      <p>No. There is no upload request: your photo or PDF is read by the browser, edited in the tab and saved back to your device. That also means there is no server copy that could be leaked or handed to anyone.</p>
+    </details>
+    <details>
+      <summary>Do I need an account, an app or a payment?</summary>
+      <p>None of the three. Open the page, choose the file, download the result. There is no sign-up wall and no watermark added by us — the only watermark is the one you switch on yourself.</p>
+    </details>
+    <details>
+      <summary>Which tool should I use for an ID or a bank statement?</summary>
+      <p>The redactor. Cover the number, date of birth and address that should stay private, add the “For Verification Only” watermark, and send that copy instead of the original.</p>
+    </details>
+    <details>
+      <summary>Can I do this on my phone?</summary>
+      <p>Yes. The pages are built for a phone screen, so a photo taken on the phone can be redacted, compressed or turned into a PDF without being moved to a computer first.</p>
+    </details>
+    <details>
+      <summary>What photo size can I compress to?</summary>
+      <p>There are presets for 500 KB, 1 MB and 2 MB, and you can type any figure a form requires. The file never leaves the device, so the practical limit is the memory of the phone or computer you are on.</p>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Tools Lab · rulecalc.io</div>
+    <div>
+      <a href="/en/">Home</a> ·
+      <a href="/en/about.html">About</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/en/terms.html">Terms</a> ·
+      <a href="/en/contact.html">Contact</a> ·
+      <a href="/" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Tools Lab — free browser tools that never upload your file",
+  "url": "https://rulecalc.io/en/",
+  "inLanguage": "en",
+  "description": "Redact ID cards and bank statements, build or merge PDFs, compress photos to a target size and strip EXIF data — all inside the browser with 0 bytes uploaded. Plus tax, payroll and creator calculators for 20+ countries.",
+  "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is anything uploaded when I use the file tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no upload request: the photo or PDF is read by the browser, edited in the tab and saved back to the device. There is no server copy."}},
+    {"@type": "Question", "name": "Do I need an account, an app or a payment?", "acceptedAnswer": {"@type": "Answer", "text": "None of them. Open the page, choose the file and download the result; the tools are free and need no sign-up."}},
+    {"@type": "Question", "name": "Which tool should I use for an ID or a bank statement?", "acceptedAnswer": {"@type": "Answer", "text": "The redactor: cover the number, date of birth and address that should stay private, add the For Verification Only watermark, and send that copy instead of the original."}},
+    {"@type": "Question", "name": "Can I do this on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The pages are built for a phone screen, so a photo can be redacted, compressed or turned into a PDF without moving it to a computer."}},
+    {"@type": "Question", "name": "What photo size can I compress to?", "acceptedAnswer": {"@type": "Answer", "text": "Presets for 500 KB, 1 MB and 2 MB, or any figure a form requires. The file never leaves the device."}}
+  ]
+}
+</script>
+<script src="/bookmark.js" defer></script>
+<script async src="https://rulecalc.io/ga4.js"></script>
+</body>
+</html>
