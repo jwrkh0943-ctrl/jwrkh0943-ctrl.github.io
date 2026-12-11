@@ -87,16 +87,15 @@
 
   .list{display:grid;gap:12px;margin-top:16px}
   .item{
-    display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;
+    display:block;
     background:linear-gradient(160deg,var(--panel2),var(--panel));
     border:1px solid var(--line);border-radius:16px;padding:12px;scroll-margin-top:110px;
   }
   .item[hidden]{display:none}
-  .thumb{position:relative;width:96px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0c1020;border:1px solid #262c47}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .num{
-    position:absolute;left:5px;top:5px;background:#0b0f1ef0;border:1px solid #39406a;color:#fff;
-    font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.02em;
+    display:inline-block;margin-right:7px;background:#0b0f1ef0;border:1px solid #39406a;color:#fff;
+    font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.02em;
+    vertical-align:2px;
   }
   .body{min-width:0}
   .hook{font-size:12.5px;color:var(--accent2);font-weight:700;margin:0 0 2px}
@@ -132,8 +131,7 @@
   footer a{color:var(--muted);text-decoration:none}
   footer a:hover{color:var(--text);text-decoration:underline}
   @media(min-width:720px){
-    .item{grid-template-columns:112px 1fr;padding:14px;gap:16px}
-    .thumb{width:112px}
+    .item{padding:14px}
     .name{font-size:16.5px}
   }
 </style>
@@ -141,6 +139,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"쇼츠에서 본 그 꿀템, 번호로 찾아 한 번에","url":"https://rulecalc.io/finds/","description":"유튜브 쇼츠 ","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
 </script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 </head>
 <body>
 <div class="wrap">
@@ -175,309 +175,214 @@
   </div>
 
   <h2>꿀템 링크 19</h2>
-  <p class="sub">최근 영상이 위에 옵니다. 쿠팡 버튼을 누르면 상품 페이지가 새 창으로 열립니다.</p>
+  <p class="sub">최근 영상이 위에 옵니다. 쿠팡 버튼을 누르면 상품 페이지가 새 창으로 열립니다. 영상은 <a href="https://www.youtube.com/@1min_ggultem_lab" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">1분 꿀템연구소</a> 채널에서 보실 수 있습니다.</p>
 
   <div class="list" id="list">
     <article class="item" id="p19" data-num="19" data-key="19 곰팡이제거제 곰팡이 욕실곰팡이 줄눈곰팡이 욕실청소 결로곰팡이 곰팡이세정제 욕실꿀템 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/npaABMymfVM/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#19</span>
-      </div>
       <div class="body">
-        <p class="hook">욕실 줄눈 검은 곰팡이, 문지르지 마세요</p>
+        <p class="hook"><span class="num">#19</span>욕실 줄눈 검은 곰팡이, 문지르지 마세요</p>
         <h3 class="name">홈스타 바르는 곰팡이 싹 세정제, 120ml, 3개</h3>
         <p class="meta"><span class="price">7,960원</span><span class="was">15,900원</span><span class="off">49% 할인</span><span>· 와우할인가 · 젤 타입 · 흑곰팡이 99.9% 살균 · 상품평 46,837 · 2026.12.09</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jknbJ3ugxM" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/npaABMymfVM" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p18" data-num="18" data-key="18 싱크대배수구 배수구거름망 싱크대냄새 배수구냄새 스텐거름망 싱크대커버 주방꿀템 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/gf32b_aKYz0/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#18</span>
-      </div>
       <div class="body">
-        <p class="hook">배수구에서 올라오는 냄새, 거름망 하나로 끝</p>
+        <p class="hook"><span class="num">#18</span>배수구에서 올라오는 냄새, 거름망 하나로 끝</p>
         <h3 class="name">싱크대 배수구 탈수 거름망 + 스텐 싱크 커버 STS304, 1개</h3>
         <p class="meta"><span class="price">14,430원</span><span class="was">35,000원</span><span class="off">58% 할인</span><span>· 304 스텐 · 지름 143mm · 덮개 2종 · 상품평 828 · 2026.12.08</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jiIq5lUrNQ" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/gf32b_aKYz0" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p17" data-num="17" data-key="17 욕실매트 미끄럼방지매트 욕실 미끄럼 겨울욕실 샤워실 욕실꿀템 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/R9-e1qijTKY/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#17</span>
-      </div>
       <div class="body">
-        <p class="hook">겨울 욕실, 이거 모르면 계속 미끄러져요</p>
+        <p class="hook"><span class="num">#17</span>겨울 욕실, 이거 모르면 계속 미끄러져요</p>
         <h3 class="name">월광 미끄럼방지 욕실매트 튜브형, 회색, 100 x 60cm, 1개</h3>
         <p class="meta"><span class="price">17,300원</span><span>· 1개 기준 · 튜브형 · 국내 제조 · 상품평 47,312 · 2026.12.07</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jg3f9ZKj0u" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/R9-e1qijTKY" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p16" data-num="16" data-key="16 제습제 물먹는하마 습기제거제 결로 창문결로 곰팡이 원룸 제습 옷장 습기 겨울 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/mM_GK3lAC8U/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#16</span>
-      </div>
       <div class="body">
-        <p class="hook">창문 물방울, 두면 곰팡이 와요</p>
+        <p class="hook"><span class="num">#16</span>창문 물방울, 두면 곰팡이 와요</p>
         <h3 class="name">물먹는하마 습기제거제 옷장용, 300g, 16개</h3>
         <p class="meta"><span class="price">19,330원</span><span class="was">33,800원</span><span class="off">42% 할인</span><span>· 와우쿠폰가(일반 23,680원) · 개당 1,208원 · 상품평 90,161 · 2026.12.06</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jfpk58MsjB" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/mM_GK3lAC8U" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p15" data-num="15" data-key="15 기름때 기름때세정제 주방세정제 세스코 후드청소 가스레인지 주방청소 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/88_8W26unyg/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#15</span>
-      </div>
       <div class="body">
-        <p class="hook">주방 기름때, 이제 뿌리고 닦기만</p>
+        <p class="hook"><span class="num">#15</span>주방 기름때, 이제 뿌리고 닦기만</p>
         <h3 class="name">세스코마이랩 기름때세정제 파워, 500ml, 2개</h3>
         <p class="meta"><span class="price">11,800원</span><span class="was">18,400원</span><span class="off">35% 할인</span><span>· 평점 5.0 · 2026.12.05</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jddLPOFjlk" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/88_8W26unyg" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p14" data-num="14" data-key="14 뽁뽁이 단열뽁뽁이 에어캡 창문단열 원룸 외풍 난방비 겨울 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/lXHeDl5nxPc/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#14</span>
-      </div>
       <div class="body">
-        <p class="hook">겨울 창문, 아직 그대로?</p>
+        <p class="hook"><span class="num">#14</span>겨울 창문, 아직 그대로?</p>
         <h3 class="name">탐사 6중 단열뽁뽁이 에어캡 무지, 100cm x 5m, 1개</h3>
         <p class="meta"><span class="price">15,720원</span><span class="was">38,500원</span><span class="off">59% 할인</span><span>· 상품평 44 · 2026.12.04</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jb4OMmSWWa" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/lXHeDl5nxPc" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p13" data-num="13" data-key="13 멀티충전기 65W 충전기 GaN 3포트 홈플래닛 책상정리 데스크 충전기">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/y1k0LHwQmL0/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#13</span>
-      </div>
       <div class="body">
-        <p class="hook">콘센트마다 충전기 꽂아두지 마세요</p>
+        <p class="hook"><span class="num">#13</span>콘센트마다 충전기 꽂아두지 마세요</p>
         <h3 class="name">홈플래닛 GaN PD PPS 65W 3포트 멀티충전기 + C to C 케이블 세트 (화이트)</h3>
         <p class="meta"><span class="price">13,630원</span><span class="was">45,000원</span><span class="off">69% 할인</span><span>· 리뷰 2,752 · 2026.12.03</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/ja5zTboL0u" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/y1k0LHwQmL0" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p12" data-num="12" data-key="12 써모스 텀블러 보온병 thermos jnl-505k 원터치 500ml 겨울">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/01YPvLasQj0/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#12</span>
-      </div>
       <div class="body">
-        <p class="hook">아침에 목 칼칼할 때, 침대 옆에 두는 것</p>
+        <p class="hook"><span class="num">#12</span>아침에 목 칼칼할 때, 침대 옆에 두는 것</p>
         <h3 class="name">써모스 뉴 데일리 원터치 텀블러 JNL-505K 500ml (초코)</h3>
         <p class="meta"><span class="price">24,130원</span><span class="was">39,500원</span><span class="off">쿠폰가</span><span>· 리뷰 3,776 · 2026.12.03</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/japL0gMSdM" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/01YPvLasQj0" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p11" data-num="11" data-key="11 목 어깨 마사지기 홈플래닛 v-nm01 무선 안마기 직장인 홈케어">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/VphY0mnlVns/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#11</span>
-      </div>
       <div class="body">
-        <p class="hook">목·어깨 뭉친 직장인 홈케어</p>
+        <p class="hook"><span class="num">#11</span>목·어깨 뭉친 직장인 홈케어</p>
         <h3 class="name">홈플래닛 더 가벼운 무선 목 어깨 마사지기 V-NM01</h3>
         <p class="meta"><span class="price">27,890원</span><span class="was">49,000원</span><span class="off">43%</span><span>· 리뷰 2,455 · 2026.12.02</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i8gD902Yeq" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/VphY0mnlVns" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p10" data-num="10" data-key="10 에그쿠커 계란 삶는 기계 필립스 hd9137 자취 아침">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/UyYbh6VWV_A/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#10</span>
-      </div>
       <div class="body">
-        <p class="hook">아침마다 계란 삶기 귀찮을 때</p>
+        <p class="hook"><span class="num">#10</span>아침마다 계란 삶기 귀찮을 때</p>
         <h3 class="name">필립스 3000시리즈 에그 쿠커 HD9137/90</h3>
         <p class="meta"><span class="price">22,860원</span><span class="was">57,500원</span><span class="off">와우쿠폰가</span><span>· 리뷰 6,602 · 2026.12.02</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i8gBanaVxI" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/UyYbh6VWV_A" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p9" data-num="9" data-key="9 전기포트 무선 주전자 키친아트 스텐 304 kia-ek11">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/X7nfAMC4g2Q/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#9</span>
-      </div>
       <div class="body">
-        <p class="hook">전기포트 겉면 뜨거우면 조마조마할 때</p>
+        <p class="hook"><span class="num">#9</span>전기포트 겉면 뜨거우면 조마조마할 때</p>
         <h3 class="name">키친아트 304 스텐 이중단열 무선 전기포트 KIA-EK11 1.8L</h3>
         <p class="meta"><span class="price">25,400원</span><span class="was">66,300원</span><span class="off">61%</span><span>· 리뷰 8,327 · 2026.12.01</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i7L48LXquG" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/X7nfAMC4g2Q" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p8" data-num="8" data-key="8 손난로 충전식 핫팩 티엘팩토리 ry-hw5000 보조배터리">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/Fk8MDZyJQlw/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#8</span>
-      </div>
       <div class="body">
-        <p class="hook">일회용 핫팩 vs 충전식, 뭐가 나을까</p>
+        <p class="hook"><span class="num">#8</span>일회용 핫팩 vs 충전식, 뭐가 나을까</p>
         <h3 class="name">티엘팩토리 충전식 손난로 RY-HW5000 (플랫블랙)</h3>
         <p class="meta"><span class="price">14,000원</span><span class="was">24,800원</span><span class="off">43%</span><span>· 리뷰 5,378 · 2026.12.01</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i66sbR7bhs" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/Fk8MDZyJQlw" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p7" data-num="7" data-key="7 전기방석 1인용 극세사 디누스 jh1018a 겨울 의자">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/7eI-BP-KpJU/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#7</span>
-      </div>
       <div class="body">
-        <p class="hook">겨울 의자 앉기 싫은 날</p>
+        <p class="hook"><span class="num">#7</span>겨울 의자 앉기 싫은 날</p>
         <h3 class="name">디누스 별 1인용 극세사 전기방석 JH1018A (네이비 45×45cm)</h3>
         <p class="meta"><span class="price">22,900원</span><span class="was">40,000원</span><span class="off">42%</span><span>· 리뷰 9,491 · 2026.11.30</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i56DcrCw7U" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/7eI-BP-KpJU" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p6" data-num="6" data-key="6 미니 전기밥솥 찜기 키친아트 krc-1230ws 자취 혼밥">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/7I7jc1m4qWo/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#6</span>
-      </div>
       <div class="body">
-        <p class="hook">혼밥인데 큰 밥솥은 손해</p>
+        <p class="hook"><span class="num">#6</span>혼밥인데 큰 밥솥은 손해</p>
         <h3 class="name">키친아트 미니 전기밥솥 앤 찜기 1~3인용 KRC-1230WS</h3>
         <p class="meta"><span class="price">20,900원</span><span class="was">24,900원</span><span class="off">쿠폰가</span><span>· 리뷰 2,293 · 2026.11.30</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i5qLrzxfTo" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/7I7jc1m4qWo" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p5" data-num="5" data-key="5 찜질기 게르마늄 디에이메디칼 da-209 허리 어깨">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/Cu5ldyBXuvw/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#5</span>
-      </div>
       <div class="body">
-        <p class="hook">겨울만 되면 허리 시린 분들</p>
+        <p class="hook"><span class="num">#5</span>겨울만 되면 허리 시린 분들</p>
         <h3 class="name">디에이메디칼 게르마늄 찜질기 DA-209 (갈색)</h3>
         <p class="meta"><span class="price">28,000원</span><span class="was">30,000원</span><span class="off">6%</span><span>· 리뷰 8,784 · 2026.11.29</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i4r0cIGXS0" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/Cu5ldyBXuvw" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p4" data-num="4" data-key="4 모니터 받침대 스톤힐 ms-01 메탈 책상 정리">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/HSMGtfmAF3E/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#4</span>
-      </div>
       <div class="body">
-        <p class="hook">책상 좁아서 키보드 놓을 데 없을 때</p>
+        <p class="hook"><span class="num">#4</span>책상 좁아서 키보드 놓을 데 없을 때</p>
         <h3 class="name">스톤힐 MS-01 멀티홈 메탈 와이드 모니터 받침대 900 (화이트)</h3>
         <p class="meta"><span class="price">27,810원</span><span class="was">30,900원</span><span class="off">10%</span><span>· 리뷰 6,366 · 2026.11.29</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/jaDzuifI9A" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/HSMGtfmAF3E" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p3" data-num="3" data-key="3 보풀제거기 필립스 gca2100 니트 옷">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/0D3_gEVyL1Y/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#3</span>
-      </div>
       <div class="body">
-        <p class="hook">아끼던 니트 보풀 때문에 못 입겠을 때</p>
+        <p class="hook"><span class="num">#3</span>아끼던 니트 보풀 때문에 못 입겠을 때</p>
         <h3 class="name">필립스 무선 충전식 휴대용 보풀제거기 GCA2100/20 (블루)</h3>
         <p class="meta"><span class="price">16,790원</span><span class="was">37,900원</span><span class="off">55%</span><span>· 리뷰 1,113 · 2026.11.28</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i2NfKKsXMy" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/0D3_gEVyL1Y" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p2" data-num="2" data-key="2 미니가습기 이놀 스윙 미스트 600ml 무소음 ew005">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/8fIjDA7ExVU/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#2</span>
-      </div>
       <div class="body">
-        <p class="hook">새벽에 코 막혀 깨는 사람 필수템</p>
+        <p class="hook"><span class="num">#2</span>새벽에 코 막혀 깨는 사람 필수템</p>
         <h3 class="name">이놀 스윙 미스트 3세대 무소음 초음파 미니가습기 600ml EW005</h3>
         <p class="meta"><span class="price">13,490원</span><span class="was">21,810원</span><span class="off">38%</span><span>· 리뷰 1,525 · 2026.11.28</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i168660ZZA" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/8fIjDA7ExVU" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
 
     <article class="item" id="p1" data-num="1" data-key="1 온풍기 미니 히터 홈플래닛 ndq2531 겨울 자취">
-      <div class="thumb">
-        <img src="https://i.ytimg.com/vi/JMPkpMOtEtQ/hqdefault.jpg" alt="" loading="lazy" width="96" height="171">
-        <span class="num">#1</span>
-      </div>
       <div class="body">
-        <p class="hook">보일러 켜기 아까운 날</p>
+        <p class="hook"><span class="num">#1</span>보일러 켜기 아까운 날</p>
         <h3 class="name">홈플래닛 탁상용 미니 온풍기 NDQ2531 (화이트)</h3>
         <p class="meta"><span class="price">13,670원</span><span>· 2026.11.28</span></p>
         <div class="actions">
           <a class="btn btn-buy" href="https://link.coupang.com/a/i1xc7KFst2" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
-          <a class="btn btn-ghost" href="https://www.youtube.com/shorts/JMPkpMOtEtQ" target="_blank" rel="noopener">영상 보기</a>
         </div>
       </div>
     </article>
