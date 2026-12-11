@@ -290,7 +290,7 @@ jobs:
               text, ch = add_robots(text)
               stats["robots"] = int(ch)
 
-              is_tool = not SKIP_SCHEMA.search(rel)
+              is_tool = not SKIP_SCHEMA.search(rel) and not rel.startswith("en/")  # /en/ hub is a Product Hunt landing page: no shop CTA, no report-share
               if is_tool:
                   url = (re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)', text, re.I) or [None, ""])[1]
                   title = strip_tags((re.search(r"<title>(.*?)</title>", text, re.S | re.I) or [None, ""])[1])
