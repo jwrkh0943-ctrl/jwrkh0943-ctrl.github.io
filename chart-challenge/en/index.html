@@ -564,6 +564,11 @@ h1 em{font-style:normal;color:var(--blue)}
 .faqbody{overflow-wrap:anywhere}
 .faqbody h3{font-size:12.5px;font-weight:800;color:#1d4ed8;margin:11px 0 3px;line-height:1.45}
 .faqbody a{color:#2563eb}
+/* narrow screens: keep the KR | EN switcher on its own line so it cannot sit on top of the logo pill */
+@media (max-width:430px){
+  .home-top{padding-top:calc(38px + env(safe-area-inset-top))}
+  .langsw{top:calc(8px + env(safe-area-inset-top))}
+}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 </style>
 </head>
