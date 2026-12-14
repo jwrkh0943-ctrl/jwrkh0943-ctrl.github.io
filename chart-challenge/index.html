@@ -35,7 +35,7 @@ body{
 button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 input{font-family:inherit;font-size:16px}
 .mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.up{color:var(--neon)}.dn{color:var(--red)}
+.up{color:#d92d20}.dn{color:#2563eb}
 .screen{display:none;min-height:100dvh;flex-direction:column;position:relative}
 .screen.on{display:flex}
 .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px}
@@ -125,7 +125,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .code{font-size:14px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
 .sec{font-size:9px;font-weight:800;color:#1d4ed8;background:rgba(37,99,235,.08);
   border:1px solid rgba(37,99,235,.2);padding:0 4px;border-radius:4px;white-space:nowrap}
-.spk{width:34px;height:14px;max-width:100%;flex:0 0 34px;margin-left:auto;opacity:.85;overflow:hidden}
+.spk{width:64px;height:40px;max-width:100%;flex:0 0 64px;margin-left:auto;opacity:.95;overflow:hidden}
 .spkL{display:none}
 .px{font-size:15.5px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chg{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--dim);
@@ -494,7 +494,7 @@ h1 em{font-style:normal;color:var(--blue)}
   .code{font-size:19px}
   .sec{font-size:10.5px}
   .spk{display:none}
-  .spkL{display:block;width:100%;height:100%;min-width:0;max-width:100%;flex:1 1 auto;min-height:44px;margin:8px 0 10px;opacity:.95;overflow:hidden}
+  .spkL{display:block;width:100%;height:64px;min-width:0;max-width:100%;flex:0 0 64px;margin:8px 0 10px;opacity:.95;overflow:hidden}
   .r1 .px{margin-left:auto}
   .chg{font-size:13px;min-width:54px}
   .px{font-size:26px}
@@ -545,8 +545,8 @@ h1 em{font-style:normal;color:var(--blue)}
         <input id="nick" maxlength="12" autocomplete="nickname" placeholder="예: 차트장인" value="">
       </div>
       <div class="modes">
-        <button class="mode on" data-mode="10">10년 풀코스<small>2011 ~ 2020 · 60종 풀</small></button>
-        <button class="mode" data-mode="5">5년 스피드<small>2016 ~ 2020 · 60종 풀</small></button>
+        <button class="mode on" data-mode="10">풀코스<small>매판 랜덤 6~10년 · 60종</small></button>
+        <button class="mode" data-mode="5">스피드<small>매판 랜덤 5년 · 60종</small></button>
       </div>
       <div class="modes" style="margin-top:-2px">
         <button class="pmode on" data-pro="0">일반 모드<small>롱 온리 · 정석</small></button>
@@ -1465,6 +1465,10 @@ function won(n){
   if(neg) n = -n;
   return (neg ? "-₩" : "₩") + n.toLocaleString("ko-KR");
 }
+function swon(n){
+  n = Math.round(isFinite(n) ? n : 0);
+  return (n >= 0 ? "+" : "-") + "₩" + Math.abs(n).toLocaleString("ko-KR");
+}
 function wonShort(n){
   n = Math.round(isFinite(n) ? n : 0);
   if(Math.abs(n) >= 100000000){
@@ -1493,13 +1497,29 @@ function hashCode(s){
 }
 function basePriceOf(st){ return BASE_PRICES[hashCode(st.id) % BASE_PRICES.length]; }
 
+/* 매 판 시작 연도·기간 랜덤 (데이터는 2011~2020) */
+function randomSpan(mode){
+  if(mode === 5){
+    var s5 = 2012 + Math.floor(Math.random()*5);       /* 2012~2016 시작, 5년 */
+    return [s5, s5+4];
+  }
+  var len = 6 + Math.floor(Math.random()*5);           /* 6~10년 */
+  var maxStart = 2021 - len;
+  var st = 2011 + Math.floor(Math.random()*(maxStart - 2011 + 1));
+  return [st, st+len-1];
+}
+function poolFrom(year){
+  var out = [];
+  for(var i=0;i<POOL.length;i++) if(POOL[i].from <= year) out.push(POOL[i]);
+  return out;
+}
 function poolFor(mode){
   var from = MODES[mode].from, out = [];
   for(var i=0;i<POOL.length;i++) if(POOL[i].from <= from) out.push(POOL[i]);
   return out;
 }
-function pickSix(mode){
-  var cand = shuffle(poolFor(mode).slice());
+function pickSix(mode, startYear){
+  var cand = shuffle(poolFrom(startYear).slice());
   var out = [], used = {}, i;
   for(i=0;i<cand.length && out.length<6;i++){
     if(used[cand[i].sector]) continue;
@@ -1529,12 +1549,27 @@ function buildQuiz(g){
   }
 }
 /* ---------- AI 라이벌 ---------- */
+/* AI 라이벌 닉네임 풀 — 매 판 3명 랜덤 (성향은 유지) */
+var RIVAL_NAMES = [
+  {n:"여의도불나방", e:"🔥"}, {n:"한강물온도체크", e:"🌊"}, {n:"삼전물린개미", e:"🐜"},
+  {n:"영끌김대리", e:"💼"}, {n:"존버는승리한다", e:"🐢"}, {n:"돔황챠", e:"🏃"},
+  {n:"단타의신", e:"⚡"}, {n:"테슬라몰빵맨", e:"🚗"}, {n:"월급루팡", e:"🛌"},
+  {n:"배당금연금술사", e:"🧪"}, {n:"코스피의눈물", e:"😢"}, {n:"버핏꿈나무", e:"🌱"},
+  {n:"판교개발자", e:"💻"}, {n:"차트는거짓말안해", e:"📈"}, {n:"역추세장인", e:"🔄"},
+  {n:"개미의하루", e:"🐝"}, {n:"수급주포차", e:"🔍"}, {n:"공매도저격수", e:"🎯"},
+  {n:"배당킹", e:"👑"}, {n:"번개손절", e:"✂️"}, {n:"장기투자자A", e:"🗿"},
+  {n:"알고리즘봇", e:"🤖"}, {n:"퇴근후차트", e:"🌙"}, {n:"치킨값벌자", e:"🍗"},
+  {n:"0주도전사", e:"🛡️"}, {n:"우량주수집가", e:"💎"}, {n:"MR버핏", e:"🎩"}
+];
 function mkRivals(g){
-  var defs = [
-    {kind:"beast",  name:"야수의심장", emoji:"🔥"},
-    {kind:"info",   name:"정보왕",     emoji:"🧠"},
-    {kind:"turtle", name:"존버맨",     emoji:"🐢"}
-  ];
+  var kinds = ["beast", "info", "turtle"];
+  kinds = shuffle(kinds.slice());
+  var pool = shuffle(RIVAL_NAMES.slice());
+  var defs = [];
+  var kindName = {beast:"몰빵형", info:"분산형", turtle:"존버형"};
+  for(var d=0; d<kinds.length; d++){
+    defs.push({kind:kinds[d], name:pool[d].n, emoji:pool[d].e});
+  }
   var out = [], i, j;
   for(i=0;i<defs.length;i++){
     var r = {kind:defs[i].kind, name:defs[i].name, emoji:defs[i].emoji, cash:START_CASH, shares:{}};
@@ -1666,8 +1701,9 @@ function rollYearEvent(g){
 /* ---------- 상태 ---------- */
 function mkState(nick, mode, pro){
   var m = MODES[mode], years = [], i;
-  for(var y=m.from; y<=m.to; y++) years.push(y);
-  var raw = pickSix(mode), pick = [], usedWord = {};
+  var span = randomSpan(mode);
+  for(var y=span[0]; y<=span[1]; y++) years.push(y);
+  var raw = pickSix(mode, years[0]), pick = [], usedWord = {};
   for(i=0;i<raw.length;i++){
     var st = copyStock(raw[i]);
     var w = codeWordOf(st);
@@ -2475,42 +2511,56 @@ function fireFlash(){
   SFX.news();
   toast("📣 하반기 긴급 속보 — 남은 " + Math.max(0, Math.ceil((deadline - nowMs())/1000)) + "초");
 }
-function sparkSVG(hist, cls){
+/* 진짜 주식처럼: 캔들스틱(몸통+심지) + 하단 거래량 바 */
+function candleSVG(hist, cls){
   var c = cls || "spk";
-  var w = (c === "spkL") ? 300 : 46, h = (c === "spkL") ? 90 : 16;
-  if(!hist || hist.length < 1) return '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '"></svg>';
-  var min = Math.min.apply(null, hist), max = Math.max.apply(null, hist);
-  if(!isFinite(min) || !isFinite(max)) return '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '"></svg>';
-  if(max === min){ max = min + 1; min = min - 1; }
+  var big = (c === "spkL");
+  var w = big ? 300 : 64, h = big ? 90 : 40;
+  var volH = Math.round(h * 0.22);            /* 하단 거래량 영역 */
+  var top = 2, priceH = h - volH - 4;
+  if(!hist || !hist.length) return '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '"></svg>';
   var n = hist.length, i;
-  var P = 0.5, R = w - 1.5, T = 2, B = h - 2;
-  function X(k){ return n === 1 ? (w/2) : P + (k/(n-1))*(R-P); }
-  function Y(v){ return B - ((v - min)/(max - min))*(B - T); }
-  var d = "", lastX = w/2, lastY = h/2;
-  if(n === 1){
-    d = "M" + P + " " + (h/2) + "L" + R + " " + (h/2);
-    lastX = R; lastY = h/2;
-  }else{
-    for(i=0;i<n;i++){
-      var x = X(i), y = Y(hist[i]);
-      d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
-      lastX = x; lastY = y;
-    }
+  var bars = [];
+  for(i=0;i<n;i++){
+    var o = (i === 0) ? hist[0] : hist[i-1];
+    var cl = hist[i];
+    var amp = Math.abs(cl - o);
+    var wick = Math.max(amp * 0.35, Math.max(o, cl) * 0.015);
+    var hi = Math.max(o, cl) + wick, lo = Math.max(1, Math.min(o, cl) - wick);
+    bars.push({o:o, c:cl, hi:hi, lo:lo, r:(i === 0 ? 0 : (cl / o - 1) * 100)});
   }
-  var area = (n === 1) ? "" : (d + "L" + lastX.toFixed(1) + " " + h + "L" + X(0).toFixed(1) + " " + h + "Z");
-  var up = hist[n-1] >= hist[0];
-  var col = (n === 1) ? "#94a3b8" : (up ? "#0b8f5e" : "#d92d20");
-  var gid = "sg" + (sparkSVG._n = (sparkSVG._n || 0) + 1);
-  return '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
-    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + col + '" stop-opacity=".20"/>' +
-      '<stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
-    (area ? ('<path class="ar" d="' + area + '" fill="url(#' + gid + ')" stroke="none"/>') : '') +
-    '<path class="ln" pathLength="1" d="' + d + '" fill="none" stroke="' + col +
-      '" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>' +
-    ((c === "spk" && n > 1) ? '<circle class="dt" cx="' + lastX.toFixed(1) + '" cy="' + lastY.toFixed(1) + '" r="2" fill="' + col + '"/>' : '') +
-    '</svg>';
+  var min = bars[0].lo, max = bars[0].hi;
+  for(i=1;i<n;i++){ if(bars[i].lo < min) min = bars[i].lo; if(bars[i].hi > max) max = bars[i].hi; }
+  if(!isFinite(min) || !isFinite(max)){ min = 0; max = 1; }
+  if(max - min < 1e-6){ max = min + 1; min = Math.max(0, min - 1); }
+  var pad = (max - min) * 0.08;
+  min -= pad; max += pad;
+  var slot = w / n, bw = Math.max(1.6, slot * 0.56);
+  function Y(v){ return top + priceH - ((v - min) / (max - min)) * priceH; }
+  var svg = '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">';
+  var body = "", vols = "";
+  for(i=0;i<n;i++){
+    var b = bars[i];
+    var x = slot * i + slot / 2;
+    var up = b.c >= b.o;
+    var col = up ? "#d92d20" : "#2563eb";
+    var y1 = Y(b.hi), y2 = Y(b.lo);
+    var yO = Y(b.o), yC = Y(b.c);
+    var bTop = Math.min(yO, yC), bH = Math.max(1.2, Math.abs(yC - yO));
+    body += '<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) +
+            '" stroke="' + col + '" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    body += '<rect x="' + (x - bw/2).toFixed(1) + '" y="' + bTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bH.toFixed(1) +
+            '" fill="' + col + '" opacity="' + (i === 0 ? ".45" : ".95") + '"/>';
+    var vh = Math.max(1.5, Math.min(1, Math.abs(b.r) / 60) * (volH - 2));
+    vols += '<rect x="' + (x - bw/2).toFixed(1) + '" y="' + (h - vh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + vh.toFixed(1) +
+            '" fill="' + col + '" opacity=".28"/>';
+  }
+  svg += '<line x1="0" y1="' + (h - volH - 1) + '" x2="' + w + '" y2="' + (h - volH - 1) + '" stroke="#e5e8eb" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  svg += '<g class="cdl">' + body + '</g><g class="vol">' + vols + '</g></svg>';
+  return svg;
 }
+var sparkSVG = candleSVG;   /* 기존 호출부 호환 */
+
 function renderRows(anim){
   var prevY = S.yi > 0 ? S.years[S.yi-1] : null;
   var html = "", i;
@@ -2549,28 +2599,29 @@ function renderRows(anim){
 }
 /* 차트 그려지는 모션 — CSS 애니메이션에 의존하지 않는 JS 트윈 (접근성·환경 무관) */
 function animateCharts(){
-  var cards = document.querySelectorAll(".cd");
-  if(!cards.length) return;
-  var lines = [], areas = [], dots = [];
-  for(var i=0;i<cards.length;i++){
-    var ln = cards[i].querySelector(".spk .ln"), ar = cards[i].querySelector(".spk .ar");
-    var dt = cards[i].querySelector(".spk .dt");
-    if(ln){ ln.style.strokeDasharray = "1"; ln.style.strokeDashoffset = "1"; lines.push(ln); }
-    if(ar){ ar.style.opacity = "0"; areas.push(ar); }
-    if(dt){ dt.style.opacity = "0"; dots.push(dt); }
+  var svgs = document.querySelectorAll(".cd svg");
+  if(!svgs.length) return;
+  var groups = [];
+  for(var i=0;i<svgs.length;i++){
+    var gs = svgs[i].querySelectorAll(".cdl, .vol");
+    for(var j=0;j<gs.length;j++){
+      gs[j].style.transformBox = "fill-box";
+      gs[j].style.transformOrigin = "bottom center";
+      gs[j].style.transform = "scaleY(.15)";
+      gs[j].style.opacity = ".25";
+      groups.push(gs[j]);
+    }
   }
   var t0 = nowMs(), dur = 600;
   function step(){
     var p = Math.min(1, (nowMs() - t0) / dur);
     var e = 1 - Math.pow(1 - p, 3);
-    var i2;
-    for(i2=0;i2<lines.length;i2++) lines[i2].style.strokeDashoffset = String(1 - e);
-    for(i2=0;i2<areas.length;i2++) areas[i2].style.opacity = String(0.35 * e);
-    for(i2=0;i2<dots.length;i2++) dots[i2].style.opacity = String(e);
-    if(p < 1){ requestAnimationFrame(step); return; }
-    for(i2=0;i2<lines.length;i2++){ lines[i2].style.strokeDasharray = ""; lines[i2].style.strokeDashoffset = "0"; }
-    for(i2=0;i2<areas.length;i2++) areas[i2].style.opacity = "";
-    for(i2=0;i2<dots.length;i2++) dots[i2].style.opacity = "";
+    for(var k=0;k<groups.length;k++){
+      groups[k].style.transform = "scaleY(" + (0.15 + 0.85 * e).toFixed(3) + ")";
+      groups[k].style.opacity = String(0.25 + 0.75 * e);
+    }
+    if(p < 1) requestAnimationFrame(step);
+    else for(var m=0;m<groups.length;m++){ groups[m].style.transform = ""; groups[m].style.opacity = ""; }
   }
   step();
 }
@@ -2743,11 +2794,15 @@ function showSettle(snap){
     html += '<div class="st-row"><div class="n">' + escapeHtml(r.label) + rtag +
       '<small>' + (r.shares > 0 ? (r.shares + "주 · ") : "미보유 · ") +
       won(r.before) + ' → ' + won(r.after) + (r.shield ? ' (폭락 무효)' : '') + '</small></div>' +
-      '<div><div class="pct ' + c + '">' + pct(r.r) + '</div>' +
-      '<div class="pnl ' + pcls + '">' + (r.shares > 0 ? ((r.pnl > 0 ? "+" : "") + won(r.pnl)) : "—") + '</div></div></div>';
+      '<div><div class="pct ' + (r.r >= 0 ? "u" : "d") + '">' + (r.r >= 0 ? "+" : "") + r.r.toFixed(1) + '%</div>' +
+      '<div class="pnl ' + pcls + '">' + (r.shares > 0 ? swon(r.pnl) : "—") + '</div></div></div>';
   }
+  var yearPnl = Math.round(snap.total - snap.before);
+  var totalPnl = Math.round(snap.total - START_CASH);
+  var totalPct = (snap.total / START_CASH - 1) * 100;
   html += '<div class="totline"><span>이번 해 총자산</span><b class="mono">' + won(snap.total) + '</b></div>';
-  html += '<div class="tot2"><span>올해 내 자산</span><b class="' + (yret >= 0 ? "up" : "dn") + '">' + pct(yret) + '</b></div>';
+  html += '<div class="tot2"><span>올해 손익</span><b class="' + (yearPnl >= 0 ? "up" : "dn") + '">' + swon(yearPnl) + ' (' + (yearPnl >= 0 ? "+" : "") + yret.toFixed(1) + '%)</b></div>';
+  html += '<div class="tot2"><span>총 손익 (시작 ₩1,000,000 대비)</span><b class="' + (totalPnl >= 0 ? "up" : "dn") + '">' + swon(totalPnl) + ' (' + (totalPct >= 0 ? "+" : "") + totalPct.toFixed(1) + '%)</b></div>';
   html += '<div class="rvline">🔄 보유 종목은 오늘 종가로 <b>전량 자동 현금화</b> — 다음 해는 현금으로 새로 시작합니다.</div>';
   if(snap.eventBonus > 0){
     html += '<div class="rvline">💎 돌발 찬스 성공 · 올해 1등 급등주(' + escapeHtml(snap.topLabel) + ' ' + pct(snap.topRet) + ') 보유 → 정보 +' + snap.eventBonus + 'pt</div>';
@@ -2815,7 +2870,7 @@ function showQuiz(){
   closeOv("ov-settle");
   S.quiz.ans = {};
   var last = S.years[S.years.length-1];
-  $("qintro").textContent = MODES[S.mode].label + " " + S.years[0] + "~" + last + "년이 끝났습니다. 6개 종목의 실제 이름을 골라 보세요.";
+  $("qintro").textContent = S.years.length + "년(" + S.years[0] + "~" + last + ")이 끝났습니다. 6개 종목의 실제 이름을 골라 보세요.";
   renderQuiz();
   show("scr-quiz");
 }
@@ -3044,7 +3099,7 @@ function drawShareCard(){
   c.textAlign = "left"; c.textBaseline = "alphabetic";
   c.fillStyle = "#2563eb"; c.font = cf(800,34); c.fillText("CHART ARCADE · Tools Lab", 72, 118);
   c.fillStyle = "#8b95a1"; c.font = cf(700,26);
-  c.fillText(S.years[0] + " ~ " + S.years[S.years.length-1] + " · " + MODES[S.mode].label + " · 실제 역사 주가", 72, 162);
+  c.fillText(S.years[0] + " ~ " + S.years[S.years.length-1] + " (" + S.years.length + "년) · 실제 역사 주가", 72, 162);
   c.textAlign = "center";
   c.font = cf(400,148); c.fillStyle = "#111827";
   c.fillText(gd.emoji, W/2, 336);
@@ -3285,7 +3340,7 @@ function showRivals(){
       '<span class="nm">' + r.emoji + ' ' + escapeHtml(r.name) + (r.me ? " (나)" : "") + '</span>' +
       '<span class="dl"></span><span class="as">' + won(r.total) + '</span></div>';
   }
-  html += '<p class="note">AI는 미래 주가를 알지 못합니다. 🔥야수의심장은 몰아넣기, 🧠정보왕은 분산+하락주 줍기, 🐢존버맨은 6종목 장기 보유.</p>';
+  html += '<p class="note">AI는 미래 주가를 알지 못합니다. 성향은 <b>몰빵형</b>(1~2종목 몰아넣기) · <b>분산형</b>(4종목 분산+하락주 줍기) · <b>존버형</b>(6종목 균등 보유)이고, 닉네임은 매 판 랜덤입니다.</p>';
   $("rivalsBody").innerHTML = html;
   openOv("ov-rivals");
 }
@@ -3478,9 +3533,9 @@ function boot(){
   try{
     var m10 = document.querySelector('.mode[data-mode="10"] small');
     var m5 = document.querySelector('.mode[data-mode="5"] small');
-    if(m10) m10.textContent = "2011 ~ 2020 · " + poolFor(10).length + "종 풀";
-    if(m5) m5.textContent = "2016 ~ 2020 · " + poolFor(5).length + "종 풀";
-    $("poolLine").textContent = "실제 역사 종목 " + poolFor(10).length + "종(5년 모드 " + poolFor(5).length +
+    if(m10) m10.textContent = "매판 랜덤 6~10년 · " + poolFrom(2011).length + "종";
+    if(m5) m5.textContent = "매판 랜덤 5년 · " + poolFrom(2016).length + "종";
+    $("poolLine").textContent = "실제 역사 종목 " + poolFrom(2011).length + "종(5년 모드 " + poolFrom(2016).length +
       "종) 풀에서 매 판 6개를 새로 뽑습니다. 1주당 ₩15,000~₩100,000로 다시 매긴 가격으로 매매합니다.";
   }catch(e){}
 
@@ -3650,7 +3705,7 @@ function boot(){
     for(i=0;i<S.pick.length;i++) if((S.shares[S.pick[i].id]||0) > 0) topSh.push(S.pick[i].label + " " + S.shares[S.pick[i].id] + "주");
     var v = vaultLoad();
     var rg = regretOf(S);
-    var txt = "[차트 아케이드] " + MODES[S.mode].label + " 결과\n" +
+    var txt = "[차트 아케이드] " + S.years[0] + "~" + S.years[S.years.length-1] + " " + S.years.length + "년 결과\n" +
       "등급 " + t.emoji + " " + t.name + " (상위 " + topPctOf(total/START_CASH) + "%)\n" +
       "최종 자산 " + won(total) + " (" + pct(ret) + ")\n" +
       "AI 라이벌 " + rk + "위/" + fin.length + " · 정체 추리 " + S.quiz.score + "/6 · 거래 " + S.trades + "회\n" +
@@ -3705,7 +3760,7 @@ G.__ccErrors = [];
 G.__cc = {
   state: function(){ return S; },
   total: function(){ return S ? totalAssets(S) : 0; },
-  poolCount: function(){ return {all: POOL.length, m10: poolFor(10).length, m5: poolFor(5).length}; },
+  poolCount: function(){ return {all: POOL.length, m10: poolFrom(2011).length, m5: poolFrom(2016).length}; },
   standings: function(){ return S ? standings(S) : []; },
   simulate: function(runs){
     var res = {runs:0, nan:0, inf:0, badTotal:0, badPrice:0, badQuiz:0, badShares:0, badCash:0,
@@ -3817,7 +3872,5 @@ G.__cc = {
 };
 if(typeof document !== "undefined") boot();
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
