@@ -127,6 +127,8 @@ button{font-family:inherit}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
 .skip-link:focus{top:12px}
 .site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+/* 좁은 화면에서는 메뉴가 여러 줄로 내려오므로 sticky를 풀어 화면을 가리지 않게 한다 (2026-12-14). */
+@media(max-width:720px){.site-header{position:static}}
 .header-inner{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
 .brand:hover{text-decoration:none}
@@ -313,7 +315,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
 .check li{margin:.6em 0}
 .check strong{color:var(--text)}
 @media(max-width:720px){table.data{min-width:0;font-size:12.5px}table.data th,table.data td{padding:8px 6px}table.data .rowlabel small{display:block}table.data th.n,table.data td.n{white-space:normal}}
-/* 메뉴는 가로 스크롤로 숨기지 않는다 — nav.css의 줄바꿈 규칙을 그대로 쓴다 (2026-12-14) */
+/* 메뉴는 가로 스크롤로 숨기지 않는다 — 위 .nav 규칙의 flex-wrap 을 그대로 쓴다 (2026-12-14) */
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{
   .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
