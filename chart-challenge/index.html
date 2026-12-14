@@ -100,12 +100,12 @@ h1 em{font-style:normal;color:var(--blue)}
 .hc i.up{color:var(--neon)}.hc i.dn{color:var(--red)}
 .hbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#e5e8eb;overflow:hidden}
 .hbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--neon));transform-origin:left center}
-.macro{display:flex;gap:7px;align-items:center;padding:5px 12px;border-bottom:1px solid var(--line);
+.macro{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);
   background:linear-gradient(180deg,rgba(3,105,161,.04),transparent);cursor:pointer;user-select:none}
 .macro .ic{font-size:11px;opacity:.9;flex:0 0 auto}
 .macro .tx{min-width:0;flex:1}
-.macro b{display:block;font-size:11px;font-weight:800;color:#4e5968;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.macro p{margin:2px 0 0;font-size:11.5px;color:var(--dim);line-height:1.5;display:none}
+.macro b{display:block;font-size:15px;line-height:1.32;font-weight:900;color:#191f28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.macro p{margin:3px 0 0;font-size:13.5px;color:#4e5968;line-height:1.55;display:none}
 .macro .arw{font-size:10px;color:var(--dim2);font-weight:800;flex:0 0 auto}
 .macro.open b{white-space:normal;overflow:visible}
 .macro.open p{display:block}
@@ -445,6 +445,10 @@ h1 em{font-style:normal;color:var(--blue)}
 
 .stl{font-size:10.5px;margin-right:1px;line-height:1}
 .btns .b-sh{background:rgba(234,88,12,.09);border-color:rgba(234,88,12,.34);color:#c2410c}
+.btns .qn{width:40px;height:36px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:#191f28;
+  font-size:12px;font-weight:800;text-align:center;padding:0 2px;-moz-appearance:textfield}
+.btns .qn::-webkit-outer-spin-button,.btns .qn::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.btns .b-n{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.4);color:#1d4ed8}
 .btns .b-cv{background:#f3f5f8;border-color:var(--line2);color:#374151}
 .promode .btns button{padding:0 6px;font-size:10px}
 @media (min-width:900px){ .promode .btns button{padding:0 8px;font-size:11.5px} }
@@ -478,8 +482,9 @@ h1 em{font-style:normal;color:var(--blue)}
   .hc b{font-size:18px}
   .hc.tm b{font-size:20px}
   .hc:last-of-type{text-align:right}
-  .macro{padding:8px 6px}
-  .macro b{font-size:12.5px}
+  .macro{padding:11px 8px}
+  .macro b{font-size:18px}
+  .macro p{font-size:14px}
   .evt{padding:7px 6px;font-size:12.5px}
   #flashStrip{padding:6px 6px;font-size:12.5px}
   .act-row{grid-template-columns:1fr 120px auto}
@@ -531,7 +536,7 @@ h1 em{font-style:normal;color:var(--blue)}
     <div class="home-r">
       <div class="card rules">
         <div class="rule"><i>1</i><div><b>₩1,000,000</b>으로 2011년에 시작합니다. 종목 이름은 가려져 있습니다.</div></div>
-        <div class="rule"><i>2</i><div>한 해에 <b>1분(60초)</b>. <b>30초</b>에 하반기 긴급 속보가 뜨고, 1주당 가격을 보고 <b>1주·10주·최대</b>로 매매하면 다음 해 가격이 공개됩니다.</div></div>
+        <div class="rule"><i>2</i><div>한 해에 <b>1분(60초)</b>. <b>30초</b>에 하반기 긴급 속보. 매수는 <b>원하는 주수를 직접 입력</b>하거나 ＋1·최대 버튼으로. 해가 끝나면 <b>전 종목이 자동 현금화</b>되어 다음 해는 현금으로 다시 시작합니다.</div></div>
         <div class="rule"><i>3</i><div>3년마다 <b>보너스 미션·돌발 찬스</b>. <b>정보거래소</b>에서 찌라시(1pt)·시그널(3pt)을 사고, <b>⚡2배 레버리지·🛡️폭락 방어권</b>은 판당 각 <b>한 번</b>뿐입니다.</div></div>
         <div class="rule"><i>4</i><div>해가 바뀌면 <b>차트가 그려지고</b> 1위를 빼앗으면 <b>👑 역전 배너</b>·<b>🔥 연승 콤보</b>. 마지막 해엔 종목 정체 추리로 최대 +40%, 결과는 <b>자랑용 카드</b>로 저장.</div></div>
       </div>
@@ -898,7 +903,7 @@ h1 em{font-style:normal;color:var(--blue)}
 <div id="countBig"></div>
 <div id="toast"></div>
 
-<!-- 이 페이지는 게임 화면이라 상점 CTA·임베드 위젯을 넣지 않습니다.
+<!-- 이 페이지는 게임 화면이라 자동 주입되는 상점 CTA(gumroad.com 등)·임베드 위젯을 넣지 않습니다.
      seo-funnel 워크플로가 report-share.js 태그를 못 찾으면 추가하지 않고, 페이지에 상점 링크가 있으면
      하단 CTA도 추가하지 않는다. 게임 조작 영역을 가리지 않게 하기 위한 의도적 표시. -->
 
@@ -1409,17 +1414,16 @@ function rivalsAct(g){
     else infoAct(g, r);
   }
 }
-function turtleAct(g, r){                 /* 1년차에 6종목 균등 매수 후 계속 보유 */
-  if(g.yi !== 0) return;
+function turtleAct(g, r){                 /* 매년 6종목 균등 매수 (해마다 현금화 후 재매수) */
   var per = Math.floor(r.cash / g.pick.length);
   for(var i=0;i<g.pick.length;i++){
     var id = g.pick[i].id;
     rivalBuy(r, g, id, Math.floor(per / g.price[id]));
   }
 }
-function beastAct(g, r){                  /* 1~2종목 몰빵, 가끔 갈아타기 */
+function beastAct(g, r){                  /* 매년 1~2종목 몰빵 */
   var picks = g.pick, i;
-  if(g.yi === 0){
+  if(true){
     var a = Math.floor(Math.random()*picks.length);
     var b = (a + 1 + Math.floor(Math.random()*(picks.length-1))) % picks.length;
     rivalBuy(r, g, picks[a].id, Math.floor(r.cash*0.45 / g.price[picks[a].id]));
@@ -1439,9 +1443,9 @@ function beastAct(g, r){                  /* 1~2종목 몰빵, 가끔 갈아타�
     rivalBuy(r, g, t2, Math.floor(r.cash*0.5 / g.price[t2]));
   }
 }
-function infoAct(g, r){                   /* 4종목 분산 + 지난해 하락주 줍기 */
+function infoAct(g, r){                   /* 매년 4종목 분산 + 지난해 하락주 줍기 */
   var picks = g.pick, i;
-  if(g.yi === 0){
+  if(g.yi === 0 || !g.log || !g.log.length){
     var idx = [];
     for(i=0;i<picks.length;i++) idx.push(i);
     shuffle(idx);
@@ -1685,6 +1689,22 @@ function settleYear(g){
   else g.combo.streak = 0;
   if((g.combo.streak||0) > (g.combo.best||0)) g.combo.best = g.combo.streak;
 
+  /* 매년 자동 정산: 결산 가격으로 전 종목 현금화, 다음 해는 0주에서 시작 */
+  for(i=0;i<rows.length;i++){
+    var lid = rows[i].id, lsh = g.shares[lid] || 0;
+    if(lsh > 0){ g.cash += lsh * rows[i].after; rows[i].soldOut = lsh; }
+    g.shares[lid] = 0;
+    if(g.short && g.short[lid]) g.short[lid] = 0;
+  }
+  /* AI 라이벌도 같은 규칙으로 매년 현금화 */
+  for(i=0;i<(g.rivals||[]).length;i++){
+    var rvx = g.rivals[i];
+    for(var q=0;q<g.pick.length;q++){
+      var rid = g.pick[q].id, rsh = rvx.shares[rid] || 0;
+      if(rsh > 0){ rvx.cash += rsh * (g.price[rid] || 0); }
+      rvx.shares[rid] = 0;
+    }
+  }
   g.yi++;
   var snap = {year:y, rows:rows, total:totalAssets(g), before:beforeTotal,
               boost:boost, eventBonus:eventBonus, topLabel:topRow ? topRow.label : "",
@@ -1778,6 +1798,10 @@ function regretOf(g){
     var mult = (g.price[id] || 1) / (g.start[id] || 1);
     if(!isFinite(mult) || mult <= 1.2) continue;          /* 안 오른 종목은 패착이 아님 */
     var ever = (g.everShares && g.everShares[id]) || 0;
+    var soldY = g.soldYear ? g.soldYear[id] : null;
+    if(ever > 0 && !(soldY != null)) continue;      /* 매년 자동 정산이므로 '판 시점'이 있는 경우만 */
+    var soldN = g.soldAt ? (g.soldAt[id] || 0) : 0;
+    if(ever > 0 && soldN <= 0) continue;
     if(!best || mult > best.mult){
       best = {id:id, label:st.label, name:st.name, sector:st.sector, mult:mult, ever:ever,
               soldAt: g.soldAt ? (g.soldAt[id] || 0) : 0, soldYear: g.soldYear ? g.soldYear[id] : null};
@@ -2344,8 +2368,9 @@ function renderRows(anim){
         '<div class="btns">' +
           '<button class="b-s" data-act="sell1" data-id="' + escapeHtml(id) + '"' + (sh > 0 ? "" : " disabled") + '>−1주</button>' +
           '<button class="b-b" data-act="buy1" data-id="' + escapeHtml(id) + '"' + (canBuy1 ? "" : " disabled") + '>＋1주</button>' +
-          '<button class="b-b b10" data-act="buy10" data-id="' + escapeHtml(id) + '"' + (canBuy10 ? "" : " disabled") + '>＋10주</button>' +
-          '<button class="b-m" data-act="max" data-id="' + escapeHtml(id) + '"' + (canBuy1 ? "" : " disabled") + '>최대매수</button>' +
+          '<input class="qn" type="number" inputmode="numeric" min="1" max="9999" step="1" value="10" data-id="' + escapeHtml(id) + '" aria-label="살 주수">' +
+          '<button class="b-n" data-act="buyN" data-id="' + escapeHtml(id) + '"' + (canBuy1 ? "" : " disabled") + '>매수</button>' +
+          '<button class="b-m" data-act="max" data-id="' + escapeHtml(id) + '"' + (canBuy1 ? "" : " disabled") + '>최대</button>' +
           '<button class="b-a" data-act="all" data-id="' + escapeHtml(id) + '"' + (sh > 0 ? "" : " disabled") + '>전량</button>' +
           (S.pro ? ('<button class="b-sh" data-act="short1" data-id="' + escapeHtml(id) + '"' + (maxShortShares(S, id) >= 1 ? "" : " disabled") + '>숏1</button>' +
                     (shN > 0 ? ('<button class="b-cv" data-act="coverall" data-id="' + escapeHtml(id) + '">숏청산</button>') : '')) : '') +
@@ -2445,8 +2470,13 @@ function doTrade(act, id){
   for(i=0;i<S.pick.length;i++) if(S.pick[i].id === id) st = S.pick[i];
   if(!st) return;
   var p = S.price[id];
-  if(act === "buy1" || act === "buy10" || act === "max"){
+  if(act === "buy1" || act === "buy10" || act === "max" || act === "buyN"){
     var want = act === "buy10" ? 10 : (act === "max" ? maxBuyShares(S, id) : 1);
+    if(act === "buyN"){
+      var inp = document.querySelector('input.qn[data-id="' + id + '"]');
+      want = inp ? parseInt(inp.value, 10) : 1;
+      if(!isFinite(want) || want < 1) want = 1;
+    }
     var n = buyShares(S, id, want);
     if(n > 0){ SFX.buy(); toast(st.label + " " + n + "주 매수 · " + won(n*p)); }
     else toast("현금이 1주 값보다 적습니다");
@@ -2549,6 +2579,7 @@ function showSettle(snap){
   }
   html += '<div class="totline"><span>이번 해 총자산</span><b class="mono">' + won(snap.total) + '</b></div>';
   html += '<div class="tot2"><span>올해 내 자산</span><b class="' + (yret >= 0 ? "up" : "dn") + '">' + pct(yret) + '</b></div>';
+  html += '<div class="rvline">🔄 보유 종목은 오늘 종가로 <b>전량 자동 현금화</b> — 다음 해는 현금으로 새로 시작합니다.</div>';
   if(snap.eventBonus > 0){
     html += '<div class="rvline">💎 돌발 찬스 성공 · 올해 1등 급등주(' + escapeHtml(snap.topLabel) + ' ' + pct(snap.topRet) + ') 보유 → 정보 +' + snap.eventBonus + 'pt</div>';
   }
