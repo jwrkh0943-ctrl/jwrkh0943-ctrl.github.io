@@ -1518,16 +1518,16 @@ var QUIZ_PER_CORRECT = 5, QUIZ_PERFECT_BONUS = 10;
 var LETTERS = ["A","B","C","D","E","F"];
 /* news → sector causality hint (a real-history summary, a clue rather than the answer) */
 var MACRO_HINT = {
-  2016:{t:"Brexit and Trump shock, then semis and commodities rebound → memory and GPU strong / China-exposed consumer and beauty weak"},
-  2017:{t:"Synchronized boom and memory spike → chips, steel, chemicals strong / shipping and utilities weak"},
-  2018:{t:"Tariffs and hikes → exporters and emerging markets weak, beauty and materials crash / defensive drinks and staples hold up"},
-  2019:{t:"Cuts and trade talks → chips and internet rebound / autos and materials shaken by Japan's curbs, chemicals weak"},
-  2020:{t:"Pandemic → stay-at-home, EV, battery and biotech soar / airlines, shipping, retail, refiners sink, beauty weak"},
-  2021:{t:"Reopening and freight spike → shipping, chips, platforms, batteries strong / China-exposed consumer and beauty crash"},
-  2022:{t:"Rate shock → growth, crypto, batteries, platforms crash / energy, defense, banks, healthcare strong"},
-  2023:{t:"AI boom → chips, big tech, software soar / batteries, chemicals, utilities, gaming weak"},
-  2024:{t:"AI capex and rate cuts → chips, power equipment, financials strong / China-exposed beauty, luxury, retail weak"},
-  2025:{t:"Tariffs and safe havens → defense, power, financials, entertainment strong, AI memory supercycle / consumer, food, beauty weak"}
+  2016:{t:"Brexit and Trump shock, then semis rebound → chips strong, China-exposed names weak"},
+  2017:{t:"Boom and memory spike → chips, steel, chemicals strong / shipping, utilities weak"},
+  2018:{t:"Tariffs and hikes → exporters, beauty, materials hit / defensive drinks hold up"},
+  2019:{t:"Cuts and trade talks → chips, internet rebound / autos, chemicals, utilities weak"},
+  2020:{t:"Pandemic → stay-at-home, EV, battery, biotech soar / airlines, shipping, retail sink"},
+  2021:{t:"Reopening and freight spike → shipping, chips, platforms strong / China beauty crashes"},
+  2022:{t:"Rate shock → growth, crypto, batteries, platforms crash / energy, defence, banks strong"},
+  2023:{t:"AI boom → chips, big tech, software soar / batteries, chemicals, gaming weak"},
+  2024:{t:"AI capex and cuts → chips, power gear, banks strong / China beauty, luxury weak"},
+  2025:{t:"Tariffs and safe havens → defence, power, banks, entertainment strong / consumer weak"}
 };
 /* level-1 hint pool — actual return bucket × angle (flows/results/competition/policy/costs).
    Chosen by the run seed, so the same stock and year gives a different hint each run. */
