@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="google-adsense-account" content="ca-pub-2935953160873995">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
 <title>차트 아케이드 — 2011~2020 타임머신 모의투자 (1년 60초)</title>
 <meta name="description" content="2011년으로 돌아가 ₩100만 원으로 시작하는 역사 모의투자 게임. 이름을 가린 6개 종목, 10년, 매년 60초. 정보거래소에서 힌트를 사고, 실존 종목의 실제 역사를 맞혀보세요. 100% 무료 교육·엔터테인먼트용 시뮬레이터입니다.">
 <link rel="canonical" href="https://rulecalc.io/chart-challenge/">
@@ -78,7 +76,8 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
 .linkrow a{font-size:12.5px;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(63,228,255,.3)}
 
 /* ---------- GAME ---------- */
-#scr-game{overflow:hidden;height:100dvh}
+#scr-game{overflow:hidden;height:100dvh;justify-content:center;background:#07090d}
+.gwrap{display:flex;flex-direction:column;width:100%;max-width:520px;height:100dvh;margin:0 auto;position:relative}
 .ghead{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
   border-bottom:1px solid var(--line);background:rgba(8,11,16,.92);backdrop-filter:blur(8px)}
 .ybox{display:flex;flex-direction:column;line-height:1.15}
@@ -309,6 +308,7 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
 
 <!-- GAME -->
 <section id="scr-game" class="screen">
+ <div class="gwrap">
   <header class="ghead">
     <div class="ybox"><b id="yr">2011</b><span id="yrcap">1 / 10년차</span></div>
     <div class="timerflex">
@@ -339,6 +339,7 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
       <button id="btn-next">다음 해 ▶</button>
     </div>
   </div>
+ </div>
 </section>
 
 <!-- RESULT -->
@@ -1342,7 +1343,5 @@ window.__cc = {
   }
 };
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
