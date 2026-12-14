@@ -553,7 +553,7 @@ h1 em{font-style:normal;color:var(--blue)}
     <div class="home-top">
       <div class="logo">📈 Tools Lab · 차트 아케이드</div>
       <h1>₩1,000,000으로<br><em>10년 버티기</em></h1>
-      <p class="sub">이름 가린 6종목 · 매년 <b>100초</b> · 실제 역사 캔들차트<br>
+      <p class="sub">이름 가린 6종목 · 매년 <b>100초</b> · 실제 역사 선 그래프<br>
         <span id="poolLine" style="font-size:12.5px;color:#6b7684">매 판 시작 연도와 종목이 새로 뽑힙니다.</span></p>
     </div>
     <div class="home-r">
@@ -581,7 +581,7 @@ h1 em{font-style:normal;color:var(--blue)}
           <div class="rule"><i>1</i><div><b>₩1,000,000</b>으로 시작합니다. 종목 이름은 가려져 있습니다.</div></div>
           <div class="rule"><i>2</i><div>한 해 <b>100초(1분 40초)</b>. <b>50초</b>에 하반기 긴급 속보. 매수는 <b>원하는 주수를 직접 입력</b>하거나 ＋1·최대 버튼으로. 해가 끝나면 <b>전 종목이 자동 현금화</b>됩니다.</div></div>
           <div class="rule"><i>3</i><div>3년마다 <b>보너스 미션·돌발 찬스</b>. <b>정보거래소</b>에서 찌라시(1pt)·시그널(3pt)을 사고, <b>⚡2배 레버리지·🛡️폭락 방어권</b>은 판당 각 <b>한 번</b>뿐입니다.</div></div>
-          <div class="rule"><i>4</i><div>해가 바뀌면 <b>캔들차트가 그려지고</b> 1위를 빼앗으면 <b>👑 역전 배너</b>·<b>🔥 연승 콤보</b>. 마지막 해엔 종목 정체 추리로 최대 +40%, 결과는 <b>자랑용 카드</b>로 저장.</div></div>
+          <div class="rule"><i>4</i><div>해가 바뀌면 <b>주가 그래프가 그려지고</b> 1위를 빼앗으면 <b>👑 역전 배너</b>·<b>🔥 연승 콤보</b>. 마지막 해엔 종목 정체 추리로 최대 +40%, 결과는 <b>자랑용 카드</b>로 저장.</div></div>
         </div>
         <div class="field" style="margin-top:10px">
           <label for="nick">닉네임 (랭킹에 표시)</label>
@@ -2820,7 +2820,7 @@ function chartSVG(hist, cls){
          '<stop offset="0" stop-color="' + col + '" stop-opacity=".30"/>' +
          '<stop offset=".55" stop-color="' + col + '" stop-opacity=".10"/>' +
          '<stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient>' +
-         '<clipPath id="' + cid + '"><rect data-cc-clip="1" x="0" y="0" width="0" height="' + h + '"/></clipPath></defs>';
+         '<clipPath id="' + cid + '"><rect data-cc-clip="1" x="0" y="0" width="' + w + '" height="' + h + '"/></clipPath></defs>';
   /* 기준 점선 (시작가) */
   svg += '<line x1="0" y1="' + y0.toFixed(1) + '" x2="' + w + '" y2="' + y0.toFixed(1) +
          '" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>';
