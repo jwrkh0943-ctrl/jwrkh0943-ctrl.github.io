@@ -39,7 +39,7 @@ input{font-family:inherit;font-size:16px}
 
 /* ---------- HOME ---------- */
 #scr-home{overflow-y:auto;padding-bottom:28px}
-.home-top{padding:calc(28px + env(safe-area-inset-top)) 0 0;text-align:center}
+.home-top{padding:calc(28px + env(safe-area-inset-top)) 16px 0;text-align:center}
 .logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:15px;
   color:var(--neon);border:1px solid rgba(141,255,94,.35);background:rgba(141,255,94,.07);
   padding:6px 12px;border-radius:999px}
@@ -206,7 +206,7 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
 
 /* ---------- RESULT ---------- */
 #scr-result{overflow-y:auto;padding-bottom:30px}
-.res-hero{text-align:center;padding:calc(22px + env(safe-area-inset-top)) 0 6px}
+.res-hero{text-align:center;padding:calc(22px + env(safe-area-inset-top)) 16px 6px}
 .tier{font-size:56px;line-height:1;filter:drop-shadow(0 6px 18px rgba(141,255,94,.35))}
 .tiername{font-size:15px;font-weight:900;margin-top:6px;color:var(--neon);letter-spacing:-.01em}
 .final{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
@@ -238,13 +238,13 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
 
 /* ---------- GUIDE ---------- */
 #scr-guide{overflow-y:auto}
-.guide{padding:calc(16px + env(safe-area-inset-top)) 0 40px}
+.guide{padding:calc(16px + env(safe-area-inset-top)) 16px 40px}
 .guide h2{font-size:19px;margin:22px 0 8px;letter-spacing:-.02em}
 .guide h3{font-size:15px;margin:18px 0 6px;color:#dbe7f3}
 .guide p,.guide li{font-size:13.5px;color:#b3c1d1;line-height:1.65}
 .guide ul{padding-left:18px;margin:6px 0}
 .guide a{color:var(--cyan)}
-.guide .box{background:#0f1620;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.guide .box{background:#0f1620;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;overflow-x:auto}
 .backbtn{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 0;background:rgba(7,9,13,.9);
   backdrop-filter:blur(8px)}
 .backbtn button{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#0b1118;font-weight:800;font-size:13px}
