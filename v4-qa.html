@@ -454,6 +454,19 @@ h1 em{font-style:normal;color:var(--blue)}
 @media (min-width:900px){ .promode .btns button{padding:0 8px;font-size:11.5px} }
 .probadge{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;color:#c2410c;background:rgba(234,88,12,.1);
   border:1px solid rgba(234,88,12,.3);border-radius:5px;padding:0 5px;vertical-align:2px}
+.bkp{margin:0 0 10px;padding:9px 11px;border-radius:12px;background:#f7f9fc;border:1px solid var(--line2)}
+.bk-h{font-size:11.5px;font-weight:900;color:#374151;margin-bottom:7px}
+.bk-h span{font-weight:700;font-size:10.5px;color:#8b95a1}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bk-row button{height:34px;border-radius:9px;font-size:11.5px;font-weight:900;background:rgba(37,99,235,.08);
+  border:1px solid rgba(37,99,235,.3);color:#1d4ed8}
+#restoreRow{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:6px}
+#restoreRow input{height:34px;border-radius:9px;border:1px solid var(--line2);padding:0 9px;font-size:11.5px;min-width:0;color:#191f28}
+#restoreRow button{height:34px;border-radius:9px;padding:0 11px;font-size:11.5px;font-weight:900;background:rgba(37,99,235,.1);
+  border:1px solid rgba(37,99,235,.34);color:#1d4ed8;white-space:nowrap}
+.bk-note{font-size:10.5px;color:#8b95a1;font-weight:700;margin-top:6px;line-height:1.5}
+.bk-note.ok{color:#0b6f4a}
+.bk-note.err{color:#b42318}
 /* ---------- DESKTOP ---------- */
 @media (min-width:900px){
   .wrap{max-width:880px}
@@ -856,7 +869,21 @@ h1 em{font-style:normal;color:var(--blue)}
 <div class="ov center" id="ov-shop">
   <div class="modal">
     <div class="sheet-head"><b>🛍️ 플렉스 상점</b><button class="x" data-close="shop">✕</button></div>
-    <div class="sheet-body" id="shopBody"></div>
+    <div class="sheet-body">
+      <div class="bkp">
+        <div class="bk-h">💾 내 재산 백업 <span>캐시 삭제·기기 변경 대비</span></div>
+        <div class="bk-row">
+          <button id="btn-backup">💾 백업 코드 복사</button>
+          <button id="btn-restore">📥 코드 불러오기</button>
+        </div>
+        <div id="restoreRow" class="hide">
+          <input id="backupCode" type="text" inputmode="text" autocomplete="off" placeholder="CA4-... 백업 코드를 붙여넣기">
+          <button id="btn-restore-go">불러오기</button>
+        </div>
+        <div class="bk-note" id="bkNote">금고·컬렉션·최고기록이 이 코드 하나에 담깁니다. 메모장에 저장해 두세요.</div>
+      </div>
+      <div id="shopBody"></div>
+    </div>
     <div class="modal-foot"><button class="btn-s" data-close="shop">닫기</button></div>
   </div>
 </div>
@@ -1842,6 +1869,102 @@ function shopBuy(v, id){
   return {ok:true, asset:a};
 }
 function vaultDepositOf(finalTotal){ return Math.max(0, Math.round((finalTotal || 0) - START_CASH)); }
+
+/* ===== 재산 백업 코드 (체크섬 포함) — 캐시 삭제·기기 변경 대비 =====
+   키 이름은 cc_vault_v1 로 고정: 앞으로 필드를 추가해도 이 키를 유지하고,
+   없는 필드는 vaultLoad()가 기본값으로 채워 기존 재산이 초기화되지 않는다. */
+function vaultChecksum(str){
+  var h = 5381, i;
+  for(i=0;i<str.length;i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+/* 순수 JS base64 (btoa/atob 의존 없이 UTF-8 처리) */
+var B64C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+function utf8Bytes(str){
+  var out = [], i, c, c2, cp;
+  for(i=0;i<str.length;i++){
+    c = str.charCodeAt(i);
+    if(c < 0x80) out.push(c);
+    else if(c < 0x800) out.push(0xc0 | (c>>6), 0x80 | (c&63));
+    else if(c < 0xd800 || c >= 0xe000) out.push(0xe0 | (c>>12), 0x80 | ((c>>6)&63), 0x80 | (c&63));
+    else {
+      i++; c2 = str.charCodeAt(i);
+      cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+      out.push(0xf0 | (cp>>18), 0x80 | ((cp>>12)&63), 0x80 | ((cp>>6)&63), 0x80 | (cp&63));
+    }
+  }
+  return out;
+}
+function bytesUtf8(b){
+  var out = "", i = 0, c, c2, c3, c4;
+  while(i < b.length){
+    c = b[i++];
+    if(c < 0x80) out += String.fromCharCode(c);
+    else if((c & 0xe0) === 0xc0){ c2 = b[i++]; out += String.fromCharCode(((c&31)<<6) | (c2&63)); }
+    else if((c & 0xf0) === 0xe0){ c2 = b[i++]; c3 = b[i++]; out += String.fromCharCode(((c&15)<<12) | ((c2&63)<<6) | (c3&63)); }
+    else { c2 = b[i++]; c3 = b[i++]; c4 = b[i++];
+      var cp = ((c&7)<<18) | ((c2&63)<<12) | ((c3&63)<<6) | (c4&63);
+      cp -= 0x10000;
+      out += String.fromCharCode(0xd800 + (cp>>10), 0xdc00 + (cp&1023)); }
+  }
+  return out;
+}
+function utf8ToB64(str){
+  var b = utf8Bytes(str), out = "", i, n;
+  for(i=0;i<b.length;i+=3){
+    n = (b[i]<<16) | ((b[i+1]||0)<<8) | (b[i+2]||0);
+    out += B64C[(n>>18)&63] + B64C[(n>>12)&63] + (i+1 < b.length ? B64C[(n>>6)&63] : "") + (i+2 < b.length ? B64C[n&63] : "");
+  }
+  return out.replace(/=+$/, "");
+}
+function b64ToUtf8(str){
+  str = String(str || "").replace(/[^A-Za-z0-9+/]/g, "");
+  if(!str) return "";
+  var bytes = [], i, n, pad = str.length % 4;
+  if(pad === 1) return "";
+  for(i=0;i<str.length;i+=4){
+    var c1 = B64C.indexOf(str[i]), c2 = B64C.indexOf(str[i+1] || "A");
+    var c3 = str[i+2] !== undefined ? B64C.indexOf(str[i+2]) : -1;
+    var c4 = str[i+3] !== undefined ? B64C.indexOf(str[i+3]) : -1;
+    if(c1 < 0 || c2 < 0) return "";
+    n = (c1<<18) | (c2<<12) | ((c3 >= 0 ? c3 : 0)<<6) | (c4 >= 0 ? c4 : 0);
+    bytes.push((n>>16)&255);
+    if(c3 >= 0) bytes.push((n>>8)&255);
+    if(c4 >= 0) bytes.push(n&255);
+  }
+  try{ return bytesUtf8(bytes); }catch(e){ return ""; }
+}
+function vaultExport(){
+  var v = vaultLoad();
+  var payload = utf8ToB64(JSON.stringify({
+    c: v.cash || 0, o: v.owned || {}, r: v.runs || 0, b: v.best || 0, w: v.wins || 0, g: v.bestGrade || ""
+  }));
+  if(!payload) return "";
+  return "CA4-" + payload + "-" + vaultChecksum(payload);
+}
+function vaultImport(code){
+  code = String(code || "").replace(/\s+/g, "");
+  var m = /^CA4-([A-Za-z0-9+/]+)-([a-z0-9]+)$/.exec(code);
+  if(!m) return {ok:false, why:"백업 코드 형식이 아닙니다"};
+  if(vaultChecksum(m[1]) !== m[2]) return {ok:false, why:"코드가 손상되었습니다 (체크섬 불일치)"};
+  var o = null;
+  try{ o = JSON.parse(b64ToUtf8(m[1])); }catch(e){ return {ok:false, why:"코드를 읽을 수 없습니다"}; }
+  if(!o || typeof o !== "object") return {ok:false, why:"데이터가 비어 있습니다"};
+  var v = vaultLoad();
+  /* 병합: 현재보다 큰 쪽을 남겨 어떤 경우에도 재산이 줄지 않게 */
+  v.cash = Math.max(v.cash || 0, isFinite(o.c) ? Math.round(o.c) : 0);
+  v.owned = v.owned || {};
+  var n = 0;
+  if(o.o && typeof o.o === "object"){
+    for(var k in o.o){ if(o.o[k] && SHOP.some(function(a){ return a.id === k; })){ v.owned[k] = 1; n++; } }
+  }
+  v.runs = Math.max(v.runs || 0, isFinite(o.r) ? o.r : 0);
+  v.best = Math.max(v.best || 0, isFinite(o.b) ? o.b : 0);
+  v.wins = Math.max(v.wins || 0, isFinite(o.w) ? o.w : 0);
+  if(o.g && !v.bestGrade) v.bestGrade = String(o.g).slice(0, 40);
+  vaultSave(v);
+  return {ok:true, cash:v.cash, owned:Object.keys(v.owned).length, imported:n};
+}
 
 function cumPctOf(g, id){
   var s = g.start[id] || 0, p = g.px[id] || 0;
@@ -3154,6 +3277,37 @@ function boot(){
     toast(r.asset.emoji + " " + r.asset.name + " 구매 완료! 총재산에 반영됩니다");
     renderShop(); renderHome();
   });
+  $("btn-backup").addEventListener("click", function(){
+    var code = vaultExport();
+    if(!code){ toast("백업 코드를 만들지 못했습니다"); return; }
+    var note = $("bkNote");
+    var done = function(){
+      note.textContent = "백업 코드를 복사했습니다. 메모장·메일에 저장해 두세요.";
+      note.className = "bk-note ok";
+      toast("💾 백업 코드를 복사했습니다");
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); });
+    }else fallbackCopy(code);
+  });
+  $("btn-restore").addEventListener("click", function(){
+    var row = $("restoreRow");
+    row.classList.toggle("hide");
+    if(!row.classList.contains("hide")){ $("backupCode").focus(); }
+  });
+  $("btn-restore-go").addEventListener("click", function(){
+    var code = ($("backupCode").value || "").trim();
+    var note = $("bkNote");
+    if(!code){ note.textContent = "백업 코드를 붙여넣어 주세요."; note.className = "bk-note err"; return; }
+    var r = vaultImport(code);
+    if(!r.ok){ note.textContent = r.why; note.className = "bk-note err"; SFX.fail(); return; }
+    note.textContent = "불러오기 완료 · 금고 " + won(r.cash) + " · 자산 " + r.owned + "종";
+    note.className = "bk-note ok";
+    SFX.win(); confetti(70);
+    $("backupCode").value = "";
+    $("restoreRow").classList.add("hide");
+    renderShop(); renderHome();
+  });
   $("btn-lev").addEventListener("click", function(){ applyItem("lev"); });
   $("btn-sh").addEventListener("click", function(){ applyItem("shield"); });
   $("btn-png").addEventListener("click", function(){ SFX.tap(); saveCard(); });
@@ -3247,6 +3401,7 @@ function boot(){
     toast("기록을 등록했습니다 🏆");
     $("btn-register").textContent = "등록 완료 ✅";
     $("btn-register").disabled = true;
+    rankTab = S.pro ? "pro" : "single";
     showRank();
   });
   $("btn-again").addEventListener("click", function(){ SFX.tap(); show("scr-home"); });
