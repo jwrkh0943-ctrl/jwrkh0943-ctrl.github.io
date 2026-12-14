@@ -568,8 +568,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
     <div class="home-top">
       <div class="logo">📈 Tools Lab · Chart Arcade</div>
       <h1>$10,000 to<br><em>survive ten years</em></h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
-
       <p class="sub">Six nameless stocks · <b>100 seconds</b> a year · real historical price lines<br>
         <span id="poolLine" style="font-size:12.5px;color:#6b7684">A new start year and a new set of stocks every run.</span></p>
     </div>
@@ -1605,7 +1603,7 @@ var SECTOR_KO = {
 };
 function codeWordOf(st){
   var w = SECTOR_KO[st.sector] || "Stock";
-  return String(w).slice(0, 6);
+  return String(w).slice(0, 9);
 }
 /* investor grade — a badge per return band */
 var GRADES = [
@@ -1647,7 +1645,6 @@ function wonShort(n){
   var a = Math.abs(n), s;
   if(a >= 1000000000) s = "$" + (a/1000000000).toFixed(a >= 1e10 ? 0 : 1) + "B";
   else if(a >= 1000000) s = "$" + (a/1000000).toFixed(a >= 1e8 ? 0 : 1) + "M";
-  else if(a >= 10000) s = "$" + (a/1000).toFixed(0) + "K";
   else s = "$" + numGroup(a);
   return (n < 0 ? "-" : "") + s;
 }
@@ -4353,7 +4350,5 @@ G.__cc = {
 };
 if(typeof document !== "undefined") boot();
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
