@@ -2327,7 +2327,7 @@ function regretOf(g){
     best.text = best.label + " (" + best.name + ") " + best.soldYear + ": you sold it all — after that it went another " + pct(after) + " more (total " + best.mult.toFixed(1) + "x)";
   }else{
     best.kind = "missed";
-    best.text = best.label + "(" + best.name + ") — you never bought a single share, and it went " + best.mult.toFixed(1) + "x";
+    best.text = best.label + " (" + best.name + ") — you never bought a single share, and it went " + best.mult.toFixed(1) + "x";
   }
   return best;
 }
@@ -3096,7 +3096,7 @@ function sideRows(){
   if(gp.lead){
     html2 = '👑 <b>1st</b> <span class="gp">+' + wonShort(gp.gap) + ' ahead</span>';
   }else{
-    html2 = '🏆 <b>' + me.rank + '</b>/' + st.length + ' <span class="gp">1st ' + wonShort(gp.gap) + '</span>';
+    html2 = '🏆 <b>' + me.rank + '</b>/' + st.length + ' <span class="gp">1st +' + wonShort(gp.gap) + '</span>';
   }
   var chip = $("rankChip");
   chip.className = cls;
@@ -3138,7 +3138,7 @@ function doTrade(act, id){
       if(!isFinite(want) || want < 1) want = 1;
     }
     var n = buyShares(S, id, want);
-    if(n > 0){ SFX.buy(); toast(st.label + " " + n + " shares bought · " + won(n*p)); }
+    if(n > 0){ SFX.buy(); toast(st.label + " " + n + (n === 1 ? " share bought · " : " shares bought · ") + won(n*p)); }
     else toast("Cash is less than one share");
   }else if(act === "short1" || act === "shortall"){
     if(!S.pro){ toast("Shorting is only available in Pro mode"); return; }
@@ -3217,7 +3217,7 @@ function settle(){
 function showSettle(snap){
   var yret = snap.before > 0 ? (snap.total/snap.before - 1)*100 : 0;
   $("stTitle").textContent = snap.year + " close";
-  $("stYearTag").textContent = (S.years.length - S.yi) + ((S.years.length - S.yi) === 1 ? " year left" : " years left");
+  $("stYearTag").textContent = ((S.years.length - S.yi) === 0 ? "Final year" : ((S.years.length - S.yi) === 1 ? "1 year left" : (S.years.length - S.yi) + " years left"));
   var html = "", i;
   /* overtake / rank-change banner */
   if(snap.tookLead){
@@ -3312,7 +3312,7 @@ function showQuiz(){
   closeOv("ov-settle");
   S.quiz.ans = {};
   var last = S.years[S.years.length-1];
-  $("qintro").textContent = S.years.length + " years (" + S.years[0] + "~" + last + ") are done. Pick the real name behind each of the six price lines.";
+  $("qintro").textContent = S.years.length + " years (" + S.years[0] + "-" + last + ") are done. Pick the real name behind each of the six price lines.";
   renderQuiz();
   show("scr-quiz");
 }
@@ -3707,7 +3707,7 @@ function renderSingleRank(proOnly){
   var pb = vaultLoad();
   if(pb && pb.best > 0){
     html += '<div class="pbbox">🏅 Best single run ' + won(pb.best) + ' (' + pct((pb.best/START_CASH-1)*100) + ')' +
-      '<small>' + (pb.bestGrade || "") + ' · 1st places: ' + (pb.wins||0) + ' · ' + (pb.runs||0) + ' runs</small></div>';
+      '<small>' + (pb.bestGrade || "") + ' · 1st places: ' + (pb.wins||0) + ' · ' + (pb.runs||0) + ((pb.runs||0) === 1 ? ' run' : ' runs') + '</small></div>';
   }
   if(!list.length){
     html += '<p class="note" style="text-align:center;padding:18px 0">' + (proMode ? "No pro-mode records yet.<br>Start a 🔥 Pro mode run from the home screen." : "No normal-mode records yet.<br>Finish a run and save the record.") + '</p>';
@@ -3820,7 +3820,7 @@ function renderHome(){
       box.innerHTML = '<div class="vrow">🏦 Total wealth <b>' + won(nw) + '</b>' +
         '<span style="margin-left:auto;font-size:11px;font-weight:800;color:#4e5968">' + arr.length + ' / ' + SHOP.length + ' collected</span></div>' +
         (goal
-          ? '<small>Next goal: ' + goal.emoji + ' ' + escapeHtml(goal.name) + ((v.cash||0) >= goal.price ? ' — affordable now' : (', ' + won(goal.price - (v.cash||0)) + ' to go')) + ' · ' + (v.runs||0) + ' runs · vault ' + won(v.cash||0) + '</small>'
+          ? '<small>Next goal: ' + goal.emoji + ' ' + escapeHtml(goal.name) + ((v.cash||0) >= goal.price ? ' — affordable now' : (', ' + won(goal.price - (v.cash||0)) + ' to go')) + ' · ' + (v.runs||0) + ((v.runs||0) === 1 ? ' run' : ' runs') + ' · vault ' + won(v.cash||0) + '</small>'
           : '<small>All flex assets owned 👑 · ' + (v.runs||0) + ' runs · vault ' + won(v.cash||0) + '</small>') +
         (arr.length ? '<div class="ownline">' + ownedIconsHtml(v) + '</div>' : '');
     }else box.classList.add("hide");
@@ -3830,7 +3830,7 @@ function renderHome(){
     if(v && v.best > 0){
       pbox.classList.remove("hide");
       pbox.innerHTML = '🏅 Best single run <b>' + won(v.best) + '</b> (' + pct((v.best/START_CASH-1)*100) + ')' +
-        '<small>' + escapeHtml(v.bestGrade || "") + ' · 1st places: ' + (v.wins||0) + ' · ' + (v.runs||0) + ' runs</small>';
+        '<small>' + escapeHtml(v.bestGrade || "") + ' · 1st places: ' + (v.wins||0) + ' · ' + (v.runs||0) + ((v.runs||0) === 1 ? ' run' : ' runs') + '</small>';
     }else pbox.classList.add("hide");
   }
   var pbc = $("pbChip");
