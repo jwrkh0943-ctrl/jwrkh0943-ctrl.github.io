@@ -339,7 +339,7 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
   .home-sec{padding:0;margin-top:26px}
   .home-r{padding:46px 0 0}
   .gwrap{max-width:1180px;padding:0 18px}
-  .gh{grid-template-columns:auto auto 1fr auto;gap:0 34px;padding:16px 6px 13px}
+  .gh{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;padding:16px 6px 13px}
   .hc span{font-size:10px}
   .hc b{font-size:18px}
   .hc.tm b{font-size:20px}
@@ -353,14 +353,15 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
   .code{font-size:19px}
   .sec{font-size:10.5px}
   .spk{display:none}
-  .spkL{display:block;width:100%;flex:1 1 auto;min-height:34px;margin:6px 0 8px;opacity:.95}
+  .spkL{display:block;width:100%;flex:1 1 auto;min-height:44px;margin:8px 0 10px;opacity:.95}
+  .r1 .px{margin-left:auto}
   .chg{font-size:13px;min-width:54px}
   .px{font-size:26px}
   .r2{margin-top:auto}
   .hold{font-size:12.5px}
   .hold b{font-size:13.5px}
   .btns{gap:5px}
-  .btns button{height:40px;font-size:12.5px;padding:0 10px}
+  .btns button{height:42px;font-size:13px;padding:0 11px}
   .btns .b-a{padding:0 9px}
   .side{display:flex;flex-direction:column;align-self:stretch;background:linear-gradient(180deg,#101822,#0c1118);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   .side-t{font-size:12px;font-weight:900;color:var(--dim);letter-spacing:.02em;margin-bottom:8px}
@@ -1628,22 +1629,26 @@ function tickTimer(){
 }
 function sparkSVG(hist, cls){
   var w = 46, h = 16, c = cls || "spk";
-  if(!hist || hist.length < 2) return '<svg class="' + c + '" viewBox="0 0 46 16"></svg>';
+  if(!hist || hist.length < 1) return '<svg class="' + c + '" viewBox="0 0 46 16"></svg>';
   var min = Math.min.apply(null, hist), max = Math.max.apply(null, hist);
   if(!isFinite(min) || !isFinite(max)) return '<svg class="' + c + '" viewBox="0 0 46 16"></svg>';
   if(max === min){ max = min + 1; min = min - 1; }
   var n = hist.length, pts = [], i;
-  for(i=0;i<n;i++){
-    var x = (i/(n-1))*(w-2)+1;
-    var y = h-2 - ((hist[i]-min)/(max-min))*(h-4);
-    pts.push(x.toFixed(1) + "," + y.toFixed(1));
+  if(n === 1){                       /* 아직 1개 해뿐이면 기준선만 */
+    pts.push("1," + (h/2).toFixed(1)); pts.push((w-1) + "," + (h/2).toFixed(1));
+  }else{
+    for(i=0;i<n;i++){
+      var x = (i/(n-1))*(w-2)+1;
+      var y = h-2 - ((hist[i]-min)/(max-min))*(h-4);
+      pts.push(x.toFixed(1) + "," + y.toFixed(1));
+    }
   }
   var up = hist[n-1] >= hist[0];
   var col = up ? "#8dff5e" : "#ff5f7e";
-  var ly = h-2 - ((hist[n-1]-min)/(max-min))*(h-4);
+  var ly = (n === 1) ? h/2 : (h-2 - ((hist[n-1]-min)/(max-min))*(h-4));
   return '<svg class="' + c + '" viewBox="0 0 46 16" preserveAspectRatio="none">' +
     '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + col +
-    '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>' +
     '<circle cx="45" cy="' + ly.toFixed(1) + '" r="1.6" fill="' + col + '"/></svg>';
 }
 function renderRows(){
