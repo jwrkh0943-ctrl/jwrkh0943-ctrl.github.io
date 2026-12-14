@@ -22,6 +22,13 @@ Each page carries the date its prices or legal rules were checked and links the 
 
 Everyday money and content tasks in Korean.
 
+- [생활 계산기 6종](calc-kr/): Korean. The everyday set: loan interest, deposit/savings interest, percentage, date/D-day, Korean age and pyeong area conversion.
+- [대출이자 계산기](calc-kr/loan-calculator.html): Korean. Monthly payment and total interest for equal payment (원리금균등, amortising PMT), equal principal (원금균등) and interest-only balloon (만기일시), with a side-by-side total-interest comparison and a month-by-month repayment schedule.
+- [예금·적금 이자 계산기](calc-kr/deposit-savings-calculator.html): Korean. Lump-sum deposit and monthly instalment savings, simple vs monthly compounding, and 15.4% / 9.5% / tax-free interest income tax with the after-tax maturity amount.
+- [퍼센트 계산기](calc-kr/percent-calculator.html): Korean. Four modes: N% of a value, A as a percentage of B, percentage change between two values, and price after an N% discount or markup.
+- [날짜·디데이 계산기](calc-kr/date-dday-calculator.html): Korean. Days until a target date (D-day), the date N days before or after, and the days, weeks and months between two dates, with leap years handled.
+- [만나이 계산기](calc-kr/korean-age-calculator.html): Korean. Full age, year age and the 12 zodiac animal, plus voting age (18), driver licence (18), legal adulthood (19, since 2022) and the Youth Protection Act age rule.
+- [평수 계산기](calc-kr/area-converter.html): Korean. Pyeong and square metre conversion both ways, plus the usual apartment size names (59㎡ as 25 pyeong, 84㎡ as 34 pyeong) with exclusive and supplied area explained.
 - [세금체크 KR — year-end refund calculator](taxcheck-kr/): Korean. Refund or extra payment estimate from salary, withheld tax, card and rent deductions.
 - [연말정산 제출 서류 체크리스트 22항목](taxcheck-kr/checklist-yearend.html): Korean. The 22 items people forget in the 2026-year settlement (2027 January-February filing): rent, glasses and contact lenses, donations, dual-income households, mid-year joiners, card and pension limits, what document each one needs and what changed for 2026.
 - [전월세·입사 계약서 체크리스트 24항목](taxcheck-kr/checklist-contract.html): Korean. Before signing a jeonse/wolse lease or an employment contract: registry certificate with cancelled entries, building ledger, special clauses that shift repair duty, ID and account masking with a submission watermark, deposit and move-in date checks, in 24 items.
