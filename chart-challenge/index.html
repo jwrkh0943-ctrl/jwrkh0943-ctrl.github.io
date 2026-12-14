@@ -543,6 +543,12 @@ h1 em{font-style:normal;color:var(--blue)}
 .howto summary:before{content:"＋ ";color:#2563eb;font-weight:900}
 .howto[open] summary:before{content:"－ "}
 .howto p{font-size:12.5px;color:#6b7684;line-height:1.6;margin:8px 0}
+.langsw{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:800;color:#8b95a1;z-index:5}
+.langsw a{color:#8b95a1;text-decoration:none;padding:3px 7px;border-radius:999px;border:1px solid transparent}
+.langsw a.on{color:#2563eb;border-color:rgba(37,99,235,.28);background:rgba(37,99,235,.06)}
+.langsw span{color:#dfe4ea}
+.home-in{position:relative}
 </style>
 </head>
 <body>
@@ -551,6 +557,7 @@ h1 em{font-style:normal;color:var(--blue)}
 <section id="scr-home" class="screen on">
   <div class="home-in home-min">
     <div class="home-top">
+      <div class="langsw"><a class="on" href="/chart-challenge/" aria-current="page">KR</a><span>|</span><a href="/chart-challenge/en/" hreflang="en" title="English version">EN</a></div>
       <div class="logo">📈 Tools Lab · 차트 아케이드</div>
       <h1>₩1,000,000으로<br><em>10년 버티기</em></h1>
 <div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% 브라우저에서 계산 · 가입 없음 · 입력값은 전송·저장되지 않습니다</div>
