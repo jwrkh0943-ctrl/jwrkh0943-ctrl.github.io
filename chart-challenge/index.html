@@ -927,7 +927,7 @@ h1 em{font-style:normal;color:var(--blue)}
 <div id="toast"></div>
 <div id="bigfx" aria-hidden="true"></div>
 
-<!-- 이 페이지는 게임 화면이라 상점 CTA·임베드 위젯을 넣지 않습니다.
+<!-- 이 페이지는 게임 화면이라 자동 주입되는 상점 CTA(gumroad.com 등)·임베드 위젯을 넣지 않습니다.
      seo-funnel 워크플로가 report-share.js 태그를 못 찾으면 추가하지 않고, 페이지에 상점 링크가 있으면
      하단 CTA도 추가하지 않는다. 게임 조작 영역을 가리지 않게 하기 위한 의도적 표시. -->
 
@@ -1554,19 +1554,37 @@ function pickSix(mode, startYear){
   }
   return out;
 }
+/* 카테고리 패밀리 — 퀴즈 오답 보기는 같은 업종(패밀리) 안에서만 */
+var CAT_FAMILY = {
+  tech:"tech", battery:"tech",
+  internet:"platform", telecom:"platform", crypto:"platform",
+  consumer:"consumer", beauty:"consumer", food:"consumer", luxury:"consumer", retail:"consumer", commerce:"consumer",
+  auto:"mobility", transport:"mobility", logistics:"mobility",
+  media:"culture", game:"culture", leisure:"culture",
+  bio:"bio",
+  industrial:"industry", materials:"industry", chemical:"industry", energy:"industry",
+  financial:"finance"
+};
+var FAMILY_KO = {tech:"테크·반도체", platform:"플랫폼·통신", consumer:"소비재·유통", mobility:"모빌리티",
+  culture:"엔터·게임", bio:"바이오·제약", industry:"산업재·에너지", finance:"금융"};
+function famOf(cat){ return CAT_FAMILY[cat] || "consumer"; }
 function buildQuiz(g){
-  var i, j;
+  var i, j, k;
   for(i=0;i<g.pick.length;i++){
-    var p = g.pick[i], same = [], rest = [];
+    var p = g.pick[i];
+    var sameCat = [], sameFam = [];
     for(j=0;j<POOL.length;j++){
-      var s = POOL[j];
-      if(s.id === p.id || s.name === p.name) continue;
-      if(s.cat === p.cat) same.push(s.name); else rest.push(s.name);
+      var st = POOL[j];
+      if(st.id === p.id || st.name === p.name) continue;
+      if(st.cat === p.cat) sameCat.push(st.name);
+      else if(famOf(st.cat) === famOf(p.cat)) sameFam.push(st.name);
     }
-    shuffle(same); shuffle(rest);
+    shuffle(sameCat); shuffle(sameFam);
     var opts = [], used = {};
-    for(j=0;j<same.length && opts.length<3;j++) if(!used[same[j]]){ used[same[j]] = 1; opts.push(same[j]); }
-    for(j=0;j<rest.length && opts.length<3;j++) if(!used[rest[j]]){ used[rest[j]] = 1; opts.push(rest[j]); }
+    used[p.name] = 1;
+    /* 1순위: 같은 카테고리 3개 → 2순위: 같은 패밀리 3개 */
+    for(k=0;k<sameCat.length && opts.length<3;k++) if(!used[sameCat[k]]){ used[sameCat[k]] = 1; opts.push(sameCat[k]); }
+    for(k=0;k<sameFam.length && opts.length<3;k++) if(!used[sameFam[k]]){ used[sameFam[k]] = 1; opts.push(sameFam[k]); }
     opts.push(p.name);
     p.choices = shuffle(opts);
     p.answer = p.name;
@@ -3063,7 +3081,7 @@ function renderQuiz(){
     var p = S.pick[i];
     var cum = cumPctOf(S, p.id);
     html += '<div class="qz" data-id="' + escapeHtml(p.id) + '">' +
-      '<div class="qz-h"><b>' + escapeHtml(p.label) + '</b><span>이번 구간 ' +
+      '<div class="qz-h"><b>' + escapeHtml(p.label) + '</b><span>' + escapeHtml(FAMILY_KO[famOf(p.cat)] || "") + ' · 이번 구간 ' +
       (cum >= 0 ? "+" : "-") + Math.abs(cum).toFixed(0) + '% · ' + S.years.length + '년</span></div>' +
       '<div class="qz-opts">';
     for(j=0;j<p.choices.length;j++){
