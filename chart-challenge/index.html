@@ -335,7 +335,7 @@ h1 em{font-style:normal;color:var(--blue)}
 
 /* ---------- V4: 차트 드로잉 · 30초 속보 · 랭킹 갭 · 등급 · 결과 카드 ---------- */
 /* 미니 주가 차트 드로잉 모션 */
-.spk,.spkL{overflow:visible}
+.spk,.spkL{overflow:visible;min-width:0;max-width:100%}
 .spk .ln,.spkL .ln{stroke-dasharray:1;stroke-dashoffset:0}
 .cd.anim{animation:cdIn .45s ease-out both}
 @keyframes cdIn{from{transform:translateY(3px)}to{transform:none}}
@@ -483,13 +483,13 @@ h1 em{font-style:normal;color:var(--blue)}
   .evt{padding:7px 6px;font-size:12.5px}
   #flashStrip{padding:6px 6px;font-size:12.5px}
   .act-row{grid-template-columns:1fr 120px auto}
-  .gmain{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px 0 6px;align-items:stretch}
-  .list{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(0,1fr);gap:10px;padding:0;overflow:visible;align-content:stretch;height:100%}
+  .gmain{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px 0 6px;align-items:stretch;min-width:0}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;padding:0;overflow:visible;align-content:stretch;height:100%}
   .cd{padding:14px 17px 15px;display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
   .code{font-size:19px}
   .sec{font-size:10.5px}
   .spk{display:none}
-  .spkL{display:block;width:100%;flex:1 1 auto;min-height:44px;margin:8px 0 10px;opacity:.95}
+  .spkL{display:block;width:100%;min-width:0;max-width:100%;flex:1 1 auto;min-height:44px;margin:8px 0 10px;opacity:.95}
   .r1 .px{margin-left:auto}
   .chg{font-size:13px;min-width:54px}
   .px{font-size:26px}
@@ -2304,7 +2304,7 @@ function sparkSVG(hist, cls){
       lastX = x; lastY = y;
     }
   }
-  var area = d + "L" + lastX.toFixed(1) + " " + h + "L" + (n === 1 ? P : X(0)).toFixed(1) + " " + h + "Z";
+  var area = (n === 1) ? "" : (d + "L" + lastX.toFixed(1) + " " + h + "L" + X(0).toFixed(1) + " " + h + "Z");
   var up = hist[n-1] >= hist[0];
   var col = (n === 1) ? "#94a3b8" : (up ? "#0b8f5e" : "#d92d20");
   var gid = "sg" + (sparkSVG._n = (sparkSVG._n || 0) + 1);
@@ -2312,7 +2312,7 @@ function sparkSVG(hist, cls){
     '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="' + col + '" stop-opacity=".20"/>' +
       '<stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
-    '<path class="ar" d="' + area + '" fill="url(#' + gid + ')" stroke="none"/>' +
+    (area ? ('<path class="ar" d="' + area + '" fill="url(#' + gid + ')" stroke="none"/>') : '') +
     '<path class="ln" pathLength="1" d="' + d + '" fill="none" stroke="' + col +
       '" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>' +
     ((c === "spk" && n > 1) ? '<circle class="dt" cx="' + lastX.toFixed(1) + '" cy="' + lastY.toFixed(1) + '" r="2" fill="' + col + '"/>' : '') +
