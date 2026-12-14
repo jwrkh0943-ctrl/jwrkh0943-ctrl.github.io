@@ -470,12 +470,9 @@ h1 em{font-style:normal;color:var(--blue)}
 /* ---------- DESKTOP ---------- */
 @media (min-width:900px){
   .wrap{max-width:880px}
-  .home-in{max-width:1060px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
-  .home-in{grid-template-columns:minmax(0,1fr) 420px;
-    grid-template-areas:"hero form" "explain form";gap:0 32px;align-items:start}
-  .home-top{grid-area:hero;padding:46px 0 0;text-align:left}
-  .home-r{grid-area:form;padding:46px 0 0}
-  .home-sec{grid-area:explain;padding:0;margin-top:26px}
+  .home-min{max-width:560px;padding-top:10px}
+  .home-min .home-top{padding:40px 0 0}
+  .home-min h1{font-size:34px}
   .gwrap{max-width:1180px;padding:0 18px}
   .gh{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;padding:16px 6px 13px}
   .hc span{font-size:10px}
@@ -520,66 +517,73 @@ h1 em{font-style:normal;color:var(--blue)}
   #btn-info,#btn-mute{height:48px}
   #scr-result .wrap{max-width:880px}
 }
+.home-min{display:block;max-width:520px;margin:0 auto;padding:0 16px 24px}
+.home-min .home-top{padding:calc(20px + env(safe-area-inset-top)) 0 0;text-align:center}
+.home-min .home-r{padding:14px 0 0}
+.howto{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.howto summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#4e5968;list-style:none;padding:6px 2px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary:before{content:"＋ ";color:#2563eb;font-weight:900}
+.howto[open] summary:before{content:"－ "}
+.howto p{font-size:12.5px;color:#6b7684;line-height:1.6;margin:8px 0}
 </style>
 </head>
 <body>
 
 <!-- HOME -->
 <section id="scr-home" class="screen on">
-  <div class="home-in">
+  <div class="home-in home-min">
     <div class="home-top">
       <div class="logo">📈 Tools Lab · 차트 아케이드</div>
-      <h1>2011 → 2020<br><em>타임머신 모의투자</em></h1>
-      <div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;white-space:normal">🔒 100% 브라우저에서 실행 · 가입 없음 · 게임 기록은 서버 전송 없이 이 기기에만 저장</div>
-      <p class="sub">이름을 가린 6개 종목, 10년.<br>매년 주어지는 <b>100초</b> 안에 <b>몇 주</b>를 살지 정하세요.<br>50초에 <b>긴급 속보</b>가 터지고, 해가 바뀌면 <b>차트가 슈욱</b> 그려집니다.<br><span id="poolLine" style="font-size:12.5px;color:#6b7684">매 판 종목과 순서가 새로 뽑힙니다.</span></p>
+      <h1>₩1,000,000으로<br><em>10년 버티기</em></h1>
+      <p class="sub">이름 가린 6종목 · 매년 <b>100초</b> · 실제 역사 캔들차트<br>
+        <span id="poolLine" style="font-size:12.5px;color:#6b7684">매 판 시작 연도와 종목이 새로 뽑힙니다.</span></p>
     </div>
     <div class="home-r">
-      <div class="card rules">
-        <div class="rule"><i>1</i><div><b>₩1,000,000</b>으로 2011년에 시작합니다. 종목 이름은 가려져 있습니다.</div></div>
-        <div class="rule"><i>2</i><div>한 해에 <b>100초(1분 40초)</b>. <b>50초</b>에 하반기 긴급 속보. 매수는 <b>원하는 주수를 직접 입력</b>하거나 ＋1·최대 버튼으로. 해가 끝나면 <b>전 종목이 자동 현금화</b>되어 다음 해는 현금으로 다시 시작합니다.</div></div>
-        <div class="rule"><i>3</i><div>3년마다 <b>보너스 미션·돌발 찬스</b>. <b>정보거래소</b>에서 찌라시(1pt)·시그널(3pt)을 사고, <b>⚡2배 레버리지·🛡️폭락 방어권</b>은 판당 각 <b>한 번</b>뿐입니다.</div></div>
-        <div class="rule"><i>4</i><div>해가 바뀌면 <b>차트가 그려지고</b> 1위를 빼앗으면 <b>👑 역전 배너</b>·<b>🔥 연승 콤보</b>. 마지막 해엔 종목 정체 추리로 최대 +40%, 결과는 <b>자랑용 카드</b>로 저장.</div></div>
-      </div>
-      <div class="field">
-        <label for="nick">닉네임 (랭킹에 표시)</label>
-        <input id="nick" maxlength="12" autocomplete="nickname" placeholder="예: 차트장인" value="">
-      </div>
-      <div class="modes">
-        <button class="mode on" data-mode="10">풀코스<small>매판 랜덤 6~10년 · 60종</small></button>
-        <button class="mode" data-mode="5">스피드<small>매판 랜덤 5년 · 60종</small></button>
-      </div>
-      <div class="modes" style="margin-top:-2px">
-        <button class="pmode on" data-pro="0">일반 모드<small>롱 온리 · 정석</small></button>
-        <button class="pmode" data-pro="1">🔥 프로 모드<small>공매도 가능 · 점수 ×1.5</small></button>
-      </div>
-      <button id="btn-start" class="cta">₩1,000,000 들고 시작 →</button>
       <div class="vaultbox hide" id="vaultBox"></div>
       <div class="pbbox hide" id="pbBox"></div>
-      <div class="mini" style="grid-template-columns:1fr 1fr 1fr">
-        <button class="ghost" id="btn-shop" style="font-size:12.5px">🛍️ 상점</button>
-        <button class="ghost" id="btn-rank" style="font-size:12.5px">🏆 랭킹</button>
-        <button class="ghost" id="btn-guide" style="font-size:12.5px">📚 가이드</button>
+      <div class="modes">
+        <button class="mode on" data-mode="10">풀코스<small>매판 랜덤 6~10년</small></button>
+        <button class="mode" data-mode="5">스피드<small>매판 랜덤 5년</small></button>
       </div>
-      <p class="disc">100% 무료 교육·엔터테인먼트용 역사 모의투자 시뮬레이터입니다.<br>실제 금전 거래나 투자 권유가 아니며, 과거 데이터를 각색했습니다.<br>실제 투자 판단의 근거로 사용할 수 없습니다.</p>
+      <div class="modes" style="margin-top:-2px">
+        <button class="pmode on" data-pro="0">일반 모드<small>롱 온리</small></button>
+        <button class="pmode" data-pro="1">🔥 프로 모드<small>공매도 · 점수 ×1.5</small></button>
+      </div>
+      <button id="btn-start" class="cta">🚀 바로 시작</button>
+      <div class="mini">
+        <button class="ghost" id="btn-rank">🏆 랭킹</button>
+        <button class="ghost" id="btn-shop">🛍️ 자산 상점</button>
+      </div>
+      <p class="disc" style="margin-top:12px">교육·엔터테인먼트용 역사 모의투자입니다. 실제 투자 권유가 아니며 과거 데이터를 각색했습니다.</p>
     </div>
     <div class="home-sec">
-      <h2>이 게임은 이렇게 다릅니다</h2>
-      <p>주가 데이터는 <b>실제 역사</b>에서 가져왔습니다. 2011년 테슬라, 2013년 넷플릭스, 2015년 셀트리온, 2018년 아모레퍼시픽 같은 실제 연도별 등락률을 그대로 씁니다. 이름과 실제 가격 단위를 지우고 <b>1주당 가격</b>만 남겨서, 종목 이름이 아니라 숫자와 시대 상황만 보고 판단하게 합니다.</p>
-      <p>매매는 소수점 없이 <b>1주 단위</b>입니다. 1주에 ₩45,200이면 10주는 ₩452,000. 현금이 모자라면 버튼이 꺼지고, 남은 현금으로 살 수 있는 만큼이 <b>최대매수</b>로 계산됩니다.</p>
-      <p>같은 돈으로 출발하는 <b>AI 라이벌 3명</b>(🔥야수의심장 · 🧠정보왕 · 🐢존버맨)과 매년 순위를 겨룹니다. 이들은 미래 주가를 미리 알지 못하고, 사람처럼 어림짐작으로 삽니다.</p>
-      <p>종목은 매 판 새로 뽑습니다. 60종 풀에서 6개를 무작위로 골라 <b>A·B·C…</b> 라벨을 새로 붙이기 때문에, 몇 판을 해도 같은 조합이 나오지 않습니다.</p>
-      <p>마지막 해가 끝나면 <b>정체 추리 퀴즈</b>가 열립니다. 6개 종목의 실제 이름을 맞히면 정답 1개당 최종 자산 +5%, 6개를 모두 맞히면 추가 +10%가 붙습니다(최대 +40%).</p>
-      <p>한 해는 <b>100초</b>입니다. 절반인 50초가 지나면 <b>하반기 긴급 속보</b>가 한 줄 뜹니다 — 그 해 실제로 크게 움직인 종목의 소문·경고라서, 남은 30초에 마지막 판단을 바꿀 수 있습니다. ⚡2배 레버리지와 🛡️폭락 방어권은 <b>한 판에 각 한 번</b>뿐이라, 언제 쓸지가 실력입니다.</p>
-      <p>순위 칩에는 <b>1위까지 얼마 남았는지</b>가 항상 만원 단위로 붙어 있습니다. 1위를 빼앗으면 <b>👑 역전 배너</b>가 터지고, 보유 종목 3개 이상이 동시에 오르면 <b>🔥 연승 콤보 +₩30,000</b>이 따라붙습니다. 끝나면 <b>투자 등급 뱃지</b>·<b>테슬라·비트코인에 넣었다면</b> 비교와 함께 <b>결과 카드 이미지(PNG)</b>로 저장해 자랑할 수 있습니다.</p>
-      <div class="linkrow">
-        <a href="/chart-challenge/compound.html">복리·수익률 계산기</a>
-        <a href="/taxcheck-kr/creator.html">크리에이터 실수령 계산기</a>
-        <a href="/">전체 도구</a>
-      </div>
+      <details class="howto">
+        <summary>? 게임 방법 · 규칙 · 닉네임</summary>
+        <div class="card rules" style="margin-top:10px">
+          <div class="rule"><i>1</i><div><b>₩1,000,000</b>으로 시작합니다. 종목 이름은 가려져 있습니다.</div></div>
+          <div class="rule"><i>2</i><div>한 해 <b>100초(1분 40초)</b>. <b>50초</b>에 하반기 긴급 속보. 매수는 <b>원하는 주수를 직접 입력</b>하거나 ＋1·최대 버튼으로. 해가 끝나면 <b>전 종목이 자동 현금화</b>됩니다.</div></div>
+          <div class="rule"><i>3</i><div>3년마다 <b>보너스 미션·돌발 찬스</b>. <b>정보거래소</b>에서 찌라시(1pt)·시그널(3pt)을 사고, <b>⚡2배 레버리지·🛡️폭락 방어권</b>은 판당 각 <b>한 번</b>뿐입니다.</div></div>
+          <div class="rule"><i>4</i><div>해가 바뀌면 <b>캔들차트가 그려지고</b> 1위를 빼앗으면 <b>👑 역전 배너</b>·<b>🔥 연승 콤보</b>. 마지막 해엔 종목 정체 추리로 최대 +40%, 결과는 <b>자랑용 카드</b>로 저장.</div></div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label for="nick">닉네임 (랭킹에 표시)</label>
+          <input id="nick" maxlength="12" autocomplete="nickname" placeholder="예: 차트장인" value="">
+        </div>
+        <button class="ghost" id="btn-guide" style="width:100%;margin-bottom:10px">📚 차트·복리 가이드 보기</button>
+        <p>주가 데이터는 <b>실제 역사</b>에서 가져왔습니다. 2011년 테슬라, 2013년 넷플릭스, 2015년 셀트리온, 2018년 아모레퍼시픽 같은 실제 연도별 등락률을 그대로 씁니다. 이름과 실제 가격 단위를 지우고 <b>1주당 가격</b>만 남겨서, 종목 이름이 아니라 숫자와 시대 상황만 보고 판단하게 합니다.</p>
+        <p>매매는 소수점 없이 <b>1주 단위</b>입니다. 같은 돈으로 출발하는 <b>AI 라이벌 3명</b>과 매년 순위를 겨루고, 이들은 미래 주가를 미리 알지 못합니다. 종목은 60종 풀에서 매 판 6개를 새로 뽑습니다.</p>
+        <p>마지막 해가 끝나면 <b>정체 추리 퀴즈</b>가 열립니다. 정답 1개당 최종 자산 +5%, 6개를 모두 맞히면 추가 +10%(최대 +40%). 결과는 <b>투자 등급 뱃지</b>와 <b>결과 카드 PNG</b>로 남습니다.</p>
+        <div class="linkrow">
+          <a href="/chart-challenge/compound.html">복리·수익률 계산기</a>
+          <a href="/taxcheck-kr/creator.html">크리에이터 실수령 계산기</a>
+          <a href="/">전체 도구</a>
+        </div>
+      </details>
       <p class="disc" style="margin-top:18px;text-align:left">
         © 2026 Tools Lab · 아뜰리에랩 (Atelier Lab) · rulecalc.io · 사업자등록번호 583-20-02461 ·
         <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-        모든 계산과 게임은 100% 브라우저에서 실행되며 입력값·게임 기록은 서버로 전송되지 않고 이 기기에만 저장됩니다. · 최종 업데이트 2026-12-14<br>
+        모든 계산과 게임은 100% 브라우저에서 실행되며 입력값·게임 기록은 서버로 전송되지 않고 이 기기에만 저장됩니다. · 최종 업데이트 2026-12-15<br>
         <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> ·
         <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a>
       </p>
@@ -1551,15 +1555,106 @@ function buildQuiz(g){
 /* ---------- AI 라이벌 ---------- */
 /* AI 라이벌 닉네임 풀 — 매 판 3명 랜덤 (성향은 유지) */
 var RIVAL_NAMES = [
-  {n:"여의도불나방", e:"🔥"}, {n:"한강물온도체크", e:"🌊"}, {n:"삼전물린개미", e:"🐜"},
-  {n:"영끌김대리", e:"💼"}, {n:"존버는승리한다", e:"🐢"}, {n:"돔황챠", e:"🏃"},
-  {n:"단타의신", e:"⚡"}, {n:"테슬라몰빵맨", e:"🚗"}, {n:"월급루팡", e:"🛌"},
-  {n:"배당금연금술사", e:"🧪"}, {n:"코스피의눈물", e:"😢"}, {n:"버핏꿈나무", e:"🌱"},
-  {n:"판교개발자", e:"💻"}, {n:"차트는거짓말안해", e:"📈"}, {n:"역추세장인", e:"🔄"},
-  {n:"개미의하루", e:"🐝"}, {n:"수급주포차", e:"🔍"}, {n:"공매도저격수", e:"🎯"},
-  {n:"배당킹", e:"👑"}, {n:"번개손절", e:"✂️"}, {n:"장기투자자A", e:"🗿"},
-  {n:"알고리즘봇", e:"🤖"}, {n:"퇴근후차트", e:"🌙"}, {n:"치킨값벌자", e:"🍗"},
-  {n:"0주도전사", e:"🛡️"}, {n:"우량주수집가", e:"💎"}, {n:"MR버핏", e:"🎩"}
+  {n:"전업개미", e:"🐜"},
+  {n:"주식하는엄마", e:"👩"},
+  {n:"퇴직연금도둑", e:"🏦"},
+  {n:"삼성전자만있어", e:"📱"},
+  {n:"뇌동매매대장", e:"🌀"},
+  {n:"차트분석가K", e:"📊"},
+  {n:"분할매수중독", e:"🧩"},
+  {n:"이번엔된다", e:"🙏"},
+  {n:"손절은타이밍", e:"⏱️"},
+  {n:"롱숏동시보유", e:"⚖️"},
+  {n:"코인에서이주함", e:"🪙"},
+  {n:"눈물의평단가", e:"😭"},
+  {n:"월배당좋아", e:"📅"},
+  {n:"ETF만해요", e:"🧺"},
+  {n:"개인투자자A", e:"🙋"},
+  {n:"미장까는사람", e:"🗽"},
+  {n:"삼배수레버리지", e:"🔋"},
+  {n:"존버장인", e:"🗿"},
+  {n:"한방이있다", e:"🎲"},
+  {n:"잔고확인중", e:"🔄"},
+  {n:"매수버튼중독", e:"🔘"},
+  {n:"오늘도손실", e:"📉"},
+  {n:"반도체믿어요", e:"🔬"},
+  {n:"2차전지광", e:"⚡"},
+  {n:"바이오러", e:"🧬"},
+  {n:"공모주헌터", e:"🎯"},
+  {n:"배당재투자", e:"♻️"},
+  {n:"적립식10년차", e:"⏳"},
+  {n:"엄마몰래투자", e:"🤫"},
+  {n:"퇴근길차트족", e:"🌇"},
+  {n:"숏충이", e:"🐻"},
+  {n:"매도후상승", e:"📈"},
+  {n:"평단가깎기", e:"🔨"},
+  {n:"물타기의신", e:"💧"},
+  {n:"차익실현실패", e:"🤦"},
+  {n:"대박은한번", e:"🎰"},
+  {n:"천천히부자되기", e:"🐌"},
+  {n:"퀀트돌이", e:"🧮"},
+  {n:"AI에게물어봐", e:"🤖"},
+  {n:"재야의고수", e:"🥋"},
+  {n:"미스터손절", e:"✂️"},
+  {n:"장투가답이다", e:"🌳"},
+  {n:"코스닥리서처", e:"🔭"},
+  {n:"현금부자", e:"💰"},
+  {n:"빚투는안돼", e:"🚫"},
+  {n:"슈퍼개미99", e:"🐜"},
+  {n:"차트는타이밍", e:"🕰️"},
+  {n:"분기실적러버", e:"📑"},
+  {n:"해외주식만", e:"🌍"},
+  {n:"배당주마니아", e:"💵"},
+  {n:"3월결산기다림", e:"📆"},
+  {n:"매매일지쓰는사람", e:"📓"},
+  {n:"이거뭐지", e:"❓"},
+  {n:"계단식매수", e:"🪜"},
+  {n:"꿈은10억", e:"💭"},
+  {n:"손실회복중", e:"🩹"},
+  {n:"반등기다리는중", e:"🎈"},
+  {n:"땡큐버핏", e:"🙏"},
+  {n:"차라리예금", e:"🏧"},
+  {n:"하루한번매매", e:"☀️"},
+  {n:"미련없는손절", e:"🗡️"},
+  {n:"개미연합", e:"🤝"},
+  {n:"빅테크장기투자", e:"🏛️"},
+  {n:"변동성즐기는사람", e:"🎢"},
+  {n:"배당킹2세", e:"👑"},
+  {n:"실적깡패", e:"🥊"},
+  {n:"기관따라가기", e:"👔"},
+  {n:"호가창감시자", e:"🔎"},
+  {n:"상한가꿈나무", e:"🚀"},
+  {n:"하한가생존자", e:"🕳️"},
+  {n:"포트폴리오관리자", e:"🗂️"},
+  {n:"인덱스추종", e:"📐"},
+  {n:"매크로읽는개미", e:"🌐"},
+  {n:"주말에는쉬어요", e:"🏖️"},
+  {n:"쌀먹투자자", e:"🍚"},
+  {n:"강남아파트한채", e:"🏙️"},
+  {n:"월급날매수", e:"📅"},
+  {n:"차트보는직장인", e:"🧑‍💼"},
+  {n:"스윙매매러", e:"🏄"},
+  {n:"단기눈치왕", e:"👀"},
+  {n:"우량주만골라", e:"🎖️"},
+  {n:"손절3%고정", e:"📏"},
+  {n:"익절은욕심없이", e:"🍀"},
+  {n:"장기배당킹", e:"🫅"},
+  {n:"코스피3000적중", e:"🎯"},
+  {n:"환율생각하는개미", e:"💱"},
+  {n:"유가민감주", e:"🛢️"},
+  {n:"금리인상대비", e:"📈"},
+  {n:"경기순환투자", e:"🔄"},
+  {n:"방어주선호", e:"🛡️"},
+  {n:"성장주헌터", e:"🏹"},
+  {n:"가치주발굴", e:"🔍"},
+  {n:"테마주주의", e:"📌"},
+  {n:"거래량분석가", e:"📶"},
+  {n:"신고가추격", e:"⬆️"},
+  {n:"분할익절중", e:"🧷"},
+  {n:"장부정리하는사람", e:"🧾"},
+  {n:"10년존버결심", e:"🕰️"},
+  {n:"눈치빠른개미", e:"🐿️"},
+  {n:"주식은처음", e:"🌱"}
 ];
 function mkRivals(g){
   var kinds = ["beast", "info", "turtle"];
