@@ -1410,6 +1410,24 @@ function showResult(){
 function loadRank(){
   try{
     var raw = localStorage.getItem("cc_rank_v2");
+    if(!raw){
+      /* 이전 버전(cc_rank_v1) 기록이 있으면 정체 퀴즈 도입 전 기록으로 그대로 이어받는다 */
+      var oldRaw = localStorage.getItem("cc_rank_v1");
+      if(oldRaw){
+        var oldArr = JSON.parse(oldRaw);
+        if(Array.isArray(oldArr) && oldArr.length){
+          var mig = oldArr.filter(function(x){ return x && isFinite(x.assets); }).map(function(x){
+            return {nick:x.nick, assets:x.assets, base:x.assets, bonusPct:0, quiz:null,
+                    ret:x.ret, tier:x.tier, mode:x.mode, date:x.date};
+          });
+          if(mig.length){
+            mig.sort(function(a,b){ return b.assets - a.assets; });
+            localStorage.setItem("cc_rank_v2", JSON.stringify(mig));
+            return mig;
+          }
+        }
+      }
+    }
     var arr = raw ? JSON.parse(raw) : [];
     return Array.isArray(arr) ? arr.filter(function(x){ return x && isFinite(x.assets); }) : [];
   }catch(e){ return []; }
