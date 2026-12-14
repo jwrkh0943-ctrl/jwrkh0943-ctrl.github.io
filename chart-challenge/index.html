@@ -116,7 +116,8 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
   background:rgba(255,209,102,.09);border-bottom:1px solid rgba(255,209,102,.22)}
 .evt .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gmain{flex:1;min-height:0;display:flex;flex-direction:column}
-.list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 8px;display:grid;gap:5px;align-content:start}
+.list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 8px;display:grid;gap:5px;
+  grid-auto-rows:minmax(76px,1fr);align-content:stretch}
 .cd{background:linear-gradient(180deg,#121a24,#0d131b);border:1px solid var(--line);border-radius:10px;padding:6px 8px 7px}
 .cd.own{border-color:rgba(141,255,94,.3)}
 .r1{display:flex;align-items:center;gap:5px;min-width:0}
@@ -130,10 +131,10 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
   min-width:38px;text-align:right;white-space:nowrap;flex:0 0 auto}
 .chg.up{color:var(--neon)}.chg.dn{color:var(--red)}
 .r2{display:flex;align-items:center;gap:6px;margin-top:4px}
-.hold{flex:1;min-width:0;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;
+.hold{flex:1;min-width:0;font-size:11px;color:#9aabbd;font-variant-numeric:tabular-nums;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hold b{color:var(--txt);font-size:11.5px;font-weight:900}
-.btns{display:flex;gap:4px;flex:0 0 auto}
+.btns{display:flex;gap:5px;flex:0 0 auto}
 .btns button{height:36px;border-radius:8px;font-size:10.5px;font-weight:900;border:1px solid var(--line2);
   background:#0e151e;color:#c3d0df;padding:0 7px;white-space:nowrap}
 .btns .b-b{background:rgba(141,255,94,.1);border-color:rgba(141,255,94,.38);color:#c8ffab}
