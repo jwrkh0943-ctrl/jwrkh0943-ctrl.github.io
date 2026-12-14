@@ -30,7 +30,8 @@
 @media (max-width: 860px) {
   /* the menu wraps onto its own rows: let the header scroll away instead of
      holding a third of the screen, and drop the offset that no longer applies */
-  .site-header { position: static; }
+  .site-header,
+  .topbar { position: static; }
   /* 40px tap height for the menu on touch screens */
   .site-header .nav a,
   .topbar .nav a { padding-top: 10px; padding-bottom: 10px; }
