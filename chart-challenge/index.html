@@ -345,8 +345,8 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
   .macro{padding:8px 6px}
   .macro b{font-size:12.5px}
   .evt{padding:7px 6px;font-size:12.5px}
-  .gmain{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;padding:14px 0 10px;align-items:start}
-  .list{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(0,1fr);gap:10px;padding:0;overflow:visible;align-content:stretch}
+  .gmain{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;padding:14px 0 10px;align-items:stretch}
+  .list{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(0,1fr);gap:10px;padding:0;overflow:visible;align-content:stretch;height:100%}
   .cd{padding:13px 16px 14px;display:flex;flex-direction:column;justify-content:center;min-height:0}
   .code{font-size:18px}
   .sec{font-size:10.5px}
@@ -359,7 +359,7 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
   .btns{gap:5px}
   .btns button{height:38px;font-size:12px;padding:0 9px}
   .btns .b-a{padding:0 8px}
-  .side{display:block;background:linear-gradient(180deg,#101822,#0c1118);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .side{display:block;align-self:start;background:linear-gradient(180deg,#101822,#0c1118);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   .side-t{font-size:12px;font-weight:900;color:var(--dim);letter-spacing:.02em;margin-bottom:8px}
   .srow{display:grid;grid-template-columns:18px 1fr auto auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px dashed #1a2430;font-size:12.5px}
   .srow:last-child{border-bottom:0}
@@ -676,7 +676,7 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
 
 <canvas id="fx"></canvas>
 <div id="flash"></div>
-<div id="countBig">3</div>
+<div id="countBig"></div>
 <div id="toast"></div>
 
 <!-- 이 페이지는 게임 화면이라 자동 주입되는 상점 CTA(gumroad.com 등)·임베드 위젯을 넣지 않습니다.
@@ -1007,7 +1007,7 @@ var CAT_KO = {tech:"테크",internet:"플랫폼",auto:"자동차",auto2:"전기�
 var SECTOR_KO = {"반도체":"칩","메모리":"메모리","검색포털":"서치","메신저":"톡","자동차":"모터","SUV":"레저",
   "바이오":"바이오","화장품":"뷰티","화학":"케미","철강":"스틸","게임":"게임","엔터":"엔터","2차전지":"배터리",
   "부품":"파츠","제약":"파마","가전":"가전","스마트폰":"폰","소프트웨어":"소프트","검색광고":"애드","전자상거래":"쇼핑",
-  "디자인 SW":"디자인","GPU":"GPU","CPU":"CPU","PC칩":"PC","저장칩":"낸드","스포츠":"스포츠","커피":"커피",
+  "디자인 SW":"디자인","GPU":"GPU","CPU":"코어","PC칩":"칩셋","저장칩":"낸드","스포츠":"스포츠","커피":"커피",
   "미디어":"미디어","음료":"드링크","유통":"마트","창고형":"코스트","항공기":"에어","은행":"뱅크","정유":"오일",
   "해운":"쉽","게임유통":"게임숍","SNS":"소셜","결제":"페이","암호화폐":"코인","전기차":"EV","스트리밍":"스트림"};
 function codeWordOf(st){
