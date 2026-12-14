@@ -11,7 +11,7 @@
       desc: 'Eight questions, three minutes: which EU AI Act transparency duties apply to your chatbot or AI content, what the 2 December 2026 deadline changed, and a free disclosure notice in EN/DE/FR/ES.',
       skip: 'Skip to the self-assessment', navCalc: 'B2B calculators', navDe: 'DE-Rechner', navFr: 'Calculs FR', navEs: 'Calculadoras ES', navAll: 'All tools',
       eyebrow: 'EU AI Act · Article 50 transparency · Article 4 AI literacy',
-      h1a: 'The marking grace ended yesterday.', h1b: 'Is your AI disclosure in place?',
+      h1a: 'The marking grace is over.', h1b: 'Is your AI disclosure in place?',
       sub: 'Eight questions, three minutes. See which transparency duties apply to your chatbot, voice agent or AI-generated content, what the 2 December 2026 deadline changed, and get one ready-to-paste disclosure notice free — in English, German, French or Spanish.',
       meta1: 'Runs in your browser · nothing is uploaded', meta2: 'Article 50(1)–(5) · Article 4 · Digital Omnibus 2026/1744', meta3: 'Free · no sign-up',
       quizTitle: 'Your AI setup', quizSub: 'Change any answer and the result updates. Nothing is sent anywhere.',
@@ -24,19 +24,20 @@
       q6: '6. Is your AI content labelled and machine-marked?', q6a: 'Yes — visible label and machine-readable mark', q6b: 'Visible label only (caption or watermark)', q6c: 'No label, or marks get stripped on export', q6d: 'Not applicable — we publish no AI content',
       q7: '7. Any high-risk use? (recruitment, credit, education, essential services, biometrics)', q7a: 'No', q7b: 'Not sure', q7c: 'Yes — Annex III area', q7n: 'High-risk Annex III rules now apply from 2 December 2027.',
       q8: '8. Do staff get AI literacy training, with a record?', q8a: 'Yes — trained and recorded', q8b: 'Planned, not done yet', q8c: 'No',
+      q9: '9. For AI-assisted public-interest articles: does a named person hold editorial responsibility and review each text before publication?', q9a: 'Yes — a named editor reviews the text and is responsible for it', q9b: 'No — the AI text goes out without human editorial review', q9n: 'Article 50(4) does not apply where an AI output has undergone human review or editorial control and a natural or legal person holds editorial responsibility for the publication.',
       btnReset: 'Reset', btnPrint: 'Print / save result',
       resLabel: 'Your result', penTitle: 'Fine exposure', snipTitle: 'Your free disclosure notice', copy: 'Copy', copied: 'Copied',
       ctaTitle: 'The full kit: 32 notices, records and an inventory', ctaBody: 'All four languages, every notice type (chat, voice, image, video, deepfake, emotion recognition, public-interest text), the Article 4 training record, a 24-column inventory and a 22-point checklist.', ctaBtn: 'Get the $19 kit', ctaNote: 'Instant download · 30-day money-back guarantee',
       disclaimer: 'This is a preparation self-assessment and drafting aid, not legal advice. Article 50 is enforced by national market surveillance authorities and its interpretation is still developing. Have your own counsel review any notice before you publish it.',
       p1h: 'What changed on 2 December 2026',
       p1a: 'Article 50 of the AI Act has applied since 2 August 2026. The Commission gave one last transition: providers of generative AI systems <em>already on the market before 2 August 2026</em> had until 2 December 2026 to make their outputs machine-readable and detectable. Regulation (EU) 2026/1744, the Digital Omnibus on AI, inserted that date as Article 111(4). It has now passed.',
-      p1b: 'So from today there is no remaining transition for AI content marking, and chatbot disclosure has been enforceable for four months. Enforcement sits with national market surveillance authorities, with a limited role for the AI Office. The ceiling for transparency breaches is <strong>€15 million or 3 % of worldwide annual turnover</strong>, whichever is higher (Article 99(4)(g)); SMEs and start-ups pay the lower of the two (Article 99(6)).',
+      p1b: 'That transition never covered a system placed on the market on or after 2 August 2026: for those, Article 50(2) applied from 2 August 2026, or from the day the system was placed on the market. So from today there is no remaining transition for AI content marking, and chatbot disclosure has been enforceable for four months. Enforcement sits with national market surveillance authorities, with a limited role for the AI Office. The ceiling for transparency breaches is <strong>€15 million or 3 % of worldwide annual turnover</strong>, whichever is higher (Article 99(4)(g)); SMEs and start-ups pay the lower of the two (Article 99(6)).',
       p2h: 'Who is caught by Article 50',
       p2a: 'Two roles carry different duties. A <strong>provider</strong> develops an AI system, or has it developed, and places it on the market or puts it into service under its own name — that includes a company that white-labels a vendor’s model as its own assistant. A <strong>deployer</strong> uses an AI system under its own authority.',
       p2b: 'The trap is Article 25: put your name or trademark on a third-party system, substantially modify it, or change its intended purpose, and you become the provider — with the provider’s transparency duties. A “Company Assistant” built on an API is the usual example.',
       tArt: 'Article', tWho: 'Who owes it', tReq: 'What it requires', tSince: 'Applies since', tProvider: 'Provider', tDeployer: 'Deployer', tBoth: 'Both',
       r501: 'Tell people they are interacting with an AI system, unless it is obvious.', r502: 'Mark AI-generated audio, image, video and text in a machine-readable format and make it detectable.', r503: 'Inform people exposed to emotion recognition or biometric categorisation.', r504: 'Disclose deepfakes, and AI text on public-interest matters without human editorial control.', r505: 'Present it clearly and distinguishably, at the latest at the first interaction or exposure.', r4: 'Ensure a sufficient level of AI literacy among staff who deal with AI.',
-      d802: '2 Aug 2026', d802b: '2 Aug 2026 · 2 Dec 2026 for systems already on the market', d202: '2 Feb 2025',
+      d802: '2 Aug 2026', d802b: '2 Aug 2026 · 2 Dec 2026 only for systems placed on the market before 2 Aug 2026', d202: '2 Feb 2025',
       p3h: 'What “marked and detectable” actually means',
       p3a: 'Two elements, both required. The output must carry a machine-readable mark, and a detection tool must be available to the people exposed to the content. A watermark nobody can check, or a visible caption with no mark behind it, is not compliance. The Commission accepts C2PA-style provenance metadata, watermarking, fingerprints, logging or a combination — provided the result is effective, interoperable, robust and reliable to the state of the art.',
       p3b: 'If you buy the tool, marking is the vendor’s duty — but you must not strip it. CMS plugins, video encoders and thumbnail pipelines are where metadata usually disappears. Test one file end to end, keep the before/after comparison, and ask the vendor for a written statement you can keep.',
@@ -55,6 +56,7 @@
       f3q: 'Our images come from a tool that adds metadata. Are we done?', f3a: 'Only if the metadata survives your publishing pipeline and a detection tool is available to viewers. Test it: download the image from your live page and check the metadata and the detector. If the CMS strips it, the output is unmarked in practice.',
       f4q: 'Does an AI-written article always need a label?', f4a: 'Article 50(4) covers text published to inform the public on matters of public interest. It does not apply where a human holds editorial responsibility and reviewed the text, nor to standard editing that does not substantially alter the input. Keep the review record either way.',
       f5q: 'What about high-risk systems?', f5a: 'Annex III high-risk rules now apply from 2 December 2027 and Annex I embedded systems from 2 August 2028, after the Digital Omnibus. Transparency duties under Article 50 are separate and already apply.',
+      f6q: 'We only provide the model. Do we owe the deepfake label?', f6a: 'No — Article 50(4) puts that disclosure on the deployer who generates or publishes the deepfake, and Article 50(3) puts the emotion-recognition notice there too. A provider owes Article 50(1) and 50(2). The line moves if you also run the system or publish its output: then you are a deployer as well.',
       srch: 'Official sources', relTitle: 'Related free tools',
       rel1: 'B2B cost calculators', rel2: 'Payroll & overtime', rel3: 'Global hiring cost', rel4: 'German calculators', rel5: 'French calculators', rel6: 'Spanish calculators',
       footAbout: 'Free browser tools for the boring, expensive parts of running a business. No upload, no sign-up, no tracking beyond page views.',
@@ -62,8 +64,9 @@
       footDisclaimer: 'Preparation and drafting aid only. Not legal advice. Article 50 is enforced by national authorities and interpretation is still developing.',
       footRights: 'Information only, no liability for decisions taken on it.',
 
-      st: { ok: 'Ready', gap: 'Gap', warn: 'Check', prep: 'Prepare', na: 'Out of scope' },
-      dead: { since: 'In force since', past: 'Deadline passed', prep: 'Prepare by', now: 'Now' },
+      st: { ok: 'Ready', gap: 'Gap', warn: 'Check', prep: 'Prepare', na: 'Out of scope', info: 'Deployer duty' },
+      dead: { since: 'In force since', past: 'Deadline passed', prep: 'Prepare by', now: 'Now', nottrans: 'no transition for systems placed on the market on or after that date', atmarket: 'Due from the day you place it on the market' },
+      dates: { a826: '2 Aug 2026', d226: '2 Dec 2026', d227: '2 Dec 2027' },
       ob: {
         lit: { t: 'AI literacy for staff', r: 'Take measures so staff who use AI have a sufficient level of AI literacy, and keep a record.', n: 'A 45-minute session per role, repeated when a tool changes, is enough to start.' },
         chat: { t: 'Tell users they are talking to an AI', r: 'Article 50(1): a person must know, at the latest at the first message, that the assistant is AI — unless it is genuinely obvious.', n: 'A human name and a friendly avatar do not make it obvious.' },
@@ -76,10 +79,13 @@
         emo: { t: 'Inform people exposed to emotion recognition', r: 'Article 50(3): inform every person exposed, at the latest at first exposure.', n: 'On-site sign and on-screen notice; offer an alternative.' },
         high: { t: 'Screen for high-risk use', r: 'Annex III high-risk rules apply from 2 Dec 2027 — recruitment, credit, education, essential services, biometrics.', n: 'Transparency duties still apply today.' },
         inv: { t: 'Keep an AI system inventory', r: 'You cannot evidence a notice for a system you have not listed.', n: 'One row per system is enough to start.' },
-        scope: { t: 'Outside EU scope today', r: 'Article 2 applies once your AI output is used in the EU, or you offer services to people in the EU.', n: 'Re-run this when you launch in the EU.' }
+        scope: { t: 'Outside EU scope today', r: 'Article 2 applies once your AI output is used in the EU, or you offer services to people in the EU.', n: 'Re-run this when you launch in the EU.' },
+        pubExc: { t: 'Public-interest text — editorial-responsibility exception', r: 'Article 50(4) does not apply to this text: a person holds editorial responsibility for the publication and reviewed it.', n: 'Keep the dated review record — that record is how you show the exception applied.' },
+        roleDep: { t: 'These notices sit with the deployer, not with you', r: 'As a provider you owe Article 50(1) and 50(2). The Article 50(3) emotion-recognition notice and the Article 50(4) deepfake and public-interest disclosures are owed by the deployer who runs the system.', n: 'If you also operate the system or publish its output yourself, you are a deployer too — answer “Both”.' }
       },
       vd: { gap1: '{n} gap to close', gaps: '{n} gaps to close', check1: '{n} item to check', checks: '{n} items to check', ready: 'No gaps reported', out: 'Outside EU scope today', subGap: '{ok} of {total} duties ready · the rest need action now', subReady: 'You report a notice for every duty that applies. Keep the evidence.', subOut: 'Nothing applies yet — revisit before your first EU user.' },
-      pen: { gap: '<strong>Up to €15 million or 3 % of worldwide turnover</strong>Whichever is higher, for a breach of the transparency duties. The marking deadline passed on 2 December 2026.', ok: '<strong>Up to €15 million or 3 % of worldwide turnover</strong>Whichever is higher, if a duty is breached. You report no gaps — keep the evidence.', out: '<strong>Up to €15 million or 3 % of worldwide turnover</strong>Once EU users are in scope, whichever is higher.' },
+      pen: { gap: '<strong>Up to €15 million or 3 % of worldwide turnover</strong>Whichever is higher, for a breach of the transparency duties.', ok: '<strong>Up to €15 million or 3 % of worldwide turnover</strong>Whichever is higher, if a duty is breached. You report no gaps — keep the evidence.', out: '<strong>Up to €15 million or 3 % of worldwide turnover</strong>Once EU users are in scope, whichever is higher.', tailPast: ' The Article 50(2) transition for systems placed on the market before 2 August 2026 ended on 2 December 2026.', tailNoTrans: ' No Article 50(2) transition applies to a system placed on the market on or after 2 August 2026: marking was due from 2 August 2026, or from the day you placed it on the market.' },
+      exHeading: 'Worked examples', exLead: 'Three answer sets that show both market dates and a provider-only case. Each link opens the checker with those answers already filled in.', exAt: 'Placed on the market before 2 Aug 2026', exA: 'Chatbot and AI images live since March 2026. The Article 111(4) transition ran to 2 December 2026 and has passed, so unmarked content is a gap now, not a future one.', exBt: 'Placed on the market after 2 Aug 2026', exB: 'The same company launching the same assistant in September 2026 never had a transition: Article 50(2) applied from 2 August 2026, and the result quotes that date instead of December.', exCt: 'Provider only', exC: 'A team shipping a white-labelled image model. Article 50(1) and 50(2) are theirs; the deepfake disclosure belongs to the customers who deploy it, shown as a deployer duty rather than a gap.', exOpen: 'Open example',
       snipLabel: { chat: 'Chatbot notice — paste into the first message', content: 'AI image notice — paste into the caption', deep: 'Deepfake notice — on the content', pub: 'Article footer — public-interest text', policy: 'AI use policy — one paragraph' },
       snip: {
         chat: 'You are chatting with an AI assistant, not a human. Replies are generated automatically and may be incomplete or wrong. To reach a person, contact [email / phone].',
@@ -96,7 +102,7 @@
       desc: 'Acht Fragen, drei Minuten: Welche Transparenzpflichten der KI-Verordnung für Chatbot oder KI-Inhalte gelten, was die Frist vom 2. Dezember 2026 geändert hat — und ein kostenloser Hinweistext in EN/DE/FR/ES.',
       skip: 'Zum Selbsttest springen', navCalc: 'B2B-Rechner', navDe: 'DE-Rechner', navFr: 'Calculs FR', navEs: 'Calculadoras ES', navAll: 'Alle Tools',
       eyebrow: 'KI-Verordnung · Artikel 50 Transparenz · Artikel 4 KI-Kompetenz',
-      h1a: 'Die Kennzeichnungsfrist endete gestern.', h1b: 'Ist Ihr KI-Hinweis schon live?',
+      h1a: 'Die Kennzeichnungsfrist ist abgelaufen.', h1b: 'Ist Ihr KI-Hinweis schon live?',
       sub: 'Acht Fragen, drei Minuten. Sehen Sie, welche Transparenzpflichten für Ihren Chatbot, Sprachassistenten oder Ihre KI-Inhalte gelten, was der 2. Dezember 2026 geändert hat — und erhalten Sie einen fertigen Hinweistext kostenlos, auf Deutsch, Englisch, Französisch oder Spanisch.',
       meta1: 'Läuft im Browser · nichts wird hochgeladen', meta2: 'Artikel 50(1)–(5) · Artikel 4 · Digital Omnibus 2026/1744', meta3: 'Kostenlos · ohne Anmeldung',
       quizTitle: 'Ihr KI-Einsatz', quizSub: 'Jede Änderung aktualisiert das Ergebnis. Nichts wird gesendet.',
@@ -109,19 +115,20 @@
       q6: '6. Sind Ihre KI-Inhalte gekennzeichnet und maschinenlesbar markiert?', q6a: 'Ja — sichtbarer Hinweis und maschinenlesbare Markierung', q6b: 'Nur sichtbarer Hinweis (Bildunterschrift oder Wasserzeichen)', q6c: 'Kein Hinweis, oder Markierungen gehen beim Export verloren', q6d: 'Nicht zutreffend — wir veröffentlichen keine KI-Inhalte',
       q7: '7. Hochrisiko-Einsatz? (Personal, Kredit, Bildung, Grundversorgung, Biometrie)', q7a: 'Nein', q7b: 'Nicht sicher', q7c: 'Ja — Anhang-III-Bereich', q7n: 'Die Hochrisiko-Regeln nach Anhang III gelten ab 2. Dezember 2027.',
       q8: '8. Gibt es KI-Kompetenz-Schulungen mit Nachweis?', q8a: 'Ja — geschult und dokumentiert', q8b: 'Geplant, noch nicht erfolgt', q8c: 'Nein',
+      q9: '9. Bei KI-gestützten Artikeln zu öffentlichen Themen: Trägt eine namentlich benannte Person die redaktionelle Verantwortung und prüft jeden Text vor der Veröffentlichung?', q9a: 'Ja — eine benannte Redaktion prüft den Text und verantwortet ihn', q9b: 'Nein — der KI-Text geht ohne menschliche redaktionelle Prüfung raus', q9n: 'Artikel 50(4) gilt nicht, wenn eine KI-Ausgabe menschlich geprüft oder redaktionell kontrolliert wurde und eine natürliche oder juristische Person die redaktionelle Verantwortung für die Veröffentlichung trägt.',
       btnReset: 'Zurücksetzen', btnPrint: 'Ergebnis drucken / speichern',
       resLabel: 'Ihr Ergebnis', penTitle: 'Bußgeldrahmen', snipTitle: 'Ihr kostenloser Hinweistext', copy: 'Kopieren', copied: 'Kopiert',
       ctaTitle: 'Das komplette Kit: 32 Hinweise, Nachweise und Inventar', ctaBody: 'Alle vier Sprachen, jeder Hinweistyp (Chat, Sprache, Bild, Video, Deepfake, Emotionserkennung, öffentlicher Text), der Artikel-4-Schulungsnachweis, ein Inventar mit 24 Spalten und eine 22-Punkte-Checkliste.', ctaBtn: 'Kit für 19 $ holen', ctaNote: 'Sofortiger Download · 30 Tage Geld-zurück',
       disclaimer: 'Dies ist ein Vorbereitungs- und Formulierungshilfe-Selbsttest, keine Rechtsberatung. Artikel 50 wird von den nationalen Marktüberwachungsbehörden durchgesetzt; die Auslegung entwickelt sich noch. Lassen Sie jeden Hinweis vor der Veröffentlichung anwaltlich prüfen.',
       p1h: 'Was sich am 2. Dezember 2026 geändert hat',
       p1a: 'Artikel 50 der KI-Verordnung gilt seit dem 2. August 2026. Die Kommission räumte eine letzte Übergangsfrist ein: Anbieter generativer KI-Systeme, die <em>bereits vor dem 2. August 2026 in Verkehr waren</em>, hatten bis zum 2. Dezember 2026 Zeit, ihre Ausgaben maschinenlesbar und erkennbar zu machen. Die Verordnung (EU) 2026/1744 (Digital Omnibus on AI) hat dieses Datum als Artikel 111(4) eingefügt. Es ist nun vorbei.',
-      p1b: 'Seit heute gibt es also keine Übergangsfrist mehr für die Kennzeichnung von KI-Inhalten, und die Chatbot-Pflicht ist seit vier Monaten durchsetzbar. Zuständig sind die nationalen Marktüberwachungsbehörden, mit begrenzter Rolle des AI Office. Der Rahmen für Transparenzverstöße liegt bei <strong>15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>, je nachdem, was höher ist (Artikel 99(4)(g)); KMU und Start-ups zahlen den niedrigeren Wert (Artikel 99(6)).',
+      p1b: 'Diese Übergangsfrist galt nie für ein System, das am oder nach dem 2. August 2026 in Verkehr gebracht wurde: Dort galt Artikel 50(2) ab dem 2. August 2026 oder ab dem Tag des Inverkehrbringens. Seit heute gibt es also keine Übergangsfrist mehr für die Kennzeichnung von KI-Inhalten, und die Chatbot-Pflicht ist seit vier Monaten durchsetzbar. Zuständig sind die nationalen Marktüberwachungsbehörden, mit begrenzter Rolle des AI Office. Der Rahmen für Transparenzverstöße liegt bei <strong>15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>, je nachdem, was höher ist (Artikel 99(4)(g)); KMU und Start-ups zahlen den niedrigeren Wert (Artikel 99(6)).',
       p2h: 'Wen Artikel 50 trifft',
       p2a: 'Zwei Rollen mit unterschiedlichen Pflichten. Ein <strong>Anbieter</strong> entwickelt ein KI-System oder lässt es entwickeln und bringt es unter eigenem Namen in Verkehr oder in Betrieb — auch ein Unternehmen, das das Modell eines Anbieters als eigenen Assistenten labelt. Ein <strong>Betreiber</strong> nutzt ein KI-System in eigener Verantwortung.',
       p2b: 'Die Falle ist Artikel 25: Wer seinen Namen oder seine Marke auf ein fremdes System setzt, es wesentlich ändert oder den Zweck ändert, wird Anbieter — mit den Transparenzpflichten des Anbieters. Ein „Company Assistant“ auf API-Basis ist das übliche Beispiel.',
       tArt: 'Artikel', tWho: 'Wer schuldet es', tReq: 'Was verlangt wird', tSince: 'Gilt seit', tProvider: 'Anbieter', tDeployer: 'Betreiber', tBoth: 'Beide',
       r501: 'Personen informieren, dass sie mit einem KI-System interagieren, außer es ist offensichtlich.', r502: 'KI-erzeugtes Audio, Bild, Video und Text maschinenlesbar markieren und erkennbar machen.', r503: 'Personen informieren, die Emotionserkennung oder biometrischer Kategorisierung ausgesetzt sind.', r504: 'Deepfakes offenlegen und KI-Text zu öffentlichen Themen ohne menschliche redaktionelle Kontrolle.', r505: 'Klar und unterscheidbar bereitstellen, spätestens bei der ersten Interaktion.', r4: 'Ausreichende KI-Kompetenz der Beschäftigten sicherstellen, die mit KI umgehen.',
-      d802: '2.8.2026', d802b: '2.8.2026 · 2.12.2026 für bereits vertriebene Systeme', d202: '2.2.2025',
+      d802: '2.8.2026', d802b: '2.8.2026 · 2.12.2026 nur für Systeme, die vor dem 2.8.2026 in Verkehr waren', d202: '2.2.2025',
       p3h: 'Was „markiert und erkennbar“ konkret bedeutet',
       p3a: 'Zwei Elemente, beide erforderlich. Die Ausgabe muss eine maschinenlesbare Markierung tragen, und ein Erkennungswerkzeug muss für die exponierten Personen verfügbar sein. Ein Wasserzeichen, das niemand prüfen kann, oder eine sichtbare Bildunterschrift ohne Markierung genügt nicht. Die Kommission akzeptiert C2PA-Metadaten, Wasserzeichen, Fingerabdrücke, Protokollierung oder eine Kombination — sofern wirksam, interoperabel, robust und zuverlässig nach dem Stand der Technik.',
       p3b: 'Kaufen Sie das Tool, ist die Markierung Pflicht des Anbieters — Sie dürfen sie aber nicht entfernen. CMS-Plugins, Video-Encoder und Thumbnail-Pipelines sind die Stellen, an denen Metadaten verschwinden. Testen Sie eine Datei von Anfang bis Ende, behalten Sie den Vorher-Nachher-Vergleich und verlangen Sie eine schriftliche Erklärung.',
@@ -140,6 +147,7 @@
       f3q: 'Unsere Bilder kommen aus einem Tool mit Metadaten. Sind wir fertig?', f3a: 'Nur wenn die Metadaten Ihre Veröffentlichungskette überstehen und ein Erkennungswerkzeug für Betrachter verfügbar ist. Test: Laden Sie das Bild von Ihrer Live-Seite herunter und prüfen Sie Metadaten und Detektor. Entfernt das CMS sie, ist die Ausgabe praktisch unmarkiert.',
       f4q: 'Braucht ein KI-geschriebener Artikel immer einen Hinweis?', f4a: 'Artikel 50(4) betrifft Texte, die zur Information der Öffentlichkeit über Fragen von öffentlichem Interesse veröffentlicht werden. Er gilt nicht, wenn ein Mensch die redaktionelle Verantwortung trägt und den Text geprüft hat, und nicht für Standardbearbeitung ohne wesentliche Änderung. Dokumentieren Sie die Prüfung in jedem Fall.',
       f5q: 'Und Hochrisiko-Systeme?', f5a: 'Die Hochrisiko-Regeln nach Anhang III gelten nach dem Digital Omnibus ab 2. Dezember 2027, eingebettete Systeme nach Anhang I ab 2. August 2028. Die Transparenzpflichten nach Artikel 50 sind davon getrennt und gelten bereits.',
+      f6q: 'Wir liefern nur das Modell. Schulden wir den Deepfake-Hinweis?', f6a: 'Nein — Artikel 50(4) legt diese Offenlegung dem Betreiber auf, der den Deepfake erzeugt oder veröffentlicht; auch der Hinweis nach Artikel 50(3) liegt dort. Der Anbieter schuldet Artikel 50(1) und 50(2). Die Grenze verschiebt sich, wenn Sie das System selbst betreiben oder die Ausgabe veröffentlichen: Dann sind Sie auch Betreiber.',
       srch: 'Offizielle Quellen', relTitle: 'Verwandte Gratis-Tools',
       rel1: 'B2B-Kostenrechner', rel2: 'Lohn & Überstunden', rel3: 'Globale Einstellungskosten', rel4: 'Deutsche Rechner', rel5: 'Französische Rechner', rel6: 'Spanische Rechner',
       footAbout: 'Kostenlose Browser-Tools für die lästigen, teuren Teile eines Unternehmens. Kein Upload, keine Anmeldung, kein Tracking über Seitenaufrufe hinaus.',
@@ -147,8 +155,9 @@
       footDisclaimer: 'Nur Vorbereitungs- und Formulierungshilfe. Keine Rechtsberatung. Artikel 50 wird von nationalen Behörden durchgesetzt; die Auslegung entwickelt sich noch.',
       footRights: 'Nur Information, keine Haftung für darauf gestützte Entscheidungen.',
 
-      st: { ok: 'Bereit', gap: 'Lücke', warn: 'Prüfen', prep: 'Vorbereiten', na: 'Nicht im Geltungsbereich' },
-      dead: { since: 'Gilt seit', past: 'Frist abgelaufen', prep: 'Vorbereiten bis', now: 'Jetzt' },
+      st: { ok: 'Bereit', gap: 'Lücke', warn: 'Prüfen', prep: 'Vorbereiten', na: 'Nicht im Geltungsbereich', info: 'Betreiberpflicht' },
+      dead: { since: 'Gilt seit', past: 'Frist abgelaufen', prep: 'Vorbereiten bis', now: 'Jetzt', nottrans: 'keine Übergangsfrist für Systeme, die ab diesem Datum in Verkehr gebracht werden', atmarket: 'Fällig ab dem Tag des Inverkehrbringens' },
+      dates: { a826: '2.8.2026', d226: '2.12.2026', d227: '2.12.2027' },
       ob: {
         lit: { t: 'KI-Kompetenz der Beschäftigten', r: 'Maßnahmen ergreifen, damit Beschäftigte, die KI nutzen, ausreichende KI-Kompetenz haben — und dies dokumentieren.', n: '45 Minuten je Rolle, bei Toolwechsel wiederholt, reichen für den Anfang.' },
         chat: { t: 'Nutzer darüber informieren, dass sie mit KI sprechen', r: 'Artikel 50(1): Spätestens bei der ersten Nachricht muss klar sein, dass der Assistent KI ist — außer es ist wirklich offensichtlich.', n: 'Ein menschlicher Name und ein freundliches Avatar machen es nicht offensichtlich.' },
@@ -161,10 +170,13 @@
         emo: { t: 'Personen bei Emotionserkennung informieren', r: 'Artikel 50(3): Jede exponierte Person informieren, spätestens bei der ersten Exposition.', n: 'Schild vor Ort und Hinweis am Bildschirm; Alternative anbieten.' },
         high: { t: 'Auf Hochrisiko-Einsatz prüfen', r: 'Hochrisiko-Regeln nach Anhang III gelten ab 2.12.2027 — Personal, Kredit, Bildung, Grundversorgung, Biometrie.', n: 'Die Transparenzpflichten gelten schon heute.' },
         inv: { t: 'KI-System-Inventar führen', r: 'Für ein System, das nicht erfasst ist, lässt sich kein Hinweis nachweisen.', n: 'Eine Zeile pro System reicht für den Anfang.' },
-        scope: { t: 'Heute außerhalb des EU-Geltungsbereichs', r: 'Artikel 2 gilt, sobald Ihre KI-Ausgabe in der EU genutzt wird oder Sie Leistungen für Personen in der EU anbieten.', n: 'Beim EU-Start erneut prüfen.' }
+        scope: { t: 'Heute außerhalb des EU-Geltungsbereichs', r: 'Artikel 2 gilt, sobald Ihre KI-Ausgabe in der EU genutzt wird oder Sie Leistungen für Personen in der EU anbieten.', n: 'Beim EU-Start erneut prüfen.' },
+        pubExc: { t: 'Öffentlicher Text — Ausnahme redaktionelle Verantwortung', r: 'Artikel 50(4) gilt für diesen Text nicht: Eine Person trägt die redaktionelle Verantwortung für die Veröffentlichung und hat ihn geprüft.', n: 'Prüfnachweis mit Datum aufbewahren — damit belegen Sie die Ausnahme.' },
+        roleDep: { t: 'Diese Hinweise schuldet der Betreiber, nicht Sie', r: 'Als Anbieter schulden Sie Artikel 50(1) und 50(2). Der Hinweis nach Artikel 50(3) bei Emotionserkennung und die Offenlegung nach Artikel 50(4) bei Deepfakes und öffentlichem Text schuldet der Betreiber, der das System einsetzt.', n: 'Wenn Sie das System selbst betreiben oder die Ausgabe veröffentlichen, sind Sie auch Betreiber — antworten Sie „Beides“.' }
       },
       vd: { gap1: '{n} Lücke schließen', gaps: '{n} Lücken schließen', check1: '{n} Punkt prüfen', checks: '{n} Punkte prüfen', ready: 'Keine Lücken gemeldet', out: 'Heute außerhalb des EU-Geltungsbereichs', subGap: '{ok} von {total} Pflichten bereit · der Rest braucht jetzt eine Maßnahme', subReady: 'Für jede geltende Pflicht melden Sie einen Hinweis. Bewahren Sie die Nachweise auf.', subOut: 'Noch gilt nichts — vor dem ersten EU-Nutzer erneut prüfen.' },
-      pen: { gap: '<strong>Bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>Je nachdem, was höher ist, bei einem Verstoß gegen die Transparenzpflichten. Die Kennzeichnungsfrist endete am 2. Dezember 2026.', ok: '<strong>Bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>Je nachdem, was höher ist, bei einem Verstoß. Sie melden keine Lücken — bewahren Sie die Nachweise auf.', out: '<strong>Bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>Sobald EU-Nutzer betroffen sind, je nachdem, was höher ist.' },
+      pen: { gap: '<strong>Bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>Je nachdem, was höher ist, bei einem Verstoß gegen die Transparenzpflichten.', ok: '<strong>Bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>Je nachdem, was höher ist, bei einem Verstoß. Sie melden keine Lücken — bewahren Sie die Nachweise auf.', out: '<strong>Bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes</strong>Sobald EU-Nutzer betroffen sind, je nachdem, was höher ist.', tailPast: ' Die Übergangsfrist nach Artikel 50(2) für Systeme, die vor dem 2. August 2026 in Verkehr waren, endete am 2. Dezember 2026.', tailNoTrans: ' Für ein System, das am oder nach dem 2. August 2026 in Verkehr gebracht wurde, gilt keine Übergangsfrist nach Artikel 50(2): Die Kennzeichnung war ab dem 2. August 2026 fällig, oder ab dem Tag des Inverkehrbringens.' },
+      exHeading: 'Beispiele', exLead: 'Drei Antwortkombinationen, die beide Marktdaten und den reinen Anbieterfall zeigen. Jeder Link öffnet den Check mit diesen Antworten.', exAt: 'Vor dem 2.8.2026 in Verkehr', exA: 'Chatbot und KI-Bilder seit März 2026 im Einsatz. Die Übergangsfrist nach Artikel 111(4) lief bis zum 2. Dezember 2026 und ist vorbei — unmarkierte Inhalte sind jetzt eine Lücke, nicht später.', exBt: 'Nach dem 2.8.2026 in Verkehr', exB: 'Dasselbe Unternehmen mit demselben Assistenten im September 2026 hatte nie eine Übergangsfrist: Artikel 50(2) galt ab 2. August 2026, und das Ergebnis nennt dieses Datum statt Dezember.', exCt: 'Nur Anbieter', exC: 'Ein Team, das ein gelabeltes Bildmodell ausliefert. Artikel 50(1) und 50(2) liegen bei ihm; die Deepfake-Offenlegung schulden die Kunden, die es einsetzen — als Betreiberpflicht gezeigt, nicht als Lücke.', exOpen: 'Beispiel öffnen',
       snipLabel: { chat: 'Chatbot-Hinweis — in die erste Nachricht einfügen', content: 'Bildhinweis — in die Bildunterschrift einfügen', deep: 'Deepfake-Hinweis — am Inhalt', pub: 'Artikelfuß — öffentlicher Text', policy: 'KI-Richtlinie — ein Absatz' },
       snip: {
         chat: 'Sie chatten mit einem KI-Assistenten, nicht mit einem Menschen. Die Antworten werden automatisch erzeugt und können unvollständig oder falsch sein. Wenn Sie eine Person sprechen möchten, wenden Sie sich an [E-Mail / Telefon].',
@@ -181,7 +193,7 @@
       desc: 'Huit questions, trois minutes : quelles obligations de transparence de l’AI Act s’appliquent à votre chatbot ou vos contenus IA, ce que la date du 2 décembre 2026 a changé, et une mention prête à coller en EN/DE/FR/ES.',
       skip: 'Aller à l’autodiagnostic', navCalc: 'Calculs B2B', navDe: 'DE-Rechner', navFr: 'Calculs FR', navEs: 'Calculadoras ES', navAll: 'Tous les outils',
       eyebrow: 'Règlement IA · Transparence article 50 · Littératie IA article 4',
-      h1a: 'Le délai de marquage a expiré hier.', h1b: 'Votre mention IA est-elle en place ?',
+      h1a: 'Le délai de marquage est écoulé.', h1b: 'Votre mention IA est-elle en place ?',
       sub: 'Huit questions, trois minutes. Voyez quelles obligations de transparence s’appliquent à votre chatbot, agent vocal ou contenus générés par IA, ce que la date du 2 décembre 2026 a changé, et obtenez gratuitement une mention prête à coller — en anglais, allemand, français ou espagnol.',
       meta1: 'Fonctionne dans le navigateur · rien n’est envoyé', meta2: 'Article 50(1)–(5) · Article 4 · Digital Omnibus 2026/1744', meta3: 'Gratuit · sans inscription',
       quizTitle: 'Votre usage de l’IA', quizSub: 'Chaque réponse met à jour le résultat. Rien n’est transmis.',
@@ -194,19 +206,20 @@
       q6: '6. Vos contenus IA sont-ils étiquetés et marqués lisiblement par machine ?', q6a: 'Oui — étiquette visible et marque lisible par machine', q6b: 'Étiquette visible seulement (légende ou filigrane)', q6c: 'Aucune étiquette, ou marques supprimées à l’export', q6d: 'Non applicable — nous ne publions pas de contenu IA',
       q7: '7. Usage à haut risque ? (recrutement, crédit, éducation, services essentiels, biométrie)', q7a: 'Non', q7b: 'Pas certain', q7c: 'Oui — domaine de l’annexe III', q7n: 'Les règles haut risque de l’annexe III s’appliquent depuis le 2 décembre 2027.',
       q8: '8. Le personnel est-il formé à la littératie IA, avec un justificatif ?', q8a: 'Oui — formé et documenté', q8b: 'Prévu, pas encore fait', q8c: 'Non',
+      q9: '9. Pour les articles assistés par IA sur des sujets d’intérêt public : une personne nommée porte-t-elle la responsabilité éditoriale et relit-elle chaque texte avant publication ?', q9a: 'Oui — un éditeur nommé relit le texte et en assume la responsabilité', q9b: 'Non — le texte IA est publié sans relecture éditoriale humaine', q9n: 'L’article 50(4) ne s’applique pas lorsque le résultat de l’IA a fait l’objet d’une relecture humaine ou d’un contrôle éditorial et qu’une personne physique ou morale porte la responsabilité éditoriale de la publication.',
       btnReset: 'Réinitialiser', btnPrint: 'Imprimer / enregistrer',
       resLabel: 'Votre résultat', penTitle: 'Exposition aux sanctions', snipTitle: 'Votre mention gratuite', copy: 'Copier', copied: 'Copié',
       ctaTitle: 'Le kit complet : 32 mentions, justificatifs et inventaire', ctaBody: 'Les quatre langues, tous les types de mention (chat, voix, image, vidéo, deepfake, reconnaissance des émotions, texte d’intérêt public), le registre de formation article 4, un inventaire de 24 colonnes et une liste de 22 points.', ctaBtn: 'Obtenir le kit à 19 $', ctaNote: 'Téléchargement immédiat · satisfait ou remboursé 30 jours',
       disclaimer: 'Il s’agit d’un autodiagnostic et d’une aide à la rédaction, pas d’un conseil juridique. L’article 50 est appliqué par les autorités nationales de surveillance et son interprétation évolue. Faites relire toute mention par votre conseil avant publication.',
       p1h: 'Ce qui a changé le 2 décembre 2026',
       p1a: 'L’article 50 du règlement IA s’applique depuis le 2 août 2026. La Commission a accordé une dernière transition : les fournisseurs de systèmes génératifs <em>déjà sur le marché avant le 2 août 2026</em> avaient jusqu’au 2 décembre 2026 pour rendre leurs résultats lisibles par machine et détectables. Le règlement (UE) 2026/1744 (Digital Omnibus on AI) a inscrit cette date à l’article 111(4). Elle est désormais passée.',
-      p1b: 'Il ne reste donc plus de transition pour le marquage des contenus IA, et l’obligation de mention du chatbot est applicable depuis quatre mois. Le contrôle revient aux autorités nationales de surveillance, avec un rôle limité du Bureau de l’IA. Le plafond pour les manquements à la transparence est de <strong>15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>, le plus élevé des deux (article 99(4)(g)) ; les PME et start-up paient le plus faible (article 99(6)).',
+      p1b: 'Cette transition n’a jamais couvert un système mis sur le marché le 2 août 2026 ou après : pour ceux-là, l’article 50(2) s’appliquait dès le 2 août 2026, ou dès la mise sur le marché. Il ne reste donc plus de transition pour le marquage des contenus IA, et l’obligation de mention du chatbot est applicable depuis quatre mois. Le contrôle revient aux autorités nationales de surveillance, avec un rôle limité du Bureau de l’IA. Le plafond pour les manquements à la transparence est de <strong>15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>, le plus élevé des deux (article 99(4)(g)) ; les PME et start-up paient le plus faible (article 99(6)).',
       p2h: 'Qui est concerné par l’article 50',
       p2a: 'Deux rôles, deux régimes. Un <strong>fournisseur</strong> développe un système d’IA, ou le fait développer, et le met sur le marché ou en service sous son propre nom — y compris une entreprise qui appose sa marque sur le modèle d’un tiers pour en faire son assistant. Un <strong>déployeur</strong> utilise un système d’IA sous sa propre autorité.',
       p2b: 'Le piège est l’article 25 : apposer son nom ou sa marque sur un système tiers, le modifier substantiellement ou changer sa finalité fait de vous le fournisseur — avec ses obligations de transparence. L’« assistant maison » construit sur une API est l’exemple classique.',
       tArt: 'Article', tWho: 'Qui la doit', tReq: 'Ce qu’elle exige', tSince: 'Applicable depuis', tProvider: 'Fournisseur', tDeployer: 'Déployeur', tBoth: 'Les deux',
       r501: 'Informer les personnes qu’elles interagissent avec une IA, sauf si cela est évident.', r502: 'Marquer les audios, images, vidéos et textes générés par IA de façon lisible par machine et les rendre détectables.', r503: 'Informer les personnes exposées à la reconnaissance des émotions ou à la catégorisation biométrique.', r504: 'Divulguer les deepfakes et les textes IA d’intérêt public sans contrôle éditorial humain.', r505: 'Présenter l’information clairement et distinctement, au plus tard à la première interaction.', r4: 'Assurer un niveau suffisant de littératie IA du personnel qui traite de l’IA.',
-      d802: '2 août 2026', d802b: '2 août 2026 · 2 déc. 2026 pour les systèmes déjà sur le marché', d202: '2 févr. 2025',
+      d802: '2 août 2026', d802b: '2 août 2026 · 2 déc. 2026 pour les seuls systèmes mis sur le marché avant le 2 août 2026', d202: '2 févr. 2025',
       p3h: 'Ce que « marqué et détectable » veut dire',
       p3a: 'Deux éléments, tous deux obligatoires. Le résultat doit porter une marque lisible par machine, et un outil de détection doit être accessible aux personnes exposées. Un filigrane que personne ne peut vérifier, ou une légende visible sans marque derrière, ne suffit pas. La Commission accepte les métadonnées de provenance de type C2PA, le filigrane, les empreintes, la journalisation ou une combinaison — si le résultat est efficace, interopérable, robuste et fiable au regard de l’état de la technique.',
       p3b: 'Si vous achetez l’outil, le marquage incombe au fournisseur — mais vous ne devez pas l’effacer. Les plugins CMS, les encodeurs vidéo et les chaînes de miniatures sont là où les métadonnées disparaissent. Testez un fichier de bout en bout, gardez la comparaison avant/après et demandez une déclaration écrite.',
@@ -225,6 +238,7 @@
       f3q: 'Nos images viennent d’un outil qui ajoute des métadonnées. Avons-nous terminé ?', f3a: 'Seulement si les métadonnées survivent à votre chaîne de publication et si un détecteur est accessible au public. Testez : téléchargez l’image depuis votre page en ligne et vérifiez les métadonnées et le détecteur. Si le CMS les supprime, le résultat n’est pas marqué en pratique.',
       f4q: 'Un article écrit par IA doit-il toujours porter une mention ?', f4a: 'L’article 50(4) vise les textes publiés pour informer le public sur des questions d’intérêt public. Il ne s’applique pas lorsque la responsabilité éditoriale est humaine et que le texte a été relu, ni à la correction standard qui ne modifie pas substantiellement le contenu. Conservez la trace de la relecture.',
       f5q: 'Et les systèmes à haut risque ?', f5a: 'Les règles de l’annexe III s’appliquent depuis le 2 décembre 2027 et celles de l’annexe I depuis le 2 août 2028, après le Digital Omnibus. Les obligations de transparence de l’article 50 sont distinctes et déjà applicables.',
+      f6q: 'Nous ne fournissons que le modèle. Devons-nous la mention deepfake ?', f6a: 'Non — l’article 50(4) met cette divulgation à la charge du déployeur qui génère ou publie le deepfake, et l’article 50(3) place aussi là la mention de reconnaissance des émotions. Le fournisseur doit l’article 50(1) et le 50(2). La frontière bouge si vous exploitez le système ou publiez son résultat : vous êtes alors aussi déployeur.',
       srch: 'Sources officielles', relTitle: 'Outils gratuits associés',
       rel1: 'Calculateurs de coûts B2B', rel2: 'Paie et heures sup.', rel3: 'Coût d’embauche international', rel4: 'Calculateurs allemands', rel5: 'Calculateurs français', rel6: 'Calculateurs espagnols',
       footAbout: 'Des outils gratuits dans le navigateur pour les tâches ingrates et coûteuses de l’entreprise. Sans envoi de fichiers, sans inscription.',
@@ -232,8 +246,9 @@
       footDisclaimer: 'Aide à la préparation et à la rédaction uniquement. Pas un conseil juridique. L’article 50 est appliqué par les autorités nationales et son interprétation évolue.',
       footRights: 'Information seulement, aucune responsabilité pour les décisions prises sur cette base.',
 
-      st: { ok: 'Prêt', gap: 'Écart', warn: 'À vérifier', prep: 'À préparer', na: 'Hors champ' },
-      dead: { since: 'En vigueur depuis', past: 'Délai expiré', prep: 'À préparer avant', now: 'Maintenant' },
+      st: { ok: 'Prêt', gap: 'Écart', warn: 'À vérifier', prep: 'À préparer', na: 'Hors champ', info: 'Obligation du déployeur' },
+      dead: { since: 'En vigueur depuis', past: 'Délai expiré', prep: 'À préparer avant', now: 'Maintenant', nottrans: 'aucune transition pour les systèmes mis sur le marché à partir de cette date', atmarket: 'Exigible dès la mise sur le marché' },
+      dates: { a826: '2 août 2026', d226: '2 déc. 2026', d227: '2 déc. 2027' },
       ob: {
         lit: { t: 'Littératie IA du personnel', r: 'Prendre des mesures pour que le personnel utilisant l’IA ait un niveau suffisant de littératie IA, et le documenter.', n: '45 minutes par rôle, répétées à chaque changement d’outil, suffisent pour démarrer.' },
         chat: { t: 'Dire aux utilisateurs qu’ils parlent à une IA', r: 'Article 50(1) : la personne doit savoir, au plus tard au premier message, que l’assistant est une IA — sauf évidence réelle.', n: 'Un prénom humain et un avatar souriant ne rendent pas cela évident.' },
@@ -246,10 +261,13 @@
         emo: { t: 'Informer les personnes exposées à la reconnaissance des émotions', r: 'Article 50(3) : informer chaque personne exposée, au plus tard à la première exposition.', n: 'Panneau sur place et mention à l’écran ; proposer une alternative.' },
         high: { t: 'Vérifier l’usage à haut risque', r: 'Les règles de l’annexe III s’appliquent depuis le 2 déc. 2027 — recrutement, crédit, éducation, services essentiels, biométrie.', n: 'Les obligations de transparence s’appliquent déjà.' },
         inv: { t: 'Tenir un inventaire des systèmes d’IA', r: 'Impossible de prouver une mention pour un système non répertorié.', n: 'Une ligne par système suffit pour démarrer.' },
-        scope: { t: 'Hors champ UE aujourd’hui', r: 'L’article 2 s’applique dès que votre résultat IA est utilisé dans l’UE ou que vous y proposez des services.', n: 'Relancez le test avant votre lancement dans l’UE.' }
+        scope: { t: 'Hors champ UE aujourd’hui', r: 'L’article 2 s’applique dès que votre résultat IA est utilisé dans l’UE ou que vous y proposez des services.', n: 'Relancez le test avant votre lancement dans l’UE.' },
+        pubExc: { t: 'Texte d’intérêt public — exception de responsabilité éditoriale', r: 'L’article 50(4) ne s’applique pas à ce texte : une personne porte la responsabilité éditoriale de la publication et l’a relu.', n: 'Conservez la trace datée de la relecture — c’est elle qui prouve l’exception.' },
+        roleDep: { t: 'Ces mentions incombent au déployeur, pas à vous', r: 'En tant que fournisseur, vous devez l’article 50(1) et le 50(2). La mention de l’article 50(3) pour la reconnaissance des émotions et les divulgations de l’article 50(4) (deepfakes, textes d’intérêt public) incombent au déployeur qui exploite le système.', n: 'Si vous exploitez aussi le système ou publiez son résultat, vous êtes également déployeur — répondez « Les deux ».' }
       },
-      vd: { gap1: '{n} écart à combler', gaps: '{n} écarts à combler', check1: '{n} point à vérifier', checks: '{n} points à vérifier', ready: 'Aucun écart signalé', out: 'Hors champ UE aujourd’hui', subGap: '{ok} obligations sur {total} prêtes · les autres demandent une action immédiate', subReady: 'Vous déclarez une mention pour chaque obligation applicable. Conservez les preuves.', subOut: 'Rien ne s’applique encore — à revoir avant le premier utilisateur dans l’UE.' },
-      pen: { gap: '<strong>Jusqu’à 15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>Le plus élevé des deux, en cas de manquement aux obligations de transparence. Le délai de marquage a expiré le 2 décembre 2026.', ok: '<strong>Jusqu’à 15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>Le plus élevé des deux, en cas de manquement. Vous ne signalez aucun écart — conservez les preuves.', out: '<strong>Jusqu’à 15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>Dès que des utilisateurs de l’UE sont concernés.' },
+      vd: { gap1: '{n} écart à combler', gaps: '{n} écarts à combler', check1: '{n} point à vérifier', checks: '{n} points à vérifier', ready: 'Aucun écart signalé', out: 'Hors champ UE aujourd’hui', subGap: '{ok} sur {total} obligations prêtes · les autres demandent une action immédiate', subReady: 'Vous déclarez une mention pour chaque obligation applicable. Conservez les preuves.', subOut: 'Rien ne s’applique encore — à revoir avant le premier utilisateur dans l’UE.' },
+      pen: { gap: '<strong>Jusqu’à 15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>Le plus élevé des deux, en cas de manquement aux obligations de transparence.', ok: '<strong>Jusqu’à 15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>Le plus élevé des deux, en cas de manquement. Vous ne signalez aucun écart — conservez les preuves.', out: '<strong>Jusqu’à 15 millions d’euros ou 3 % du chiffre d’affaires mondial</strong>Dès que des utilisateurs de l’UE sont concernés.', tailPast: ' La transition de l’article 50(2) pour les systèmes mis sur le marché avant le 2 août 2026 a pris fin le 2 décembre 2026.', tailNoTrans: ' Aucune transition de l’article 50(2) ne s’applique à un système mis sur le marché à compter du 2 août 2026 : le marquage était exigible dès le 2 août 2026, ou dès la mise sur le marché.' },
+      exHeading: 'Exemples', exLead: 'Trois jeux de réponses qui montrent les deux dates de mise sur le marché et le cas du fournisseur seul. Chaque lien ouvre le vérificateur avec ces réponses.', exAt: 'Mis sur le marché avant le 2 août 2026', exA: 'Chatbot et images IA en ligne depuis mars 2026. La transition de l’article 111(4) courait jusqu’au 2 décembre 2026 et est passée : un contenu non marqué est un écart aujourd’hui, pas plus tard.', exBt: 'Mis sur le marché après le 2 août 2026', exB: 'La même entreprise lançant le même assistant en septembre 2026 n’a jamais eu de transition : l’article 50(2) s’appliquait dès le 2 août 2026, et le résultat cite cette date et non décembre.', exCt: 'Fournisseur uniquement', exC: 'Une équipe qui livre un modèle d’image sous sa marque. L’article 50(1) et le 50(2) lui incombent ; la divulgation des deepfakes incombe aux clients qui le déploient — affiché comme obligation du déployeur, pas comme un écart.', exOpen: 'Ouvrir l’exemple',
       snipLabel: { chat: 'Mention chatbot — à coller dans le premier message', content: 'Mention image IA — à coller dans la légende', deep: 'Mention deepfake — sur le contenu', pub: 'Pied d’article — texte d’intérêt public', policy: 'Politique IA — un paragraphe' },
       snip: {
         chat: 'Vous dialoguez avec un assistant IA, et non avec une personne. Les réponses sont générées automatiquement et peuvent être incomplètes ou erronées. Pour joindre une personne, écrivez à [e-mail / téléphone].',
@@ -266,7 +284,7 @@
       desc: 'Ocho preguntas, tres minutos: qué obligaciones de transparencia del Reglamento de IA se aplican a su chatbot o contenido IA, qué cambió el 2 de diciembre de 2026 y un aviso listo para pegar en EN/DE/FR/ES.',
       skip: 'Ir al autodiagnóstico', navCalc: 'Calculadoras B2B', navDe: 'DE-Rechner', navFr: 'Calculs FR', navEs: 'Calculadoras ES', navAll: 'Todas las herramientas',
       eyebrow: 'Reglamento de IA · Transparencia artículo 50 · Alfabetización IA artículo 4',
-      h1a: 'El plazo de marcado terminó ayer.', h1b: '¿Está ya su aviso de IA?',
+      h1a: 'El plazo de marcado ha terminado.', h1b: '¿Está ya su aviso de IA?',
       sub: 'Ocho preguntas, tres minutos. Vea qué obligaciones de transparencia se aplican a su chatbot, agente de voz o contenido generado por IA, qué cambió el 2 de diciembre de 2026 y obtenga gratis un aviso listo para pegar, en inglés, alemán, francés o español.',
       meta1: 'Funciona en su navegador · no se sube nada', meta2: 'Artículo 50(1)–(5) · Artículo 4 · Digital Omnibus 2026/1744', meta3: 'Gratis · sin registro',
       quizTitle: 'Su uso de la IA', quizSub: 'Cada respuesta actualiza el resultado. No se envía nada.',
@@ -279,19 +297,20 @@
       q6: '6. ¿Su contenido IA está etiquetado y marcado de forma legible por máquina?', q6a: 'Sí — etiqueta visible y marca legible por máquina', q6b: 'Solo etiqueta visible (pie de foto o marca de agua)', q6c: 'Sin etiqueta, o las marcas se pierden al exportar', q6d: 'No aplica — no publicamos contenido IA',
       q7: '7. ¿Algún uso de alto riesgo? (empleo, crédito, educación, servicios esenciales, biometría)', q7a: 'No', q7b: 'No estoy seguro', q7c: 'Sí — ámbito del anexo III', q7n: 'Las reglas de alto riesgo del anexo III se aplican desde el 2 de diciembre de 2027.',
       q8: '8. ¿El personal recibe formación en alfabetización IA, con registro?', q8a: 'Sí — formado y registrado', q8b: 'Previsto, aún no hecho', q8c: 'No',
+      q9: '9. En artículos asistidos por IA sobre temas de interés público: ¿una persona identificada asume la responsabilidad editorial y revisa cada texto antes de publicarlo?', q9a: 'Sí — un editor identificado revisa el texto y responde de él', q9b: 'No — el texto IA se publica sin revisión editorial humana', q9n: 'El artículo 50(4) no se aplica cuando el resultado de la IA ha sido revisado por una persona o sometido a control editorial y una persona física o jurídica asume la responsabilidad editorial de la publicación.',
       btnReset: 'Reiniciar', btnPrint: 'Imprimir / guardar',
       resLabel: 'Su resultado', penTitle: 'Exposición a multas', snipTitle: 'Su aviso gratuito', copy: 'Copiar', copied: 'Copiado',
       ctaTitle: 'El kit completo: 32 avisos, registros y un inventario', ctaBody: 'Los cuatro idiomas, todos los tipos de aviso (chat, voz, imagen, vídeo, deepfake, reconocimiento de emociones, texto de interés público), el registro de formación del artículo 4, un inventario de 24 columnas y una lista de 22 puntos.', ctaBtn: 'Obtener el kit por 19 $', ctaNote: 'Descarga inmediata · devolución en 30 días',
       disclaimer: 'Es un autodiagnóstico y una ayuda de redacción, no asesoramiento jurídico. El artículo 50 lo aplican las autoridades nacionales de vigilancia y su interpretación sigue evolucionando. Haga revisar cualquier aviso por su abogado antes de publicarlo.',
       p1h: 'Qué cambió el 2 de diciembre de 2026',
       p1a: 'El artículo 50 del Reglamento de IA se aplica desde el 2 de agosto de 2026. La Comisión concedió una última transición: los proveedores de sistemas generativos <em>ya en el mercado antes del 2 de agosto de 2026</em> tenían hasta el 2 de diciembre de 2026 para hacer sus resultados legibles por máquina y detectables. El Reglamento (UE) 2026/1744 (Digital Omnibus on AI) introdujo esa fecha como artículo 111(4). Ya ha pasado.',
-      p1b: 'Por tanto, ya no queda transición para el marcado de contenido IA, y la obligación de aviso del chatbot es exigible desde hace cuatro meses. La supervisión corresponde a las autoridades nacionales de vigilancia del mercado, con un papel limitado de la Oficina de IA. El techo por incumplir la transparencia es de <strong>15 millones de euros o el 3 % de la facturación mundial anual</strong>, el mayor de los dos (artículo 99(4)(g)); las pymes y start-ups pagan el menor (artículo 99(6)).',
+      p1b: 'Esa transición nunca cubrió un sistema introducido en el mercado el 2 de agosto de 2026 o después: en esos casos el artículo 50(2) se aplicaba desde el 2 de agosto de 2026 o desde la introducción en el mercado. Por tanto, ya no queda transición para el marcado de contenido IA, y la obligación de aviso del chatbot es exigible desde hace cuatro meses. La supervisión corresponde a las autoridades nacionales de vigilancia del mercado, con un papel limitado de la Oficina de IA. El techo por incumplir la transparencia es de <strong>15 millones de euros o el 3 % de la facturación mundial anual</strong>, el mayor de los dos (artículo 99(4)(g)); las pymes y start-ups pagan el menor (artículo 99(6)).',
       p2h: 'A quién afecta el artículo 50',
       p2a: 'Dos papeles con obligaciones distintas. Un <strong>proveedor</strong> desarrolla un sistema de IA, o lo encarga, y lo introduce en el mercado o lo pone en servicio con su propio nombre — incluida la empresa que pone su marca al modelo de un tercero como asistente propio. Un <strong>responsable del despliegue</strong> usa un sistema de IA bajo su autoridad.',
       p2b: 'La trampa es el artículo 25: poner su nombre o marca en un sistema de terceros, modificarlo sustancialmente o cambiar su finalidad le convierte en proveedor — con sus obligaciones de transparencia. El «asistente de empresa» construido sobre una API es el ejemplo habitual.',
       tArt: 'Artículo', tWho: 'Quién lo debe', tReq: 'Qué exige', tSince: 'Aplicable desde', tProvider: 'Proveedor', tDeployer: 'Responsable', tBoth: 'Ambos',
       r501: 'Informar de que se interactúa con un sistema de IA, salvo que sea obvio.', r502: 'Marcar audio, imagen, vídeo y texto generados por IA de forma legible por máquina y hacerlos detectables.', r503: 'Informar a las personas expuestas a reconocimiento de emociones o categorización biométrica.', r504: 'Divulgar los deepfakes y los textos IA de interés público sin control editorial humano.', r505: 'Presentar la información de forma clara y distinguible, a más tardar en la primera interacción.', r4: 'Garantizar un nivel suficiente de alfabetización IA del personal que trata con IA.',
-      d802: '2 ago 2026', d802b: '2 ago 2026 · 2 dic 2026 para sistemas ya en el mercado', d202: '2 feb 2025',
+      d802: '2 ago 2026', d802b: '2 ago 2026 · 2 dic 2026 solo para sistemas introducidos en el mercado antes del 2 ago 2026', d202: '2 feb 2025',
       p3h: 'Qué significa «marcado y detectable»',
       p3a: 'Dos elementos, ambos obligatorios. El resultado debe llevar una marca legible por máquina y debe haber una herramienta de detección disponible para las personas expuestas. Una marca de agua que nadie puede comprobar, o un pie de foto sin marca detrás, no cumple. La Comisión acepta metadatos de procedencia tipo C2PA, marcas de agua, huellas, registros o una combinación, siempre que el resultado sea eficaz, interoperable, robusto y fiable según el estado de la técnica.',
       p3b: 'Si compra la herramienta, el marcado es obligación del proveedor, pero usted no debe eliminarlo. Los plugins de CMS, los codificadores de vídeo y las cadenas de miniaturas son donde desaparecen los metadatos. Pruebe un archivo de principio a fin, guarde la comparación antes/después y pida una declaración escrita.',
@@ -310,6 +329,7 @@
       f3q: 'Nuestras imágenes vienen de una herramienta que añade metadatos. ¿Ya está?', f3a: 'Solo si los metadatos sobreviven a su cadena de publicación y hay un detector disponible para el público. Pruébelo: descargue la imagen de su página publicada y compruebe metadatos y detector. Si el CMS los elimina, el resultado no está marcado en la práctica.',
       f4q: '¿Un artículo escrito por IA necesita siempre etiqueta?', f4a: 'El artículo 50(4) cubre textos publicados para informar al público sobre asuntos de interés público. No se aplica cuando una persona tiene la responsabilidad editorial y revisó el texto, ni a la edición estándar que no altera sustancialmente el contenido. Guarde el registro de la revisión.',
       f5q: '¿Y los sistemas de alto riesgo?', f5a: 'Las reglas del anexo III se aplican desde el 2 de diciembre de 2027 y las del anexo I desde el 2 de agosto de 2028, tras el Digital Omnibus. Las obligaciones de transparencia del artículo 50 son distintas y ya se aplican.',
+      f6q: 'Solo entregamos el modelo. ¿Debemos el aviso de deepfake?', f6a: 'No — el artículo 50(4) pone esa divulgación en el responsable del despliegue que genera o publica el deepfake, y el artículo 50(3) sitúa ahí también el aviso de reconocimiento de emociones. El proveedor debe el artículo 50(1) y el 50(2). La línea cambia si además opera el sistema o publica su resultado: entonces también es responsable del despliegue.',
       srch: 'Fuentes oficiales', relTitle: 'Herramientas gratuitas relacionadas',
       rel1: 'Calculadoras de costes B2B', rel2: 'Nómina y horas extra', rel3: 'Coste de contratación global', rel4: 'Calculadoras alemanas', rel5: 'Calculadoras francesas', rel6: 'Calculadoras españolas',
       footAbout: 'Herramientas gratuitas en el navegador para las partes aburridas y caras de llevar un negocio. Sin subir archivos, sin registro.',
@@ -317,8 +337,9 @@
       footDisclaimer: 'Solo ayuda de preparación y redacción. No es asesoramiento jurídico. El artículo 50 lo aplican las autoridades nacionales y su interpretación sigue evolucionando.',
       footRights: 'Solo información, sin responsabilidad por decisiones tomadas a partir de ella.',
 
-      st: { ok: 'Listo', gap: 'Falta', warn: 'Revisar', prep: 'Preparar', na: 'Fuera de ámbito' },
-      dead: { since: 'En vigor desde', past: 'Plazo vencido', prep: 'Preparar antes de', now: 'Ahora' },
+      st: { ok: 'Listo', gap: 'Falta', warn: 'Revisar', prep: 'Preparar', na: 'Fuera de ámbito', info: 'Obligación del responsable' },
+      dead: { since: 'En vigor desde', past: 'Plazo vencido', prep: 'Preparar antes de', now: 'Ahora', nottrans: 'sin transición para los sistemas introducidos en el mercado a partir de esa fecha', atmarket: 'Exigible desde que lo introduce en el mercado' },
+      dates: { a826: '2 ago 2026', d226: '2 dic 2026', d227: '2 dic 2027' },
       ob: {
         lit: { t: 'Alfabetización IA del personal', r: 'Adoptar medidas para que el personal que usa IA tenga un nivel suficiente de alfabetización IA, y registrarlo.', n: '45 minutos por rol, repetidos al cambiar de herramienta, bastan para empezar.' },
         chat: { t: 'Decir a los usuarios que hablan con una IA', r: 'Artículo 50(1): la persona debe saberlo, a más tardar en el primer mensaje, salvo que sea realmente obvio.', n: 'Un nombre humano y un avatar amable no lo hacen obvio.' },
@@ -331,10 +352,13 @@
         emo: { t: 'Informar a las personas expuestas a reconocimiento de emociones', r: 'Artículo 50(3): informar a cada persona expuesta, a más tardar en la primera exposición.', n: 'Cartel en el lugar y aviso en pantalla; ofrezca una alternativa.' },
         high: { t: 'Comprobar el uso de alto riesgo', r: 'Las reglas del anexo III se aplican desde el 2 dic 2027 — empleo, crédito, educación, servicios esenciales, biometría.', n: 'Las obligaciones de transparencia ya se aplican.' },
         inv: { t: 'Mantener un inventario de sistemas de IA', r: 'No se puede probar un aviso de un sistema que no está en la lista.', n: 'Una fila por sistema basta para empezar.' },
-        scope: { t: 'Hoy fuera del ámbito de la UE', r: 'El artículo 2 se aplica cuando su resultado de IA se usa en la UE o cuando ofrece servicios a personas en la UE.', n: 'Vuelva a comprobarlo antes de lanzar en la UE.' }
+        scope: { t: 'Hoy fuera del ámbito de la UE', r: 'El artículo 2 se aplica cuando su resultado de IA se usa en la UE o cuando ofrece servicios a personas en la UE.', n: 'Vuelva a comprobarlo antes de lanzar en la UE.' },
+        pubExc: { t: 'Texto de interés público — excepción de responsabilidad editorial', r: 'El artículo 50(4) no se aplica a este texto: una persona asume la responsabilidad editorial de la publicación y lo revisó.', n: 'Guarde el registro fechado de la revisión: es lo que prueba la excepción.' },
+        roleDep: { t: 'Estos avisos corresponden al responsable del despliegue, no a usted', r: 'Como proveedor debe el artículo 50(1) y el 50(2). El aviso del artículo 50(3) para reconocimiento de emociones y las divulgaciones del artículo 50(4) (deepfakes y textos de interés público) los debe el responsable del despliegue que opera el sistema.', n: 'Si además opera el sistema o publica su resultado, también es responsable del despliegue — responda «Ambos».' }
       },
       vd: { gap1: '{n} carencia por cerrar', gaps: '{n} carencias por cerrar', check1: '{n} punto por revisar', checks: '{n} puntos por revisar', ready: 'Sin carencias declaradas', out: 'Hoy fuera del ámbito de la UE', subGap: '{ok} de {total} obligaciones listas · el resto exige acción ahora', subReady: 'Declara un aviso para cada obligación aplicable. Guarde las pruebas.', subOut: 'Aún no se aplica nada; revíselo antes de su primer usuario en la UE.' },
-      pen: { gap: '<strong>Hasta 15 millones de euros o el 3 % de la facturación mundial</strong>El mayor de los dos, por incumplir las obligaciones de transparencia. El plazo de marcado venció el 2 de diciembre de 2026.', ok: '<strong>Hasta 15 millones de euros o el 3 % de la facturación mundial</strong>El mayor de los dos, si se incumple. No declara carencias: guarde las pruebas.', out: '<strong>Hasta 15 millones de euros o el 3 % de la facturación mundial</strong>Cuando haya usuarios en la UE.' },
+      pen: { gap: '<strong>Hasta 15 millones de euros o el 3 % de la facturación mundial</strong>El mayor de los dos, por incumplir las obligaciones de transparencia.', ok: '<strong>Hasta 15 millones de euros o el 3 % de la facturación mundial</strong>El mayor de los dos, si se incumple. No declara carencias: guarde las pruebas.', out: '<strong>Hasta 15 millones de euros o el 3 % de la facturación mundial</strong>Cuando haya usuarios en la UE.', tailPast: ' La transición del artículo 50(2) para los sistemas introducidos en el mercado antes del 2 de agosto de 2026 terminó el 2 de diciembre de 2026.', tailNoTrans: ' Ninguna transición del artículo 50(2) se aplica a un sistema introducido en el mercado el 2 de agosto de 2026 o después: el marcado era exigible desde el 2 de agosto de 2026 o desde su introducción en el mercado.' },
+      exHeading: 'Ejemplos', exLead: 'Tres conjuntos de respuestas que muestran ambas fechas de mercado y el caso de proveedor únicamente. Cada enlace abre el comprobador con esas respuestas.', exAt: 'Introducido antes del 2 ago 2026', exA: 'Chatbot e imágenes IA en línea desde marzo de 2026. La transición del artículo 111(4) corría hasta el 2 de diciembre de 2026 y ya pasó: un contenido sin marcar es una carencia hoy, no más adelante.', exBt: 'Introducido después del 2 ago 2026', exB: 'La misma empresa lanzando el mismo asistente en septiembre de 2026 nunca tuvo transición: el artículo 50(2) se aplicaba desde el 2 de agosto de 2026, y el resultado cita esa fecha en lugar de diciembre.', exCt: 'Solo proveedor', exC: 'Un equipo que entrega un modelo de imagen con su propia marca. El artículo 50(1) y el 50(2) son suyos; la divulgación de deepfakes corresponde a los clientes que lo despliegan — se muestra como obligación del responsable, no como carencia.', exOpen: 'Abrir el ejemplo',
       snipLabel: { chat: 'Aviso de chatbot — pegar en el primer mensaje', content: 'Aviso de imagen IA — en el pie de foto', deep: 'Aviso de deepfake — en el contenido', pub: 'Pie de artículo — texto de interés público', policy: 'Política de IA — un párrafo' },
       snip: {
         chat: 'Está hablando con un asistente de IA, no con una persona. Las respuestas se generan automáticamente y pueden ser incompletas o incorrectas. Para hablar con una persona, escriba a [correo / teléfono].',
@@ -348,7 +372,14 @@
   };
 
   var LANGS = ['en', 'de', 'fr', 'es'];
-  var state = { q1: 'yes', q2: 'both', uses: { chat: true, content: true, deepfake: false, emotion: false, publictext: false, internal: false }, q4: 'before', q5: 'no', q6: 'visible', q7: 'no', q8: 'no' };
+  var DEFAULT = { q1: 'yes', q2: 'both', uses: { chat: true, content: true, deepfake: false, emotion: false, publictext: false, internal: false }, q4: 'before', q5: 'no', q6: 'visible', q7: 'no', q8: 'no', q9: 'no' };
+  var state = JSON.parse(JSON.stringify(DEFAULT));
+  /* Three documented paths: both market dates and a provider-only case. ?ex=a|b|c loads one. */
+  var EXAMPLES = {
+    a: { q1: 'yes', q2: 'both', uses: { chat: true, content: true, deepfake: false, emotion: false, publictext: false, internal: false }, q4: 'before', q5: 'no', q6: 'visible', q7: 'no', q8: 'no', q9: 'no' },
+    b: { q1: 'yes', q2: 'both', uses: { chat: true, content: true, deepfake: false, emotion: false, publictext: false, internal: false }, q4: 'after', q5: 'yes', q6: 'visible', q7: 'no', q8: 'planned', q9: 'no' },
+    c: { q1: 'yes', q2: 'provider', uses: { chat: true, content: true, deepfake: true, emotion: false, publictext: false, internal: false }, q4: 'before', q5: 'no', q6: 'visible', q7: 'no', q8: 'no', q9: 'no' }
+  };
   var lang = 'en';
 
   function $(id) { return document.getElementById(id); }
@@ -391,47 +422,71 @@
   }
 
   function statusPill(s) {
-    return { ok: 'good', gap: 'bad', warn: 'warn', prep: 'prep', na: 'warn' }[s] || '';
+    return { ok: 'good', gap: 'bad', warn: 'warn', prep: 'prep', na: 'warn', info: 'prep' }[s] || '';
   }
 
   function compute() {
-    var t = T[lang], F = [], uses = state.uses;
+    var F = [], uses = state.uses;
     if (state.q1 === 'no') {
       F.push({ art: 'Art. 2', k: 'scope', s: 'na' });
       return F;
     }
     F.push({ art: 'Art. 4', k: 'lit', s: state.q8 === 'yes' ? 'ok' : (state.q8 === 'planned' ? 'warn' : 'gap'), dead: 'since' });
 
-    var providerish = state.q2 === 'provider' || state.q2 === 'both';
+    var isProvider = state.q2 === 'provider' || state.q2 === 'both';
+    var isDeployer = state.q2 === 'deployer' || state.q2 === 'both';
     var deployerOnly = state.q2 === 'deployer';
+    /* Article 111(4): the 2 Dec 2026 transition covered systems already on the
+       market before 2 Aug 2026 only. A system placed on the market on or after
+       that date was subject to Article 50(2) from 2 August 2026 (or from market day). */
+    var markDead = state.q4 === 'before' ? 'past' : (state.q4 === 'after' ? 'nottrans' : 'atmarket');
+    var depOwed = [];
 
     if (uses.chat) {
-      if (providerish) { F.push({ art: 'Art. 50(1)', k: 'chat', s: state.q5 === 'yes' ? 'ok' : (state.q5 === 'obvious' ? 'warn' : 'gap'), dead: 'since' }); }
+      if (isProvider) { F.push({ art: 'Art. 50(1)', k: 'chat', s: state.q5 === 'yes' ? 'ok' : (state.q5 === 'obvious' ? 'warn' : 'gap'), dead: 'since' }); }
       if (deployerOnly) { F.push({ art: 'Art. 50(1) / 25', k: 'chatDep', s: state.q5 === 'yes' ? 'ok' : 'warn', dead: 'since' }); }
     }
-    if ((uses.chat || uses.deepfake || uses.publictext || uses.emotion) && state.q5 === 'no') {
+    if (uses.content) {
+      if (isProvider) { F.push({ art: 'Art. 50(2)', k: 'mark', s: state.q6 === 'both' ? 'ok' : 'gap', dead: markDead }); }
+      if (deployerOnly) { F.push({ art: 'Art. 50(2)', k: 'markDep', s: state.q6 === 'both' ? 'ok' : 'warn', dead: 'since' }); }
+    }
+    if (uses.deepfake) {
+      if (isDeployer) { F.push({ art: 'Art. 50(4)', k: 'deep', s: (state.q6 === 'both' || state.q6 === 'visible') ? 'ok' : 'gap', dead: 'since' }); }
+      else { depOwed.push('50(4)'); }
+    }
+    if (uses.publictext) {
+      if (isDeployer) {
+        /* Article 50(4) second subparagraph: no disclosure where a human holds
+           editorial responsibility for the publication and reviewed the text. */
+        if (state.q9 === 'yes') { F.push({ art: 'Art. 50(4)', k: 'pubExc', s: 'ok', dead: 'since' }); }
+        else { F.push({ art: 'Art. 50(4)', k: 'pub', s: (state.q6 === 'both' || state.q6 === 'visible') ? 'ok' : 'gap', dead: 'since' }); }
+      } else { depOwed.push('50(4)'); }
+    }
+    if (uses.emotion) {
+      if (isDeployer) { F.push({ art: 'Art. 50(3)', k: 'emo', s: 'warn', dead: 'since' }); }
+      else { depOwed.push('50(3)'); }
+    }
+    /* Article 50(5) only attaches to a notice this organisation itself owes. */
+    var noticeDuty = (isProvider && uses.chat) || (isDeployer && (uses.chat || uses.deepfake || uses.emotion || (uses.publictext && state.q9 !== 'yes')));
+    if (noticeDuty && state.q5 === 'no') {
       F.push({ art: 'Art. 50(5)', k: 'present', s: 'gap', dead: 'since' });
     }
-    if (uses.content) {
-      if (providerish) {
-        var markOk = state.q6 === 'both';
-        F.push({ art: 'Art. 50(2)', k: 'mark', s: markOk ? 'ok' : 'gap', dead: 'past' });
-      }
-      if (deployerOnly) { F.push({ art: 'Art. 50(2)', k: 'markDep', s: state.q6 === 'both' ? 'ok' : 'warn', dead: 'past' }); }
+    if (depOwed.length) {
+      /* provider only: the deployer duties were selected, but this role does not owe them */
+      F.push({ art: 'Art. 50(3)–(4)', k: 'roleDep', s: 'info' });
     }
-    if (uses.deepfake) { F.push({ art: 'Art. 50(4)', k: 'deep', s: (state.q6 === 'both' || state.q6 === 'visible') ? 'ok' : 'gap', dead: 'since' }); }
-    if (uses.publictext) { F.push({ art: 'Art. 50(4)', k: 'pub', s: (state.q6 === 'both' || state.q6 === 'visible') ? 'ok' : 'gap', dead: 'since' }); }
-    if (uses.emotion) { F.push({ art: 'Art. 50(3)', k: 'emo', s: 'warn', dead: 'since' }); }
     if (state.q7 !== 'no') { F.push({ art: 'Art. 6 + III', k: 'high', s: 'prep', dead: 'prep' }); }
     return F;
   }
 
   function deadText(d) {
-    var t = T[lang];
+    var t = T[lang], D = t.dates;
     if (!d) { return ''; }
-    if (d === 'past') { return t.dead.past + ' · 2 Dec 2026'; }
-    if (d === 'since') { return t.dead.since + ' 2 Aug 2026'; }
-    if (d === 'prep') { return t.dead.prep + ' 2 Dec 2027'; }
+    if (d === 'past') { return t.dead.past + ' · ' + D.d226; }
+    if (d === 'since') { return t.dead.since + ' ' + D.a826; }
+    if (d === 'nottrans') { return t.dead.since + ' ' + D.a826 + ' · ' + t.dead.nottrans; }
+    if (d === 'atmarket') { return t.dead.atmarket; }
+    if (d === 'prep') { return t.dead.prep + ' ' + D.d227; }
     if (d === 'now') { return t.dead.now; }
     return '';
   }
@@ -447,6 +502,7 @@
 
   function render() {
     var t = T[lang];
+    syncQ9();
     var F = compute();
     var gaps = 0, warns = 0, preps = 0, oks = 0;
     for (var i = 0; i < F.length; i++) {
@@ -455,7 +511,8 @@
       else if (F[i].s === 'prep') { preps++; }
       else if (F[i].s === 'ok') { oks++; }
     }
-    var total = F.length - (state.q1 === 'no' ? 1 : 0);
+    /* rows that are neither ready nor pressing (out of scope, deployer duty) do not count as duties */
+    var total = gaps + warns + preps + oks;
     var out = state.q1 === 'no';
 
     var head, sub, pill, tone;
@@ -480,11 +537,12 @@
         + '<span class="pill ' + statusPill(f.s) + '">' + t.st[f.s] + '</span></div>'
         + '<p class="f-req">' + o.r + '</p>'
         + (o.n ? '<p class="f-note">' + o.n + '</p>' : '')
-        + '<p class="f-dead">' + deadText(f.dead) + '</p></div></div>';
+        + (deadText(f.dead) ? '<p class="f-dead">' + deadText(f.dead) + '</p>' : '') + '</div></div>';
     }
     $('findings').innerHTML = html;
 
-    $('penBody').innerHTML = out ? t.pen.out : (gaps > 0 ? t.pen.gap : t.pen.ok);
+    $('penBody').innerHTML = out ? t.pen.out : (gaps > 0 ? t.pen.gap : t.pen.ok)
+      + (out ? '' : (state.uses.content ? (state.q4 === 'after' ? t.pen.tailNoTrans : (state.q4 === 'before' ? t.pen.tailPast : '')) : ''));
 
     var sk = snippetKey();
     var labelEl = document.querySelector('.snippet-head h3');
@@ -495,8 +553,28 @@
     if (live) { live.textContent = head + '. ' + sub; }
   }
 
+  function syncQ9() {
+    var box = $('f-q9');
+    if (box) { box.hidden = !state.uses.publictext; }
+  }
+
+  function applyState(next) {
+    state = JSON.parse(JSON.stringify(next));
+    ['q1', 'q2', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.value = state[id]; }
+    });
+    var c = document.querySelectorAll('#q3 [data-use]');
+    for (var k = 0; k < c.length; k++) {
+      var u = c[k].getAttribute('data-use');
+      c[k].setAttribute('aria-pressed', state.uses[u] ? 'true' : 'false');
+    }
+    syncQ9();
+    render();
+  }
+
   function bind() {
-    ['q1', 'q2', 'q4', 'q5', 'q6', 'q7', 'q8'].forEach(function (id) {
+    ['q1', 'q2', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'].forEach(function (id) {
       var el = $(id);
       if (el) { el.addEventListener('change', function () { state[id] = el.value; render(); }); }
     });
@@ -509,16 +587,7 @@
         render();
       });
     }
-    $('btnReset').addEventListener('click', function () {
-      state = { q1: 'yes', q2: 'both', uses: { chat: true, content: true, deepfake: false, emotion: false, publictext: false, internal: false }, q4: 'before', q5: 'no', q6: 'visible', q7: 'no', q8: 'no' };
-      ['q1', 'q2', 'q4', 'q5', 'q6', 'q7', 'q8'].forEach(function (id) { $(id).value = state[id]; });
-      var c = document.querySelectorAll('#q3 [data-use]');
-      for (var k = 0; k < c.length; k++) {
-        var u = c[k].getAttribute('data-use');
-        c[k].setAttribute('aria-pressed', state.uses[u] ? 'true' : 'false');
-      }
-      render();
-    });
+    $('btnReset').addEventListener('click', function () { applyState(DEFAULT); });
     $('btnPrint').addEventListener('click', function () { window.print(); });
     $('btnCopy').addEventListener('click', function () {
       var el = $('btnCopy'), txt = $('snippet').textContent, t = T[lang];
@@ -551,4 +620,8 @@
 
   bind();
   applyLang(pickLang());
+  (function exampleFromUrl() {
+    var m = (location.search.match(/[?&]ex=([abc])(?:$|[&#])/i) || [])[1];
+    if (m) { applyState(EXAMPLES[m.toLowerCase()]); }
+  })();
 })();

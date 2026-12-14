@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EU AI Act Article 50 Checker — 3-minute AI disclosure self-assessment | B2B Calc Lab</title>
-<meta name="description" content="Eight questions, three minutes: find out which EU AI Act transparency duties apply to your chatbot or AI content, what the 2 December 2026 marking deadline means for you, and get a free chatbot disclosure notice in English, German, French or Spanish. Browser-only, no upload.">
+<meta name="description" content="Eight questions, three minutes: find out which EU AI Act transparency duties apply to your chatbot or AI content, whether the 2 December 2026 marking transition ever covered your system, and get a free chatbot disclosure notice in English, German, French or Spanish. Browser-only, no upload.">
 <link rel="canonical" href="https://rulecalc.io/b2b-calc/eu-ai-act-checker.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#3355ff">
@@ -204,6 +204,13 @@ table.data small{color:var(--muted);font-size:11.5px}
 .sources{margin-top:12px;font-size:12.5px;color:var(--muted);padding-left:18px}
 .sources li{margin:.4em 0}
 .sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.examples{margin-top:34px}
+.examples h2{font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.ex-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:12px}
+.ex{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text-2);font-size:13.5px;line-height:1.55;box-shadow:var(--shadow)}
+.ex:hover{border-color:var(--brand);text-decoration:none}
+.ex-tag{display:block;font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--brand);margin-bottom:5px}
+.examples .note{color:var(--muted);font-size:13.5px;margin-top:8px}
 .related{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
 .related h2{font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
 .related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -374,6 +381,15 @@ table.data small{color:var(--muted);font-size:11.5px}
         </select>
       </div>
 
+      <div class="field" id="f-q9" hidden>
+        <label for="q9" data-i18n="q9">9. For AI-assisted public-interest articles: does a named person hold editorial responsibility and review each text before publication?</label>
+        <select id="q9">
+          <option value="no" data-i18n="q9b">No &mdash; the AI text goes out without human editorial review</option>
+          <option value="yes" data-i18n="q9a">Yes &mdash; a named editor reviews the text and is responsible for it</option>
+        </select>
+        <p class="field-note" data-i18n="q9n">Article 50(4) does not apply where an AI output has undergone human review or editorial control and a natural or legal person holds editorial responsibility for the publication.</p>
+      </div>
+
       <div class="calc-actions">
         <button type="button" class="btn btn-ghost btn-sm" id="btnReset" data-i18n="btnReset">Reset</button>
         <button type="button" class="btn btn-primary btn-sm" id="btnPrint" data-i18n="btnPrint">Print / save result</button>
@@ -413,6 +429,25 @@ table.data small{color:var(--muted);font-size:11.5px}
         </div>
         <p class="disclosure" data-i18n="disclaimer">This is a preparation self-assessment and drafting aid, not legal advice. Article 50 is enforced by national market surveillance authorities and its interpretation is still developing. Have your own counsel review any notice before you publish it.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="examples" aria-labelledby="exh">
+    <h2 id="exh" data-i18n="exHeading">Worked examples</h2>
+    <p class="note" data-i18n="exLead">Three answer sets that show both market dates and a provider-only case. Each link opens the checker with those answers already filled in.</p>
+    <div class="ex-grid">
+      <a class="ex" href="?ex=a" data-ex="a">
+        <span class="ex-tag" data-i18n="exAt">Placed on the market before 2 Aug 2026</span>
+        <span class="ex-txt" data-i18n="exA">Chatbot and AI images live since March 2026. The Article 111(4) transition ran to 2 December 2026 and has passed, so unmarked content is a gap now, not a future one.</span>
+      </a>
+      <a class="ex" href="?ex=b" data-ex="b">
+        <span class="ex-tag" data-i18n="exBt">Placed on the market after 2 Aug 2026</span>
+        <span class="ex-txt" data-i18n="exB">The same company launching the same assistant in September 2026 never had a transition: Article 50(2) applied from 2 August 2026, and the result quotes that date instead of December.</span>
+      </a>
+      <a class="ex" href="?ex=c" data-ex="c">
+        <span class="ex-tag" data-i18n="exCt">Provider only</span>
+        <span class="ex-txt" data-i18n="exC">A team shipping a white-labelled image model. Article 50(1) and 50(2) are theirs; the deepfake disclosure belongs to the customers who deploy it, shown as a deployer duty rather than a gap.</span>
+      </a>
     </div>
   </section>
 
@@ -512,7 +547,7 @@ table.data small{color:var(--muted);font-size:11.5px}
   <div class="footer-legal">&copy; 2026 B2B Calc Lab &middot; <span data-i18n="footRights">Information only, no liability for decisions taken on it.</span></div>
 <p><a href="privacy.html">Privacy</a></p>  <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a></nav>
 </footer>
-<script src="eu-ai-act-checker.js"></script>
+<script src="eu-ai-act-checker.js?v=20261214"></script>
 <script src="https://rulecalc.io/report-share.js" data-report-target="#resultCard" data-cta-href="https://7118239603124.gumroad.com/l/eu-ai-act-article-50-kit" data-cta-label="Get the $19 Article 50 kit" data-cta-note="32 notices in EN/DE/FR/ES"></script>
 
 <script src="https://rulecalc.io/url-state.js" defer></script>
