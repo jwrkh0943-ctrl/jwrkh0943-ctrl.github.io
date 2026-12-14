@@ -2324,7 +2324,7 @@ function regretOf(g){
   if(best.ever > 0 && best.soldAt > 0 && best.soldYear != null){
     var after = ((g.price[best.id] || 0) / best.soldAt - 1) * 100;
     best.kind = "sold";
-    best.text = best.label + "(" + best.name + ") " + best.soldYear + ": you sold it all — after that it went another " + pct(after) + " more (total " + best.mult.toFixed(1) + "x)";
+    best.text = best.label + " (" + best.name + ") " + best.soldYear + ": you sold it all — after that it went another " + pct(after) + " more (total " + best.mult.toFixed(1) + "x)";
   }else{
     best.kind = "missed";
     best.text = best.label + "(" + best.name + ") — you never bought a single share, and it went " + best.mult.toFixed(1) + "x";
@@ -2888,7 +2888,7 @@ function fireFlash(){
   void el.offsetWidth;
   el.classList.add("live");
   SFX.news();
-  toast("📣 Late-year flash — " + Math.max(0, Math.ceil((deadline - nowMs())/1000)) + "s");
+  toast("📣 Late-year flash — " + Math.max(0, Math.ceil((deadline - nowMs())/1000)) + "s left");
 }
 /* clean line plus gradient area chart (candles removed) */
 var CC_CHART_SEQ = 0;
@@ -3217,15 +3217,15 @@ function settle(){
 function showSettle(snap){
   var yret = snap.before > 0 ? (snap.total/snap.before - 1)*100 : 0;
   $("stTitle").textContent = snap.year + " close";
-  $("stYearTag").textContent = (S.years.length - S.yi) + " years left";
+  $("stYearTag").textContent = (S.years.length - S.yi) + ((S.years.length - S.yi) === 1 ? " year left" : " years left");
   var html = "", i;
   /* overtake / rank-change banner */
   if(snap.tookLead){
     html += '<div class="ovt">👑 Overtake! You passed ' + escapeHtml(snap.passedName || "a rival") + ' and took 1st!</div>';
   }else if(snap.rankDelta > 0){
-    html += '<div class="ovt up">' + (snap.rankDelta >= 2 ? ('🔥 +' + snap.rankDelta + ' spots straight up! ') : ('▲ ' + snap.rankDelta + ' spots up — ')) + 'Now ranking ' + snap.playerRank + '</div>';
+    html += '<div class="ovt up">' + (snap.rankDelta >= 2 ? ('🔥 +' + snap.rankDelta + (snap.rankDelta === 1 ? ' spot' : ' spots') + ' straight up! ') : ('▲ ' + snap.rankDelta + (snap.rankDelta === 1 ? ' spot' : ' spots') + ' up — ')) + 'Now ranking ' + snap.playerRank + '</div>';
   }else if(snap.rankDelta < 0){
-    html += '<div class="ovt dn">▼ ' + (-snap.rankDelta) + ' spots down — take them back next year</div>';
+    html += '<div class="ovt dn">▼ ' + (-snap.rankDelta) + ((-snap.rankDelta) === 1 ? ' spot' : ' spots') + ' down — take them back next year</div>';
   }
   for(i=0;i<snap.rows.length;i++){
     var r = snap.rows[i];
@@ -3296,13 +3296,13 @@ function reactionLine(snap){
   if(!me) return "";
   if(me.rank === 1){
     var second = snap.standings[1];
-    return "🙋 " + me.name + ": 1st! " + (second ? (second.emoji + " " + second.name + " by " + won(Math.max(0, me.total - second.total))) : "clear lead") + ". Keep this up!";
+    return "🙋 " + me.name + ": 1st! " + (second ? ("ahead of " + second.emoji + " " + second.name + " by " + won(Math.max(0, me.total - second.total))) : "clear lead") + ". Keep this up!";
   }
   if(me.rank === snap.standings.length){
     return top.emoji + " " + top.name + ": \"I am ahead this time. Try flipping it next year!\"";
   }
   var lead = snap.standings[0];
-  return "🏁 " + me.rank + " · 1st " + lead.emoji + " " + lead.name + "behind by " + won(Math.max(0, lead.total - me.total)) + ".";
+  return "🏁 " + me.rank + " of " + snap.standings.length + " · behind 1st " + lead.emoji + " " + lead.name + " by " + won(Math.max(0, lead.total - me.total)) + ".";
 }
 
 /* =======================================================================
@@ -3417,7 +3417,7 @@ function showResult(){
       '</span></div>';
   }
   hh += '<div class="hb-t"><span>Cash (settled) ' + won(S.cash) + '</span><b>Final assets ' + won(total) + '</b></div>';
-  hh += '<p class="note" style="margin-top:6px">Held in the final year (' + lastY + '): ' + cnt + ' names, valued at ' + won(heldSum) + ' · P&L ' + swon(pnlSum) +
+  hh += '<p class="note" style="margin-top:6px">Final-year holdings (' + lastY + ') valued at ' + won(heldSum) + ' · P&L ' + swon(pnlSum) +
         ' — at year end everything was sold automatically and is already inside the <b>cash</b> above.</p>';
   $("res-holdings").innerHTML = hh;
 
@@ -4019,7 +4019,7 @@ function boot(){
 
   $("btn-start").addEventListener("click", function(){
     var nick = ($("nick").value||"").trim().slice(0,12) || "Anonymous Trader";
-    try{ localStorage.setItem("cc_nick", nick); }catch(e){}
+    try{ localStorage.setItem("cc_nick_en", nick); }catch(e){}
     SFX.tap();
     startGame(nick, selMode, selPro);
   });
@@ -4083,7 +4083,7 @@ function boot(){
   $("btn-guide2").addEventListener("click", function(){ SFX.tap(); show("scr-guide"); });
   $("btn-back").addEventListener("click", function(){ SFX.tap(); show(guideReturn); });
   $("btn-back2").addEventListener("click", function(){ SFX.tap(); show(guideReturn); });
-  try{ var n = localStorage.getItem("cc_nick"); if(n) $("nick").value = n; }catch(e){}
+  try{ var n = localStorage.getItem("cc_nick_en"); if(n) $("nick").value = n; }catch(e){}
 
   $("list").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("button[data-act]") : null;
