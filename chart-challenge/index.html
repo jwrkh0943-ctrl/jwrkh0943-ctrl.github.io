@@ -3990,8 +3990,8 @@ function boot(){
     var m5 = document.querySelector('.mode[data-mode="5"] small');
     if(m10) m10.textContent = "2016~2025 고정 10년 · " + poolFrom(2016).length + "종";
     if(m5) m5.textContent = "2016~2025 중 랜덤 5년 · " + poolFrom(2016).length + "종";
-    $("poolLine").textContent = "실제 역사 종목 " + poolOf(2016).length + "종(10년·5년 모두 " + poolFrom(2016).length +
-      "종) 풀에서 매 판 6개를 새로 뽑습니다. 1주당 ₩15,000~₩100,000로 다시 매긴 가격으로 매매합니다.";
+    $("poolLine").textContent = "2015년 말~2025년 말 실제 종목 " + poolFrom(2016).length + "종 풀(10년·5년 공통)에서 " +
+      "매 판 6개를 새로 뽑습니다. 1주당 ₩15,000~₩100,000로 다시 매긴 가격으로 매매합니다.";
   }catch(e){}
 
   /* 모바일 첫 터치에서 AudioContext 활성화 */
