@@ -907,7 +907,7 @@ h1 em{font-style:normal;color:var(--blue)}
 <div id="countBig"></div>
 <div id="toast"></div>
 
-<!-- 이 페이지는 게임 화면이라 상점 CTA·임베드 위젯을 넣지 않습니다.
+<!-- 이 페이지는 게임 화면이라 자동 주입되는 상점 CTA(gumroad.com 등)·임베드 위젯을 넣지 않습니다.
      seo-funnel 워크플로가 report-share.js 태그를 못 찾으면 추가하지 않고, 페이지에 상점 링크가 있으면
      하단 CTA도 추가하지 않는다. 게임 조작 영역을 가리지 않게 하기 위한 의도적 표시. -->
 
@@ -2616,6 +2616,13 @@ function candleSVG(hist, cls){
   var top = 2, priceH = h - volH - 4;
   if(!hist || !hist.length) return '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '"></svg>';
   var n = hist.length, i;
+  if(n === 1){
+    var ph = '<svg class="' + c + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line x1="2" y1="' + Math.round(h*0.42) + '" x2="' + (w-2) + '" y2="' + Math.round(h*0.42) + '" stroke="#dfe4ea" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>' +
+      (big ? '<text x="' + (w/2) + '" y="' + Math.round(h*0.74) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#b0b8c1">1년차 · 다음 해부터 캔들</text>' : '') +
+      '</svg>';
+    return ph;
+  }
   var bars = [];
   for(i=0;i<n;i++){
     var o = (i === 0) ? hist[0] : hist[i-1];
@@ -2651,7 +2658,7 @@ function candleSVG(hist, cls){
     vols += '<rect x="' + (x - bw/2).toFixed(1) + '" y="' + (h - vh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + vh.toFixed(1) +
             '" fill="' + col + '" opacity=".28"/>';
   }
-  svg += '<line x1="0" y1="' + (h - volH - 1) + '" x2="' + w + '" y2="' + (h - volH - 1) + '" stroke="#e5e8eb" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  svg += '<line x1="0" y1="' + (h - volH - 1) + '" x2="' + w + '" y2="' + (h - volH - 1) + '" stroke="#eef1f4" stroke-width="1" vector-effect="non-scaling-stroke"/>';
   svg += '<g class="cdl">' + body + '</g><g class="vol">' + vols + '</g></svg>';
   return svg;
 }
