@@ -63,7 +63,7 @@
   nav.top a:hover{color:var(--text);background:var(--soft)}
   nav.top a.on{color:var(--blue);background:var(--blue-soft);font-weight:700}
   nav.top a.ext{color:var(--blue);font-weight:600}
-  @media (max-width:860px){nav.top{display:none}header.top{flex-wrap:nowrap}}
+  @media (max-width:860px){header.top{flex-wrap:nowrap}header.top nav.top,header.top nav{display:none!important}}
   nav.crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.4px;color:var(--muted2);margin:16px 0 0}
   nav.crumb a{text-decoration:none;color:var(--muted)}
   nav.crumb a:hover{color:var(--text)}
