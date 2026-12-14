@@ -43,26 +43,26 @@ input{font-family:inherit;font-size:16px}
 
 /* ---------- HOME ---------- */
 #scr-home{overflow-y:auto;padding-bottom:28px}
-.home-top{padding:calc(26px + env(safe-area-inset-top)) 16px 0;text-align:center}
+.home-top{padding:calc(16px + env(safe-area-inset-top)) 16px 0;text-align:center}
 .home-r{padding:0 16px}
 .logo{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-.02em;font-size:14px;
   color:var(--neon);border:1px solid rgba(141,255,94,.3);background:rgba(141,255,94,.06);
   padding:5px 11px;border-radius:999px}
-h1{font-size:29px;line-height:1.2;letter-spacing:-.035em;margin:14px 0 8px;font-weight:900}
+h1{font-size:28px;line-height:1.18;letter-spacing:-.035em;margin:8px 0 6px;font-weight:900}
 h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.4)}
-.sub{color:var(--dim);font-size:13.5px;margin:0 0 18px;line-height:1.55}
-.card{background:linear-gradient(180deg,#101822,#0c1118);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.rules{display:grid;gap:8px;margin:0 0 14px}
-.rule{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#c6d3e2}
+.sub{color:var(--dim);font-size:13px;margin:0 0 12px;line-height:1.5}
+.card{background:linear-gradient(180deg,#101822,#0c1118);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.rules{display:grid;gap:6px;margin:0 0 12px}
+.rule{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#c6d3e2;line-height:1.4}
 .rule b{color:var(--txt)}
 .rule i{font-style:normal;flex:0 0 auto;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;
   background:rgba(72,224,255,.09);color:var(--cyan);font-size:11.5px;font-weight:800;border:1px solid rgba(72,224,255,.22)}
-.field{margin-bottom:13px}
+.field{margin-bottom:10px}
 .field label{display:block;font-size:12px;color:var(--dim);margin:0 0 6px 2px;font-weight:700}
 #nick{width:100%;height:48px;border-radius:11px;background:#0a0f15;border:1px solid var(--line2);color:var(--txt);
   padding:0 14px;outline:none}
 #nick:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(141,255,94,.1)}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .mode{background:#0a0f15;border:1px solid var(--line2);border-radius:11px;padding:10px 8px;text-align:center;
   font-weight:800;font-size:14px;color:#c3d0df;transition:.15s}
 .mode small{display:block;font-weight:600;font-size:11px;color:var(--dim);margin-top:2px}
@@ -399,9 +399,8 @@ h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 18px rgba(141,255,94,.
       <div class="card rules">
         <div class="rule"><i>1</i><div><b>₩1,000,000</b>으로 2011년에 시작합니다. 종목 이름은 가려져 있습니다.</div></div>
         <div class="rule"><i>2</i><div>한 해에 <b>2분(120초)</b>. 1주당 가격을 보고 <b>1주·10주·최대</b>로 매매하면 다음 해 가격이 공개됩니다.</div></div>
-        <div class="rule"><i>3</i><div>3년마다 <b>보너스 미션</b>과 <b>돌발 찬스</b>가 찾아옵니다.</div></div>
-        <div class="rule"><i>4</i><div><b>정보거래소</b>에서 1단계 찌라시(1pt)와 2단계 시그널(3pt)을 살 수 있습니다.</div></div>
-        <div class="rule"><i>5</i><div>마지막 해가 끝나면 <b>종목 정체 추리 퀴즈</b>. 맞힌 만큼 최종 자산에 보너스가 붙습니다.</div></div>
+        <div class="rule"><i>3</i><div>3년마다 <b>보너스 미션·돌발 찬스</b>. <b>정보거래소</b>에서 1단계 찌라시(1pt)·2단계 시그널(3pt)을 삽니다.</div></div>
+        <div class="rule"><i>4</i><div>마지막 해가 끝나면 <b>종목 정체 추리 퀴즈</b>. 맞힌 만큼 최종 자산에 보너스가 붙습니다.</div></div>
       </div>
       <div class="field">
         <label for="nick">닉네임 (랭킹에 표시)</label>
