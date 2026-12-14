@@ -503,7 +503,7 @@ h1 em{font-style:normal;color:var(--blue)}
   .btns .b-a{padding:0 9px}
   .side{display:flex;flex-direction:column;align-self:stretch;background:linear-gradient(180deg,#ffffff,#ffffff);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   .side-t{font-size:12px;font-weight:900;color:var(--dim);letter-spacing:.02em;margin-bottom:8px}
-  .srow{display:grid;grid-template-columns:18px 1fr auto auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px dashed #f3f5f8;font-size:12.5px}
+  .srow{display:grid;grid-template-columns:16px 1fr auto auto;gap:6px;align-items:center;padding:3px 0;border-bottom:1px dashed #f3f5f8;font-size:11px;line-height:1.25}
   .srow:last-child{border-bottom:0}
   .srow.me .nm{color:var(--neon);font-weight:900}
   .srow .no{font-weight:900;color:var(--dim);font-variant-numeric:tabular-nums;font-size:11.5px}
@@ -606,7 +606,7 @@ h1 em{font-style:normal;color:var(--blue)}
     <div class="tx"><b id="macroT">시대 이슈</b><p id="macroD"></p><p id="macroHint" style="display:none;color:#c2410c;font-weight:800"></p></div>
     <span class="arw" id="macroArw">▾</span>
     <span class="rankchip pbchip" id="pbChip">🏅 <b>₩0</b></span>
-    <span class="rankchip" id="rankChip">🏆 <b>1위</b>/4</span>
+    <span class="rankchip" id="rankChip">🏆 <b>1위</b>/11</span>
   </div>
   <div class="evt hide" id="evtStrip"><span>💎</span><span class="t" id="evtTxt"></span></div>
   <div class="hide" id="flashStrip"><span>📣</span><span class="t" id="flashTxt"></span></div>
@@ -907,7 +907,7 @@ h1 em{font-style:normal;color:var(--blue)}
 <div id="countBig"></div>
 <div id="toast"></div>
 
-<!-- 이 페이지는 게임 화면이라 상점 CTA·임베드 위젯을 넣지 않습니다.
+<!-- 이 페이지는 게임 화면이라 자동 주입되는 상점 CTA(gumroad.com 등)·임베드 위젯을 넣지 않습니다.
      seo-funnel 워크플로가 report-share.js 태그를 못 찾으면 추가하지 않고, 페이지에 상점 링크가 있으면
      하단 CTA도 추가하지 않는다. 게임 조작 영역을 가리지 않게 하기 위한 의도적 표시. -->
 
@@ -1656,13 +1656,14 @@ var RIVAL_NAMES = [
   {n:"눈치빠른개미", e:"🐿️"},
   {n:"주식은처음", e:"🌱"}
 ];
+var RIVAL_COUNT = 10;
 function mkRivals(g){
-  var kinds = ["beast", "info", "turtle"];
-  kinds = shuffle(kinds.slice());
+  var kinds = [];
+  for(var q=0; q<RIVAL_COUNT; q++) kinds.push(["beast","info","turtle"][q % 3]);
+  kinds = shuffle(kinds);
   var pool = shuffle(RIVAL_NAMES.slice());
   var defs = [];
-  var kindName = {beast:"몰빵형", info:"분산형", turtle:"존버형"};
-  for(var d=0; d<kinds.length; d++){
+  for(var d=0; d<RIVAL_COUNT; d++){
     defs.push({kind:kinds[d], name:pool[d].n, emoji:pool[d].e});
   }
   var out = [], i, j;
@@ -2876,7 +2877,7 @@ function showSettle(snap){
   if(snap.tookLead){
     html += '<div class="ovt">👑 역전! ' + escapeHtml(snap.passedName || "라이벌") + '을(를) 제치고 1위!</div>';
   }else if(snap.rankDelta > 0){
-    html += '<div class="ovt up">▲ ' + snap.rankDelta + '계단 상승 — 지금 ' + snap.playerRank + '위</div>';
+    html += '<div class="ovt up">' + (snap.rankDelta >= 2 ? ('🔥 +' + snap.rankDelta + '계단 수직 상승! ') : ('▲ ' + snap.rankDelta + '계단 상승 — ')) + '현재 ' + snap.playerRank + '위</div>';
   }else if(snap.rankDelta < 0){
     html += '<div class="ovt dn">▼ ' + (-snap.rankDelta) + '계단 밀렸습니다 — 다음 해에 되찬아 보세요</div>';
   }
