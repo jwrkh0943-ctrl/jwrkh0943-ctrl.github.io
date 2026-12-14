@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>연말정산 환급금·연봉 실수령액 계산기 2026 | 세금체크 KR · 툴랩</title>
+<title>연말정산 환급금·연봉 실수령액 계산기 2026 | Tools Lab</title>
 <meta name="description" content="로그인·설치 없이 브라우저에서 1분 만에 계산하는 2026년 세법 기준 연말정산, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여 계산기.">
 <link rel="canonical" href="https://rulecalc.io/">
 <link rel="alternate" hreflang="ko" href="https://rulecalc.io/">
@@ -11,520 +11,507 @@
 <link rel="alternate" hreflang="x-default" href="https://rulecalc.io/en/">
 <link rel="describedby" href="https://rulecalc.io/llms.txt" type="text/plain">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0b0e17">
+<meta name="theme-color" content="#ffffff">
 <meta name="naver-site-verification" content="db32ba3fe5f7b1eee301ce1bb5d571631f062938">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <meta name="p:domain_verify" content="274d837435173381892ef36c36e5b54a">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="툴랩 Tools Lab">
-<meta property="og:title" content="연말정산 환급금·연봉 실수령액 계산기 2026 | 툴랩">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="연말정산 환급금·연봉 실수령액 계산기 2026 | Tools Lab">
 <meta property="og:description" content="2026년 세법 기준 연말정산 환급금, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여를 설치·로그인 없이 1분 만에 계산합니다.">
 <meta property="og:url" content="https://rulecalc.io/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <style>
   :root{
-    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
-    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0; --warn:#ffc266;
+    --bg:#ffffff; --soft:#f3f5f8; --line:#e5e8eb; --line2:#f0f2f5;
+    --text:#191f28; --muted:#6b7684; --muted2:#8b95a1;
+    --blue:#2563eb; --blue-soft:#eff4ff; --radius:14px;
+    --shadow:0 2px 10px rgba(15,23,42,.06);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
   html,body{margin:0;padding:0}
   body{
-    background:
-      radial-gradient(900px 520px at 10% -10%, #23306b55, transparent 62%),
-      radial-gradient(720px 420px at 94% -2%, #11594c66, transparent 60%),
-      var(--bg);
-    color:var(--text);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-    line-height:1.68; -webkit-font-smoothing:antialiased; word-break:keep-all;
+    background:var(--bg); color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased; word-break:keep-all;
   }
   a{color:inherit}
-  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
-  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
-  .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-  .brand small{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:0}
-  nav.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
-  nav.top a:hover{color:var(--text)}
-  nav.top a.ext{color:var(--accent2);font-weight:700}
-  nav.top a.on{color:var(--text);font-weight:750}
-  @media (max-width:640px){
-    header.top{padding:16px 0;gap:10px}
-    nav.top{width:100%;gap:8px 12px;justify-content:flex-start}
-    nav.top a{font-size:13px}
-  }
-  .hero{padding:52px 0 30px}
-  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
-  h1{font-size:clamp(27px,4.6vw,44px);line-height:1.26;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
-  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:clamp(15px,1.7vw,17.5px);color:#c6cde2;max-width:720px;margin:0}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:12px;border:1px solid transparent;transition:transform .14s ease,border-color .14s ease}
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(135deg,var(--accent),#4fc4d8);color:#08101f}
-  .btn.ghost{background:#ffffff08;border-color:var(--line);color:var(--text)}
-  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
-  .trust li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:6px}
-  h2{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.025em;margin:54px 0 6px}
-  .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
-  /* quick calculators */
-  .qc{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px}
-  .qc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .qc-tab{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:#ffffff06;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
-  .qc-tab.is-on{color:#08101f;background:linear-gradient(135deg,var(--accent2),#66e0c4);border-color:transparent}
-  .qc-row{display:flex;align-items:center;gap:10px;margin:8px 0}
-  .qc-row label{flex:0 0 96px;font-size:14px;color:var(--muted)}
-  .qc-row input{flex:1 1 120px;min-width:0;font:inherit;font-size:15px;font-weight:700;color:var(--text);background:#0d1220;border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-align:right}
-  .qc-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
-  .qc-unit{flex:0 0 auto;color:var(--muted);font-size:13.5px;min-width:28px}
-  .qc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;background:#0d1220;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .qc-out span{display:block;color:var(--muted);font-size:12.5px}
-  .qc-out strong{display:block;font-size:17px;letter-spacing:-.01em;color:var(--text)}
-  .qc-note{margin:12px 0 0;color:var(--muted);font-size:13px}
-  .qc-note a{color:var(--accent)}
-  /* cards */
-  .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-  @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .card{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
-  .card:hover{transform:translateY(-2px);border-color:#3b4778}
-  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .card .ico{font-size:21px;margin-bottom:8px}
-  .card .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em}
-  .card h3{margin:6px 0 8px;font-size:17.5px;letter-spacing:-.02em;line-height:1.42}
-  .card p{margin:0 0 14px;color:#b6bfd6;font-size:14px;line-height:1.66}
-  .card .go{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--accent)}
-  /* link chips */
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-  .chips a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13.5px;color:#cdd5ea;background:#ffffff06;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
-  .chips a:hover{border-color:#3b4778;color:#fff}
-  .chips small{color:var(--muted);font-size:12px}
-  /* two column info */
-  .cols{display:grid;gap:14px;grid-template-columns:1fr}
-  @media(min-width:820px){.cols{grid-template-columns:1.05fr .95fr}}
-  .panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px}
-  .panel h3{margin:0 0 12px;font-size:16px;letter-spacing:-.015em}
-  .panel p{margin:0 0 10px;color:#b6bfd6;font-size:14px}
-  .steps{margin:0;padding:0;list-style:none;counter-reset:s}
-  .steps li{position:relative;padding:0 0 14px 34px;color:#c3cbe0;font-size:14px}
-  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:7px;background:#6c8bff22;border:1px solid #6c8bff55;color:#b9c8ff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-  .steps li:last-child{padding-bottom:0}
-  .steps strong{color:#fff}
-  .steps a{color:var(--accent)}
-  .facts{margin:0;padding:0 0 0 18px;color:#c3cbe0;font-size:14px}
-  .facts li{margin:0 0 8px}
-  .facts li:last-child{margin:0}
-  .facts b{color:#fff;font-weight:700}
-  /* faq */
-  details{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
-  details summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::before{content:"＋";color:var(--accent2);font-weight:800;margin-right:8px}
-  details[open] summary::before{content:"－"}
-  details p{margin:10px 0 0;color:#b6bfd6;font-size:14px}
-  details a{color:var(--accent)}
-  /* links list */
-  .links{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-  @media(min-width:640px){.links{grid-template-columns:1fr 1fr}}
-  .links li{display:flex;gap:8px;align-items:baseline;font-size:14px;color:#c3cbe0}
-  .links a{color:#dbe2f2;text-decoration:none;border-bottom:1px solid #2d3654;padding-bottom:1px}
-  .links a:hover{border-color:var(--accent);color:#fff}
-  .links span{color:var(--muted);font-size:12.5px}
-  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:space-between}
-  footer a{color:var(--muted);text-decoration:none}
-  footer a:hover{color:var(--text);text-decoration:underline}
-  footer nav a{white-space:nowrap}
-  @media(max-width:520px){
-    .qc-row label{flex-basis:78px}
-    .qc-out{grid-template-columns:1fr}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  .hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);
+      -webkit-backdrop-filter:saturate(160%) blur(8px);backdrop-filter:saturate(160%) blur(8px)}
+  .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:16.5px;letter-spacing:-.03em}
+  .brand .mark{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800;letter-spacing:0;flex:0 0 auto}
+  .brand .ko{color:var(--muted2);font-size:12.5px;font-weight:600;letter-spacing:0}
+  nav.top{display:flex;align-items:center;gap:2px}
+  nav.top a{padding:7px 10px;border-radius:8px;font-size:13.8px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  nav.top a:hover{color:var(--text);background:var(--soft)}
+  nav.top a.ext{color:var(--blue);font-weight:600}
+  @media(max-width:860px){nav.top{display:none}}
+
+  /* hero + search */
+  .hero{padding-top:32px;text-align:center}
+  h1{margin:0 0 8px;font-size:clamp(21px,3.2vw,29px);line-height:1.34;letter-spacing:-.035em;font-weight:800}
+  .lead{margin:0 auto;max-width:540px;color:var(--muted);font-size:14.5px}
+  .search{position:relative;max-width:600px;margin:20px auto 0}
+  .srch{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:#fff;
+        border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+        transition:border-color .15s ease, box-shadow .15s ease}
+  .srch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .srch .ic{font-size:14px;line-height:1;opacity:.5}
+  .srch input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font:inherit;font-size:15px;padding:2px 0}
+  .srch input::placeholder{color:#9aa4b2}
+  .srch input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .srch button{appearance:none;flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
+               background:var(--soft);color:var(--muted);cursor:pointer;font-size:11px;line-height:1;padding:0}
+  .srch button:hover{color:var(--text);border-color:#cdd7e6}
+  .srch-hint{margin:10px 0 0;font-size:12.5px;color:var(--muted2);line-height:1.6}
+  .srch-hint b{color:var(--muted);font-weight:700}
+  .srch-res{list-style:none;margin:0;padding:6px;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;
+            background:#fff;border:1px solid var(--line);border-radius:12px;
+            box-shadow:0 12px 32px rgba(15,23,42,.10);max-height:min(60vh,420px);overflow-y:auto;text-align:left}
+  .srch-res a{display:block;padding:9px 11px;border-radius:9px;text-decoration:none;color:var(--text)}
+  .srch-res a:hover,.srch-res a:focus{background:var(--soft);outline:none}
+  .srch-res b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em}
+  .srch-res span{display:block;font-size:12px;color:var(--muted2);margin-top:1px}
+  .srch-none{padding:12px;font-size:13px;color:var(--muted);line-height:1.7}
+  .dim{opacity:.28}
+  .hero-meta{margin:14px 0 0;font-size:12.3px;color:var(--muted2)}
+  .hero-meta i{font-style:normal;color:#cfd5dd;margin:0 7px}
+  @media(max-width:600px){
+    .hero{padding-top:24px}
+    .srch{height:48px;padding:0 12px}
+    .srch input{font-size:14px}
+    .srch-res{max-height:min(52vh,340px)}
+    .hero-meta{font-size:11.8px}
+    .hero-meta i{margin:0 5px}
   }
 
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .search{margin:6px 0 0;position:relative}
-  .srch{display:flex;align-items:center;gap:10px;background:#0f1526;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;transition:border-color .15s ease,box-shadow .15s ease}
-  .srch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,139,255,.14)}
-  .srch .ic{font-size:15px;line-height:1;opacity:.85}
-  .srch input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font:inherit;font-size:15px;padding:2px 0}
-  .srch input::placeholder{color:#7d88a6}
-  .srch input::-webkit-search-cancel-button{-webkit-appearance:none}
-  .srch button{appearance:none;flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:12px;line-height:1}
-  .srch button:hover{color:var(--text);border-color:var(--accent)}
-  .srch-hint{margin:8px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.6}
-  .srch-hint b{color:var(--accent2);font-weight:700}
-  .srch-res{list-style:none;margin:8px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:40;background:#131a2b;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px #000;max-height:min(60vh,430px);overflow-y:auto}
-  .srch-res a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text)}
-  .srch-res a:hover,.srch-res a:focus{background:#1b2440;outline:none}
-  .srch-res b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em}
-  .srch-res span{display:block;font-size:12.4px;color:var(--muted);margin-top:1px}
-  .srch-none{padding:13px;font-size:13px;color:var(--muted);line-height:1.7}
-  .dim{opacity:.26;filter:saturate(.35)}
-  @media (max-width:600px){
-    .srch{padding:10px 12px}
-    .srch input{font-size:14px}
-    .srch-res{position:static;max-height:none;margin-top:8px}
+  /* section heading */
+  .sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 11px}
+  .sec h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  .sec .more{font-size:12.4px;color:var(--muted2);text-decoration:none;white-space:nowrap}
+  @media(max-width:600px){.sec{margin:28px 0 10px}.sec h2{font-size:15px}}
+
+  /* popular cards */
+  .pgrid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:600px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .pcard{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;background:#fff;
+         border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;
+         transition:border-color .15s ease, box-shadow .15s ease}
+  .pcard:hover{border-color:#ccd6e4;box-shadow:var(--shadow)}
+  .pcard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .pico{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--blue-soft);
+        display:grid;place-items:center;font-size:17px;line-height:1}
+  .ptxt{min-width:0}
+  .ptxt b{display:block;font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.32}
+  .ptxt span{display:block;font-size:11.8px;color:var(--muted);margin-top:1px;line-height:1.4}
+  @media(max-width:599px){
+    .pcard{display:block;padding:12px}
+    .pico{width:32px;height:32px;border-radius:9px;font-size:15px;margin-bottom:8px}
+    .ptxt b{font-size:13.2px}
+    .ptxt span{font-size:11.4px}
   }
+
+  /* category tabs */
+  .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
+  @media(max-width:600px){.tabs{flex-wrap:wrap;overflow:visible;row-gap:0}}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;appearance:none;font:inherit;font-size:13.8px;font-weight:600;color:var(--muted);
+       background:none;border:0;border-bottom:2px solid transparent;padding:11px 12px;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+  .tab:hover{color:var(--text)}
+  .tab.is-on{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
+  .tab:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}
+  .panel{padding:4px 0 0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+  .panel[hidden]{display:none}
+  @media(min-width:720px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1000px){.panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .tlink{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 2px;border-bottom:1px solid var(--line2);text-decoration:none}
+  .tlink:hover .tn{color:var(--blue)}
+  .tn{font-size:13.9px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td{font-size:11.8px;color:var(--muted2);margin-left:6px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+  @media(max-width:600px){.tn{font-size:13.4px}.td{font-size:11.4px;max-width:42%}}
+
+  /* quick calculators */
+  .qbox{max-width:640px;border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff}
+  .qtabs{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border-radius:10px;margin:0 0 14px}
+  .qtab{appearance:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;
+        border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+  .qtab.is-on{background:#fff;color:var(--blue);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+  .qrow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+  .qrow label{flex:0 0 92px;font-size:13.5px;color:var(--muted)}
+  .qrow input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;font-weight:700;color:var(--text);background:#fff;
+              border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:right}
+  .qrow input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .qunit{flex:0 0 auto;font-size:12.8px;color:var(--muted2);min-width:26px}
+  .qout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px}
+  .qout span{display:block;font-size:12px;color:var(--muted)}
+  .qout strong{display:block;font-size:16.5px;letter-spacing:-.02em;color:var(--text)}
+  .qnote{margin:10px 0 0;font-size:12.5px;color:var(--muted2)}
+  .qnote a{color:var(--blue)}
+  @media(max-width:520px){
+    .qout{grid-template-columns:1fr}
+    .qrow label{flex-basis:76px;font-size:13px}
+  }
+
+  .qfold{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .qfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px}
+  .qfold>summary::-webkit-details-marker{display:none}
+  .qfold>summary::after{content:"+";margin-left:auto;color:var(--muted2);font-weight:700}
+  .qfold[open]>summary::after{content:"–"}
+  .qfold>summary h2{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .qfold>summary span{font-size:12.5px;color:var(--muted2)}
+  .qfold[open]>summary{border-bottom:1px solid var(--line)}
+  .qfold .qbox{border:0;border-radius:0;max-width:none}
+
+  /* trust */
+  .tgrid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:760px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .tbox{border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;background:#fbfcfe;min-width:0}
+  .tbox h3{margin:0 0 8px;font-size:12.3px;font-weight:700;color:var(--muted2);letter-spacing:.02em}
+  .tbox p{margin:0;font-size:13px;color:#3e4a5b;line-height:1.65}
+  .tbox p+p{margin-top:6px}
+  .tbox dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:0;font-size:12.8px}
+  .tbox dt{color:var(--muted2);white-space:nowrap}
+  .tbox dd{margin:0;color:#3e4a5b;overflow-wrap:anywhere}
+  .tbox a{color:var(--blue);text-decoration:none}
+  .tbox a:hover{text-decoration:underline}
+
+  /* faq */
+  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.8px;font-weight:650}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--muted2);font-weight:600;flex:0 0 auto}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:8px 0 2px;font-size:13px;color:var(--muted);line-height:1.7}
+  .faq a{color:var(--blue);text-decoration:none}
+
+  /* footer */
+  footer{margin-top:42px;border-top:1px solid var(--line);background:#fbfcfe}
+  footer .wrap{padding:24px 20px 32px}
+  .f-top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.02em}
+  .f-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:12.6px;color:var(--muted)}
+  .f-links a{color:var(--muted);text-decoration:none}
+  .f-links a:hover{color:var(--text);text-decoration:underline}
+  .f-copy{margin:14px 0 0;font-size:11.8px;color:var(--muted2);line-height:1.75}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 <script async src="https://rulecalc.io/ga4.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"툴랩 Tools Lab","alternateName":"rulecalc.io","url":"https://rulecalc.io/","inLanguage":"ko-KR","description":"2026년 세법 기준 연말정산 환급금·연봉 실수령액·카드 공제·퇴직금 계산기. 설치와 로그인 없이 브라우저에서 바로 계산합니다.","publisher":{"@type":"Organization","name":"툴랩 Tools Lab","url":"https://rulecalc.io/"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"Tools Lab","alternateName":["툴랩","rulecalc.io"],"url":"https://rulecalc.io/","inLanguage":"ko-KR","description":"2026년 세법 기준 연말정산 환급금·연봉 실수령액·카드 공제·퇴직금 계산기. 설치와 로그인 없이 브라우저에서 바로 계산합니다.","publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연말정산 환급금·연봉 실수령액 무료 계산기","url":"https://rulecalc.io/","description":"로그인·설치 없이 브라우저에서 1분 만에 계산하는 2026년 세법 기준 연말정산, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여 계산기 모음입니다.","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·급여 계산기","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["2026년 귀속 연말정산 환급금 계산","연봉 실수령액 4대보험·소득세 계산","12월 신용카드·체크카드 공제 황금비율","퇴직금·실업급여·연차수당 계산","부동산 취득세·양도소득세 계산","상속세·증여세 계산"],"publisher":{"@type":"Organization","name":"툴랩 Tools Lab","url":"https://rulecalc.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연말정산 환급금·연봉 실수령액 무료 계산기","url":"https://rulecalc.io/","description":"로그인·설치 없이 브라우저에서 1분 만에 계산하는 2026년 세법 기준 연말정산, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여 계산기 모음입니다.","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·급여 계산기","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["2026년 귀속 연말정산 환급금 계산","연봉 실수령액 4대보험·소득세 계산","12월 신용카드·체크카드 공제 황금비율","퇴직금·실업급여·연차수당 계산","부동산 취득세·양도소득세 계산","상속세·증여세 계산"],"publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 연말정산 환급금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 여기에서 신용카드·월세·연금저축·의료비 같은 세액공제를 뺀 뒤 이미 낸 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금, 적으면 추가납부액입니다. 세금체크 KR 연말정산 계산기는 이 순서를 그대로 계산해 2026년 귀속 예상 환급액을 보여줍니다."}},{"@type":"Question","name":"연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 근로소득 간이세액표로 계산한 소득세와 그 10%인 지방소득세가 더해집니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월급이 그보다 높아도 보험료가 더 늘지 않습니다."}},{"@type":"Question","name":"12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 그 다음 기본한도(총급여 7천만원 이하 300만원)가 남아 있어야 합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)을 쓰는 편이 유리합니다. 전통시장·대중교통(40%)은 별도 한도로 계산됩니다."}},{"@type":"Question","name":"계산 결과를 신고에 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 연말정산 환급금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 여기에서 신용카드·월세·연금저축·의료비 같은 세액공제를 뺀 뒤 이미 낸 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금, 적으면 추가납부액입니다. Tools Lab 연말정산 계산기는 이 순서를 그대로 계산해 2026년 귀속 예상 환급액을 보여줍니다."}},{"@type":"Question","name":"연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 근로소득 간이세액표로 계산한 소득세와 그 10%인 지방소득세가 더해집니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월급이 그보다 높아도 보험료가 더 늘지 않습니다."}},{"@type":"Question","name":"12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 그 다음 기본한도(총급여 7천만원 이하 300만원)가 남아 있어야 합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)을 쓰는 편이 유리합니다. 전통시장·대중교통(40%)은 별도 한도로 계산됩니다."}},{"@type":"Question","name":"계산 결과를 신고에 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다."}}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"툴랩 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"한국 세금·급여 계산기","item":"https://rulecalc.io/#tax"},{"@type":"ListItem","position":3,"name":"연말정산 환급금·연봉 실수령액 계산기 2026","item":"https://rulecalc.io/#tax"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools Lab 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"한국 세금·급여 계산기","item":"https://rulecalc.io/#tax"},{"@type":"ListItem","position":3,"name":"연말정산 환급금·연봉 실수령액 계산기 2026","item":"https://rulecalc.io/#tax"}]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>툴랩 <small>Tools Lab</small></a>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">TL</span>Tools Lab <span class="ko">툴랩</span></a>
     <nav class="top" aria-label="주요 도구">
-      <a href="/taxcheck-kr/">세금체크</a>
-      <a href="/redact/">서류 가리기</a>
-      <a href="/pdf-tools/">PDF 도구</a>
-      <a href="/image-compress/">사진 용량·EXIF</a>
-      <a href="/global.html">글로벌</a>
-      <a href="/en/" hreflang="en" lang="en">English</a>
+      <a href="#tax" data-goto-tab="tax">세금 계산기</a>
+      <a href="#file-tools" data-goto-tab="file-tools">PDF·서류</a>
+      <a href="#invest" data-goto-tab="invest">재테크</a>
+      <a href="#global-calc" data-goto-tab="global-calc">해외·B2B</a>
+      <a class="ext" href="/en/" hreflang="en" lang="en">English</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section class="search" id="search" aria-label="도구 검색">
-    <div class="srch">
-      <span class="ic" aria-hidden="true">🔍</span>
-      <input id="srch-input" type="search" autocomplete="off" enterkeyhint="search"
-             placeholder="도구·계산기 검색 — 신분증, PDF, 연봉, 용량, 글로벌"
-             aria-label="도구·계산기 검색" aria-describedby="srch-hint" aria-controls="srch-res">
-      <button type="button" id="srch-clear" hidden aria-label="검색어 지우기">✕</button>
+<main>
+
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <h1 id="hero-h">연말정산·연봉 실수령액 무료 계산기</h1>
+    <p class="lead">설치도 회원가입도 없이, 브라우저에서 바로 계산합니다.</p>
+
+    <div class="search" id="search" aria-label="도구 검색">
+      <div class="srch">
+        <span class="ic" aria-hidden="true">🔍</span>
+        <input id="srch-input" type="search" autocomplete="off" enterkeyhint="search"
+               placeholder="계산기 검색 — 연말정산, 연봉, PDF"
+               aria-label="도구·계산기 검색" aria-describedby="srch-hint" aria-controls="srch-res">
+        <button type="button" id="srch-clear" hidden aria-label="검색어 지우기">✕</button>
+      </div>
+      <p class="srch-hint" id="srch-hint">예: <b>연말정산</b> · <b>연봉</b> · <b>퇴직금</b> · <b>PDF</b> · <b>신분증</b> <span id="srch-status" role="status"></span></p>
+      <ul class="srch-res" id="srch-res" hidden></ul>
     </div>
-    <p class="srch-hint" id="srch-hint">예: <b>신분증</b> · <b>모자이크</b> · <b>PDF</b> · <b>용량</b> · <b>연봉</b> · <b>연말정산</b> · <b>글로벌</b> <span id="srch-status" role="status"></span></p>
-    <ul class="srch-res" id="srch-res" hidden></ul>
+
+    <p class="hero-meta">2026년 세법 기준<i>·</i>입력값 서버 전송 없음<i>·</i>100여 개 계산기</p>
   </section>
 
-  <section class="hero">
-    <span class="badge">2026년 세법 기준 · 설치 없음 · 회원가입 없음</span>
-    <h1>2026 <em>연말정산 환급금·연봉 실수령액</em> 무료 계산기</h1>
-    <p class="lead">
-      총급여와 기납부세액만 넣으면 올해 예상 환급금이, 연봉만 넣으면 4대보험과 소득세를 뺀 월 실수령액이 1분 안에 나옵니다.
-      12월 카드 공제 비율, 퇴직금과 실업급여까지 같은 방식으로 계산합니다.
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="/taxcheck-kr/">연말정산 환급금 계산하기</a>
-      <a class="btn ghost" href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 보기</a>
-      <a class="btn ghost" href="/taxcheck-kr/salary-percentile.html">내 연봉 상위 몇 %?</a>
-      <a class="btn ghost" href="/taxcheck-kr/yearend-risk-check.html">연말정산 환급 1분 진단</a>
-      <a class="btn ghost" href="/pdf-tools/">사진→PDF · PDF 합치기</a>
-    </div>
-    <ul class="trust">
-      <li>2026년 4대보험 요율·간이세액표 반영</li>
-      <li>입력한 금액은 서버로 전송되지 않음</li>
-      <li>앱 설치·로그인 필요 없음</li>
-    </ul>
-  </section>
-
-  <section id="file-tools" aria-labelledby="file-tools-title">
-    <h2 id="file-tools-title" style="margin-top:34px">PDF·사진 파일 도구 — 파일은 서버로 전송되지 않습니다</h2>
-    <p class="sub">사진을 한 통의 PDF로 묶거나, PDF를 합치고 페이지를 정리하고, 제출용 사진 용량을 맞추는 일을 설치 없이 이 브라우저 안에서 끝냅니다.</p>
-
-    <div class="grid three">
-      <a class="card" href="/pdf-tools/" data-keywords="pdf, 이미지 pdf 변환, 사진 pdf, pdf 합치기, pdf 병합, 나누기, 페이지 삭제, 순서 변경, 스캔, 서류">
-        <div class="ico" aria-hidden="true">📄</div>
-        <span class="tag">PDF 도구 · 사진→PDF · 병합·페이지 정리</span>
-        <h3>이미지 PDF 변환 · PDF 합치기·나누기</h3>
-        <p>JPG·PNG 사진을 끌어다 놓으면 놓은 순서대로 A4 PDF 한 통이 되고, PDF를 넣으면 합치기·페이지 삭제·순서 바꾸기가 됩니다. 스캔본이나 서류를 한 파일로 내야 할 때 씁니다. 파일은 어디에도 업로드되지 않고 브라우저 안에서만 처리됩니다.</p>
-        <span class="go">PDF 도구 열기 →</span>
+  <section class="wrap" aria-labelledby="pop-h">
+    <div class="sec"><h2 id="pop-h">많이 찾는 계산기</h2></div>
+    <div class="pgrid">
+      <a class="pcard" href="/taxcheck-kr/" data-keywords="연말정산 환급 환급금 13월의 월급 종합소득세">
+        <span class="pico" aria-hidden="true">🧾</span>
+        <span class="ptxt"><b>연말정산 환급금</b><span>환급액 1분 계산</span></span>
       </a>
-
-      <a class="card" href="/image-compress/" data-keywords="사진 용량 줄이기, 압축, 이미지 500kb, 1mb, exif, 위치정보, gps, 삭제">
-        <div class="ico" aria-hidden="true">🖼️</div>
-        <span class="tag">사진 용량 · EXIF 위치정보</span>
-        <h3>사진 용량 줄이기 · GPS 위치정보 삭제</h3>
-        <p>500KB·1MB 같은 제한에 맞춰 사진을 다시 인코딩하고, 저장할 때 촬영 위치(GPS)와 기기 정보(EXIF)를 함께 지웁니다. 관공서·지원서 양식이 요구하는 용량에 맞출 때 씁니다.</p>
-        <span class="go">사진 줄이기 →</span>
+      <a class="pcard" href="/taxcheck-kr/annual-salary-net-pay-calculator.html" data-keywords="연봉 월급 실수령액 4대보험 국민연금 건강보험">
+        <span class="pico" aria-hidden="true">💰</span>
+        <span class="ptxt"><b>연봉 실수령액</b><span>4대보험·세금 제외</span></span>
       </a>
-
-      <a class="card" href="/redact/" data-keywords="신분증 가리기, 모자이크, 주민등록번호, 통장사본, 계좌, 워터마크, 마스킹, 개인정보">
-        <div class="ico" aria-hidden="true">🖊️</div>
-        <span class="tag">제출용 가리기 · 워터마크</span>
-        <h3>신분증·통장사본 가리기 &amp; 제출용 워터마크</h3>
-        <p>주민등록번호·계좌번호·주소를 칠해 가리고 “제출용” 워터마크를 넣어 PNG·JPG로 저장합니다. 서류를 PDF로 만들기 전 단계에서 함께 쓰면 좋습니다.</p>
-        <span class="go">서류 가리기 →</span>
+      <a class="pcard" href="/taxcheck-kr/salary-percentile.html" data-keywords="연봉 상위 백분위 또래 비교 순위">
+        <span class="pico" aria-hidden="true">📊</span>
+        <span class="ptxt"><b>내 연봉 상위 %</b><span>연봉 백분위</span></span>
+      </a>
+      <a class="pcard" href="/taxcheck-kr/33-percent-refund-calculator.html" data-keywords="3.3% 프리랜서 사업소득 종합소득세 원천징수 환급">
+        <span class="pico" aria-hidden="true">🧮</span>
+        <span class="ptxt"><b>3.3% 프리랜서</b><span>5월 환급액</span></span>
+      </a>
+      <a class="pcard" href="/taxcheck-kr/severance-unemployment-calculator.html" data-keywords="퇴직금 실업급여 구직급여 연차수당 퇴사 이직">
+        <span class="pico" aria-hidden="true">📄</span>
+        <span class="ptxt"><b>퇴직금·실업급여</b><span>퇴사 전 정산</span></span>
+      </a>
+      <a class="pcard" href="/redact/" data-keywords="신분증 가리기 모자이크 주민등록번호 통장사본 계좌 워터마크 개인정보">
+        <span class="pico" aria-hidden="true">🖊️</span>
+        <span class="ptxt"><b>개인정보 가리기</b><span>신분증·통장</span></span>
+      </a>
+      <a class="pcard" href="/pdf-tools/" data-keywords="pdf 이미지 사진 합치기 병합 페이지 삭제 순서 변환 스캔">
+        <span class="pico" aria-hidden="true">📎</span>
+        <span class="ptxt"><b>PDF·사진 변환</b><span>사진→PDF, 병합</span></span>
+      </a>
+      <a class="pcard" href="/chart-challenge/" data-keywords="차트 아케이드 모의투자 투자 감각 주식 복리 재테크 시뮬레이터">
+        <span class="pico" aria-hidden="true">📈</span>
+        <span class="ptxt"><b>차트 아케이드</b><span>10년 모의투자</span></span>
       </a>
     </div>
   </section>
 
-  <section id="quick" aria-labelledby="quick-title">
-    <h2 id="quick-title" style="margin-top:24px">바로 계산해 보기</h2>
-    <p class="sub">탭을 고르고 숫자만 바꾸면 결과가 즉시 바뀝니다. 모든 계산은 이 브라우저 안에서만 이뤄집니다.</p>
+  <section class="wrap" aria-labelledby="all-h">
+    <div class="sec"><h2 id="all-h">전체 도구</h2></div>
 
-    <div class="qc">
-      <div class="qc-tabs" role="tablist" aria-label="빠른 계산기 선택">
-        <button type="button" class="qc-tab is-on" role="tab" id="qc-tab-wage" aria-selected="true" aria-controls="qc-panel-wage">시급 ↔ 월급</button>
-        <button type="button" class="qc-tab" role="tab" id="qc-tab-pct" aria-selected="false" aria-controls="qc-panel-pct">퍼센트 증감</button>
-        <button type="button" class="qc-tab" role="tab" id="qc-tab-margin" aria-selected="false" aria-controls="qc-panel-margin">마진율</button>
+    <div class="tabs" role="tablist" aria-label="도구 카테고리">
+      <button type="button" class="tab is-on" role="tab" id="tab-tax" aria-selected="true" aria-controls="tax" data-tab="tax">세금·연말정산</button>
+      <button type="button" class="tab" role="tab" id="tab-salary" aria-selected="false" aria-controls="salary" data-tab="salary">연봉·퇴직금</button>
+      <button type="button" class="tab" role="tab" id="tab-file-tools" aria-selected="false" aria-controls="file-tools" data-tab="file-tools">파일·보안</button>
+      <button type="button" class="tab" role="tab" id="tab-invest" aria-selected="false" aria-controls="invest" data-tab="invest">재테크·차트</button>
+      <button type="button" class="tab" role="tab" id="tab-global-calc" aria-selected="false" aria-controls="global-calc" data-tab="global-calc">해외·B2B</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="tax" aria-labelledby="tab-tax" tabindex="0">
+      <a class="tlink" href="/taxcheck-kr/"><span class="tn">연말정산 환급금 계산기</span><span class="td">2026년 귀속</span></a>
+      <a class="tlink" href="/taxcheck-kr/yearend-card-golden-ratio.html"><span class="tn">12월 카드 황금비율</span><span class="td">신용 15%·체크 30%</span></a>
+      <a class="tlink" href="/taxcheck-kr/card-deduction-calculator.html"><span class="tn">신용카드 소득공제</span><span class="td">25% 문턱·한도</span></a>
+      <a class="tlink" href="/taxcheck-kr/yearend-refund-calculator.html"><span class="tn">13월의 월급 지급 시기</span><span class="td">환급액·입금일</span></a>
+      <a class="tlink" href="/taxcheck-kr/medical-expense-deduction.html"><span class="tn">의료비 세액공제</span><span class="td">3% 문턱</span></a>
+      <a class="tlink" href="/taxcheck-kr/yearend-tax-credit-guide.html"><span class="tn">월세·카드 공제</span><span class="td">월세 17%·15%</span></a>
+      <a class="tlink" href="/taxcheck-kr/midyear-joiner-yearend.html"><span class="tn">중도입사자 연말정산</span><span class="td">전 직장 합산</span></a>
+      <a class="tlink" href="/taxcheck-kr/salary-5000-yearend.html"><span class="tn">총급여 5,000만원</span><span class="td">구간별 시뮬레이션</span></a>
+      <a class="tlink" href="/taxcheck-kr/checklist-yearend.html"><span class="tn">연말정산 체크리스트</span><span class="td">제출 서류 22개</span></a>
+      <a class="tlink" href="/taxcheck-kr/checklist-contract.html"><span class="tn">계약서 체크리스트</span><span class="td">등기부·특약</span></a>
+      <a class="tlink" href="/taxcheck-kr/real-estate-tax-calculator.html"><span class="tn">부동산 취득세·양도세</span><span class="td">생애최초·장기보유</span></a>
+      <a class="tlink" href="/taxcheck-kr/inheritance-gift-tax-calculator.html"><span class="tn">상속세·증여세</span><span class="td">배우자·혼인공제</span></a>
+      <a class="tlink" href="/taxcheck-kr/side-job.html"><span class="tn">N잡러 부가세</span><span class="td">간이 vs 일반</span></a>
+      <a class="tlink" href="/taxcheck-kr/margin.html"><span class="tn">셀러 마진</span><span class="td">쿠팡·스마트스토어</span></a>
+      <a class="tlink" href="/taxcheck-kr/creator.html"><span class="tn">크리에이터 실수령</span><span class="td">애드센스·쿠팡</span></a>
+      <a class="tlink" href="/taxcheck-kr/about.html"><span class="tn">세금 계산기 적용 기준</span><span class="td">법령·요율 출처</span></a>
+    </div>
+
+    <div class="panel" role="tabpanel" id="salary" aria-labelledby="tab-salary" tabindex="0" hidden>
+      <a class="tlink" href="/taxcheck-kr/annual-salary-net-pay-calculator.html"><span class="tn">연봉 실수령액</span><span class="td">2026 vs 2027 요율</span></a>
+      <a class="tlink" href="/taxcheck-kr/salary-percentile.html"><span class="tn">내 연봉 상위 몇 %</span><span class="td">또래·전체 비교</span></a>
+      <a class="tlink" href="/taxcheck-kr/yearend-risk-check.html"><span class="tn">연말정산 환급 1분 진단</span><span class="td">토해낼 위험 점검</span></a>
+      <a class="tlink" href="/taxcheck-kr/severance-unemployment-calculator.html"><span class="tn">퇴직금·실업급여·연차수당</span><span class="td">한 번에 계산</span></a>
+      <a class="tlink" href="/taxcheck-kr/33-percent-refund-calculator.html"><span class="tn">3.3% 프리랜서 환급</span><span class="td">5월 종합소득세</span></a>
+      <a class="tlink" href="/taxcheck-kr/freelancer-bookkeeping-vs-expense-rate.html"><span class="tn">경비율 vs 간편장부</span><span class="td">장부 판단</span></a>
+      <a class="tlink" href="/quickcalc/"><span class="tn">시급 ↔ 월급 계산</span><span class="td">빠른 환산</span></a>
+    </div>
+
+    <div class="panel" role="tabpanel" id="file-tools" aria-labelledby="tab-file-tools" tabindex="0" hidden>
+      <a class="tlink" href="/redact/"><span class="tn">서류 가리기·워터마크</span><span class="td">주민번호·계좌</span></a>
+      <a class="tlink" href="/redact/en.html"><span class="tn">Redact &amp; watermark</span><span class="td">English</span></a>
+      <a class="tlink" href="/pdf-tools/"><span class="tn">이미지 PDF·PDF 합치기</span><span class="td">병합·페이지 정리</span></a>
+      <a class="tlink" href="/pdf-tools/en.html"><span class="tn">Images to PDF · Merge</span><span class="td">English</span></a>
+      <a class="tlink" href="/image-compress/"><span class="tn">사진 용량 줄이기</span><span class="td">500KB·1MB 맞춤</span></a>
+      <a class="tlink" href="/image-compress/en.html"><span class="tn">Compress photos · EXIF</span><span class="td">English</span></a>
+      <a class="tlink" href="/shortsafe/"><span class="tn">ShortSafe 세이프존</span><span class="td">쇼츠·릴스 안전영역</span></a>
+      <a class="tlink" href="/voiceready/"><span class="tn">VoiceReady</span><span class="td">AI 보이스 대본</span></a>
+      <a class="tlink" href="/thumbcheck/"><span class="tn">ThumbCheck</span><span class="td">썸네일 점검</span></a>
+    </div>
+
+    <div class="panel" role="tabpanel" id="invest" aria-labelledby="tab-invest" tabindex="0" hidden>
+      <a class="tlink" href="/chart-challenge/"><span class="tn">차트 아케이드</span><span class="td">10년 모의투자</span></a>
+      <a class="tlink" href="/chart-challenge/compound.html"><span class="tn">복리·수익률 계산기</span><span class="td">CAGR·10년</span></a>
+      <a class="tlink" href="/microcalc/youtube-rpm-calculator.html"><span class="tn">MicroCalc 유튜브 수익</span><span class="td">RPM·틱톡·Etsy</span></a>
+      <a class="tlink" href="/aicalc/"><span class="tn">AI Calc Lab</span><span class="td">AI 크레딧·API 원가</span></a>
+    </div>
+
+    <div class="panel" role="tabpanel" id="global-calc" aria-labelledby="tab-global-calc" tabindex="0" hidden>
+      <a class="tlink" href="/global.html"><span class="tn">글로벌 도구 모음</span><span class="td">국가별 계산기 전체</span></a>
+      <a class="tlink" href="/en/" hreflang="en" lang="en"><span class="tn">Tools Lab English</span><span class="td">English hub</span></a>
+      <a class="tlink" href="/b2b-calc/"><span class="tn">B2B 계산기</span><span class="td">급여·오버타임·EOR</span></a>
+      <a class="tlink" href="/2026-freelance-tax-index.html"><span class="tn">프리랜서 세금 7개국</span><span class="td">한국·미국·일본</span></a>
+      <a class="tlink" href="/de-rechner/"><span class="tn">독일 Brutto-Netto</span><span class="td">근로소득·Minijob</span></a>
+      <a class="tlink" href="/es-calc/"><span class="tn">스페인 계산기</span><span class="td">IVA·자영업자</span></a>
+      <a class="tlink" href="/fr-calc/"><span class="tn">프랑스 계산기</span><span class="td">LMNP·거래세</span></a>
+      <a class="tlink" href="/jp-calc/"><span class="tn">일본 계산기</span><span class="td">후루사토·상속등기</span></a>
+      <a class="tlink" href="/pl-ksef/"><span class="tn">폴란드 KSeF 2.0</span><span class="td">전자세금계산서</span></a>
+      <a class="tlink" href="/eu-trade-calc/"><span class="tn">EU 무역 CBAM·EUDR</span><span class="td">탄소·산림규제</span></a>
+      <a class="tlink" href="/cz-calc/"><span class="tn">체코 계산기</span><span class="td">DPH·자영업자</span></a>
+      <a class="tlink" href="/data/"><span class="tn">오픈 데이터</span><span class="td">2026 글로벌 세율</span></a>
+    </div>
+  </section>
+
+  <section class="wrap" id="quick" aria-labelledby="quick-h">
+    <details class="qfold">
+      <summary><h2 id="quick-h">빠른 계산기</h2><span>시급↔월급 · 퍼센트 증감 · 마진율을 바로 계산</span></summary>
+    <div class="qbox">
+      <div class="qtabs" role="tablist" aria-label="빠른 계산기 선택">
+        <button type="button" class="qtab is-on" role="tab" id="qc-tab-wage" aria-selected="true" aria-controls="qc-panel-wage">시급 ↔ 월급</button>
+        <button type="button" class="qtab" role="tab" id="qc-tab-pct" aria-selected="false" aria-controls="qc-panel-pct">퍼센트 증감</button>
+        <button type="button" class="qtab" role="tab" id="qc-tab-margin" aria-selected="false" aria-controls="qc-panel-margin">마진율</button>
       </div>
 
-      <div class="qc-body">
-        <div class="qc-panel" id="qc-panel-wage" role="tabpanel" aria-labelledby="qc-tab-wage">
-          <div class="qc-row">
-            <label for="qc-rate">시급</label>
-            <input id="qc-rate" type="text" inputmode="numeric" value="12,000" aria-label="시급(원)">
-            <span class="qc-unit">원</span>
-          </div>
-          <div class="qc-row">
-            <label for="qc-week">주 근무시간</label>
-            <input id="qc-week" type="text" inputmode="numeric" value="40" aria-label="주 근무시간">
-            <span class="qc-unit">시간</span>
-          </div>
-          <div class="qc-out" aria-live="polite">
-            <div><span>월 환산 (세전)</span><strong id="qc-wage-month">2,080,000원</strong></div>
-            <div><span>연 환산 (세전)</span><strong id="qc-wage-year">24,960,000원</strong></div>
-          </div>
-          <p class="qc-note">주 40시간 × 52주 ÷ 12개월로 계산합니다. 주휴수당·4대보험·소득세는 빠지기 전 금액이며, 실제 수령액은 <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 확인하세요.</p>
+      <div class="qc-panel" id="qc-panel-wage" role="tabpanel" aria-labelledby="qc-tab-wage">
+        <div class="qrow">
+          <label for="qc-rate">시급</label>
+          <input id="qc-rate" type="text" inputmode="numeric" value="12,000" aria-label="시급(원)">
+          <span class="qunit">원</span>
         </div>
-
-        <div class="qc-panel" id="qc-panel-pct" role="tabpanel" aria-labelledby="qc-tab-pct" hidden>
-          <div class="qc-row">
-            <label for="qc-a">기준값</label>
-            <input id="qc-a" type="text" inputmode="decimal" value="1,000" aria-label="기준값">
-          </div>
-          <div class="qc-row">
-            <label for="qc-b">비교값</label>
-            <input id="qc-b" type="text" inputmode="decimal" value="1,250" aria-label="비교값">
-          </div>
-          <div class="qc-out" aria-live="polite">
-            <div><span>증감률</span><strong id="qc-pct-rate">+25.0%</strong></div>
-            <div><span>차이</span><strong id="qc-pct-diff">+250</strong></div>
-          </div>
-          <p class="qc-note">매출·광고비·단가가 얼마나 늘었는지 볼 때 씁니다. 기준값이 0이면 증감률은 계산하지 않습니다.</p>
+        <div class="qrow">
+          <label for="qc-week">주 근무시간</label>
+          <input id="qc-week" type="text" inputmode="numeric" value="40" aria-label="주 근무시간">
+          <span class="qunit">시간</span>
         </div>
-
-        <div class="qc-panel" id="qc-panel-margin" role="tabpanel" aria-labelledby="qc-tab-margin" hidden>
-          <div class="qc-row">
-            <label for="qc-cost">원가</label>
-            <input id="qc-cost" type="text" inputmode="numeric" value="8,000" aria-label="원가">
-            <span class="qc-unit">원</span>
-          </div>
-          <div class="qc-row">
-            <label for="qc-price">판매가</label>
-            <input id="qc-price" type="text" inputmode="numeric" value="12,000" aria-label="판매가">
-            <span class="qc-unit">원</span>
-          </div>
-          <div class="qc-out" aria-live="polite">
-            <div><span>마진액</span><strong id="qc-mg-amount">4,000원</strong></div>
-            <div><span>마진율 / 마크업</span><strong id="qc-mg-rate">33.3% / 50.0%</strong></div>
-          </div>
-          <p class="qc-note">마진율은 판매가 대비, 마크업은 원가 대비 비율입니다. 수수료·배송비를 넣은 실제 마진은 <a href="/taxcheck-kr/margin.html">셀러 마진 계산기</a>에서 확인하세요.</p>
+        <div class="qout" aria-live="polite">
+          <div><span>월 환산 (세전)</span><strong id="qc-wage-month">2,080,000원</strong></div>
+          <div><span>연 환산 (세전)</span><strong id="qc-wage-year">24,960,000원</strong></div>
         </div>
+        <p class="qnote">주 40시간 × 52주 ÷ 12개월. 주휴수당·4대보험은 빠지기 전 금액이며, 실제 수령액은 <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 확인하세요.</p>
+      </div>
+
+      <div class="qc-panel" id="qc-panel-pct" role="tabpanel" aria-labelledby="qc-tab-pct" hidden>
+        <div class="qrow">
+          <label for="qc-a">기준값</label>
+          <input id="qc-a" type="text" inputmode="decimal" value="1,000" aria-label="기준값">
+        </div>
+        <div class="qrow">
+          <label for="qc-b">비교값</label>
+          <input id="qc-b" type="text" inputmode="decimal" value="1,250" aria-label="비교값">
+        </div>
+        <div class="qout" aria-live="polite">
+          <div><span>증감률</span><strong id="qc-pct-rate">+25.0%</strong></div>
+          <div><span>차이</span><strong id="qc-pct-diff">+250</strong></div>
+        </div>
+        <p class="qnote">매출·광고비·단가가 얼마나 늘었는지 볼 때 씁니다. 기준값이 0이면 증감률은 계산하지 않습니다.</p>
+      </div>
+
+      <div class="qc-panel" id="qc-panel-margin" role="tabpanel" aria-labelledby="qc-tab-margin" hidden>
+        <div class="qrow">
+          <label for="qc-cost">원가</label>
+          <input id="qc-cost" type="text" inputmode="numeric" value="8,000" aria-label="원가">
+          <span class="qunit">원</span>
+        </div>
+        <div class="qrow">
+          <label for="qc-price">판매가</label>
+          <input id="qc-price" type="text" inputmode="numeric" value="12,000" aria-label="판매가">
+          <span class="qunit">원</span>
+        </div>
+        <div class="qout" aria-live="polite">
+          <div><span>마진액</span><strong id="qc-mg-amount">4,000원</strong></div>
+          <div><span>마진율 / 마크업</span><strong id="qc-mg-rate">33.3% / 50.0%</strong></div>
+        </div>
+        <p class="qnote">마진율은 판매가 대비, 마크업은 원가 대비 비율입니다. 수수료·배송비까지 넣은 마진은 <a href="/taxcheck-kr/margin.html">셀러 마진 계산기</a>에서 확인하세요.</p>
+      </div>
+    </div>
+    </details>
+  </section>
+
+  <section class="wrap" id="trust" aria-labelledby="trust-h">
+    <div class="sec"><h2 id="trust-h">사이트 정보</h2><span class="more">최종 업데이트 2026-12-14</span></div>
+    <div class="tgrid">
+      <div class="tbox">
+        <h3>운영 주체</h3>
+        <dl>
+          <dt>상호</dt><dd>아뜰리에랩 (Atelier Lab)</dd>
+          <dt>브랜드</dt><dd>Tools Lab · rulecalc.io</dd>
+          <dt>대표</dt><dd>유기현</dd>
+          <dt>사업자</dt><dd>583-20-02461</dd>
+          <dt>문의</dt><dd><a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a></dd>
+        </dl>
+        <p style="margin-top:8px"><a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/terms.html">이용약관</a></p>
+      </div>
+      <div class="tbox">
+        <h3>데이터 처리</h3>
+        <p><b>입력값·파일은 서버로 전송되지 않습니다.</b> 모든 계산과 사진·PDF 변환은 방문자의 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다.</p>
+        <p>회원가입·로그인·결제 정보를 요구하지 않습니다. 운영 비용은 페이지에 표시되는 광고로 충당합니다.</p>
+      </div>
+      <div class="tbox">
+        <h3>계산 기준</h3>
+        <p>2026년 귀속 세법과 2026년 12월 요율표를 반영했고, 2027년 요율이 확정된 항목은 함께 비교할 수 있습니다.</p>
+        <p>법령·요율이 바뀌면 페이지의 적용 기준일과 계산식을 갱신합니다. 계산 근거와 출처는 각 계산기 화면에 표시합니다.</p>
       </div>
     </div>
   </section>
 
-  <section id="tax" aria-labelledby="tax-title">
-    <h2 id="tax-title">연말정산·연봉·퇴직·부동산 대표 계산기</h2>
-    <p class="sub">세금체크 KR의 계산기는 모두 2026년 기준 세법과 요율을 쓰고, 화면마다 적용한 공제와 한도를 함께 보여줍니다.</p>
-
-    <div class="grid three">
-      <a class="card" href="/taxcheck-kr/" data-keywords="연말정산, 환급, 환급금, 13월의 월급, 종합소득세, 원천징수">
-        <div class="ico" aria-hidden="true">🧾</div>
-        <span class="tag">세금체크 KR · 연말정산</span>
-        <h3>연말정산 환급금 계산기 (2026년 귀속)</h3>
-        <p>총급여와 기납부세액, 신용카드·월세·연금저축 납입액만 넣으면 근로소득공제와 카드·월세·연금 세액공제를 반영해 예상 환급액 또는 추가납부액을 보여줍니다. 2027년 1~2월 정산 기준입니다.</p>
-        <span class="go">환급금 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/annual-salary-net-pay-calculator.html" data-keywords="연봉, 월급, 실수령액, 4대보험, 국민연금, 건강보험">
-        <div class="ico" aria-hidden="true">💰</div>
-        <span class="tag">급여 · 4대보험</span>
-        <h3>연봉 실수령액 2026 (2027년 요율 비교)</h3>
-        <p>연봉과 비과세 식대 20만원, 부양가족 수만 넣으면 2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 0.9448%·고용보험 0.9%)과 간이세액표로 월 실수령액을 계산합니다. 2027년 요율과 나란히 비교할 수도 있습니다.</p>
-        <span class="go">실수령액 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/yearend-card-golden-ratio.html" data-keywords="12월, 카드, 신용카드, 체크카드, 소득공제, 황금비율, 연말정산">
-        <div class="ico" aria-hidden="true">💳</div>
-        <span class="tag">12월 · 카드 공제</span>
-        <h3>12월 카드 황금비율 계산기</h3>
-        <p>총급여 25% 문턱을 넘겼는지 확인하고, 남은 12월에 신용카드(15%)·체크카드·현금영수증(30%)·전통시장·대중교통(40%) 가운데 어디에 얼마를 써야 소득공제가 가장 커지는지 계산합니다.</p>
-        <span class="go">황금비율 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/severance-unemployment-calculator.html" data-keywords="퇴직금, 실업급여, 구직급여, 연차수당, 퇴사, 이직">
-        <div class="ico" aria-hidden="true">📄</div>
-        <span class="tag">퇴직 · 실업급여 · 연차수당</span>
-        <h3>퇴직금·실업급여·연차수당 계산기</h3>
-        <p>평균임금과 근속연수로 퇴직금을, 이직 전 평균임금과 고용보험 가입기간으로 구직급여(일 하한 68,480원)를, 미사용 연차로 연차수당을 한 번에 계산합니다. 퇴사·이직 전에 미리 확인하세요.</p>
-        <span class="go">퇴직 정산 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/real-estate-tax-calculator.html" data-keywords="부동산, 취득세, 양도세, 양도소득세, 중개보수, 장기보유특별공제">
-        <div class="ico" aria-hidden="true">🏠</div>
-        <span class="tag">부동산 · 취득·양도세</span>
-        <h3>부동산 취득세·양도소득세 계산기</h3>
-        <p>살 때의 취득세·지방교육세·농어촌특별세(생애최초 감면 포함)와 팔 때의 양도소득세(12억 비과세·고가주택 안분·장기보유특별공제·다주택 중과 2026~2029년 비교), 중개보수를 한 화면에서 계산합니다.</p>
-        <span class="go">부동산 세금 계산하기 →</span>
-      </a>
-
-      <a class="card" href="/taxcheck-kr/inheritance-gift-tax-calculator.html" data-keywords="상속세, 증여세, 배우자공제, 혼인공제, 출산공제, 사전증여">
-        <div class="ico" aria-hidden="true">📜</div>
-        <span class="tag">상속 · 증여세</span>
-        <h3>상속세·증여세 계산기</h3>
-        <p>배우자공제 5억~30억, 혼인·출산 공제 1억, 10년간 증여 합산과 5단계 세율로 상속·증여세를 계산합니다. 증여 시점을 바꾸면 세액이 얼마나 달라지는지도 비교할 수 있습니다.</p>
-        <span class="go">상속·증여세 계산하기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="more-tax" aria-labelledby="more-tax-title">
-    <h2 id="more-tax-title">상황별 세금 계산기 — 내 경우에 맞는 것부터</h2>
-    <p class="sub">대표 계산기로 갈래를 잡았다면, 아래에서 내 상황에 맞는 계산기로 바로 들어가세요.</p>
-
-    <ul class="chips">
-      <li><a href="/taxcheck-kr/yearend-refund-calculator.html">13월의 월급 <small>환급금·지급 시기</small></a></li>
-      <li><a href="/taxcheck-kr/card-deduction-calculator.html">신용카드 소득공제 <small>25% 문턱·한도</small></a></li>
-      <li><a href="/taxcheck-kr/medical-expense-deduction.html">의료비 세액공제 <small>3% 문턱·700만원</small></a></li>
-      <li><a href="/taxcheck-kr/midyear-joiner-yearend.html">중도입사자 연말정산 <small>전 직장 합산</small></a></li>
-      <li><a href="/taxcheck-kr/salary-5000-yearend.html">총급여 5,000만원 <small>환급액 시뮬레이션</small></a></li>
-      <li><a href="/taxcheck-kr/yearend-tax-credit-guide.html">월세·카드 공제 <small>얼마 돌려받나</small></a></li>
-      <li><a href="/taxcheck-kr/33-percent-refund-calculator.html">3.3% 프리랜서 <small>5월 종합소득세</small></a></li>
-      <li><a href="/taxcheck-kr/freelancer-bookkeeping-vs-expense-rate.html">경비율 vs 간편장부 <small>프리랜서 세금</small></a></li>
-      <li><a href="/taxcheck-kr/side-job.html">N잡러 부가세 <small>간이 vs 일반</small></a></li>
-      <li><a href="/taxcheck-kr/creator.html">크리에이터 실수령 <small>애드센스·쿠팡</small></a></li>
-      <li><a href="/taxcheck-kr/margin.html">셀러 마진 <small>쿠팡·스마트스토어</small></a></li>
-    </ul>
-  </section>
-
-  <section id="invest" aria-labelledby="invest-title">
-    <h2 id="invest-title">재테크·복리 시뮬레이터</h2>
-    <p class="sub">세금과 급여를 정리했다면, 남는 돈이 10년 뒤 얼마가 되는지 숫자와 감각으로 함께 확인해 보세요.</p>
-
-    <div class="grid">
-      <a class="card" href="/chart-challenge/" data-keywords="차트 아케이드, 모의투자, 투자 감각, 타임머신, 1주, 몇 주, 주식, 재테크, 복리, 시뮬레이터, 챌린지, 게임">
-        <div class="ico" aria-hidden="true">📈</div>
-        <span class="tag">10년 모의투자 챌린지 · 무료 · 교육용</span>
-        <h3>차트 아케이드 — 10년 모의투자 챌린지</h3>
-        <p>2011년으로 돌아가 100만 원으로 시작합니다. 매년 2분 동안 1주당 가격만 보고 몇 주를 살지 고르면, 2020년까지 실제 주가 흐름이 그대로 이어집니다. 이름을 가린 6종목과 AI 라이벌 3명을 상대로 겨루며 복리가 얼마나 크게 작용하는지 감각으로 익히는 투자 시뮬레이터입니다. 설치·회원가입 없이 브라우저에서 바로 시작합니다.</p>
-        <span class="go">차트 아케이드 시작 →</span>
-      </a>
-
-      <a class="card" href="/chart-challenge/compound.html" data-keywords="복리 계산기, 수익률, CAGR, 적립식, 투자, 재테크, 10년, 원금, 납입">
-        <div class="ico" aria-hidden="true">🧮</div>
-        <span class="tag">복리 · 수익률 계산</span>
-        <h3>복리·수익률 계산기 (CAGR)</h3>
-        <p>초기 투자금과 매년 추가 납입액, 연 수익률, 기간을 넣으면 10년 뒤 최종 금액과 총 수익, 연평균 복리수익률(CAGR)이 바로 나옵니다. 반대로 시작 금액과 최종 금액을 넣어 실제 수익률을 역산할 수도 있습니다.</p>
-        <span class="go">복리 계산하기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="when" aria-labelledby="when-title">
-    <h2 id="when-title">12월과 2월, 이 순서로 쓰면 됩니다</h2>
-    <p class="sub">연말정산은 12월에 조정하고, 2월에 확정됩니다. 순서만 알면 놓치는 공제가 줄어듭니다.</p>
-
-    <div class="cols">
-      <div class="panel">
-        <h3>한 해 세금 일정</h3>
-        <ol class="steps">
-          <li><strong>12월 — 카드·연금저축·월세 조정</strong><br>총급여 25% 문턱을 넘겼는지 보고 남은 달의 결제 수단을 정합니다. <a href="/taxcheck-kr/yearend-card-golden-ratio.html">12월 카드 황금비율 계산기</a>로 확인하세요.</li>
-          <li><strong>1~2월 — 회사에 제출하는 연말정산</strong><br>총급여·기납부세액과 공제 항목을 넣어 환급액을 미리 계산합니다. <a href="/taxcheck-kr/">연말정산 환급금 계산기</a>가 같은 순서로 계산합니다.</li>
-          <li><strong>2월 말~3월 — 입금 확인</strong><br>회사가 정산을 마치면 환급금이 급여 계좌로 들어옵니다. 금액이 예상과 다르면 공제 누락을 먼저 확인하세요.</li>
-        </ol>
-      </div>
-
-      <div class="panel">
-        <h3>2026년에 달라진 것</h3>
-        <ul class="facts">
-          <li><b>국민연금 9.5%</b>(근로자 4.75%) — 2025년 9%에서 인상, 2033년까지 매년 0.5%p씩 오릅니다.</li>
-          <li><b>건강보험 7.19% · 장기요양 0.9448%</b> — 같은 연봉이라도 지난해보다 4대보험이 조금 더 빠집니다.</li>
-          <li><b>국민연금 기준소득월액 상한 659만원</b>(2026년 7월~2027년 6월) — 월급이 이보다 높아도 연금 보험료는 더 늘지 않습니다.</li>
-          <li><b>다주택 양도세 중과 재개</b> — 유예가 2026년 5월 9일 끝났고, 2026년 양도분은 12월 2일 통과한 개정안에 따라 완화 세율이 적용됩니다.</li>
-          <li><b>전통시장·대중교통 40% 공제</b> — 2026년 사용분까지 적용됩니다(별도 한도 연 300만원).</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">자주 묻는 질문</h2>
+  <section class="wrap faq" id="faq" aria-labelledby="faq-h">
+    <div class="sec"><h2 id="faq-h">자주 묻는 질문</h2></div>
 
     <details>
       <summary>2026년 연말정산 환급금은 어떻게 계산하나요?</summary>
-      <p>총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 여기에서 신용카드·월세·연금저축·의료비 같은 세액공제를 뺀 뒤 이미 낸 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금, 적으면 추가납부액입니다. <a href="/taxcheck-kr/">세금체크 KR 연말정산 계산기</a>는 이 순서를 그대로 계산해 2026년 귀속 예상 환급액을 보여줍니다.</p>
+      <p>총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 신용카드·월세·연금저축·의료비 같은 세액공제를 빼고 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금입니다. <a href="/taxcheck-kr/">연말정산 계산기</a>가 같은 순서로 계산합니다.</p>
     </details>
 
     <details>
       <summary>연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?</summary>
-      <p>2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 근로소득 간이세액표로 계산한 소득세와 그 10%인 지방소득세가 더해집니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월급이 그보다 높아도 보험료가 더 늘지 않습니다. <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 연봉과 부양가족 수를 넣어 직접 확인할 수 있습니다.</p>
+      <p>2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 간이세액표 기준 소득세와 그 10%의 지방소득세가 더해집니다. <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 직접 확인할 수 있습니다.</p>
     </details>
 
     <details>
       <summary>12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?</summary>
-      <p>먼저 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 그 다음 기본한도(총급여 7천만원 이하 300만원)가 남아 있어야 합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)을 쓰는 편이 유리합니다. 전통시장·대중교통(40%)은 별도 한도로 계산됩니다.</p>
+      <p>카드·현금영수증 사용액이 총급여의 25%를 넘어야 하고 기본한도가 남아 있어야 합니다. 문턱까지는 신용카드(15%)로, 넘은 뒤에는 체크카드·현금영수증(30%)으로 채우는 편이 유리합니다. <a href="/taxcheck-kr/yearend-card-golden-ratio.html">12월 카드 황금비율 계산기</a>로 확인하세요.</p>
     </details>
 
     <details>
       <summary>계산 결과를 신고에 그대로 써도 되나요?</summary>
       <p>참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다.</p>
     </details>
-
-    <details>
-      <summary>정말 무료인가요? 입력한 금액이 저장되나요?</summary>
-      <p>모든 계산기는 무료이고 회원가입이나 결제 정보를 요구하지 않습니다. 입력한 연봉·세액·카드 사용액은 브라우저 안에서만 계산되고 서버로 전송되거나 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 사이트 운영 비용은 페이지에 표시되는 광고로 충당합니다.</p>
-    </details>
   </section>
 
-  <section id="elsewhere" aria-labelledby="elsewhere-title">
-    <h2 id="elsewhere-title">이어서 보기</h2>
-    <p class="sub">세금·급여 계산기와 함께 쓰는 자료와 도구입니다.</p>
+</main>
 
-    <ul class="links">
-      <li><a href="/2026-freelance-tax-index.html">2026 프리랜서 세금·규제 7개국 비교</a> <span>한국 3.3%·미국 1099·일본 인보이스</span></li>
-      <li><a href="/taxcheck-kr/about.html">세금체크 KR 소개</a> <span>적용 기준과 출처</span></li>
-      <li><a href="/shortsafe/">ShortSafe</a> <span>쇼츠·릴스 세이프존 체커</span></li>
-      <li><a href="/voiceready/">VoiceReady</a> <span>AI 보이스 대본 점검</span></li>
-      <li><a href="/microcalc/youtube-rpm-calculator.html">MicroCalc</a> <span>유튜브·쇼츠 수익 계산</span></li>
-      <li><a href="/aicalc/">AI Calc Lab</a> <span>AI 크레딧·API 원가</span></li>
-      <li><a href="/redact/">개인정보 가리기·제출용 워터마크</a> <span>신분증·통장사본, 서버 전송 0%</span></li>
-      <li><a href="/pdf-tools/">이미지 PDF 변환·PDF 합치기</a> <span>사진→A4 PDF, 병합·페이지 정리</span></li>
-      <li><a href="/pdf-tools/en.html">Images to PDF · Merge PDFs</a> <span>English version</span></li>
-      <li><a href="/image-compress/">사진 용량 줄이기·EXIF 삭제</a> <span>500KB·1MB 맞춤, GPS 제거</span></li>
-      <li><a href="/thumbcheck/">ThumbCheck</a> <span>썸네일 점검 확장</span></li>
-      <li><a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">AI 툴 연구소</a> <span>블로그</span></li>
-      <li><a href="/data/">오픈 데이터</a> <span>2026 글로벌 세율 JSON</span></li>
-    </ul>
-  </section>
-
-  <footer>
-    <div>© 2026 툴랩 Tools Lab · rulecalc.io</div>
-    <div>
-      <a href="/global.html">Global Tools</a> ·
-      <a href="https://www.amazon.com/dp/B0H2Q6L377" target="_blank" rel="noopener">Kindle 1호</a> ·
-      <a href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">Kindle 2호</a> ·
-      <a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">AI 툴 연구소</a> ·
-      <a href="https://7118239603124.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> ·
-      <a href="https://blog.naver.com/1min_lab" target="_blank" rel="noopener">1분 꿀템 노트</a> ·
-      <a href="https://www.youtube.com/@shotknow" target="_blank" rel="noopener">유튜브 1분 맞춤법</a> ·
-      <a href="https://www.youtube.com/@1min_ggultem_lab" target="_blank" rel="noopener">유튜브 1분 꿀템연구소</a> ·
-      <a href="/data/">오픈 데이터</a> ·
-      <a href="https://serverdex.io/server/io-github-jwrkh0943-ctrl-rulecalc-mcp?utm_source=badge" target="_blank" rel="noopener">MCP 디렉터리 Serverdex</a> ·
-      <a href="/privacy.html">개인정보처리방침</a> ·
-      <a href="/ads.txt">ads.txt</a> ·
-      <a href="mailto:jwrkh0943@gmail.com">문의</a>
+<footer>
+  <div class="wrap">
+    <div class="f-top"><span class="mark" aria-hidden="true" style="width:24px;height:24px;border-radius:7px;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800">TL</span>Tools Lab</div>
+    <div class="f-links">
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/global.html">글로벌</a>
+      <a href="/data/">오픈 데이터</a>
+      <a href="/en/" hreflang="en" lang="en">English</a>
+      <a href="/ads.txt">ads.txt</a>
     </div>
-    <nav class="rc-legal" data-rc-legal="1" aria-label="사이트 정보" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/about.html">소개</a> &middot; <a href="https://rulecalc.io/terms.html">이용약관</a> &middot; <a href="https://rulecalc.io/contact.html">문의</a></nav>
-  </footer>
+    <div class="f-links">
+      <a href="https://rkh0943.tistory.com/" target="_blank" rel="noopener">AI 툴 연구소</a>
+      <a href="https://blog.naver.com/1min_lab" target="_blank" rel="noopener">1분 꿀템 노트</a>
+      <a href="https://www.youtube.com/@shotknow" target="_blank" rel="noopener">유튜브 1분 맞춤법</a>
+      <a href="https://www.youtube.com/@1min_ggultem_lab" target="_blank" rel="noopener">유튜브 1분 꿀템연구소</a>
+      <a href="https://7118239603124.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.amazon.com/dp/B0H2Q6L377" target="_blank" rel="noopener">Kindle 1호</a>
+      <a href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">Kindle 2호</a>
+      <a href="https://serverdex.io/server/io-github-jwrkh0943-ctrl-rulecalc-mcp?utm_source=badge" target="_blank" rel="noopener">Serverdex</a>
+    </div>
+    <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io<br>계산 결과는 참고용이며, 세무·법률 자문을 대신하지 않습니다. 입력값과 파일은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
 
-</div>
 <script>
 (function(){
   'use strict';
@@ -570,10 +557,10 @@
   }
   function render(){ renderWage(); renderPct(); renderMargin(); }
 
-  var tabs = [['qc-tab-wage','qc-panel-wage'],['qc-tab-pct','qc-panel-pct'],['qc-tab-margin','qc-panel-margin']];
-  tabs.forEach(function(pair){
+  var qcTabs = [['qc-tab-wage','qc-panel-wage'],['qc-tab-pct','qc-panel-pct'],['qc-tab-margin','qc-panel-margin']];
+  qcTabs.forEach(function(pair){
     el(pair[0]).addEventListener('click', function(){
-      tabs.forEach(function(other){
+      qcTabs.forEach(function(other){
         var on = other[0] === pair[0];
         el(other[0]).classList.toggle('is-on', on);
         el(other[0]).setAttribute('aria-selected', on ? 'true' : 'false');
@@ -589,9 +576,56 @@
 <script>
 (function(){
   'use strict';
+
+  /* ---------- category tabs ---------- */
+  var TABS = ['tax','salary','file-tools','invest','global-calc'];
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = {};
+  TABS.forEach(function(k){ panels[k] = document.getElementById(k); });
+
+  function activate(key, scroll){
+    if (TABS.indexOf(key) === -1) { return; }
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute('data-tab') === key;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    TABS.forEach(function(k){ if (panels[k]) { panels[k].hidden = (k !== key); } });
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + key); } catch (e) {}
+    if (scroll) {
+      var top = document.querySelector('.tabs');
+      if (top) { var y = top.getBoundingClientRect().top + window.pageYOffset - 64; window.scrollTo({ top: y, behavior: 'smooth' }); }
+    }
+  }
+
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      activate(b.getAttribute('data-tab'), false);
+      try { if (window.gtag) { window.gtag('event', 'hub_tab', { tab_name: b.getAttribute('data-tab') }); } } catch (e) {}
+    });
+    b.addEventListener('keydown', function(e){
+      var i = TABS.indexOf(b.getAttribute('data-tab'));
+      if (e.key === 'ArrowRight') { e.preventDefault(); activate(TABS[(i + 1) % TABS.length], false); tabBtns[(i + 1) % TABS.length].focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); activate(TABS[(i + TABS.length - 1) % TABS.length], false); tabBtns[(i + TABS.length - 1) % TABS.length].focus(); }
+    });
+  });
+
+  document.querySelectorAll('[data-goto-tab]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      activate(a.getAttribute('data-goto-tab'), true);
+    });
+  });
+
+  var hash = (location.hash || '').replace('#', '');
+  if (TABS.indexOf(hash) !== -1) { activate(hash, false); }
+
+  /* ---------- search ---------- */
   var TOOLS = [
     {t:'연말정산 환급금 계산기', d:'2026년 귀속 · 카드·월세·연금 반영', u:'/taxcheck-kr/', k:'연말정산 환급 환급금 13월의 월급 종합소득세 원천징수 세금'},
     {t:'연봉 실수령액 계산기', d:'4대보험·소득세 뺀 월 실수령액', u:'/taxcheck-kr/annual-salary-net-pay-calculator.html', k:'연봉 월급 실수령액 4대보험 국민연금 건강보험 급여'},
+    {t:'내 연봉 상위 몇 % (연봉 백분위)', d:'또래·전체와 비교', u:'/taxcheck-kr/salary-percentile.html', k:'연봉 상위 백분위 순위 또래 통계 비교'},
     {t:'이미지 PDF 변환 · PDF 합치기', d:'사진→A4 PDF, PDF 병합·페이지 정리', u:'/pdf-tools/', k:'pdf 이미지 사진 합치기 병합 페이지 삭제 순서 변환 스캔'},
     {t:'Images to PDF · Merge PDFs (English)', d:'Photos to A4 PDF, merge and reorder', u:'/pdf-tools/en.html', k:'pdf merge images jpg convert pages reorder'},
     {t:'사진 용량 줄이기 · 위치정보(EXIF) 삭제', d:'500KB·1MB 맞춤 · GPS 제거', u:'/image-compress/', k:'사진 용량 줄이기 압축 이미지 500kb 1mb exif 위치정보 gps 삭제'},
@@ -612,17 +646,19 @@
     {t:'셀러 마진 계산기', d:'쿠팡·스마트스토어 수수료', u:'/taxcheck-kr/margin.html', k:'마진 셀러 쿠팡 스마트스토어 수수료 판매'},
     {t:'연말정산 체크리스트', d:'제출 서류 22개 · 월세·안경·기부금', u:'/taxcheck-kr/checklist-yearend.html', k:'연말정산 서류 체크리스트 제출 월세 안경 기부금 맞벌이 중도입사'},
     {t:'전월세·입사 계약서 체크리스트', d:'등기부·특약·신분증 마스킹', u:'/taxcheck-kr/checklist-contract.html', k:'계약서 전월세 등기부등본 특약 신분증 근로계약서 보증금'},
+    {t:'연말정산 환급 1분 진단', d:'토해낼 위험 점검', u:'/taxcheck-kr/yearend-risk-check.html', k:'연말정산 진단 토해냄 추가납부 위험 점검'},
     {t:'신분증·통장사본 가리기 & 워터마크', d:'주민번호·계좌 가리기 · 서버 전송 0%', u:'/redact/', k:'신분증 모자이크 가리기 주민등록번호 통장사본 계좌 워터마크 마스킹 개인정보'},
     {t:'Redact ID & watermark (English)', d:'Black out ID numbers, add watermark', u:'/redact/en.html', k:'redact id passport watermark mosaic privacy blur'},
     {t:'Compress photos & strip EXIF (English)', d:'Fit 500KB, remove GPS', u:'/image-compress/en.html', k:'compress image size reduce exif gps remove photo'},
     {t:'글로벌 도구 모음', d:'해외 계산기·규제 도구 전체', u:'/global.html', k:'글로벌 해외 전세계 global tools'},
+    {t:'Tools Lab English', d:'English hub', u:'/en/', k:'english global tools hub'},
     {t:'ShortSafe — 쇼츠 세이프존 체커', d:'릴스·틱톡·클립 안전 영역', u:'/shortsafe/', k:'쇼츠 릴스 틱톡 세이프존 클립 쇼핑쇼츠'},
     {t:'VoiceReady — AI 보이스 대본 점검', d:'나레이션 길이·크레딧', u:'/voiceready/', k:'보이스 나레이션 tts 대본 elevenlabs'},
     {t:'ThumbCheck — 썸네일 점검', d:'썸네일·이미지 확인', u:'/thumbcheck/', k:'썸네일 이미지 점검'},
     {t:'QuickCalc — 시급·월급 빠른 계산', d:'시급↔월급·퍼센트·마진', u:'/quickcalc/', k:'시급 월급 퍼센트 마진 빠른 계산'},
     {t:'차트 아케이드 — 10년 모의투자 챌린지', d:'복리 체험 · 투자 감각 테스트', u:'/chart-challenge/', k:'차트 아케이드 모의투자 타임머신 투자 감각 주식 복리 재테크 시뮬레이터 챌린지'},
     {t:'복리·수익률 계산기 (CAGR)', d:'10년 뒤 최종 금액·연평균 수익률', u:'/chart-challenge/compound.html', k:'복리 계산기 수익률 cagr 적립식 투자 재테크 원금 납입'},
-    {t:'MicroCalc — 크리에이터 수익 계산', d:'유튜브 RPM·틱톡·Etsy', u:'/microcalc/', k:'유튜브 수익 rpm 틱톡 etsy pod 크리에이터'},
+    {t:'MicroCalc — 크리에이터 수익 계산', d:'유튜브 RPM·틱톡·Etsy', u:'/microcalc/youtube-rpm-calculator.html', k:'유튜브 수익 rpm 틱톡 etsy pod 크리에이터'},
     {t:'AI Calc Lab — AI 원가 계산', d:'AI 크레딧·API 비용', u:'/aicalc/', k:'ai 크레딧 api 원가 비용'},
     {t:'B2B 계산기 모음', d:'급여·오버타임·EOR·규제', u:'/b2b-calc/', k:'b2b 급여 오버타임 eor 규제 글로벌'},
     {t:'2026 프리랜서 세금 7개국 비교', d:'한국 3.3%·미국 1099·일본', u:'/2026-freelance-tax-index.html', k:'프리랜서 세금 7개국 1099 인보이스 비교'},
@@ -634,7 +670,7 @@
     {t:'폴란드 KSeF 2.0', d:'전자세금계산서', u:'/pl-ksef/', k:'폴란드 poland ksef 세금계산서'},
     {t:'EU 무역 CBAM·EUDR', d:'탄소국경·산림규제', u:'/eu-trade-calc/', k:'eu cbam eudr 무역 탄소'},
     {t:'체코 계산기', d:'DPH·자영업자', u:'/cz-calc/', k:'체코 czech dph'},
-    {t:'세금체크 KR 소개', d:'적용 기준과 출처', u:'/taxcheck-kr/about.html', k:'소개 기준 출처 세금체크'}
+    {t:'세금 계산기 적용 기준 · 출처', d:'법령·요율 근거', u:'/taxcheck-kr/about.html', k:'소개 기준 출처 세금체크 법령 요율'}
   ];
 
   var input = document.getElementById('srch-input');
@@ -675,7 +711,7 @@
   }
 
   function dimPageCards(q){
-    var cards = document.querySelectorAll('a.card, .chips li');
+    var cards = document.querySelectorAll('.pcard');
     if (!q){ clearDim(); return; }
     for (var i = 0; i < cards.length; i++){
       var el = cards[i];
@@ -712,7 +748,7 @@
     }).slice(0, 8);
 
     if (!found.length){
-      res.innerHTML = '<li class="srch-none">‘' + raw.replace(/</g, '&lt;') + '’에 맞는 도구가 없습니다.<br>다른 낱말로 찾아보시거나 아래 계산기 목록을 둘러보세요.</li>';
+      res.innerHTML = '<li class="srch-none">‘' + raw.replace(/</g, '&lt;') + '’에 맞는 도구가 없습니다.<br>다른 낱말로 찾아보시거나 아래 목록을 둘러보세요.</li>';
       res.hidden = false;
       if (hint) hint.innerHTML = '‘' + raw.replace(/</g, '&lt;') + '’ <b>0개</b>';
       dimPageCards(q);
@@ -721,7 +757,7 @@
     var html = '';
     for (var i = 0; i < found.length; i++){
       var it = found[i].it;
-      html += '<li><a href="' + it.u + '" data-u="' + it.u + '"><b>' + it.t + '</b><span>' + it.d + ' · ' + it.u + '</span></a></li>';
+      html += '<li><a href="' + it.u + '" data-u="' + it.u + '"><b>' + it.t + '</b><span>' + it.d + '</span></a></li>';
     }
     res.innerHTML = html;
     res.hidden = false;
@@ -746,9 +782,14 @@
   document.addEventListener('click', function(e){
     if (!e.target.closest || !e.target.closest('.search')){ res.hidden = true; }
   });
+
+  /* ?q= 로 들어온 경우 검색어를 채워 결과를 바로 보여줍니다 */
+  try {
+    var qs = new URLSearchParams(location.search).get('q');
+    if (qs && qs.trim()) { input.value = qs.trim(); render(); }
+  } catch (e) {}
 })();
 </script>
-<script src="https://rulecalc.io/report-share.js" data-lang="ko" data-cta-href="https://7118239603124.gumroad.com/" data-cta-label="상점에서 키트·퍼즐북 보기" data-cta-note="Gumroad"></script>
 <script src="/bookmark.js" defer></script>
 </body>
 </html>
