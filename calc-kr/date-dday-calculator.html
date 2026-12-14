@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>날짜 계산기 · 디데이 계산기 2026 — 며칠 남았나·N일 후·두 날짜 사이 | Tools Lab</title>
+<meta name="description" content="목표일까지 며칠 남았는지(D-Day), 오늘부터 N일 후·전이 무슨 날짜인지, 두 날짜 사이 일수·주·개월 수를 한 화면에서 계산합니다. 윤년과 월말도 자동 처리.">
+<link rel="canonical" href="https://rulecalc.io/calc-kr/date-dday-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W654E98LBV"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-W654E98LBV');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="날짜 계산기 · 디데이 계산기 — 며칠 남았나 한 번에">
+<meta property="og:description" content="디데이, N일 후·전 날짜, 두 날짜 사이 일수와 개월 수를 즉시 계산합니다.">
+<meta property="og:url" content="https://rulecalc.io/calc-kr/date-dday-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="calc.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  .dtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .dtabs button{appearance:none;font:inherit;font-size:13.6px;font-weight:600;color:var(--muted);background:var(--soft);border:1px solid transparent;border-radius:10px;padding:9px 14px;cursor:pointer}
+  .dtabs button[aria-selected="true"]{background:var(--blue);color:#fff;font-weight:700}
+  .dtabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .dday{border-radius:12px;padding:18px 16px;text-align:center;background:var(--blue-soft);border:1px solid #dbe6ff;margin-top:14px}
+  .dday .num{font-size:clamp(30px,8vw,46px);font-weight:800;letter-spacing:-.05em;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}
+  .dday .cap{font-size:13px;color:#3b5bab;margin-top:4px}
+  .dday .sub{font-size:12.6px;color:var(--muted);margin-top:8px}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{appearance:none;font:inherit;font-size:12.8px;font-weight:600;color:var(--blue);background:#fff;border:1px solid #c9d8f7;border-radius:999px;padding:6px 11px;cursor:pointer}
+  .chip:hover{background:var(--blue-soft)}
+  input[type="date"]{text-align:left;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"날짜·디데이 계산기","url":"https://rulecalc.io/calc-kr/date-dday-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"디데이(D-Day) 카운트, 특정 날짜에서 N일 후·전 날짜, 두 날짜 사이의 일수·주·개월을 계산합니다.","publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"디데이에서 오늘이 D-Day인가요, D-1인가요?","acceptedAnswer":{"@type":"Answer","text":"목표일 당일을 D-DAY(또는 D-0)로 봅니다. 목표일 전날이 D-1, 다음 날이 D+1입니다. 이 계산기는 남은 일수를 그대로 세기 때문에 당일이면 0일, D-DAY로 표시합니다."}},
+{"@type":"Question","name":"두 날짜 사이 일수를 셀 때 시작일을 포함하나요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로는 끝일에서 시작일을 뺀 '차이'로 셉니다. 예를 들어 1월 1일과 1월 3일 사이는 2일입니다. 시작일과 끝일을 모두 세는 방식(양끝 포함)이면 3일이 됩니다. 계약 기간·복용 일수처럼 첫날을 포함해 세야 하는 경우에는 '양끝 포함' 옵션을 켜세요."}},
+{"@type":"Question","name":"100일 후 날짜는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"오늘을 1일째로 볼지, 다음 날을 1일째로 볼지에 따라 하루 차이가 납니다. 이 계산기는 날짜의 차이를 그대로 더하는 방식이라, 오늘부터 100일째 되는 날짜는 'N일 후'에 100을 넣어 확인하세요. 기념일처럼 첫날을 1일로 세는 경우에는 99를 넣으면 됩니다."}},
+{"@type":"Question","name":"윤년과 월말도 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"네. 날짜를 UTC 기준 일수로 바꿔 계산하므로 2월 29일이 있는 윤년(2028년, 2032년)과 30일·31일 월말이 자동으로 처리됩니다. 서머타임이 있는 지역도 하루가 23시간·25시간으로 흔들리지 않습니다."}},
+{"@type":"Question","name":"계약 만기일이나 이자 일수를 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 두 날짜 사이 탭에서 시작일(대출 실행일·입사일)과 종료일(만기일)을 넣으면 총 일수가 나옵니다. 금융기관은 보통 이자 계산 시 양끝 중 하루를 제외하기 때문에, 실제 이자 일수는 은행에 확인하는 편이 정확합니다."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools Lab 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"생활 계산기","item":"https://rulecalc.io/calc-kr/"},{"@type":"ListItem","position":3,"name":"날짜·디데이 계산기","item":"https://rulecalc.io/calc-kr/date-dday-calculator.html"}]}
+</script>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">TL</span>Tools Lab <span class="ko">툴랩</span></a>
+    <nav class="top" aria-label="주요 계산기">
+      <a class="home" href="/">홈</a>
+      <a href="loan-calculator.html">대출이자</a>
+      <a href="deposit-savings-calculator.html">예금·적금</a>
+      <a href="percent-calculator.html">퍼센트</a>
+      <a href="date-dday-calculator.html">날짜·디데이</a>
+      <a href="korean-age-calculator.html">만나이</a>
+      <a href="area-converter.html">평수</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="/">Tools Lab</a><span>›</span>생활 계산기<span>›</span>날짜·디데이 계산기</p>
+
+  <section class="hero">
+    <span class="tag">생활 계산기</span>
+    <h1>날짜·디데이 계산기</h1>
+    <p class="lead">기념일·시험·계약 만기까지 <b>며칠 남았는지</b>, 오늘부터 <b>N일 후</b>가 언제인지, 두 날짜 <b>사이 일수와 개월 수</b>를 즉시 계산합니다. 윤년과 월말도 자동으로 처리합니다.</p>
+    <p class="updated"><span><b>기준</b> 오늘 날짜 자동</span><span><b>시간대</b> 한국 시간</span><span><b>전송</b> 없음</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="calc-h">
+    <div class="card-h"><h2 id="calc-h">무엇을 계산할까요</h2><span class="hint">탭을 눌러 전환</span></div>
+
+    <div class="dtabs" role="tablist" aria-label="날짜 계산 종류">
+      <button type="button" role="tab" id="d1" aria-selected="true" aria-controls="pan1">① 디데이까지</button>
+      <button type="button" role="tab" id="d2" aria-selected="false" aria-controls="pan2">② N일 후·전</button>
+      <button type="button" role="tab" id="d3" aria-selected="false" aria-controls="pan3">③ 두 날짜 사이</button>
+    </div>
+
+    <div id="pan1" role="tabpanel" aria-labelledby="d1">
+      <div class="frow"><label for="base1">기준일</label><div class="fin"><input id="base1" type="date"></div></div>
+      <div class="frow"><label for="target1">목표일</label><div class="fin"><input id="target1" type="date"></div></div>
+      <div class="quick" aria-label="목표일 빠른 선택">
+        <button type="button" class="chip" data-add="100">100일 후</button>
+        <button type="button" class="chip" data-add="200">200일 후</button>
+        <button type="button" class="chip" data-add="365">1년 후</button>
+        <button type="button" class="chip" data-add="1000">1000일 후</button>
+      </div>
+      <div class="dday" aria-live="polite">
+        <div class="num" id="r1">—</div>
+        <div class="cap" id="c1"></div>
+        <div class="sub" id="s1"></div>
+      </div>
+      <dl class="kv" style="margin-top:14px">
+        <div><dt>목표일 요일</dt><dd id="w1">—</dd></div>
+        <div><dt>날짜 차이</dt><dd id="d1v">—</dd></div>
+      </dl>
+    </div>
+
+    <div id="pan2" role="tabpanel" aria-labelledby="d2" hidden>
+      <div class="frow"><label for="base2">기준일</label><div class="fin"><input id="base2" type="date"></div></div>
+      <div class="frow"><label for="n2">더할 일수</label><div class="fin"><input id="n2" type="text" inputmode="numeric" value="100" style="max-width:130px"><span class="unit">일</span></div></div>
+      <div class="frow">
+        <label id="dir-label">방향</label>
+        <div class="seg" role="group" aria-labelledby="dir-label">
+          <button type="button" data-dr="after" aria-pressed="true">후</button>
+          <button type="button" data-dr="before" aria-pressed="false">전</button>
+        </div>
+      </div>
+      <div class="quick" aria-label="일수 빠른 선택">
+        <button type="button" class="chip" data-n="7">7일</button>
+        <button type="button" class="chip" data-n="30">30일</button>
+        <button type="button" class="chip" data-n="90">90일</button>
+        <button type="button" class="chip" data-n="100">100일</button>
+        <button type="button" class="chip" data-n="365">365일</button>
+      </div>
+      <div class="dday" aria-live="polite">
+        <div class="num" id="r2" style="font-size:clamp(24px,6.4vw,34px)">—</div>
+        <div class="cap" id="c2"></div>
+        <div class="sub" id="s2"></div>
+      </div>
+    </div>
+
+    <div id="pan3" role="tabpanel" aria-labelledby="d3" hidden>
+      <div class="frow"><label for="base3">시작일</label><div class="fin"><input id="base3" type="date"></div></div>
+      <div class="frow"><label for="target3">끝일</label><div class="fin"><input id="target3" type="date"></div></div>
+      <div class="frow">
+        <label id="inc-label">세는 방식</label>
+        <div class="seg" role="group" aria-labelledby="inc-label">
+          <button type="button" data-inc="0" aria-pressed="true">차이만 (기본)</button>
+          <button type="button" data-inc="1" aria-pressed="false">양끝 포함</button>
+        </div>
+      </div>
+      <div class="dday" aria-live="polite">
+        <div class="num" id="r3">—</div>
+        <div class="cap" id="c3"></div>
+        <div class="sub" id="s3"></div>
+      </div>
+      <dl class="kv" style="margin-top:14px">
+        <div><dt>주 단위</dt><dd id="w3">—</dd></div>
+        <div><dt>완전 개월 수</dt><dd id="m3">—</dd></div>
+        <div><dt>연 단위</dt><dd id="y3">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2>디데이는 이렇게 셉니다</h2>
+    <p>목표일 <b>당일이 D-DAY</b>입니다. 전날은 D-1, 다음 날은 D+1이 됩니다. 남은 일수는 “목표일 − 오늘”로 계산하므로, 오늘이 1월 1일이고 목표일이 1월 11일이면 D-10입니다. 시험·공연·결혼식 날짜를 정할 때는 이 방식이 가장 직관적입니다.</p>
+    <div class="callout"><b>‘100일째 되는 날’은 하루 차이가 날 수 있습니다.</b> 첫날을 1일째로 세는 기념일(아기 백일, 사귄 지 100일)은 오늘을 1일로 봅니다. 이 계산기의 ②번 탭에서 99를 넣으면 오늘을 1일째로 본 100일째 날짜가 나옵니다.</div>
+
+    <h2>두 날짜 사이 일수, 어떻게 세야 맞나</h2>
+    <p>1월 1일부터 1월 3일까지는 <b>차이로는 2일</b>, <b>양끝을 포함하면 3일</b>입니다. 계약 기간·근무 일수처럼 첫날과 마지막 날이 모두 포함되는 경우에는 ‘양끝 포함’ 옵션을 쓰세요.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>같은 두 날짜, 다르게 세면</caption>
+        <thead><tr><th scope="col">구간</th><th scope="col">차이 (기본)</th><th scope="col">양끝 포함</th></tr></thead>
+        <tbody>
+          <tr><td>2026-01-01 → 2026-01-31</td><td>30일</td><td>31일</td></tr>
+          <tr><td>2026-02-01 → 2026-03-01</td><td>28일</td><td>29일</td></tr>
+          <tr><td>2026-12-31 → 2027-01-01</td><td>1일</td><td>2일</td></tr>
+          <tr><td>2026-01-01 → 2028-01-01 (윤년 포함)</td><td>730일</td><td>731일</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>이럴 때 씁니다</h2>
+    <ul>
+      <li><b>기념일·여행 D-day</b> — 결혼식, 출산 예정일, 시험까지 남은 날짜를 세고 주 단위로 계획을 나눌 때</li>
+      <li><b>계약·만기 관리</b> — 전세 계약 만기, 적금 만기, 구독 결제일까지 남은 일수 확인</li>
+      <li><b>업무 일정</b> — 프로젝트 마감일 30일 전이 언제인지 역산할 때</li>
+      <li><b>이자·배송 기간</b> — 대출 실행일부터 상환일까지 총 일수로 이자를 가늠할 때</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>오늘 날짜가 실제와 다른데요?</summary><p>기준일은 기기의 시스템 날짜·시간대를 따릅니다. 해외에 있거나 기기 시간이 틀어져 있으면 하루 정도 차이가 날 수 있으니, 기준일을 직접 선택해 확인하세요.</p></details>
+      <details><summary>음력 생일이나 기념일도 계산되나요?</summary><p>이 계산기는 양력만 다룹니다. 음력 생일은 양력으로 변환한 뒤 넣어야 하며, 음력 달력은 해마다 양력 날짜가 달라지므로 해당 연도의 음양력 변환표를 확인해 기준일을 정하세요.</p></details>
+      <details><summary>주말·공휴일을 빼고 셀 수 있나요?</summary><p>이 계산기는 달력상의 날짜 차이를 셉니다. 영업일 기준이 필요하면 총 일수에서 주말·공휴일을 직접 빼야 합니다. 대략적으로는 총 일수 ÷ 7 × 5로 평일 수를 가늠할 수 있습니다.</p></details>
+      <details><summary>D-0, D-DAY 표기가 헷갈립니다.</summary><p>당일은 D-DAY 또는 D-0(디데이)로 표기하고, 지난 뒤에는 D+1, D+2처럼 셉니다. 이 계산기도 목표일 당일에는 D-DAY, 지난 날짜에는 D+n으로 표시합니다.</p></details>
+    </div>
+
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="korean-age-calculator.html"><span class="ic" aria-hidden="true">🎂</span><span><b>만나이 계산기</b><span class="d">만 나이·띠·법적 기준</span></span></a>
+      <a href="loan-calculator.html"><span class="ic" aria-hidden="true">🏠</span><span><b>대출이자 계산기</b><span class="d">상환일·총이자</span></span></a>
+      <a href="deposit-savings-calculator.html"><span class="ic" aria-hidden="true">🏦</span><span><b>예금·적금 이자 계산기</b><span class="d">만기일 이자 계산</span></span></a>
+      <a href="percent-calculator.html"><span class="ic" aria-hidden="true">％</span><span><b>퍼센트 계산기</b><span class="d">기간 대비 진행률</span></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
+    <div class="f-links">
+      <a href="/">홈</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 문의 jwrkh0943@gmail.com<br>날짜는 기기 시간대를 기준으로 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var el=function(id){ return document.getElementById(id); };
+  var WD=['일','월','화','수','목','금','토'];
+  function today(){
+    var d=new Date();
+    return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  }
+  function iso(d){ return d.toISOString().slice(0,10); }
+  function parse(s){
+    if(!s) return null;
+    var p=s.split('-'); if(p.length!==3) return null;
+    var t=Date.UTC(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    if(!isFinite(t)) return null;
+    return new Date(t);
+  }
+  function days(a,b){ return Math.round((b.getTime()-a.getTime())/86400000); }
+  function ko(d){
+    if(!d) return '—';
+    return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+WD[d.getUTCDay()]+')';
+  }
+  function addDays(d,n){ return new Date(d.getTime()+n*86400000); }
+  function monthDiff(a,b){
+    var y=b.getUTCFullYear()-a.getUTCFullYear(), m=b.getUTCMonth()-a.getUTCMonth(), d=b.getUTCDate()-a.getUTCDate();
+    var total=y*12+m; if(d<0) total--;
+    return total;
+  }
+
+  var T=today();
+  el('base1').value=iso(T); el('target1').value=iso(addDays(T,100));
+  el('base2').value=iso(T);
+  el('base3').value=iso(T); el('target3').value=iso(addDays(T,30));
+
+  function render1(){
+    var a=parse(el('base1').value), b=parse(el('target1').value);
+    if(!a||!b){ el('r1').textContent='—'; el('c1').textContent='날짜를 선택하세요'; return; }
+    var n=days(a,b);
+    if(n===0){ el('r1').textContent='D-DAY'; el('c1').textContent='오늘입니다'; }
+    else if(n>0){ el('r1').textContent='D-'+n; el('c1').textContent=ko(b)+'까지 '+n+'일 남음'; }
+    else { el('r1').textContent='D+'+Math.abs(n); el('c1').textContent=ko(b)+'에서 '+Math.abs(n)+'일 지남'; }
+    var abs=Math.abs(n);
+    el('s1').textContent=abs>=7?(Math.floor(abs/7)+'주 '+(abs%7?abs%7+'일':'0일')+' · '+abs+'일'):(abs+'일');
+    el('w1').textContent=b?WD[b.getUTCDay()]+'요일':'—';
+    el('d1v').textContent=n+'일';
+  }
+  function render2(){
+    var a=parse(el('base2').value);
+    var n=Math.round(Number(String(el('n2').value).replace(/[^0-9]/g,''))||0);
+    var before=el('dir-label').parentNode.querySelector('button[data-dr="before"]').getAttribute('aria-pressed')==='true';
+    if(!a){ el('r2').textContent='—'; el('c2').textContent='기준일을 선택하세요'; return; }
+    var b=addDays(a,before?-n:n);
+    el('r2').textContent=ko(b);
+    el('c2').textContent=(before?'기준일에서 ':'기준일에서 ')+n+'일 '+(before?'전':'후');
+    el('s2').textContent=Math.floor(n/7)+'주 '+(n%7)+'일 · 기준일 '+ko(a);
+  }
+  function render3(){
+    var a=parse(el('base3').value), b=parse(el('target3').value);
+    var inc=el('inc-label').parentNode.querySelector('button[data-inc="1"]').getAttribute('aria-pressed')==='true';
+    if(!a||!b){ el('r3').textContent='—'; el('c3').textContent='두 날짜를 선택하세요'; return; }
+    var n=days(a,b), total=n+(inc?1:0);
+    var sign=n<0?' (끝일이 더 빠름)':'';
+    el('r3').textContent=total+'일';
+    el('c3').textContent=(inc?'양끝 포함 ':'')+ko(a)+' ~ '+ko(b)+sign;
+    el('s3').textContent=Math.abs(n)>=7?(Math.floor(Math.abs(n)/7)+'주 '+(Math.abs(n)%7)+'일 / 총 '+Math.abs(total)+'일'):('총 '+Math.abs(total)+'일');
+    el('w3').textContent=Math.floor(Math.abs(n)/7)+'주 '+(Math.abs(n)%7)+'일';
+    var mm=monthDiff(a,b); if(mm<0) mm=-mm;
+    el('m3').textContent=mm+'개월';
+    var yy=Math.abs(n)/365.2425;
+    el('y3').textContent=(Math.round(yy*10)/10)+'년';
+  }
+  function render(){ render1(); render2(); render3(); }
+
+  ['base1','target1','base2','n2','base3','target3'].forEach(function(id){
+    el(id).addEventListener('input',render);
+    el(id).addEventListener('change',render);
+  });
+
+  document.querySelectorAll('.chip[data-add]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=parse(el('base1').value)||T;
+      el('target1').value=iso(addDays(a,Number(b.getAttribute('data-add'))));
+      render();
+    });
+  });
+  document.querySelectorAll('.chip[data-n]').forEach(function(b){
+    b.addEventListener('click',function(){
+      el('n2').value=b.getAttribute('data-n'); render();
+    });
+  });
+  var drBtns=Array.prototype.slice.call(document.querySelectorAll('button[data-dr]'));
+  drBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      drBtns.forEach(function(o){ o.setAttribute('aria-pressed',o===b?'true':'false'); });
+      render();
+    });
+  });
+  var incBtns=Array.prototype.slice.call(document.querySelectorAll('button[data-inc]'));
+  incBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      incBtns.forEach(function(o){ o.setAttribute('aria-pressed',o===b?'true':'false'); });
+      render();
+    });
+  });
+
+  var tabs=[['d1','pan1'],['d2','pan2'],['d3','pan3']];
+  tabs.forEach(function(pair){
+    el(pair[0]).addEventListener('click',function(){
+      tabs.forEach(function(o){
+        var on=o[0]===pair[0];
+        el(o[0]).setAttribute('aria-selected',on?'true':'false');
+        el(o[1]).hidden=!on;
+      });
+      try{ if(window.gtag) gtag('event','calc_used',{tool_name:'date',tab:pair[0]}); }catch(e){}
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

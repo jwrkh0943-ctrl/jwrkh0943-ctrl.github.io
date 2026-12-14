@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>평수 계산기 — ㎡ ↔ 평 즉시 변환 · 아파트 평형표 | Tools Lab</title>
+<meta name="description" content="제곱미터(㎡)를 평으로, 평을 ㎡로 입력하는 즉시 변환합니다. 59㎡·84㎡·114㎡ 등 아파트 전용면적별 평수와 흔히 부르는 평형을 한 표로 확인하세요.">
+<link rel="canonical" href="https://rulecalc.io/calc-kr/area-converter.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W654E98LBV"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-W654E98LBV');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="평수 계산기 — ㎡ ↔ 평 즉시 변환">
+<meta property="og:description" content="㎡와 평을 양방향으로 바로 바꾸고, 아파트 전용면적별 평형표를 확인하세요.">
+<meta property="og:url" content="https://rulecalc.io/calc-kr/area-converter.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="calc.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  .two{display:grid;gap:10px;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:4px}
+  .two .arrow{font-size:18px;color:var(--muted2);padding-bottom:14px;text-align:center}
+  .two .fld{min-width:0}
+  .two .fld label{display:block;font-size:12.4px;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .two .fld .fin input{font-size:20px;font-weight:800;text-align:right;padding:12px}
+  @media(max-width:560px){.two{grid-template-columns:1fr;gap:6px}.two .arrow{padding:0;transform:rotate(90deg)}}
+  .conv{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:14px}
+  .conv .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .conv .row:last-child{border-bottom:0}
+  .conv .row span{font-size:12.8px;color:var(--muted)}
+  .conv .row b{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .conv .row b.blue{color:var(--blue)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chips button{appearance:none;font:inherit;font-size:12.8px;font-weight:600;color:var(--blue);background:#fff;border:1px solid #c9d8f7;border-radius:999px;padding:6px 11px;cursor:pointer}
+  .chips button:hover{background:var(--blue-soft)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"평수 계산기","url":"https://rulecalc.io/calc-kr/area-converter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"제곱미터(㎡)와 평을 양방향으로 변환하고, 가로·세로 길이로 면적을 계산하며, 아파트 전용면적별 평수와 평형 표기를 보여 줍니다.","publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"1평은 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"1평은 3.305785㎡(400/121㎡)입니다. 반대로 1㎡는 0.3025평입니다. ㎡를 평으로 바꿀 때는 0.3025를 곱하고, 평을 ㎡로 바꿀 때는 3.3058을 곱하면 됩니다."}},
+{"@type":"Question","name":"59㎡는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 59㎡는 17.85평입니다. 그런데 분양 광고에서는 25평형이라고 부릅니다. 광고의 평형은 계단·복도 같은 주거공용면적을 더한 공급면적 기준이기 때문입니다. 59㎡의 공급면적은 78~82㎡ 안팎으로 24~25평이 됩니다."}},
+{"@type":"Question","name":"84㎡가 34평형으로 불리는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"84㎡는 전용면적으로 환산하면 25.41평입니다. 하지만 공급면적은 110㎡ 안팎(약 33~34평)이라 34평형으로 부릅니다. 같은 84㎡ 타입도 단지의 전용률에 따라 32~35평형까지 차이가 납니다."}},
+{"@type":"Question","name":"전용면적과 공급면적, 계약면적은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적은 현관문 안쪽 우리 집만의 면적(방·거실·주방·욕실)이고, 공급면적은 전용면적에 계단·복도·엘리베이터홀 같은 주거공용면적을 더한 값입니다. 계약면적은 여기에 주차장·관리사무소 같은 기타공용면적까지 더한 값입니다. 아파트 광고는 공급면적, 오피스텔은 계약면적을 앞세우는 경우가 많습니다."}},
+{"@type":"Question","name":"평은 법적으로 쓸 수 있는 단위인가요?","acceptedAnswer":{"@type":"Answer","text":"평은 법정계량단위가 아닙니다. 2007년 7월부터 부동산 거래·광고에는 ㎡를 쓰도록 정해져 있어 계약서와 등기부에는 ㎡만 적힙니다. 평은 크기를 가늠하기 위한 참고 단위로만 쓰세요."}},
+{"@type":"Question","name":"오피스텔 24평은 아파트 24평과 같은가요?","acceptedAnswer":{"@type":"Answer","text":"다릅니다. 오피스텔은 전용률이 50% 안팎으로 낮아 같은 24평(계약면적 기준)이라도 실제 전용면적은 아파트의 절반 수준일 수 있습니다. 같은 숫자의 평이라도 전용·공급·계약 중 무엇을 기준으로 했는지 확인해야 합니다."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools Lab 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"생활 계산기","item":"https://rulecalc.io/calc-kr/"},{"@type":"ListItem","position":3,"name":"평수 계산기","item":"https://rulecalc.io/calc-kr/area-converter.html"}]}
+</script>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">TL</span>Tools Lab <span class="ko">툴랩</span></a>
+    <nav class="top" aria-label="주요 계산기">
+      <a class="home" href="/">홈</a>
+      <a href="loan-calculator.html">대출이자</a>
+      <a href="deposit-savings-calculator.html">예금·적금</a>
+      <a href="percent-calculator.html">퍼센트</a>
+      <a href="date-dday-calculator.html">날짜·디데이</a>
+      <a href="korean-age-calculator.html">만나이</a>
+      <a href="area-converter.html">평수</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="/">Tools Lab</a><span>›</span>생활 계산기<span>›</span>평수 계산기</p>
+
+  <section class="hero">
+    <span class="tag">생활 계산기</span>
+    <h1>평수 계산기 — ㎡ ↔ 평 즉시 변환</h1>
+    <p class="lead">한쪽에 숫자를 넣으면 반대쪽이 <b>바로 바뀝니다</b>. 아파트 전용면적 59㎡·84㎡가 몇 평인지, 광고에서 부르는 34평형은 실제로 몇 ㎡인지 한 화면에서 확인하세요.</p>
+    <p class="updated"><span><b>환산</b> 1평 = 3.3058㎡</span><span><b>기준</b> 400/121㎡ (정확값)</span><span><b>전송</b> 없음</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="calc-h">
+    <div class="card-h"><h2 id="calc-h">면적 변환</h2><span class="hint">어느 칸이든 입력하세요</span></div>
+
+    <div class="two">
+      <div class="fld">
+        <label for="sqm">제곱미터 (㎡)</label>
+        <div class="fin"><input id="sqm" type="text" inputmode="decimal" value="84"><span class="unit">㎡</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="fld">
+        <label for="pyeong">평</label>
+        <div class="fin"><input id="pyeong" type="text" inputmode="decimal" value="25.41"><span class="unit">평</span></div>
+      </div>
+    </div>
+
+    <div class="chips" aria-label="자주 쓰는 면적">
+      <button type="button" data-sqm="39">39㎡</button>
+      <button type="button" data-sqm="59">59㎡</button>
+      <button type="button" data-sqm="74">74㎡</button>
+      <button type="button" data-sqm="84">84㎡</button>
+      <button type="button" data-sqm="101">101㎡</button>
+      <button type="button" data-sqm="114">114㎡</button>
+      <button type="button" data-sqm="134">134㎡</button>
+      <button type="button" data-pyeong="24">24평</button>
+      <button type="button" data-pyeong="34">34평</button>
+    </div>
+
+    <div class="conv" aria-live="polite">
+      <div class="row"><span id="l-main">84㎡는</span><b class="blue" id="r-pyeong">25.41평</b></div>
+      <div class="row"><span>1평 기준으로 나눈 값</span><b id="r-detail">—</b></div>
+      <div class="row"><span>가로·세로가 같은 정사각형이라면</span><b id="r-side">—</b></div>
+    </div>
+    <p class="res-note" id="note">㎡ × 0.3025 = 평, 평 × 3.3058 = ㎡. 소수 둘째 자리에서 반올림해 표시합니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>가로 × 세로로 계산</h2><span class="hint">방·거실 크기 잴 때</span></div>
+    <div class="two" style="grid-template-columns:1fr 1fr">
+      <div class="fld"><label for="w">가로 (m)</label><div class="fin"><input id="w" type="text" inputmode="decimal" value="5.2"><span class="unit">m</span></div></div>
+      <div class="fld"><label for="h">세로 (m)</label><div class="fin"><input id="h" type="text" inputmode="decimal" value="3.6"><span class="unit">m</span></div></div>
+    </div>
+    <div class="conv">
+      <div class="row"><span>면적</span><b class="blue" id="r-m2">18.72㎡</b></div>
+      <div class="row"><span>평으로</span><b id="r-p2">5.66평</b></div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2>아파트 전용면적별 평수</h2>
+    <div class="tbl-wrap">
+      <table>
+        <caption>전용면적 기준. ‘흔히 부르는 평형’은 공급면적(전용+주거공용) 기준 관행 표기입니다</caption>
+        <thead><tr><th scope="col">전용면적</th><th scope="col">전용 평수</th><th scope="col">공급면적(전용률 75%)</th><th scope="col">흔히 부르는 평형</th></tr></thead>
+        <tbody>
+          <tr><td>39㎡</td><td>11.80평</td><td>약 52㎡ · 15.7평</td><td>15~17평형</td></tr>
+          <tr><td>59㎡</td><td>17.85평</td><td>약 78.7㎡ · 23.8평</td><td class="hl">25평형</td></tr>
+          <tr><td>74㎡</td><td>22.39평</td><td>약 98.7㎡ · 29.8평</td><td>30평형</td></tr>
+          <tr><td>84㎡</td><td>25.41평</td><td>약 112㎡ · 33.9평</td><td class="hl">34평형</td></tr>
+          <tr><td>101㎡</td><td>30.55평</td><td>약 134.7㎡ · 40.7평</td><td>40평형</td></tr>
+          <tr><td>114㎡</td><td>34.49평</td><td>약 152㎡ · 46.0평</td><td class="hl">45평형</td></tr>
+          <tr><td>134㎡</td><td>40.54평</td><td>약 178.7㎡ · 54.1평</td><td>50평형대</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>같은 84㎡라도 단지의 전용률에 따라 공급면적이 108~114㎡로 달라져 32~35평형 사이에서 불립니다. 정확한 면적은 입주자모집공고나 건축물대장의 전용면적·주거공용면적을 확인하세요.</p>
+
+    <h2>1평은 왜 3.3058㎡인가요</h2>
+    <p>평은 한 변이 6자인 정사각형의 넓이에서 시작한 단위입니다. 1자는 10/33m이므로 6자는 60/33m, 즉 1.818m입니다. 이 값을 제곱하면 (60/33)² = 3600/1089 = 400/121 = 3.305785…㎡가 됩니다. 그래서 평↔㎡ 환산은 3.3058을 곱하거나 나누는 것으로 충분합니다.</p>
+    <div class="callout"><b>빠른 계산법.</b> ㎡를 평으로 바꿀 때는 <b>㎡ × 3 ÷ 10</b>으로 어림하면 편합니다. 84 × 0.3 = 25.2평으로, 정확한 값 25.41평과 0.2평 차이입니다. 평을 ㎡로 바꿀 때는 <b>평 × 3.3</b>이면 충분합니다.</div>
+
+    <h2>전용·공급·계약면적, 어디까지 포함되나</h2>
+    <ul>
+      <li><b>전용면적</b> — 현관문 안쪽, 우리 집만 쓰는 면적입니다. 방·거실·주방·욕실이 포함되고 발코니(서비스면적)는 빠집니다.</li>
+      <li><b>주거공용면적</b> — 계단, 복도, 엘리베이터 홀처럼 같은 동 주민이 함께 쓰는 면적입니다.</li>
+      <li><b>공급면적</b> — 전용면적 + 주거공용면적. 분양 광고의 ‘OO평형’이 이 기준입니다.</li>
+      <li><b>계약면적</b> — 공급면적 + 주차장·관리사무소 같은 기타공용면적. 오피스텔 광고에 자주 쓰입니다.</li>
+    </ul>
+    <p>같은 ‘24평’이라도 아파트는 공급면적, 오피스텔은 계약면적일 수 있어 체감 면적이 크게 다릅니다. 매물을 비교할 때는 평 대신 <b>㎡와 전용/공급 표기</b>를 확인하는 편이 정확합니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>㎡만 보고 평수를 바로 아는 방법이 있나요?</summary><p>㎡ × 0.3을 하면 대략적인 평수가 나옵니다. 59 × 0.3 = 17.7평(정확히 17.85평), 84 × 0.3 = 25.2평(정확히 25.41평)입니다. 정확한 값이 필요하면 이 계산기에 넣으세요.</p></details>
+      <details><summary>전용면적 85㎡ 기준이 무슨 뜻인가요?</summary><p>취득세 감면·청약·농어촌특별세 같은 제도에서 ‘전용면적 85㎡ 이하’를 국민주택 규모로 봅니다. 84㎡형이 흔한 이유가 여기 있습니다. 85㎡를 넘으면 농어촌특별세가 붙는 등 세금이 달라질 수 있습니다.</p></details>
+      <details><summary>베란다·발코니는 면적에 들어가나요?</summary><p>발코니는 서비스면적으로 전용면적에 포함되지 않습니다. 확장 공사를 하면 실사용 면적은 늘지만 등기 면적은 그대로입니다. 매물 설명의 ‘실평수’는 확장 후 체감 면적을 말하는 경우가 많습니다.</p></details>
+      <details><summary>토지나 상가도 같은 방식으로 계산되나요?</summary><p>됩니다. 토지 면적은 ㎡로 표기되며, 평으로 환산하는 방식은 같습니다. 다만 상가는 계약면적 기준으로 임대료를 매기는 경우가 많아 전용면적과 구분해 확인해야 합니다.</p></details>
+      <details><summary>해외 부동산은 어떻게 비교하나요?</summary><p>미국·영국은 제곱피트(sq ft), 유럽 대부분은 ㎡를 씁니다. 1㎡는 약 10.764sq ft이므로, 100㎡는 약 1,076sq ft입니다. 평으로 비교하려면 이 계산기로 ㎡를 평으로 바꾼 뒤 보세요.</p></details>
+    </div>
+
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="percent-calculator.html"><span class="ic" aria-hidden="true">％</span><span><b>퍼센트 계산기</b><span class="d">면적 대비 비율·증감</span></span></a>
+      <a href="loan-calculator.html"><span class="ic" aria-hidden="true">🏠</span><span><b>대출이자 계산기</b><span class="d">집값 대비 대출 이자</span></span></a>
+      <a href="/taxcheck-kr/real-estate-tax-calculator.html"><span class="ic" aria-hidden="true">🧾</span><span><b>부동산 취득세·양도세</b><span class="d">85㎡ 기준 세금</span></span></a>
+      <a href="date-dday-calculator.html"><span class="ic" aria-hidden="true">📅</span><span><b>날짜·디데이 계산기</b><span class="d">잔금일·이사일</span></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
+    <div class="f-links">
+      <a href="/">홈</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 문의 jwrkh0943@gmail.com<br>1평 = 400/121㎡(약 3.305785㎡) 기준으로 환산합니다. 평형 표기는 단지·지역 관행에 따라 다를 수 있습니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var el=function(id){ return document.getElementById(id); };
+  var M2_PER_PYEONG=3.3057851239669422;
+  var num=function(v){ var s=String(v).replace(/,/g,'').replace(/[^0-9.]/g,''); return s===''?0:Number(s); };
+  var r2=function(n){ return (Math.round(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2}); };
+  var lock=false;
+
+  function update(fromSqm){
+    if(lock) return;
+    lock=true;
+    var sqm, py;
+    if(fromSqm){
+      sqm=num(el('sqm').value);
+      py=sqm/M2_PER_PYEONG;
+      el('pyeong').value=r2(py);
+    } else {
+      py=num(el('pyeong').value);
+      sqm=py*M2_PER_PYEONG;
+      el('sqm').value=r2(sqm);
+    }
+    el('l-main').textContent=r2(sqm)+'㎡는';
+    el('r-pyeong').textContent=r2(py)+'평';
+    el('r-detail').textContent=(sqm/M2_PER_PYEONG).toFixed(4)+'평 (소수 넷째 자리)';
+    el('r-side').textContent='한 변 약 '+r2(Math.sqrt(sqm))+'m';
+    el('note').textContent=sqm>0?('같은 면적을 ㎡로는 '+r2(sqm)+'㎡, 평으로는 '+r2(py)+'평으로 표기합니다.'):'값을 입력하세요.';
+    lock=false;
+  }
+  el('sqm').addEventListener('input',function(){ update(true); });
+  el('pyeong').addEventListener('input',function(){ update(false); });
+  document.querySelectorAll('.chips button').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.hasAttribute('data-sqm')){ el('sqm').value=b.getAttribute('data-sqm'); update(true); }
+      else { el('pyeong').value=b.getAttribute('data-pyeong'); update(false); }
+      try{ if(window.gtag) gtag('event','calc_used',{tool_name:'area'}); }catch(e){}
+    });
+  });
+
+  function updateRect(){
+    var w=num(el('w').value), h=num(el('h').value), m2=w*h;
+    el('r-m2').textContent=r2(m2)+'㎡';
+    el('r-p2').textContent=r2(m2/M2_PER_PYEONG)+'평';
+  }
+  ['w','h'].forEach(function(id){ el(id).addEventListener('input',updateRect); });
+
+  update(true); updateRect();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만나이 계산기 2026 — 만 나이·연 나이·띠·법적 기준 한 번에 | Tools Lab</title>
+<meta name="description" content="생년월일만 넣으면 만 나이, 연 나이, 띠와 함께 투표·운전면허·성년 등 법적 기준 해당 여부를 바로 확인합니다. 2023년 만 나이 통일 이후 기준으로 계산합니다.">
+<link rel="canonical" href="https://rulecalc.io/calc-kr/korean-age-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W654E98LBV"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-W654E98LBV');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Lab">
+<meta property="og:title" content="만나이 계산기 — 만 나이·연 나이·띠·법적 기준">
+<meta property="og:description" content="생년월일로 만 나이, 연 나이, 띠, 투표·운전면허·성년 여부를 확인하세요.">
+<meta property="og:url" content="https://rulecalc.io/calc-kr/korean-age-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="calc.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  .ageres{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+  .ageres>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 13px;text-align:center;min-width:0}
+  .ageres span{display:block;font-size:12px;color:var(--muted)}
+  .ageres strong{display:block;font-size:clamp(21px,5.4vw,27px);font-weight:800;letter-spacing:-.04em;line-height:1.25;font-variant-numeric:tabular-nums}
+  .ageres em{display:block;font-style:normal;font-size:11.6px;color:var(--muted2);margin-top:2px}
+  .ageres .main{background:var(--blue-soft);border-color:#dbe6ff}
+  .ageres .main strong{color:var(--blue)}
+  @media(max-width:460px){.ageres{grid-template-columns:1fr}.ageres>div{display:flex;align-items:baseline;justify-content:space-between;text-align:left;padding:11px 13px}.ageres strong{font-size:20px}}
+  .legal{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .legal .lrow{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line2);font-size:13.4px}
+  .legal .lrow:last-child{border-bottom:0}
+  .legal .lrow .nm{flex:1 1 auto;min-width:0;color:var(--text);font-weight:600}
+  .legal .lrow .nm small{display:block;font-weight:500;color:var(--muted2);font-size:11.6px}
+  .legal .badge{flex:0 0 auto;font-size:11.8px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .legal .yes{background:#e7f6ee;color:#0f766e}
+  .legal .no{background:#f1f3f6;color:#8b95a1}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"만나이 계산기","url":"https://rulecalc.io/calc-kr/korean-age-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"생년월일로 만 나이, 연 나이(한국식 나이), 띠와 천간, 투표권·운전면허·성년·청소년보호법 해당 여부를 계산합니다.","publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"만 나이와 연 나이는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"만 나이는 태어난 날을 0살로 보고 생일이 지날 때마다 한 살을 더하는 국제 기준입니다. 연 나이는 현재 연도에서 출생 연도를 뺀 값으로, 생일과 관계없이 1월 1일에 모두 한 살이 됩니다. 1990년 9월 25일생이 2026년 3월 1일에 만나이는 35세, 연 나이는 36세입니다."}},
+{"@type":"Question","name":"2023년부터 왜 만 나이로 통일됐나요?","acceptedAnswer":{"@type":"Answer","text":"세는 나이와 연 나이가 섞여 행정·계약·의료 현장에서 혼란이 생겼기 때문입니다. 2023년 6월 28일부터 만 나이 통일법이 시행되어 법령·계약·행정 서비스에서는 만 나이를 쓰고, 일상에서는 세는 나이를 쓰는 관행이 남아 있습니다."}},
+{"@type":"Question","name":"청소년보호법의 청소년 기준은 몇 살인가요?","acceptedAnswer":{"@type":"Answer","text":"만 19세 미만인 사람입니다. 다만 19세가 되는 해의 1월 1일을 맞이한 사람은 청소년에서 제외됩니다. 그래서 고등학교 3학년이라도 1월 1일이 지나면 술·담배 판매 대상에서 제외됩니다. 이 계산기는 연 나이 기준으로 이 조건을 판정합니다."}},
+{"@type":"Question","name":"2월 29일생은 만 나이가 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"윤년이 아닌 해에는 2월 말일이 지나면 생일이 지난 것으로 봅니다. 이 계산기는 2월 29일생의 경우 3월 1일부터 새 나이로 계산합니다. 실제 행정 처리에서도 같은 방식이 일반적입니다."}},
+{"@type":"Question","name":"띠는 양력 기준인가요, 입춘 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로는 양력 출생 연도로 띠를 정합니다. 다만 사주·명리에서는 입춘(보통 2월 4일경)을 기준으로 하기 때문에 1~2월 초 출생자는 해가 바뀌어도 띠가 다르게 볼 수 있습니다. 이 계산기는 양력 연도 기준입니다."}},
+{"@type":"Question","name":"주민등록상 생일과 실제 생일이 다르면요?","acceptedAnswer":{"@type":"Answer","text":"법적 나이는 주민등록상 생년월일을 기준으로 계산합니다. 실제 생일로 기념하고 싶다면 이 계산기에 실제 생일을 넣어 확인하되, 계약·행정 서류에는 주민등록 생년월일을 쓰세요."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools Lab 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"생활 계산기","item":"https://rulecalc.io/calc-kr/"},{"@type":"ListItem","position":3,"name":"만나이 계산기","item":"https://rulecalc.io/calc-kr/korean-age-calculator.html"}]}
+</script>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">TL</span>Tools Lab <span class="ko">툴랩</span></a>
+    <nav class="top" aria-label="주요 계산기">
+      <a class="home" href="/">홈</a>
+      <a href="loan-calculator.html">대출이자</a>
+      <a href="deposit-savings-calculator.html">예금·적금</a>
+      <a href="percent-calculator.html">퍼센트</a>
+      <a href="date-dday-calculator.html">날짜·디데이</a>
+      <a href="korean-age-calculator.html">만나이</a>
+      <a href="area-converter.html">평수</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="/">Tools Lab</a><span>›</span>생활 계산기<span>›</span>만나이 계산기</p>
+
+  <section class="hero">
+    <span class="tag">생활 계산기</span>
+    <h1>만나이 계산기 — 만 나이·연 나이·띠까지</h1>
+    <p class="lead">생년월일만 넣으면 <b>만 나이</b>와 <b>연 나이</b>, <b>띠</b>를 바로 보여 드립니다. 투표권·운전면허·민법상 성년·청소년보호법 해당 여부도 함께 확인할 수 있습니다.</p>
+    <p class="updated"><span><b>기준</b> 2023.6.28 만 나이 통일법</span><span><b>오늘</b> 자동 반영</span><span><b>전송</b> 없음</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="calc-h">
+    <div class="card-h"><h2 id="calc-h">생년월일 입력</h2><span class="hint">주민등록 생년월일 기준</span></div>
+    <div class="frow"><label for="birth">생년월일</label><div class="fin"><input id="birth" type="date" min="1900-01-01"></div></div>
+    <div class="frow"><label for="ref">기준일</label><div class="fin"><input id="ref" type="date"></div></div>
+
+    <div class="ageres" aria-live="polite">
+      <div class="main"><span>만 나이</span><strong id="a-man">—</strong><em id="a-man-note">생일 지남 여부</em></div>
+      <div><span>연 나이</span><strong id="a-year">—</strong><em>연도만 뺀 나이</em></div>
+      <div><span>띠</span><strong id="a-zodiac">—</strong><em id="a-gan">천간 포함</em></div>
+    </div>
+
+    <dl class="kv" style="margin-top:14px">
+      <div><dt>다음 생일까지</dt><dd id="k-bday">—</dd></div>
+      <div><dt>태어난 지</dt><dd id="k-days">—</dd></div>
+      <div><dt>초등학교 입학 연도</dt><dd id="k-school">—</dd></div>
+      <div><dt>만 100세 되는 날</dt><dd id="k-100">—</dd></div>
+    </dl>
+
+    <h3 style="font-size:14px;margin:20px 0 6px;font-weight:800">법적 기준 확인</h3>
+    <div class="legal" id="legal" aria-live="polite"></div>
+  </section>
+
+  <section class="prose">
+    <h2>만 나이·연 나이·세는 나이, 2026년에는 이렇게 씁니다</h2>
+    <p>2023년 6월 28일 만 나이 통일법이 시행되면서 법령, 계약, 행정 서비스에서는 <b>만 나이</b>가 기본이 됐습니다. 만 나이는 태어난 날을 0살로 보고, 생일이 지날 때마다 한 살을 더합니다. 2026년 12월 14일 기준으로 1990년 9월 25일생은 생일이 지났으니 만 36세입니다.</p>
+    <p>일상에서 여전히 쓰는 <b>세는 나이</b>는 태어나자마자 1살, 새해가 되면 또 한 살을 더하는 방식입니다. <b>연 나이</b>는 현재 연도에서 출생 연도를 뺀 값으로, 병역·청소년보호법처럼 연 단위로 기준을 적용하는 법령에서 쓰입니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>같은 사람, 세 가지 나이 (1990년 9월 25일생 · 2026년 12월 14일 기준)</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">계산</th><th scope="col">값</th></tr></thead>
+        <tbody>
+          <tr><td>만 나이</td><td>2026 − 1990 (생일 지남)</td><td class="hl">36세</td></tr>
+          <tr><td>연 나이</td><td>2026 − 1990</td><td>36세</td></tr>
+          <tr><td>세는 나이</td><td>2026 − 1990 + 1</td><td>37세</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>법적 기준, 몇 살부터 가능한가</h2>
+    <ul>
+      <li><b>투표권</b> — 만 18세 이상. 선거일 기준으로 만 18세가 되어 있으면 투표할 수 있습니다.</li>
+      <li><b>운전면허</b> — 제1종·제2종 보통면허는 만 18세, 원동기장치자전거는 만 16세부터 응시할 수 있습니다.</li>
+      <li><b>민법상 성년</b> — 만 19세. 2022년 7월 1일부터 성년 연령이 만 20세에서 만 19세로 낮아졌습니다.</li>
+      <li><b>청소년보호법</b> — 만 19세 미만이 청소년이지만, 19세가 되는 해의 1월 1일을 맞이하면 제외됩니다.</li>
+      <li><b>경로우대</b> — 만 65세부터 지하철 무임, 공공시설 감면 등이 적용됩니다.</li>
+      <li><b>초등학교 입학</b> — 다음 연도 3월 1일 기준 만 6세가 된 어린이가 입학합니다.</li>
+    </ul>
+    <div class="callout"><b>나이 기준은 법마다 다릅니다.</b> “19세 미만”처럼 쓰인 조항이 만 나이 기준인지 연 나이 기준인지에 따라 하루 차이로 결론이 바뀔 수 있습니다. 계약·청약·지원금 신청처럼 결과가 걸린 일은 담당 기관에 기준을 확인하세요.</div>
+
+    <h2>띠와 천간</h2>
+    <p>띠는 12지(쥐·소·호랑이·토끼·용·뱀·말·양·원숭이·닭·개·돼지)가 12년 주기로 돌아갑니다. 2026년은 <b>병오년(말띠)</b>, 2027년은 정미년(양띠)입니다. 천간(갑·을·병·정·무·기·경·신·임·계)까지 붙이면 60년 주기의 간지가 됩니다.</p>
+    <p>사주에서는 입춘을 새해 기준으로 보기 때문에 1월~2월 초 출생자는 달력상 연도와 띠가 다를 수 있습니다. 이 계산기는 양력 연도 기준입니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>만 나이가 되면 언제부터 법적 효력이 생기나요?</summary><p>생일이 지난 날 0시부터입니다. 만 19세 생일이 12월 20일이면 12월 20일 0시부터 성년이 됩니다. 다만 선거처럼 ‘선거일 기준’으로 정한 기준은 선거일 날짜로 다시 계산해야 합니다.</p></details>
+      <details><summary>연 나이로 계산하는 법은 무엇이 있나요?</summary><p>병역법, 청소년보호법 등이 대표적입니다. 청소년보호법은 만 19세 미만이되 19세가 되는 해 1월 1일을 맞이한 사람은 제외하므로, 사실상 연 나이 기준으로 운영됩니다.</p></details>
+      <details><summary>해외에서는 만 나이를 쓰나요?</summary><p>대부분의 국가가 만 나이를 씁니다. 다만 나이를 세는 관습은 나라마다 달라, 한국식 세는 나이를 그대로 쓰면 서류상 나이가 1~2살 많아 보일 수 있습니다. 해외 서류에는 만 나이를 쓰세요.</p></details>
+      <details><summary>태어난 지 며칠인지도 알 수 있나요?</summary><p>네. 계산 결과에 태어난 날부터 기준일까지의 총 일수와 주 수를 표시합니다. 아기의 백일·돌처럼 첫날을 1일로 세는 계산은 날짜 계산기의 ‘양끝 포함’ 옵션을 쓰면 정확합니다.</p></details>
+      <details><summary>생일이 2월 29일이면 매년 생일이 없는데요?</summary><p>윤년이 아닌 해에는 2월 말일이 지나면 생일이 지난 것으로 봅니다. 이 계산기는 3월 1일부터 새 나이로 표시합니다.</p></details>
+    </div>
+
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="rel">
+      <a href="date-dday-calculator.html"><span class="ic" aria-hidden="true">📅</span><span><b>날짜·디데이 계산기</b><span class="d">생일·기념일 D-day</span></span></a>
+      <a href="percent-calculator.html"><span class="ic" aria-hidden="true">％</span><span><b>퍼센트 계산기</b><span class="d">비율·증감률</span></span></a>
+      <a href="area-converter.html"><span class="ic" aria-hidden="true">📐</span><span><b>평수 계산기</b><span class="d">㎡ ↔ 평</span></span></a>
+      <a href="/taxcheck-kr/"><span class="ic" aria-hidden="true">🧾</span><span><b>연말정산 환급금 계산기</b><span class="d">부양가족 나이 기준</span></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top"><span class="mark" aria-hidden="true">TL</span>Tools Lab</div>
+    <div class="f-links">
+      <a href="/">홈</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 문의 jwrkh0943@gmail.com<br>법적 기준은 2026년 12월 기준 일반 안내이며, 실제 적용은 관계 법령과 담당 기관 기준을 따릅니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var el=function(id){ return document.getElementById(id); };
+  var WD=['일','월','화','수','목','금','토'];
+  var ZODIAC=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+  var GAN=['갑','을','병','정','무','기','경','신','임','계'];
+  function todayUTC(){ var d=new Date(); return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); }
+  function iso(d){ return d.toISOString().slice(0,10); }
+  function parse(s){ if(!s) return null; var p=s.split('-'); if(p.length!==3) return null; var t=Date.UTC(+p[0],+p[1]-1,+p[2]); return isFinite(t)?new Date(t):null; }
+  function days(a,b){ return Math.round((b-a)/86400000); }
+  // 생일이 기준일까지 지났는지 (2/29 출생은 3/1부터 지난 것으로 본다)
+  function birthdayPassed(birth, ref){
+    var bm=birth.getUTCMonth()+1, bd=birth.getUTCDate();
+    var rm=ref.getUTCMonth()+1, rd=ref.getUTCDate();
+    var by=birth.getUTCFullYear();
+    if(bm<rm) return true;
+    if(bm>rm) return false;
+    return rd>=bd;
+  }
+  function ageAt(birth, ref){
+    var y=ref.getUTCFullYear()-birth.getUTCFullYear();
+    if(!birthdayPassed(birth,ref)) y--;
+    return y;
+  }
+  function birthdayIn(birth, year){
+    var m=birth.getUTCMonth(), d=birth.getUTCDate();
+    var t=Date.UTC(year,m,d);
+    var dt=new Date(t);
+    if(dt.getUTCMonth()!==m){ dt=new Date(Date.UTC(year,m+1,1)); }
+    return dt;
+  }
+  function nextBirthday(birth, ref){
+    var thisYear=birthdayIn(birth, ref.getUTCFullYear());
+    if(thisYear.getTime()<=ref.getTime()) thisYear=birthdayIn(birth, ref.getUTCFullYear()+1);
+    return thisYear;
+  }
+  function thresholdDate(birth, age){
+    var y=birth.getUTCFullYear()+age;
+    return birthdayIn(birth,y);
+  }
+  function koDate(d){ return d.getUTCFullYear()+'. '+String(d.getUTCMonth()+1).padStart(2,'0')+'. '+String(d.getUTCDate()).padStart(2,'0')+'. ('+WD[d.getUTCDay()]+')'; }
+  function won(n){ return n.toLocaleString('ko-KR'); }
+
+  var T=todayUTC();
+  el('ref').value=iso(T);
+  el('birth').value='1990-09-25';
+
+  var LEGAL=[
+    {n:'투표권', s:'만 18세 이상 · 선거일 기준', age:18, extra:function(){ return '만 18세 생일부터'; }},
+    {n:'제1·2종 운전면허', s:'만 18세 이상 응시 가능', age:18, extra:function(){ return '만 18세 생일부터'; }},
+    {n:'민법상 성년', s:'만 19세 · 2022.7.1부터', age:19, extra:function(){ return '단독 계약·금융거래 가능'; }},
+    {n:'경로우대', s:'만 65세 이상 · 지하철 무임 등', age:65, extra:function(){ return '만 65세 생일부터'; }},
+    {n:'원동기장치자전거 면허', s:'만 16세 이상 응시 가능', age:16, extra:function(){ return '만 16세 생일부터'; }}
+  ];
+
+  function render(){
+    var birth=parse(el('birth').value), ref=parse(el('ref').value)||T;
+    if(!birth){ el('a-man').textContent='—'; el('a-year').textContent='—'; el('a-zodiac').textContent='—'; return; }
+    if(birth>ref){ el('a-man').textContent='—'; el('a-man-note').textContent='생년월일이 기준일보다 늦습니다'; return; }
+    var man=ageAt(birth,ref);
+    var year=ref.getUTCFullYear()-birth.getUTCFullYear();
+    var zIdx=((birth.getUTCFullYear()-4)%12+12)%12;
+    var gIdx=((birth.getUTCFullYear()-4)%10+10)%10;
+
+    el('a-man').textContent=man+'세';
+    el('a-man-note').textContent=birthdayPassed(birth,ref)?'올해 생일 지남':'올해 생일 전';
+    el('a-year').textContent=year+'세';
+    el('a-zodiac').textContent=ZODIAC[zIdx]+'띠';
+    el('a-gan').textContent=GAN[gIdx]+'('+['자','축','인','묘','진','사','오','미','신','유','술','해'][zIdx]+')년생 · '+(birth.getUTCFullYear()>=1000?birth.getUTCFullYear()+'년생':'');
+
+    var nb=nextBirthday(birth,ref), left=days(ref,nb);
+    el('k-bday').textContent=(left===0?'오늘!':left+'일 남음')+' · '+koDate(nb);
+    var totalDays=days(birth,ref);
+    el('k-days').textContent=won(totalDays)+'일 (약 '+(Math.round(totalDays/365.2425*10)/10)+'년)';
+    var by=birth.getUTCFullYear();
+    el('k-school').textContent=(by+7)+'년 3월 (만 6세 취학 기준)';
+    el('k-100').textContent=koDate(thresholdDate(birth,100));
+
+    var html='';
+    LEGAL.forEach(function(L){
+      var ok=man>=L.age;
+      var d=thresholdDate(birth,L.age);
+      html+='<div class="lrow"><span class="nm">'+L.n+'<small>'+L.s+' · '+koDate(d)+'</small></span><span class="badge '+(ok?'yes':'no')+'">'+(ok?'해당':'미해당')+'</span></div>';
+    });
+    // 청소년보호법: 연 나이 19세 미만
+    var teen=(year<19);
+    html+='<div class="lrow"><span class="nm">청소년보호법상 청소년<small>만 19세 미만 · 19세 되는 해 1월 1일 제외</small></span><span class="badge '+(teen?'yes':'no')+'">'+(teen?'해당 (청소년)':'미해당 (성인)')+'</span></div>';
+    el('legal').innerHTML=html;
+  }
+  el('birth').addEventListener('change',render);
+  el('birth').addEventListener('input',render);
+  el('ref').addEventListener('change',render);
+  el('ref').addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
