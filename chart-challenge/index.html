@@ -1644,12 +1644,14 @@ function sparkSVG(hist, cls){
     }
   }
   var up = hist[n-1] >= hist[0];
-  var col = up ? "#8dff5e" : "#ff5f7e";
+  var col = (n === 1) ? "#41556a" : (up ? "#8dff5e" : "#ff5f7e");
   var ly = (n === 1) ? h/2 : (h-2 - ((hist[n-1]-min)/(max-min))*(h-4));
+  var dot = (c === "spk" && n > 1)
+    ? '<circle cx="45" cy="' + ly.toFixed(1) + '" r="1.6" fill="' + col + '"/>' : "";
   return '<svg class="' + c + '" viewBox="0 0 46 16" preserveAspectRatio="none">' +
     '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + col +
     '" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>' +
-    '<circle cx="45" cy="' + ly.toFixed(1) + '" r="1.6" fill="' + col + '"/></svg>';
+    dot + '</svg>';
 }
 function renderRows(){
   var prevY = S.yi > 0 ? S.years[S.yi-1] : null;
