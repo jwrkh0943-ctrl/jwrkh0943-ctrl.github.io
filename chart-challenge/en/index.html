@@ -568,8 +568,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
     <div class="home-top">
       <div class="logo">📈 Tools Lab · Chart Arcade</div>
       <h1>$10,000 to<br><em>survive ten years</em></h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
-
       <p class="sub">Six nameless stocks · <b>100 seconds</b> a year · real historical price lines<br>
         <span id="poolLine" style="font-size:12.5px;color:#6b7684">A new start year and a new set of stocks every run.</span></p>
     </div>
@@ -3146,18 +3144,18 @@ function doTrade(act, id){
     if(!S.pro){ toast("Shorting is only available in Pro mode"); return; }
     var wantS = act === "shortall" ? maxShortShares(S, id) : 1;
     var gotS = openShort(S, id, wantS);
-    if(gotS > 0){ SFX.sell(); toast(st.label + " " + gotS + " shares shorted (within collateral) · profit if it falls"); }
+    if(gotS > 0){ SFX.sell(); toast(st.label + " " + gotS + (gotS === 1 ? " share shorted (within collateral) · profit if it falls" : " shares shorted (within collateral) · profit if it falls")); }
     else toast("Not enough collateral to short");
   }else if(act === "coverall"){
     var haveS = (S.short && S.short[id]) || 0;
     var cv = closeShort(S, id, haveS);
-    if(cv > 0){ SFX.buy(); toast(st.label + " short " + cv + " shares covered · " + won(cv*p)); }
+    if(cv > 0){ SFX.buy(); toast(st.label + " short " + cv + (cv === 1 ? " share covered · " : " shares covered · ") + won(cv*p)); }
     else toast("No short position to cover");
   }else if(act === "sell1" || act === "all"){
     var have = S.shares[id] || 0;
     var q = act === "all" ? have : 1;
     var sold = sellShares(S, id, q);
-    if(sold > 0){ SFX.sell(); toast(st.label + " " + sold + " shares sold · " + won(sold*p)); }
+    if(sold > 0){ SFX.sell(); toast(st.label + " " + sold + (sold === 1 ? " share sold · " : " shares sold · ") + won(sold*p)); }
     else toast("You hold no shares");
   }
   renderRows(); renderStats();
@@ -4352,7 +4350,5 @@ G.__cc = {
 };
 if(typeof document !== "undefined") boot();
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
