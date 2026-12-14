@@ -536,8 +536,6 @@ h1 em{font-style:normal;color:var(--blue)}
     <div class="home-top">
       <div class="logo">📈 Tools Lab · 차트 아케이드</div>
       <h1>₩1,000,000으로<br><em>10년 버티기</em></h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% 브라우저에서 계산 · 가입 없음 · 입력값은 전송·저장되지 않습니다</div>
-
       <p class="sub">이름 가린 6종목 · 매년 <b>100초</b> · 실제 역사 캔들차트<br>
         <span id="poolLine" style="font-size:12.5px;color:#6b7684">매 판 시작 연도와 종목이 새로 뽑힙니다.</span></p>
     </div>
@@ -2125,22 +2123,37 @@ function regretOf(g){
    ======================================================================= */
 var VAULT_KEY = "cc_vault_v1";
 var SHOP = [
+  {id:"headphones", cat:"명예", emoji:"🎧", name:"노이즈캔슬링 헤드폰", price:500000},
   {id:"scooter", cat:"탈것", emoji:"🛵", name:"전동 스쿠터", price:1000000},
+  {id:"console", cat:"명예", emoji:"🎮", name:"최신 콘솔 풀세트", price:3000000},
   {id:"ev",      cat:"탈것", emoji:"🚙", name:"EV 세단", price:5000000},
   {id:"loft",    cat:"부동산", emoji:"🏙️", name:"도심 스튜디오 로프트", price:8000000},
   {id:"porsche", cat:"탈것", emoji:"🏎️", name:"포르쉐 911", price:15000000},
-  {id:"villa",   cat:"부동산", emoji:"🏖️", name:"비치프론트 빌라", price:50000000},
+  {id:"ducati",  cat:"탈것", emoji:"🏍️", name:"두카티", price:30000000},
+  {id:"villa",   cat:"부동산", emoji:"🏖️", name:"발리 비치프론트 빌라", price:50000000},
   {id:"watch",   cat:"명예", emoji:"⌚", name:"스위스 명품 시계", price:80000000},
+  {id:"suv",     cat:"탈것", emoji:"🚙", name:"오프로드 SUV", price:100000000},
   {id:"hypercar",cat:"탈것", emoji:"🏁", name:"하이퍼카", price:150000000},
+  {id:"boat",    cat:"탈것", emoji:"🚤", name:"스포츠보트", price:200000000},
   {id:"yacht",   cat:"탈것", emoji:"🛥️", name:"슈퍼요트", price:300000000},
   {id:"art",     cat:"명예", emoji:"🖼️", name:"현대미술 명화 컬렉션", price:500000000},
   {id:"penthouse",cat:"부동산", emoji:"🌆", name:"맨해튼 펜트하우스", price:1000000000},
+  {id:"violin",  cat:"명예", emoji:"🎻", name:"스트라디바리우스", price:2000000000},
   {id:"jet",     cat:"탈것", emoji:"🛩️", name:"전용기", price:2000000000},
+  {id:"paris",   cat:"부동산", emoji:"🗼", name:"파리 에펠탑뷰 아파트", price:3000000000},
   {id:"castle",  cat:"부동산", emoji:"🏰", name:"유럽 고성", price:5000000000},
-  {id:"club",    cat:"명예", emoji:"🏆", name:"프로 스포츠 구단주", price:8000000000},
+  {id:"resort",  cat:"부동산", emoji:"🏨", name:"프라이빗 리조트 호텔", price:8000000000},
+  {id:"club",    cat:"명예", emoji:"⚽", name:"프로 스포츠 구단주", price:8000000000},
   {id:"island",  cat:"부동산", emoji:"🏝️", name:"프라이빗 아일랜드", price:10000000000},
+  {id:"cruise",  cat:"탈것", emoji:"🚢", name:"호화 크루즈선", price:15000000000},
   {id:"rocket",  cat:"탈것", emoji:"🚀", name:"우주 로켓", price:20000000000},
-  {id:"moon",    cat:"부동산", emoji:"🌕", name:"달 기지", price:50000000000}
+  {id:"museum",  cat:"명예", emoji:"🏛️", name:"개인 미술관", price:30000000000},
+  {id:"moon",    cat:"부동산", emoji:"🌕", name:"달 기지", price:50000000000},
+  {id:"ailab",   cat:"명예", emoji:"🤖", name:"AI 연구소", price:50000000000},
+  {id:"crown",   cat:"명예", emoji:"👑", name:"왕관 컬렉션", price:80000000000},
+  {id:"satellite",cat:"탈것", emoji:"🛰️", name:"개인 인공위성", price:100000000000},
+  {id:"diamond", cat:"명예", emoji:"💎", name:"희귀 다이아몬드", price:150000000000},
+  {id:"f1",      cat:"탈것", emoji:"🏎️", name:"F1 팀 인수", price:300000000000}
 ];
 SHOP.sort(function(a,b){ return a.price - b.price; });
 function shopById(id){ for(var i=0;i<SHOP.length;i++) if(SHOP[i].id === id) return SHOP[i]; return null; }
@@ -3977,7 +3990,5 @@ G.__cc = {
 };
 if(typeof document !== "undefined") boot();
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
