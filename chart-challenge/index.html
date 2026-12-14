@@ -125,7 +125,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .code{font-size:14px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
 .sec{font-size:9px;font-weight:800;color:#1d4ed8;background:rgba(37,99,235,.08);
   border:1px solid rgba(37,99,235,.2);padding:0 4px;border-radius:4px;white-space:nowrap}
-.spk{width:34px;height:14px;flex:0 0 34px;margin-left:auto;opacity:.85}
+.spk{width:34px;height:14px;max-width:100%;flex:0 0 34px;margin-left:auto;opacity:.85;overflow:hidden}
 .spkL{display:none}
 .px{font-size:15.5px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chg{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--dim);
@@ -335,7 +335,7 @@ h1 em{font-style:normal;color:var(--blue)}
 
 /* ---------- V4: 차트 드로잉 · 30초 속보 · 랭킹 갭 · 등급 · 결과 카드 ---------- */
 /* 미니 주가 차트 드로잉 모션 */
-.spk,.spkL{overflow:visible;min-width:0;max-width:100%}
+.spk,.spkL{overflow:hidden;min-width:0;max-width:100%}
 .spk .ln,.spkL .ln{stroke-dasharray:1;stroke-dashoffset:0}
 .cd.anim{animation:cdIn .45s ease-out both}
 @keyframes cdIn{from{transform:translateY(3px)}to{transform:none}}
@@ -489,7 +489,7 @@ h1 em{font-style:normal;color:var(--blue)}
   .code{font-size:19px}
   .sec{font-size:10.5px}
   .spk{display:none}
-  .spkL{display:block;width:100%;min-width:0;max-width:100%;flex:1 1 auto;min-height:44px;margin:8px 0 10px;opacity:.95}
+  .spkL{display:block;width:100%;height:100%;min-width:0;max-width:100%;flex:1 1 auto;min-height:44px;margin:8px 0 10px;opacity:.95;overflow:hidden}
   .r1 .px{margin-left:auto}
   .chg{font-size:13px;min-width:54px}
   .px{font-size:26px}
@@ -898,7 +898,7 @@ h1 em{font-style:normal;color:var(--blue)}
 <div id="countBig"></div>
 <div id="toast"></div>
 
-<!-- 이 페이지는 게임 화면이라 상점 CTA·임베드 위젯을 넣지 않습니다.
+<!-- 이 페이지는 게임 화면이라 자동 주입되는 상점 CTA(gumroad.com 등)·임베드 위젯을 넣지 않습니다.
      seo-funnel 워크플로가 report-share.js 태그를 못 찾으면 추가하지 않고, 페이지에 상점 링크가 있으면
      하단 CTA도 추가하지 않는다. 게임 조작 영역을 가리지 않게 하기 위한 의도적 표시. -->
 
@@ -3613,7 +3613,5 @@ G.__cc = {
 };
 if(typeof document !== "undefined") boot();
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
