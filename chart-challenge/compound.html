@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="google-adsense-account" content="ca-pub-2935953160873995">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
 <title>복리·수익률 계산기 — 10년 뒤 얼마가 될까 | rulecalc.io</title>
 <meta name="description" content="초기 투자금과 매년 추가 납입, 연 수익률, 기간을 넣으면 최종 금액과 총 수익, 연평균 복리수익률(CAGR)을 바로 계산합니다. 반대로 시작 금액과 최종 금액으로 실제 수익률도 역산할 수 있습니다. 무료, 가입 없음.">
 <link rel="canonical" href="https://rulecalc.io/chart-challenge/compound.html">
@@ -52,6 +49,7 @@ h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;margin:14px 0 6px;font-
 .stat span{display:block;font-size:10.5px;color:var(--dim);font-weight:700}
 .stat b{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .up{color:var(--neon)}.down{color:var(--red)}
+#tableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 4px;border-bottom:1px solid #1b2531;text-align:right}
 th:first-child,td:first-child{text-align:left}
@@ -155,11 +153,10 @@ footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
   <footer>
     <p class="note">이 계산기는 교육·정보 제공 목적의 무료 도구입니다. 특정 상품의 매매를 권유하거나 투자 자문을 제공하지 않으며, 과거 수익률은 미래 수익률을 보장하지 않습니다. 실제 투자 결정과 그 결과는 투자자 본인에게 있습니다.</p>
     <p class="note">© rulecalc.io · <a href="/">툴랩 전체 보기</a> · <a href="/chart-challenge/">차트 아케이드</a></p>
-  <p class="rc-shop" style="margin:16px 0 0;font:inherit;line-height:1.6;opacity:.9"><a href="https://7118239603124.gumroad.com/" target="_blank" rel="sponsored noopener" style="color:inherit">상점에서 키트·퍼즐북 보기</a><span style="opacity:.7"> · Gumroad</span></p>
-</footer>
+  </footer>
 </div>
 
-<!-- report-share.js: 이 페이지에는 자동 주입되는 상점 CTA·임베드를 넣지 않습니다(게임/계산기 몰입 방해) -->
+<!-- 이 페이지는 계산기 화면이라 자동 주입되는 상점 CTA·임베드 위젯을 넣지 않습니다(gumroad.com 링크 없음). -->
 <script>
 "use strict";
 function $(id){ return document.getElementById(id); }
