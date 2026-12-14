@@ -132,6 +132,16 @@
   footer .f-links a:hover{color:var(--text);text-decoration:underline}
   footer .f-copy{margin:14px 0 0;font-size:11.8px;color:var(--muted2);line-height:1.75;justify-content:flex-start;display:block}
   footer .f-copy a{color:var(--muted2);text-decoration:underline}
+  /* free vs paid kit comparison */
+  .cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:14px 0 0;background:#fff}
+  .cmp{width:100%;border-collapse:collapse;font-size:13.4px;min-width:520px}
+  .cmp th,.cmp td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6}
+  .cmp thead th{background:var(--soft);font-size:12.4px;font-weight:800;color:var(--text)}
+  .cmp tbody th{width:20%;font-weight:700;color:var(--muted);white-space:nowrap}
+  .cmp td b{display:block;font-size:13px;margin-bottom:2px}
+  .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:none}
+  .cmp .paid{background:#fbfcfe}
+  .knote{margin:10px 0 0;font-size:12.4px;color:var(--muted2);line-height:1.7}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -290,6 +300,26 @@
       <li><a href="/quickcalc/">QuickCalc — time zones and invoice fees</a></li>
       <li><a href="/thumbcheck/">ThumbCheck — thumbnail at phone size</a></li>
     </ul>
+  </section>
+
+  <section id="kit" aria-labelledby="kit-title">
+    <h2 id="kit-title">Free tools vs. the $15 kit</h2>
+    <p class="sub">Everything on this page is free and stays free, with no account. A separate paid kit exists for people who also want the writing and framing templates behind a shorts schedule. Here is what each one actually contains, so you can decide without a sales pitch.</p>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Free — this site</th><th scope="col" class="paid">$15 kit — our own product</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td><b>$0</b>No account, no install, unlimited use.</td><td class="paid"><b>$15, one time</b>Bought on Gumroad; receipt by email.</td></tr>
+          <tr><th scope="row">What you get</th><td>Redact an ID or bank statement, build or merge a PDF, compress a photo to a target size — plus 100+ tax, payroll and creator calculators, all in the browser.</td><td class="paid">8 files: 120 hooks in 8 categories, 30 caption and CTA templates, 10 transparent safe-zone PNG overlays (1080×1920 and 1440×2560), an editor setup guide for CapCut, Premiere Pro and DaVinci Resolve, a 7-day upload plan, an A/B hook tracker spreadsheet, 20 title and cover-frame rules, and a licence file.</td></tr>
+          <tr><th scope="row">Your files</th><td>Opened and edited inside your browser — 0 bytes uploaded, nothing stored.</td><td class="paid">PDF, ZIP, CSV and XLSX files you download once. Using them uploads nothing either.</td></tr>
+          <tr><th scope="row">Licence</th><td>Use the tools as often as you like; results are yours.</td><td class="paid">Personal use and unlimited client work, as stated on the product page.</td></tr>
+          <tr><th scope="row">Best for</th><td>One-off redaction, a PDF to send today, a photo a form will accept, or a number you need this minute.</td><td class="paid">Writing, framing and tracking a weekly shorts cadence instead of starting from a blank page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="knote">The kit is our own product, not an affiliate offer: we earn $15 directly when you buy it, and nothing when you don't. The free tools above do not change either way — no feature is held back for buyers. Kit page: <a href="https://7118239603124.gumroad.com/l/shortsafe-kit" target="_blank" rel="noopener">60-Second Viral Shorts Kit on Gumroad</a>.</p>
   </section>
 
   <section aria-labelledby="faq-title">
