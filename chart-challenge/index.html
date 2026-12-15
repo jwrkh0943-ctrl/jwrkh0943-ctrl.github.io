@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W654E98LBV"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-W654E98LBV');
+</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>무료 모의투자 게임 — 차트 아케이드 · 실제 역사 10년 주식 시뮬레이션</title>
 <meta name="description" content="로그인 없이 바로 하는 무료 주식 모의투자 게임. 실제 역사 10년(2016~2025)을 이름 가린 6종목·1주당 가격으로 매매하고, 매년 100초 안에 결정합니다. AI 라이벌 10명과 순위 경쟁, 종목 정체 추리 보너스 최대 +40%.">
@@ -2823,6 +2828,7 @@ function startGame(nick, mode, pro){
   closeOv("ov-rank"); closeOv("ov-shop"); closeOv("ov-rivals");
   sideRows._lastRank = 0;
   S = mkState(nick, mode, pro);
+  try{ if(typeof gtag === "function") gtag("event","game_start",{game:"chart_arcade", lang:"ko", years:S.years.length, pro:!!S.pro}); }catch(e){}
   if(document && document.body) document.body.classList.toggle("promode", !!S.pro);
   guideReturn = "scr-home";
   busy = false; paused = false;
@@ -3365,6 +3371,7 @@ function quizSkip(){ skipQuiz(S); showResult(); }
    ======================================================================= */
 function showResult(){
   var total = S.final.total, base = S.final.base, ret = S.final.ret;
+  try{ if(typeof gtag === "function") gtag("event","game_complete",{game:"chart_arcade", lang:"ko", years:S.years.length, pro:!!S.pro, final_asset:Math.round(total), return_pct:Math.round(S.final.ret*10)/10, trades:S.trades}); }catch(e){}
   var t = tierOf(total);
   $("res-tier").textContent = t.emoji;
   $("res-tiername").textContent = t.name;
