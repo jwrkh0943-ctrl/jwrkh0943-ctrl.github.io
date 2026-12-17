@@ -9,7 +9,7 @@
 <meta name="description" content="What a freelancer actually owes in 2026: 1099 and S-corp rules in the US, Korea's 3.3% withholding and May settlement, Japan's 20%→30% invoice rules, Germany's €25,000 Kleinunternehmer line, Spain's Verifactu move to 2028, France's September 2026 e-invoicing start, plus EU AI Act and EAA duties. Every figure sourced, every calculator linked.">
 <link rel="canonical" href="https://rulecalc.io/2026-freelance-tax-index.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0f1220">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tools Lab">
 <meta property="og:title" content="2026 Freelance Tax &amp; Compliance Index — seven systems on one page">
@@ -56,18 +56,15 @@
 </script>
 <style>
   :root{
-    --bg:#0f1220; --panel:#171b2e; --panel2:#1d2238; --line:#2a3050;
-    --text:#e8ebf5; --muted:#9aa3c0; --accent:#6c8bff; --accent2:#41d8b0;
-    --warn:#ffb454;
+    --bg:#ffffff; --panel:#ffffff; --panel2:#f7f9fc; --line:#e5e8eb;
+    --text:#191f28; --muted:#6b7684; --accent:#2563eb; --accent2:#0e9f6e;
+    --warn:#b45309;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    background:
-      radial-gradient(900px 500px at 12% -8%, #23306b55, transparent 60%),
-      radial-gradient(700px 420px at 92% 0%, #1c5e5266, transparent 60%),
-      var(--bg);
+    background: var(--bg);
     color:var(--text);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans",sans-serif;
     line-height:1.65; -webkit-font-smoothing:antialiased;
@@ -82,27 +79,27 @@
   nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
   nav.top a:hover{color:var(--text)}
   .hero{padding:52px 0 28px}
-  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#e6f6ef;border:1px solid #c7e9da;padding:5px 11px;border-radius:999px;margin-bottom:16px}
   h1{font-size:clamp(27px,4.2vw,42px);line-height:1.22;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
   h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:clamp(15px,1.6vw,17.5px);color:#c3cae0;max-width:720px;margin:0}
+  .lead{font-size:clamp(15px,1.6vw,17.5px);color:#4e5968;max-width:720px;margin:0}
   .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--muted);font-size:13px}
   .meta-row span{display:inline-flex;align-items:center;gap:6px}
-  .meta-row b{color:#dfe4f3;font-weight:700}
+  .meta-row b{color:#191f28;font-weight:700}
 
   .stats{display:grid;gap:12px;grid-template-columns:1fr;margin:26px 0 8px}
   @media(min-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:1000px){.stats{grid-template-columns:repeat(4,1fr)}}
-  .stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;min-width:0}
-  .stat b{display:block;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.02em;line-height:1.15;color:#fff}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;min-width:0;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .stat b{display:block;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.02em;line-height:1.15;color:#191f28}
   .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
 
   h2{font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em;margin:52px 0 6px}
   h3{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
   .sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
   .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-  .jump a{display:inline-block;font-size:13px;font-weight:600;text-decoration:none;color:#cfd6ea;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px}
-  .jump a:hover{border-color:#3b4778;color:#fff}
+  .jump a{display:inline-block;font-size:13px;font-weight:600;text-decoration:none;color:#344054;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+  .jump a:hover{border-color:#cbd5e1;color:var(--text)}
 
   /* table */
   .table-wrap{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
@@ -110,15 +107,15 @@
   .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   table{border-collapse:collapse;width:100%;min-width:880px;table-layout:fixed;font-size:13.5px}
   caption{text-align:left;padding:16px 18px 0;color:var(--muted);font-size:12.5px}
-  th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid #232a45}
-  thead th{position:sticky;top:0;background:#1b2036;color:#cfd6ea;font-size:12px;text-transform:uppercase;letter-spacing:.04em;z-index:1}
-  tbody th{font-size:14px;white-space:nowrap;background:#171b2e;position:sticky;left:0;z-index:2;box-shadow:1px 0 0 #232a45}
-  tbody th a{text-decoration:none;color:#fff;border-bottom:1px solid #3b4778}
-  thead th:first-child{left:0;z-index:3;box-shadow:1px 0 0 #232a45}
-  tbody tr:hover th{background:#1b2136}
-  tbody tr:hover{background:#1b2136}
+  th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid #e5e8eb}
+  thead th{position:sticky;top:0;background:#f3f5f8;color:#4b5563;font-size:12px;text-transform:uppercase;letter-spacing:.04em;z-index:1}
+  tbody th{font-size:14px;white-space:nowrap;background:#ffffff;position:sticky;left:0;z-index:2;box-shadow:1px 0 0 #e5e8eb}
+  tbody th a{text-decoration:none;color:#191f28;border-bottom:1px solid #cbd5e1}
+  thead th:first-child{left:0;z-index:3;box-shadow:1px 0 0 #e5e8eb}
+  tbody tr:hover th{background:#f7f9fc}
+  tbody tr:hover{background:#f7f9fc}
   tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-  td b{color:#fff}
+  td b{color:#191f28}
   td .muted{color:var(--muted)}
   .swipe{display:block;padding:9px 18px 12px;color:var(--muted);font-size:12px}
   @media(min-width:900px){.swipe{display:none}}
@@ -131,10 +128,10 @@
     table{min-width:0;table-layout:auto;font-size:14px}
     caption{padding:0 2px 12px}
     thead{display:none}
-    tbody tr{background:#131728;border:1px solid #262d49;border-radius:14px;padding:8px 0 10px;margin:0 0 10px}
-    tbody tr:hover{background:#131728}
+    tbody tr{background:#ffffff;border:1px solid #e5e8eb;border-radius:14px;padding:8px 0 10px;margin:0 0 10px}
+    tbody tr:hover{background:#ffffff}
     tbody th{position:static;background:transparent;box-shadow:none;border:0;padding:8px 14px 6px;font-size:16px;white-space:normal}
-    tbody td{border:0;padding:7px 14px;color:#c3cae0}
+    tbody td{border:0;padding:7px 14px;color:#344054}
     tbody td::before{display:block;content:attr(data-l);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin-bottom:2px}
     .swipe{display:none}
   }
@@ -143,49 +140,49 @@
   .country{margin:26px 0 0;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;scroll-margin-top:16px}
   .country-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:4px}
   .country-head h3{font-size:clamp(19px,2.4vw,23px);font-weight:800;letter-spacing:-.02em;margin:0}
-  .country-head .code{font-size:12px;font-weight:700;color:var(--accent2);background:#41d8b014;border:1px solid #41d8b02e;border-radius:6px;padding:2px 7px;letter-spacing:.06em}
-  .verdict{color:#cdd4e7;font-size:14.8px;margin:6px 0 18px}
+  .country-head .code{font-size:12px;font-weight:700;color:var(--accent2);background:#e6f6ef;border:1px solid #c7e9da;border-radius:6px;padding:2px 7px;letter-spacing:.06em}
+  .verdict{color:#344054;font-size:14.8px;margin:6px 0 18px}
   .figures{display:grid;gap:10px;grid-template-columns:1fr;margin:0 0 18px}
   @media(min-width:640px){.figures{grid-template-columns:repeat(3,1fr)}}
-  .figure{background:#131728;border:1px solid #262d49;border-radius:12px;padding:12px 13px;min-width:0}
-  .figure b{display:block;font-size:19px;letter-spacing:-.02em;color:#fff;line-height:1.25}
+  .figure{background:#f7f9fc;border:1px solid #e5e8eb;border-radius:12px;padding:12px 13px;min-width:0}
+  .figure b{display:block;font-size:19px;letter-spacing:-.02em;color:#191f28;line-height:1.25}
   .figure span{display:block;font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
   .cols{display:grid;gap:18px;grid-template-columns:1fr}
   @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
   .country h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin:0 0 8px}
-  .country ul,.country ol{margin:0 0 14px;padding-left:20px;color:#c3cae0;font-size:14.2px}
+  .country ul,.country ol{margin:0 0 14px;padding-left:20px;color:#344054;font-size:14.2px}
   .country li{margin:6px 0}
-  .country li b{color:#fff}
-  .sources{font-size:13px;color:var(--muted);border-top:1px solid #262d49;padding-top:12px;margin-top:4px}
-  .sources a{color:#9fb3ff;text-decoration:none;border-bottom:1px solid #2f3a63}
-  .sources a:hover{color:#fff}
+  .country li b{color:#191f28}
+  .sources{font-size:13px;color:var(--muted);border-top:1px solid #e5e8eb;padding-top:12px;margin-top:4px}
+  .sources a{color:#2563eb;text-decoration:none;border-bottom:1px solid #bfdbfe}
+  .sources a:hover{color:#1d4ed8}
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;padding:9px 14px;min-height:40px;text-decoration:none;border:1px solid var(--line);background:#20263d;color:#dfe4f3}
-  .btn:hover{border-color:#3b4778;color:#fff}
-  .btn.primary{background:#2f6bff;border-color:#2f6bff;color:#fff}
-  .btn.primary:hover{background:#265ae0}
-  .btn[data-done="1"]{background:#123a2c;border-color:#1d6b4f;color:#8ff0c8}
+  .btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;padding:9px 14px;min-height:40px;text-decoration:none;border:1px solid var(--line);background:#ffffff;color:#191f28}
+  .btn:hover{border-color:#cbd5e1;color:var(--text)}
+  .btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn[data-done="1"]{background:#e6f6ef;border-color:#a7e3cd;color:#0b7a5c}
 
   .eu{display:grid;gap:16px;grid-template-columns:1fr;margin-top:18px}
   @media(min-width:760px){.eu{grid-template-columns:1fr 1fr}}
   .eu .country{margin:0}
 
-  .method{background:#141830;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:18px}
-  .method p,.method li{color:#c3cae0;font-size:14.4px}
+  .method{background:#f7f9fc;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:18px}
+  .method p,.method li{color:#344054;font-size:14.4px}
   .method ul{padding-left:20px;margin:8px 0 0}
 
   .tools{display:grid;gap:10px;grid-template-columns:1fr;margin-top:16px}
   @media(min-width:640px){.tools{grid-template-columns:1fr 1fr}}
-  .tools a{display:block;text-decoration:none;color:var(--text);background:#131728;border:1px solid #262d49;border-radius:12px;padding:13px 15px;font-size:14px}
-  .tools a:hover{border-color:#3b4778}
+  .tools a{display:block;text-decoration:none;color:var(--text);background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;padding:13px 15px;font-size:14px}
+  .tools a:hover{border-color:#cbd5e1}
   .tools span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
 
   details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
   details.faq summary{cursor:pointer;font-weight:700;font-size:15px}
-  details.faq p{margin:10px 0 0;color:#b9c1d9;font-size:14.3px}
+  details.faq p{margin:10px 0 0;color:#344054;font-size:14.3px}
 
-  .cite-box{background:#101526;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
-  .cite-box textarea{width:100%;min-height:96px;margin-top:10px;resize:vertical;background:#0c1020;color:#cfd6ea;border:1px solid #262d49;border-radius:10px;padding:11px 12px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .cite-box{background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+  .cite-box textarea{width:100%;min-height:96px;margin-top:10px;resize:vertical;background:#ffffff;color:#191f28;border:1px solid #e5e8eb;border-radius:10px;padding:11px 12px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between}
   footer a{color:var(--muted);text-decoration:none}
@@ -612,7 +609,7 @@
       <a href="/es-calc/verifactu-checker.html">🇪🇸 Verifactu checker<span>Hash, QR and your 2027–2029 date</span></a>
       <a href="/fr-calc/calculateur-auto-entrepreneur.html">🇫🇷 Micro-entrepreneur<span>Cotisations, allowance, remaining turnover</span></a>
       <a href="/fr-calc/factur-x-checker.html">🇫🇷 Factur-X checker<span>XML and mandatory mentions before your client does</span></a>
-      <a href="/b2b-calc/eu-ai-act-checker.html">🇪🇺 AI Act Article 50<span>Eight questions, a ready disclosure notice</span></a>
+      <a href="/b2b-calc/eu-ai-act-checker.html">🇪🇺 AI Act Article 50<span>3-minute self-check · EN/DE/FR/ES notice</span></a>
       <a href="/b2b-calc/eaa-ada-accessibility-checker.html">♿ EAA / ADA scanner<span>Contrast, labels, focus, statement</span></a>
     </div>
 
@@ -633,7 +630,7 @@
 
     <h2>Cite this page</h2>
     <div class="cite-box">
-      <p style="margin:0;color:#c3cae0;font-size:14.4px">Copy a citation for an article, a report or a client memo. The link points at this page; each country block has its own citation button.</p>
+      <p style="margin:0;color:#4e5968;font-size:14.4px">Copy a citation for an article, a report or a client memo. The link points at this page; each country block has its own citation button.</p>
       <textarea id="cite-all" readonly spellcheck="false">Tools Lab, "2026 Freelance Tax &amp; Compliance Index: US, Korea, Japan, Germany, Spain and France compared", Tools Lab, 5 December 2026, https://rulecalc.io/2026-freelance-tax-index.html (accessed 5 December 2026).</textarea>
       <div class="actions">
         <button class="btn primary" type="button" id="copy-all">Copy full citation</button>

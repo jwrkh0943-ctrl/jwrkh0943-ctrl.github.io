@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://rulecalc.io/global.html">
 <link rel="describedby" href="https://rulecalc.io/llms.txt" type="text/plain">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0b0e17">
+<meta name="theme-color" content="#ffffff">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -20,17 +20,14 @@
 <meta name="twitter:card" content="summary">
 <style>
   :root{
-    --bg:#0b0e17; --panel:#141a2b; --panel2:#1a2136; --line:#242c47;
-    --text:#eef1f8; --muted:#9ba5c2; --accent:#6c8bff; --accent2:#41d8b0;
+    --bg:#ffffff; --panel:#ffffff; --panel2:#f7f9fc; --line:#e5e8eb;
+    --text:#191f28; --muted:#6b7684; --accent:#2563eb; --accent2:#0e9f6e;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html,body{margin:0;padding:0}
   body{
-    background:
-      radial-gradient(900px 520px at 10% -10%, #23306b55, transparent 62%),
-      radial-gradient(720px 420px at 94% -2%, #11594c66, transparent 60%),
-      var(--bg);
+    background: var(--bg);
     color:var(--text);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     line-height:1.66; -webkit-font-smoothing:antialiased;
@@ -46,29 +43,29 @@
   nav.top a:hover{color:var(--text)}
   nav.top a.ko{color:var(--accent2);font-weight:700}
   .hero{padding:52px 0 26px}
-  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#41d8b01a;border:1px solid #41d8b033;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent2);background:#e6f6ef;border:1px solid #c7e9da;padding:5px 11px;border-radius:999px;margin-bottom:16px}
   h1{font-size:clamp(26px,4.4vw,42px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
   h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:clamp(15px,1.7vw,17px);color:#c6cde2;max-width:760px;margin:0}
+  .lead{font-size:clamp(15px,1.7vw,17px);color:#4e5968;max-width:760px;margin:0}
   .lead .ko{display:block;margin-top:10px;color:var(--muted);font-size:14px}
   h2{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.025em;margin:52px 0 6px}
   .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
   .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
   @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(min-width:940px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .card{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s ease,border-color .15s ease}
-  .card:hover{transform:translateY(-2px);border-color:#3b4778}
+  .card{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.05);transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-2px);border-color:#cbd5e1}
   .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .card .ico{font-size:21px;margin-bottom:8px}
   .card .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em}
   .card h3{margin:6px 0 8px;font-size:17px;letter-spacing:-.02em;line-height:1.42}
-  .card p{margin:0 0 14px;color:#b6bfd6;font-size:14px;line-height:1.64}
+  .card p{margin:0 0 14px;color:#4e5968;font-size:14px;line-height:1.64}
   .card .go{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--accent)}
-  .callout{display:block;text-decoration:none;background:linear-gradient(135deg,#1b2a52,#16283f);border:1px solid #33436f;border-radius:16px;padding:20px 22px;margin:0 0 8px}
+  .callout{display:block;text-decoration:none;background:#f2f7ff;border:1px solid #cddbf5;border-radius:16px;padding:20px 22px;margin:0 0 8px}
   .callout:hover{border-color:var(--accent)}
   .callout .tag{font-size:11.5px;color:var(--accent2);font-weight:800;letter-spacing:.03em}
   .callout h3{margin:6px 0 6px;font-size:18px;letter-spacing:-.02em}
-  .callout p{margin:0;color:#c2cade;font-size:14.5px}
+  .callout p{margin:0;color:#4e5968;font-size:14.5px}
   .callout .go{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:800;color:var(--accent)}
   footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:space-between}
   footer a{color:var(--muted);text-decoration:none}
