@@ -11,12 +11,12 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('js',new Date());gtag('config','G-W654E98LBV');
 </script>
 <meta name="robots" content="index,follow,max-image-preview:large">
-<title>복리·수익률 계산기 — 10년 뒤 얼마가 될까 | rulecalc.io</title>
-<meta name="description" content="초기 투자금과 매년 추가 납입, 연 수익률, 기간을 넣으면 최종 금액과 총 수익, 연평균 복리수익률(CAGR)을 바로 계산합니다. 반대로 시작 금액과 최종 금액으로 실제 수익률도 역산할 수 있습니다. 무료, 가입 없음.">
+<title>복리 계산기 — 단리 비교표·72의 법칙·적립식 10년 수익 | rulecalc.io</title>
+<meta name="description" content="복리 계산기로 10·20·30년 최종 금액을 바로 계산합니다. 단리와의 차이 비교표, 거치식 vs 적립식 예시, 72의 법칙, 연평균 복리수익률(CAGR) 역산까지. 무료·가입 없음.">
 <link rel="canonical" href="https://rulecalc.io/chart-challenge/compound.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="복리·수익률 계산기 — 10년 뒤 얼마가 될까">
-<meta property="og:description" content="초기금·추가납입·수익률·기간으로 최종 금액과 CAGR을 계산. 최종 금액에서 수익률 역산도 가능.">
+<meta property="og:title" content="복리 계산기 — 단리 비교표·72의 법칙·적립식 10년 수익">
+<meta property="og:description" content="초기금·추가납입·수익률·기간으로 최종 금액과 CAGR 계산. 단리 vs 복리 비교표·72의 법칙·적립식 예시 포함.">
 <meta property="og:url" content="https://rulecalc.io/chart-challenge/compound.html">
 <meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
@@ -75,7 +75,35 @@ a{color:var(--cyan)}
   font-weight:800;font-size:14px;cursor:pointer;margin-top:4px}
 .btn.p{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;border:0}
 footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+
+  /* ---------- 본문 표·FAQ ---------- */
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .tblwrap table{font-size:12.5px;min-width:400px}
+  .tblwrap th,.tblwrap td{padding:8px 10px;border-bottom:1px solid #f0f2f5;white-space:nowrap}
+  .tblwrap thead th{background:#f7f9fc;color:var(--dim);font-size:11px}
+  .tblwrap tbody tr:last-child td{border-bottom:0}
+  .tblwrap td.k{font-weight:750;color:var(--txt)}
+  .tblcap{font-size:11.8px;color:var(--dim2);margin:0;line-height:1.6}
+  .formula{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.95;overflow-x:auto;margin:8px 0 4px}
+  .formula code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.4px;color:#1d4ed8;letter-spacing:-.01em}
+  .faq2{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .faq2 details{border-bottom:1px solid var(--line)}
+  .faq2 details:last-child{border-bottom:0}
+  .faq2 summary{cursor:pointer;padding:12px 14px;font-size:13.4px;font-weight:750;color:var(--txt);list-style:none}
+  .faq2 summary::-webkit-details-marker{display:none}
+  .faq2 summary::before{content:"Q. ";color:var(--neon);font-weight:900}
+  .faq2 p{margin:0;padding:0 14px 13px;font-size:13px;color:#4e5968;line-height:1.75}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"이 계산기의 매년 추가 납입은 언제 들어가는 건가요?","acceptedAnswer":{"@type":"Answer","text":"매년 말에 납입하는 것으로 계산합니다. 1년치 수익이 붙은 뒤에 더해지므로, 월 적립처럼 납입 시점이 앞당겨지는 방식보다 결과가 조금 작게 나옵니다. 월 적립을 비교하려면 월 납입액에 12를 곱해 매년 추가 납입에 넣고, 실제보다 약간 보수적인 값으로 보세요."}},
+{"@type":"Question","name":"단리는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"단리는 원금 × (1 + 연 수익률 × 기간)입니다. 원금 1,000만원, 연 7%, 10년이면 1,000만 × 1.7 = 1,700만원입니다. 이 계산기는 복리만 계산하므로 단리와의 차이는 본문의 단리·복리 비교표에서 확인하세요."}},
+{"@type":"Question","name":"물가를 반영한 실질 수익률은 어떻게 구하나요?","acceptedAnswer":{"@type":"Answer","text":"(1 + 수익률) ÷ (1 + 물가상승률) − 1로 구합니다. 명목 수익률 7%, 물가 3%면 1.07 ÷ 1.03 − 1 = 약 3.9%이고, 7 − 3 = 4%로 어림해도 비슷합니다. 표의 금액을 실질 구매력으로 보려면 실질 수익률을 넣어 다시 계산하세요."}},
+{"@type":"Question","name":"매년 수익률이 다르면 결과가 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"달라집니다. 이 계산기는 매년 같은 수익률을 가정한 CAGR 기준입니다. 예를 들어 +50%와 -33.3%를 한 번씩 겪으면 1.5 × 0.667 ≈ 1.00이 되어 2년 뒤 원금으로 돌아오고, 산술평균 8.35%와 달리 실제 수익률은 0%입니다. 이런 현상을 변동성 끌림이라고 합니다."}},
+{"@type":"Question","name":"세금은 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"반영하지 않습니다. 국내 배당·이자소득은 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수되고, 금융소득이 연 2,000만원을 넘으면 종합과세 대상이 됩니다. 세후 결과를 보려면 연 수익률을 15.4% 낮춘 값으로 다시 계산하는 식으로 어림할 수 있습니다."}},
+{"@type":"Question","name":"72의 법칙은 왜 72인가요?","acceptedAnswer":{"@type":"Answer","text":"원금이 2배가 되는 기간은 ln2 ÷ ln(1+r)입니다. 수익률이 낮을 때 ln(1+r)이 r에 가까워 0.693 ÷ r이 되는데, 69.3 대신 72를 쓰면 3·4·6·8·9·12처럼 나누기 쉬운 수가 되고 6~10% 구간에서 오차가 작습니다. 연 7%는 72 ÷ 7 = 10.3년이고 정확한 값은 10.24년입니다."}}
+]}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -156,7 +184,83 @@ footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
     <li>수익률의 변동성 — 매년 +7%가 아니라 +30%, -20%, +5%가 섞이면 결과가 달라집니다(변동성 끌림).</li>
   </ul>
 
-  <div class="card" style="margin-top:16px">
+  
+  <h2>단리 vs 복리 — 같은 원금, 10·20·30년이면 얼마나 벌어지나</h2>
+  <p>원금 <b>1,000만원</b>을 한 번 넣고 그대로 두는 거치식 기준입니다. 단리는 매년 원금에만 이자가 붙고, 복리는 이자까지 다시 굴립니다. 아래 값은 위 계산기와 같은 식, 같은 반올림으로 계산했습니다.</p>
+  <div class="tblwrap">
+    <table>
+      <caption class="tblcap" style="caption-side:top;text-align:left;padding:9px 10px 6px">원금 1,000만원 거치식 · 단리 = 원금×(1+r×n), 복리 = 원금×(1+r)<sup>n</sup> · 원 단위</caption>
+      <thead><tr><th>수익률·기간</th><th>단리</th><th>복리</th><th>차이(복리−단리)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">연 3% · 10년</td><td>13,000,000원</td><td>13,439,164원</td><td>+439,164원</td></tr>
+        <tr><td class="k">연 3% · 20년</td><td>16,000,000원</td><td>18,061,112원</td><td>+2,061,112원</td></tr>
+        <tr><td class="k">연 3% · 30년</td><td>19,000,000원</td><td>24,272,625원</td><td>+5,272,625원</td></tr>
+        <tr><td class="k">연 5% · 10년</td><td>15,000,000원</td><td>16,288,946원</td><td>+1,288,946원</td></tr>
+        <tr><td class="k">연 5% · 20년</td><td>20,000,000원</td><td>26,532,977원</td><td>+6,532,977원</td></tr>
+        <tr><td class="k">연 5% · 30년</td><td>25,000,000원</td><td>43,219,424원</td><td>+18,219,424원</td></tr>
+        <tr><td class="k">연 7% · 10년</td><td>17,000,000원</td><td>19,671,514원</td><td>+2,671,514원</td></tr>
+        <tr><td class="k">연 7% · 20년</td><td>24,000,000원</td><td>38,696,845원</td><td>+14,696,845원</td></tr>
+        <tr><td class="k">연 7% · 30년</td><td>31,000,000원</td><td>76,122,550원</td><td>+45,122,550원</td></tr>
+        <tr><td class="k">연 10% · 10년</td><td>20,000,000원</td><td>25,937,425원</td><td>+5,937,425원</td></tr>
+        <tr><td class="k">연 10% · 20년</td><td>30,000,000원</td><td>67,274,999원</td><td>+37,274,999원</td></tr>
+        <tr><td class="k">연 10% · 30년</td><td>40,000,000원</td><td>174,494,023원</td><td>+134,494,023원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:8px">위 계산기에 <b>초기 10,000,000 · 추가 납입 0 · 수익률 7 · 기간 10</b>을 넣으면 19,671,514원이 나옵니다. 표와 같은 값입니다. 10년까지는 차이가 2,671,514원(원금의 27%)이지만 30년이면 45,122,550원(원금의 451%)으로 벌어집니다. <b>복리는 기간이 길어질수록 힘이 커지고, 수익률이 3%에서 10%로 오르면 그 힘이 몇 배가 됩니다.</b></p>
+
+  <h2>거치식 vs 적립식 — 같은 1,200만원을 어떻게 넣느냐</h2>
+  <p>목돈을 한 번에 넣는 <b>거치식</b>과 매년 나눠 넣는 <b>적립식</b>은 넣은 돈이 같아도 결과가 다릅니다.</p>
+  <div class="tblwrap">
+    <table>
+      <caption class="tblcap" style="caption-side:top;text-align:left;padding:9px 10px 6px">연 7% 복리 · 매년 말 납입 기준 · 원 단위</caption>
+      <thead><tr><th>방식</th><th>총 납입</th><th>최종 금액</th><th>수익</th></tr></thead>
+      <tbody>
+        <tr><td class="k">거치식 · 처음 1,200만원</td><td>12,000,000원</td><td>23,605,816원</td><td>11,605,816원</td></tr>
+        <tr><td class="k">적립식 · 매년 100만원 × 10년</td><td>10,000,000원</td><td>13,816,448원</td><td>3,816,448원</td></tr>
+        <tr><td class="k">적립식 · 매년 60만원 × 20년</td><td>12,000,000원</td><td>24,597,295원</td><td>12,597,295원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:8px">같은 1,200만원이라도 10년 만에 한 번에 넣으면 2,360만원, 20년 동안 나눠 넣으면 2,459만원이 됩니다. <b>적립식은 넣은 돈이 늦게 들어가서 손해가 아니라, 마지막에 넣은 돈이 굴러갈 시간이 짧아서</b> 기간이 같은 조건에서는 거치식이 유리합니다. 반대로 목돈이 없을 때는 적립식으로 기간을 길게 가져가는 편이 낫습니다. 같은 1,200만원을 거치식으로 20년 굴리면 46,436,214원입니다.</p>
+
+  <h2>72의 법칙 — 원금이 2배 되는 시간</h2>
+  <div class="tblwrap">
+    <table>
+      <caption class="tblcap" style="caption-side:top;text-align:left;padding:9px 10px 6px">72 ÷ 연 수익률 vs 실제 2배 기간(ln2 ÷ ln(1+r))</caption>
+      <thead><tr><th>연 수익률</th><th>72 ÷ 수익률</th><th>실제 2배 기간</th><th>오차</th></tr></thead>
+      <tbody>
+        <tr><td class="k">3%</td><td>24.0년</td><td>23.45년</td><td>+0.55년</td></tr>
+        <tr><td class="k">5%</td><td>14.4년</td><td>14.21년</td><td>+0.19년</td></tr>
+        <tr><td class="k">7%</td><td>10.3년</td><td>10.24년</td><td>+0.06년</td></tr>
+        <tr><td class="k">10%</td><td>7.2년</td><td>7.27년</td><td>−0.07년</td></tr>
+        <tr><td class="k">12%</td><td>6.0년</td><td>6.12년</td><td>−0.12년</td></tr>
+        <tr><td class="k">15%</td><td>4.8년</td><td>4.96년</td><td>−0.16년</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:8px">5~10% 구간에서는 72의 법칙이 거의 맞습니다. 3%처럼 낮으면 72가 조금 크게, 15%처럼 높으면 조금 작게 나오는 경향이 있습니다. 암산으로 “연 7%면 10년 남짓에 2배”를 기억해 두면 충분합니다.</p>
+
+  <h2>이 계산기가 쓰는 공식</h2>
+  <div class="formula">
+    <code>최종 금액 = P₀ × (1 + r)ⁿ + PM × ((1 + r)ⁿ − 1) ÷ r</code><br>
+    P₀ 초기 투자금 · PM 매년 추가 납입 · r 연 수익률(소수, 7%면 0.07) · n 기간(년)<br>
+    <code>CAGR = (최종 금액 ÷ 시작 금액)<sup>1/n</sup> − 1</code> — 수익률 역산 탭에서 쓰는 식<br>
+    매년 말에 추가 납입하는 기말 납입 기준이고, 10원 미만은 반올림해 원 단위로 표시합니다.
+  </div>
+  <p style="margin-top:8px">같은 식을 스프레드시트에서 쓰려면 초기 100만원·연 7%·10년일 때 <code>=1000000*(1.07)^10</code>, 매년 100만원을 더 넣는다면 <code>=FV(0.07,10,-1000000,0,0)</code>입니다. 이 계산기의 거치식 값과 <code>FV</code> 함수 값은 같은 결과를 냅니다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq2">
+    <details open><summary>매년 추가 납입은 언제 들어가는 건가요?</summary><p>매년 <b>말</b>에 납입하는 것으로 계산합니다. 1년치 수익이 붙은 뒤에 더해지므로, 월 적립처럼 납입이 앞당겨지는 방식보다 결과가 조금 작게 나옵니다. 월 적립과 비교하려면 월 납입액 × 12를 ‘매년 추가 납입’에 넣고, 실제보다 약간 보수적인 값으로 보세요.</p></details>
+    <details><summary>단리는 어떻게 계산하나요?</summary><p>원금 × (1 + 연 수익률 × 기간)입니다. 원금 1,000만원·연 7%·10년이면 1,000만 × 1.7 = 1,700만원입니다. 이 계산기는 복리만 계산하므로, 단리와의 차이는 위 비교표를 보세요.</p></details>
+    <details><summary>물가를 반영한 실질 수익률은 어떻게 구하나요?</summary><p>(1 + 수익률) ÷ (1 + 물가상승률) − 1입니다. 명목 7%·물가 3%면 1.07 ÷ 1.03 − 1 = 약 3.9%이고, 7 − 3 = 4%로 어림해도 비슷합니다. 표의 금액을 실질 구매력으로 보고 싶으면 실질 수익률을 넣어 다시 계산하세요.</p></details>
+    <details><summary>매년 수익률이 다르면 결과가 달라지나요?</summary><p>달라집니다. 이 계산기는 매년 같은 수익률을 가정한 CAGR 기준입니다. 예를 들어 +50%와 −33.3%를 한 번씩 겪으면 1.5 × 0.667 ≈ 1.00으로 2년 뒤 원금이고, 산술평균 8.35%와 달리 실제 수익률은 0%입니다. 이 현상을 변동성 끌림이라고 합니다.</p></details>
+    <details><summary>세금은 반영되나요?</summary><p>반영하지 않습니다. 국내 배당·이자소득은 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수되고, 금융소득이 연 2,000만원을 넘으면 종합과세 대상이 됩니다. 세후 결과가 궁금하면 연 수익률을 15.4% 낮춘 값으로 다시 계산해 보세요.</p></details>
+    <details><summary>72의 법칙은 왜 하필 72인가요?</summary><p>원금이 2배 되는 기간은 ln2 ÷ ln(1+r)입니다. 수익률이 낮으면 ln(1+r)이 r에 가까워 0.693 ÷ r이 되는데, 69.3 대신 72를 쓰면 나누기 쉬운 수가 되고 5~10% 구간에서 오차가 작습니다. 연 7%는 72 ÷ 7 = 10.3년, 정확한 값은 10.24년입니다.</p></details>
+  </div>
+
+<div class="card" style="margin-top:16px">
     <div class="note" style="margin:0 0 8px;color:#4e5968;font-size:13px">이 계산기를 게임으로 체험해 보세요.</div>
     <p style="margin:0 0 10px;font-size:13px">2011~2020년 실제 주가 흐름을 각색한 6개 익명 종목으로 10년간 모의투자하는 무료 게임입니다.</p>
     <a href="/chart-challenge/" style="display:block;text-align:center;padding:13px;border-radius:12px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;font-weight:900;text-decoration:none">📈 차트 아케이드 시작하기</a>
@@ -165,7 +269,7 @@ footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
   <footer>
     <p class="note">이 계산기는 교육·정보 제공 목적의 무료 도구입니다. 특정 상품의 매매를 권유하거나 투자 자문을 제공하지 않으며, 과거 수익률은 미래 수익률을 보장하지 않습니다. 실제 투자 결정과 그 결과는 투자자 본인에게 있습니다.</p>
     <p class="note" style="line-height:1.85">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · 사업자등록번호 583-20-02461 · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-  100% 브라우저에서 계산되며 입력값은 서버로 전송되지 않습니다. · 최종 업데이트 2026-12-14 ·
+  100% 브라우저에서 계산되며 입력값은 서버로 전송되지 않습니다. · 최종 업데이트 2026-12-17 ·
   <a href="/">전체 도구</a> · <a href="/chart-challenge/">차트 아케이드</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a></p>
   </footer>
 </div>
