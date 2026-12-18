@@ -575,6 +575,71 @@ h1 em{font-style:normal;color:var(--blue)}
   .langsw{top:calc(8px + env(safe-area-inset-top))}
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+/* ---------- V4.2: 연출 강화 · 마커 시인성 ---------- */
+/* 보너스 미션: 초록 존 + 고대비 마커 (라이트 배경에서도 선명하게) */
+.track{background:linear-gradient(180deg,#f8fafc,#eef4ff);border-color:#cbd5e1;box-shadow:inset 0 1px 4px rgba(15,23,42,.06)}
+.track .zone{background:linear-gradient(180deg,rgba(16,185,129,.42),rgba(16,185,129,.16));
+  border-left:2px solid #059669;border-right:2px solid #059669;box-shadow:inset 0 0 12px rgba(16,185,129,.25)}
+.track .mk{position:absolute;top:-2px;bottom:-2px;width:10px;border-radius:5px;
+  background:linear-gradient(180deg,#0f172a,#1d4ed8);border:2px solid #ffffff;
+  box-shadow:0 0 0 2px #0f172a,0 0 16px rgba(29,78,216,.8);transform:translateX(-50%);z-index:2}
+/* 플로팅 수익/체결 텍스트 */
+#floatLayer{position:fixed;inset:0;pointer-events:none;z-index:72;overflow:hidden}
+.ftx{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:13.5px;letter-spacing:-.02em;
+  white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(17,24,39,.9);color:#fff;
+  box-shadow:0 4px 14px rgba(15,23,42,.25);animation:ftxUp 1s cubic-bezier(.2,.9,.3,1.2) both}
+.ftx.buy{background:#1d4ed8}.ftx.sell{background:#0b8f5e}
+.ftx.gain{background:linear-gradient(90deg,#dc2626,#f59e0b);font-size:15px;padding:5px 12px}
+.ftx.loss{background:linear-gradient(90deg,#1d4ed8,#0369a1);font-size:15px;padding:5px 12px}
+@keyframes ftxUp{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-78%) scale(1.08)}
+  32%{transform:translate(-50%,-86%) scale(1)}100%{opacity:0;transform:translate(-50%,-195%) scale(.96)}}
+/* 콤보 배지 */
+#comboFx{position:fixed;left:50%;top:23%;transform:translate(-50%,-50%);z-index:74;pointer-events:none;
+  display:none;text-align:center;max-width:92vw}
+#comboFx.on{display:block;animation:comboIn 1.95s cubic-bezier(.2,.9,.3,1.25) both}
+#comboFx .cb-t{display:inline-block;font-size:24px;font-weight:900;letter-spacing:-.03em;
+  color:#fff;background:linear-gradient(90deg,#ea580c,#f59e0b);padding:9px 20px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(234,88,12,.45),0 0 0 3px rgba(255,255,255,.75);white-space:nowrap}
+#comboFx .cb-s{margin-top:6px;font-size:13px;font-weight:900;color:#9a3d00;
+  text-shadow:0 1px 0 rgba(255,255,255,.9)}
+@keyframes comboIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-4deg)}
+  16%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
+  28%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
+/* 카드 정산 플래시 · 매매 펄스 */
+.cd.flash-up{animation:cdFlashUp 1.15s ease-out both}
+.cd.flash-dn{animation:cdFlashDn 1.15s ease-out both}
+@keyframes cdFlashUp{0%{box-shadow:0 0 0 0 rgba(220,38,38,0);background:#fff}
+  25%{box-shadow:0 0 0 3px rgba(220,38,38,.38),0 0 26px rgba(245,158,11,.4);background:#fff7ed}
+  100%{box-shadow:0 0 0 0 rgba(220,38,38,0);background:linear-gradient(180deg,#f7f9fc,#ffffff)}}
+@keyframes cdFlashDn{0%{box-shadow:0 0 0 0 rgba(37,99,235,0);background:#fff}
+  25%{box-shadow:0 0 0 3px rgba(37,99,235,.38),0 0 26px rgba(37,99,235,.35);background:#eff6ff}
+  100%{box-shadow:0 0 0 0 rgba(37,99,235,0);background:linear-gradient(180deg,#f7f9fc,#ffffff)}}
+.cd.tap-buy{animation:tapBuy .42s ease-out}
+.cd.tap-sell{animation:tapSell .42s ease-out}
+@keyframes tapBuy{0%{transform:scale(1)}35%{transform:scale(1.015);box-shadow:0 0 0 2px rgba(37,99,235,.45)}100%{transform:scale(1)}}
+@keyframes tapSell{0%{transform:scale(1)}35%{transform:scale(.99);box-shadow:0 0 0 2px rgba(11,143,94,.45)}100%{transform:scale(1)}}
+/* 화면 플래시 색 */
+#flash.amber{background:rgba(245,158,11,.22)}
+#flash.gold{background:rgba(245,158,11,.16)}
+#flash.green{background:rgba(16,185,129,.18)}
+/* 속보 배너 강조 */
+#flashStrip.live{box-shadow:inset 0 0 0 1px rgba(183,121,31,.35)}
+#flashStrip.live > span:first-child{display:inline-block;animation:bellShake .6s ease-in-out 2}
+@keyframes bellShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+/* 결과 화면 등장 */
+.tier.pop{animation:tierPop .75s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes tierPop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+.pop{animation:finalPop .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes finalPop{0%{opacity:.35;transform:scale(.9)}60%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
+.mres.pop{animation:finalPop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.hb-row.me .l{animation:meGlow 1.6s ease-in-out 2}
+@keyframes meGlow{0%,100%{text-shadow:none}50%{text-shadow:0 0 12px rgba(37,99,235,.55)}}
+.cbx.combo-pop{animation:comboPop .8s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes comboPop{0%{transform:scale(.94)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){ .ftx,#comboFx.on,.cd.flash-up,.cd.flash-dn,.tier.pop,.pop,.cbx.combo-pop{animation-duration:.01s!important} }
 </style>
 </head>
 <body>
@@ -652,7 +717,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
       </details>
       <p class="disc" style="margin-top:18px;text-align:left">
         © 2026 Tools Lab · rulecalc.io · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
-        Every calculation and every game runs 100% in your browser. Inputs and game records are never sent to a server and are stored only on this device. · Last updated 2026-12-15<br>
+        Every calculation and every game runs 100% in your browser. Inputs and game records are never sent to a server and are stored only on this device. · Last updated 2026-12-18<br>
         <a href="/en/about.html">About</a> · <a href="/en/contact.html">Contact</a> ·
         <a href="/en/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>
       </p>
@@ -815,14 +880,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
     <p><a href="/chart-challenge/compound.html">→ Try it yourself in the compound calculator</a></p>
 
     <h2>4. Diversifying versus concentrating</h2>
-    <p>Spreading across six stocks gives up the best single outcome but truncates the worst. Piling into one pushes your rank to an extreme. The AI rivals work the same way: the beasts go all-in, the turtles split six ways equally.</p>
+    <p>Spreading across six stocks gives up the best single outcome but truncates the worst. Piling into one pushes your rank to an extreme. The AI rivals work the same way: the all-in type piles into one or two names, the info type spreads across four and then buys last year's faller, and the turtle splits six ways equally.</p>
 
     <h2>5. The price of information</h2>
     <p>Level-1 info (1pt) reads like real disclosure or a street rumour: <b>it could be good or bad</b>. Level-2 info (3pt) tells you the direction of the year but not the size. How much to spend on information matters as much as how you allocate.</p>
 
     <h2>6. AI rivals, lucky breaks and active items</h2>
-    <p>Your rivals start with the same $10,000 and <b>cannot see future prices</b>. In years three, six and nine a <b>lucky break</b> sometimes arrives: a special dividend, a bonus for holding the year's top gainer, a 1.5x P&amp;L booster, or a free active item.</p>
-    <p><b>⚡2x leverage</b> and the <b>🛡️ crash shield</b> are <b>once each per run</b> and cannot be bought with points, so the game is not won by whoever has more cash to burn on items — only by <b>timing</b>. Leverage settles the P&amp;L on one holding at double (gains and losses alike), and the shield cancels a single drop of -15% or worse.</p>
+    <p>Your rivals start with the same $10,000 and <b>cannot see future prices</b>. Every third year (years four, seven and ten) a <b>lucky break</b> arrives with 80% odds: a special dividend, a bonus for holding the year's top gainer, a 1.5x P&amp;L booster, or an extra active-item charge. A <b>bonus mission</b> also opens in years four and seven.</p>
+    <p><b>⚡2x leverage</b> and the <b>🛡️ crash shield</b> are <b>once each per run</b> and cannot be bought with points (a lucky break can grant one extra use each), so the game is not won by whoever has more cash to burn on items — only by <b>timing</b>. Leverage settles the P&amp;L on one holding at double (gains and losses alike), and the shield cancels a single drop of -15% or worse.</p>
     <h2>6-1. The 50-second flash and the race for first</h2>
     <p>At the halfway point of each 100-second year, a <b>late-year flash</b> appears. It is built from what actually happened that year — good news about the year's biggest winner, bad news about the biggest loser, or a volume spike — so <b>it is not fiction</b>. You still have to decide inside the remaining seconds.</p>
     <p>The rank chip always shows <b>how far first place is</b>, and taking first fires the <b>👑 overtake banner</b>. Hold three or more stocks that rise together and you earn a <b>🔥 streak bonus of +$300</b>.</p>
@@ -913,7 +978,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
   <div class="modal">
     <div class="sheet-head"><b>🎁 Bonus mission</b><span style="margin-left:auto;font-size:11.5px;color:var(--gold);font-weight:800" id="mPt">+0pt</span></div>
     <div class="sheet-body">
-      <div class="mtitle">Catch the cash</div>
+      <div class="mtitle">💰 Catch the cash</div>
       <div class="mdesc">Stop the moving marker inside the green zone.<br>Hit +3pt · near miss +1pt</div>
       <div class="track" id="track"><div class="zone" id="zone"></div><div class="mk" id="mk"></div></div>
       <div class="mstat"><span>Time left <b id="mtime" class="mono">10.0</b>s</span><span id="mhint">Watch the timing</span></div>
@@ -951,7 +1016,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
           <button id="btn-restore">📥 Load a code</button>
         </div>
         <div id="restoreRow" class="hide">
-          <input id="backupCode" type="text" inputmode="text" autocomplete="off" placeholder="Paste your CA4EN-... backup code">
+          <input id="backupCode" type="text" inputmode="text" autocomplete="off" placeholder="Paste your CA4-... backup code">
           <button id="btn-restore-go">Load</button>
         </div>
         <div class="bk-note" id="bkNote">Vault, collection and best runs all live in this one code. Save it in a note.</div>
@@ -976,6 +1041,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 <div id="countBig"></div>
 <div id="toast"></div>
 <div id="bigfx" aria-hidden="true"></div>
+<div id="floatLayer" aria-hidden="true"></div>
+<div id="comboFx" aria-hidden="true"></div>
 
 <!-- This page is a game screen, so no shop CTA or embed widget is added.
      The seo-funnel workflow does not add a report-share.js tag when it cannot find one, and skips the
@@ -2015,13 +2082,13 @@ var EVENTS = [
   {kind:"cash", txt:"Special dividend +$500 deposited!"},
   {kind:"top", txt:"Hold at least 1 share of this year's top gainer for +3 info pts"},
   {kind:"boost", txt:"Year P&L 1.5x booster ON (gains and losses alike)"},
-  {kind:"item", txt:"⚡🛡️ Active items unlocked free this year (info exchange)"}
+  {kind:"item", txt:"⚡🛡️ Extra active items granted — one more use each of leverage and crash shield"}
 ];
 function rollYearEvent(g){
   var e = EVENTS[Math.floor(Math.random()*EVENTS.length)];
   g.event = {kind:e.kind, txt:e.txt};
   if(e.kind === "cash") g.cash += 500;
-  if(e.kind === "item") g.freeItem = 1;
+  if(e.kind === "item"){ g.items.lev = (g.items.lev || 0) + 1; g.items.shield = (g.items.shield || 0) + 1; g.freeItem = 1; }
   return g.event;
 }
 
@@ -2137,8 +2204,7 @@ function closeShort(g, id, n){
   n = Math.floor(n);
   if(!isFinite(n) || n < 1 || sh < 1) return 0;
   if(n > sh) n = sh;
-  g.short[id] = sh - n;
-  g.cash = Math.max(0, g.cash - n * (g.price[id] || 0));
+  g.short[id] = sh - n;   /* covering inside the same year has no price change, so no cash effect — P&L settles at year end */
   g.shortTrades++;
   return n;
 }
@@ -2181,7 +2247,7 @@ function settleYear(g){
       shortCount++;
     }
   }
-  if(shortPnl !== 0) g.cash = Math.max(0, g.cash + shortPnl);
+  var cashAdj = shortPnl;   /* apply after auto-sale so a loss is never erased by a zero cash balance */
   /* lucky break settlement */
   var boost = 0, eventBonus = 0, topRow = null;
   for(i=0;i<rows.length;i++) if(!topRow || rows[i].r > topRow.r) topRow = rows[i];
@@ -2193,7 +2259,7 @@ function settleYear(g){
         boost += extra;
       }
     }
-    g.cash = Math.max(0, g.cash + boost);
+    cashAdj += boost;
   }
   if(g.event && g.event.kind === "top" && topRow && topRow.shares > 0){
     eventBonus = 3;
@@ -2205,7 +2271,7 @@ function settleYear(g){
     for(i=0;i<rows.length;i++){
       if(rows[i].id === levId){ levLabel = rows[i].label; levBonus = Math.round(rows[i].pnl); }
     }
-    if(levBonus !== 0) g.cash = Math.max(0, g.cash + levBonus);
+    cashAdj += levBonus;
   }
   /* 🔥 win streak: three or more holdings rising together */
   var upCount = 0, heldCount = 0, shieldLabel = "";
@@ -2215,7 +2281,7 @@ function settleYear(g){
   }
   var comboBonus = 0;
   if(!g.combo) g.combo = {streak:0, best:0};
-  if(upCount >= COMBO_MIN_UP){ comboBonus = COMBO_BONUS; g.cash += COMBO_BONUS; g.combo.streak = (g.combo.streak||0)+1; }
+  if(upCount >= COMBO_MIN_UP){ comboBonus = COMBO_BONUS; cashAdj += COMBO_BONUS; g.combo.streak = (g.combo.streak||0)+1; }
   else g.combo.streak = 0;
   if((g.combo.streak||0) > (g.combo.best||0)) g.combo.best = g.combo.streak;
 
@@ -2226,6 +2292,7 @@ function settleYear(g){
     g.shares[lid] = 0;
     if(g.short && g.short[lid]) g.short[lid] = 0;
   }
+  if(cashAdj) g.cash = Math.max(0, g.cash + cashAdj);
   /* AI rivals settle by the same rule every year */
   for(i=0;i<(g.rivals||[]).length;i++){
     var rvx = g.rivals[i];
@@ -2611,7 +2678,7 @@ var soundOn = true;
 try{ if(localStorage.getItem("cc_sound") === "0") soundOn = false; }catch(e){}
 var paused = false, busy = false;
 var timerId = null, deadline = 0, lastBeep = 99;
-var missionRaf = null, missionEnd = 0, missionPos = 0, missionDir = 1, missionZone = [40,58], missionDone = false;
+var missionRaf = null, missionEnd = 0, missionPos = 0, missionDir = 1, missionZone = [40,58], missionDone = false, missionLast = 0;
 
 function nowMs(){ return (G.performance && performance.now) ? performance.now() : Date.now(); }
 function fmtClock(sec){
@@ -2719,34 +2786,107 @@ function rollNumber(el, from, to, dur, fmt){
   }
   step();
 }
-function confetti(count){
-  var c = $("fx"); if(!c) return;
-  var ctx = c.getContext("2d"); if(!ctx) return;
-  c.width = window.innerWidth; c.height = window.innerHeight;
-  c.classList.add("on");
-  var cols = ["#0b8f5e","#0369a1","#b7791f","#ffffff","#ff8a4c"], ps = [], i;
-  for(i=0;i<count;i++){
-    ps.push({x: window.innerWidth*0.5 + (Math.random()-0.5)*window.innerWidth*0.55,
-             y: window.innerHeight*0.42,
-             vx: (Math.random()-0.5)*11, vy: -5 - Math.random()*10,
-             s: 3 + Math.random()*6, c: cols[i % cols.length], rot: Math.random()*6,
-             vr: (Math.random()-0.5)*0.35});
-  }
-  var t0 = nowMs();
-  function frame(){
-    var t = (nowMs() - t0) / 1150;
-    ctx.clearRect(0,0,c.width,c.height);
-    if(t >= 1){ c.classList.remove("on"); return; }
-    ctx.globalAlpha = Math.max(0, 1 - t*t);
-    for(var k=0;k<ps.length;k++){
-      var p = ps[k];
-      p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6); ctx.restore();
+function fxCanvas(){
+  var c = $("fx"); if(!c) return null;
+  if(c.width !== window.innerWidth || c.height !== window.innerHeight){ c.width = window.innerWidth; c.height = window.innerHeight; }
+  return c;
+}
+var FX_PARTS = [], FX_RAF = null, FX_LAST = 0;
+function fxTick(ts){
+  var c = $("fx"), ctx = c ? c.getContext("2d") : null;
+  if(!ctx){ FX_RAF = null; FX_LAST = 0; return; }
+  if(!ts) ts = nowMs();
+  var dt = FX_LAST ? Math.min(40, ts - FX_LAST) : 16.7;
+  if(!(dt > 0)) dt = 16.7;
+  FX_LAST = ts;
+  var f = dt / 16.7, i, p, alive = 0;
+  ctx.clearRect(0, 0, c.width, c.height);
+  for(i=0;i<FX_PARTS.length;i++){
+    p = FX_PARTS[i];
+    if(p.age >= p.life) continue;
+    p.age += dt;
+    p.vy += p.g * f; p.x += p.vx * f; p.y += p.vy * f;
+    p.vx *= Math.pow(0.992, f); p.rot += p.vr * f;
+    var k = 1 - p.age / p.life;
+    if(p.kind === "spark"){
+      ctx.globalAlpha = Math.max(0, k);
+      ctx.strokeStyle = p.c; ctx.lineWidth = p.s * 0.6; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); ctx.stroke();
+    }else{
+      ctx.globalAlpha = Math.max(0, Math.min(1, k * 1.6));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s * 0.62); ctx.restore();
     }
-    requestAnimationFrame(frame);
+    FX_PARTS[alive++] = p;
   }
-  frame();
+  FX_PARTS.length = alive;
+  ctx.globalAlpha = 1;
+  if(alive){ FX_RAF = requestAnimationFrame(fxTick); }
+  else { ctx.clearRect(0, 0, c.width, c.height); c.classList.remove("on"); FX_RAF = null; FX_LAST = 0; }
+}
+function spawnParts(list){
+  var c = fxCanvas(); if(!c) return;
+  c.classList.add("on");
+  for(var i=0;i<list.length;i++) FX_PARTS.push(list[i]);
+  if(!FX_RAF) FX_RAF = requestAnimationFrame(fxTick);
+}
+function confetti(count, opt){
+  count = count || 100; opt = opt || {};
+  var cols = opt.cols || ["#dc2626","#f59e0b","#2563eb","#0b8f5e","#f472b6","#facc15"];
+  var cx = opt.x != null ? opt.x : window.innerWidth * 0.5;
+  var cy = opt.y != null ? opt.y : window.innerHeight * 0.4;
+  var spread = opt.spread != null ? opt.spread : window.innerWidth * 0.55;
+  var list = [], i;
+  for(i=0;i<count;i++){
+    list.push({kind:"bit", x: cx + (Math.random()-0.5)*spread, y: cy + (Math.random()-0.5)*24,
+      vx: (Math.random()-0.5)*(opt.power || 11), vy: -(3 + Math.random()*(opt.lift || 10)),
+      s: 3 + Math.random()*6, c: cols[i % cols.length], rot: Math.random()*6,
+      vr: (Math.random()-0.5)*0.35, g: 0.34, age: 0, life: 1150 + Math.random()*450});
+  }
+  spawnParts(list);
+}
+function sparkBurst(x, y, up, count){
+  count = count || 26;
+  var cols = up ? ["#dc2626","#f97316","#f59e0b","#facc15","#ffffff"] : ["#2563eb","#0369a1","#60a5fa","#93c5fd","#ffffff"];
+  var list = [], i;
+  for(i=0;i<count;i++){
+    var a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
+    list.push({kind:"spark", x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 2.5, s:2 + Math.random()*3,
+      c: cols[i % cols.length], rot:0, vr:0, g:0.18, age:0, life:420 + Math.random()*340});
+  }
+  spawnParts(list);
+}
+function floatText(txt, x, y, cls){
+  var lay = $("floatLayer"); if(!lay) return;
+  var el = document.createElement("div");
+  el.className = "ftx " + (cls || "");
+  el.textContent = txt;
+  el.style.left = Math.round(x) + "px";
+  el.style.top = Math.round(y) + "px";
+  lay.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1080);
+}
+function comboFx(streak, bonus){
+  var el = $("comboFx"); if(!el) return;
+  el.innerHTML = '<div class="cb-t">🔥 Win streak ×' + streak + '</div><div class="cb-s">+' + won(bonus) + ' bonus!</div>';
+  el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+  clearTimeout(el._h); el._h = setTimeout(function(){ el.classList.remove("on"); }, 2050);
+}
+function flashAmber(){ var f = $("flash"); if(!f) return; f.classList.remove("blue","amber","gold","green"); f.classList.add("amber","on"); setTimeout(function(){ f.classList.remove("on","amber"); }, 420); }
+function flashGold(){ var f = $("flash"); if(!f) return; f.classList.remove("blue","amber","gold","green"); f.classList.add("gold","on"); setTimeout(function(){ f.classList.remove("on","gold"); }, 340); }
+function flashGreen(){ var f = $("flash"); if(!f) return; f.classList.remove("blue","amber","gold","green"); f.classList.add("green","on"); setTimeout(function(){ f.classList.remove("on","green"); }, 360); }
+function popEl(el, cls){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function cardAt(id){
+  var cs = document.querySelectorAll(".cd");
+  for(var i=0;i<cs.length;i++) if(cs[i].getAttribute("data-id") === id) return cs[i];
+  return null;
+}
+function josaKo(word, yes, no){
+  var w = String(word || "").replace(/\s+$/,"");
+  if(!w) return no;
+  var c = w.charCodeAt(w.length-1);
+  if(c >= 0xac00 && c <= 0xd7a3) return ((c - 0xac00) % 28) ? yes : no;
+  return no;
 }
 var TAUNTS = [
   "🌊 Time to check the Hudson River temp 😂",
@@ -2793,8 +2933,8 @@ function markCard(id, kind){
     setTimeout(function(){ if(ring.parentNode) ring.parentNode.removeChild(ring); }, 3400);
   }
 }
-function shakeScreen(){
-  var g = document.querySelector(".gwrap");
+function shakeScreen(sel){
+  var g = document.querySelector(sel || ".gwrap");
   if(!g) return;
   g.classList.remove("shake");
   void g.offsetWidth;
@@ -2803,12 +2943,12 @@ function shakeScreen(){
 }
 function flashRed(){
   var f = $("flash"); if(!f) return;
-  f.classList.remove("blue"); f.classList.add("on");
+  f.classList.remove("blue","amber","gold","green"); f.classList.add("on");
   setTimeout(function(){ f.classList.remove("on"); }, 260);
 }
 function flashBlue(){
   var f = $("flash"); if(!f) return;
-  f.classList.add("blue"); f.classList.add("on");
+  f.classList.remove("amber","gold","green"); f.classList.add("blue"); f.classList.add("on");
   setTimeout(function(){ f.classList.remove("on"); f.classList.remove("blue"); }, 320);
 }
 function flashCount(n){
@@ -2926,7 +3066,8 @@ function fireFlash(){
   el.classList.remove("hide", "live");
   void el.offsetWidth;
   el.classList.add("live");
-  SFX.news();
+  SFX.news(); flashAmber();
+  setTimeout(function(){ el.classList.remove("live"); }, 2600);
   toast("📣 Late-year flash — " + Math.max(0, Math.ceil((deadline - nowMs())/1000)) + "s left");
 }
 /* clean line plus gradient area chart (candles removed) */
@@ -2978,7 +3119,7 @@ function chartSVG(hist, cls){
          '<clipPath id="' + cid + '"><rect data-cc-clip="1" x="0" y="0" width="' + w + '" height="' + h + '"/></clipPath></defs>';
   /* baseline dashed line (start price) */
   svg += '<line x1="0" y1="' + y0.toFixed(1) + '" x2="' + w + '" y2="' + y0.toFixed(1) +
-         '" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>';
+         '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>';
   /* vertical guides (large chart only) */
   if(big && n > 1){
     for(i=0;i<n;i++){
@@ -2998,11 +3139,11 @@ function chartSVG(hist, cls){
     var rr = last ? (big ? 3 : 2.6) : (big ? 2.2 : 1.9);
     svg += '<ellipse class="dt" cx="' + pts[i][0].toFixed(2) + '" cy="' + pts[i][1].toFixed(2) +
            '" rx="' + rr + '" ry="' + rr + '" fill="' + (last ? col : "#ffffff") + '" stroke="' + col +
-           '" stroke-width="' + (last ? "2" : "1.4") + '" vector-effect="non-scaling-stroke"/>';
+           '" stroke-width="' + (last ? "2.4" : "1.9") + '" vector-effect="non-scaling-stroke"/>';
   }
   svg += '</g>';
   if(n === 1 && big){
-    svg += '<text x="' + (w/2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#b0b8c1">Year 1 · start price</text>';
+    svg += '<text x="' + (w/2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">Year 1 · start price</text>';
   }
   svg += '</svg>';
   return svg;
@@ -3021,7 +3162,7 @@ function sizeDots(){
     var dots = sv.querySelectorAll(".dt");
     for(var j=0;j<dots.length;j++){
       var want = parseFloat(dots[j].getAttribute("data-r") || "0");
-      if(!want){ want = (j === dots.length-1) ? 3.4 : 2.4; dots[j].setAttribute("data-r", want); }
+      if(!want){ want = (j === dots.length-1) ? 3.8 : 2.6; dots[j].setAttribute("data-r", want); }
       dots[j].setAttribute("rx", (want / sx).toFixed(2));
       dots[j].setAttribute("ry", (want / sy).toFixed(2));
     }
@@ -3032,6 +3173,7 @@ var sparkSVG = chartSVG;   /* alias for existing callers */
 function renderRows(anim){
   var prevY = S.yi > 0 ? S.years[S.yi-1] : null;
   var html = "", i;
+  var listEl = $("list"), keepTop = listEl ? listEl.scrollTop : 0;
   for(i=0;i<S.pick.length;i++){
     var st = S.pick[i], id = st.id;
     var sh = S.shares[id] || 0, p = S.price[id] || 0, val = sh * p;
@@ -3063,7 +3205,7 @@ function renderRows(anim){
                     (shN > 0 ? ('<button class="b-cv" data-act="coverall" data-id="' + escapeHtml(id) + '">Cover</button>') : '')) : '') +
         '</div></div></div>';
   }
-  $("list").innerHTML = html;
+  if(listEl){ listEl.innerHTML = html; listEl.scrollTop = keepTop; }
   if(typeof sizeDots === "function") sizeDots();
 }
 /* chart draw motion — a 0.6s left-to-right JS tween (no CSS dependency) */
@@ -3164,11 +3306,12 @@ function renderStats(){
   $("btn-mute").textContent = soundOn ? "🔊" : "🔇";
   sideRows();
 }
-function doTrade(act, id){
+function doTrade(act, id, px, py){
   var st = null, i;
   for(i=0;i<S.pick.length;i++) if(S.pick[i].id === id) st = S.pick[i];
   if(!st) return;
   var p = S.price[id];
+  var fxTxt = "", fxCls = "";
   if(act === "buy1" || act === "buy10" || act === "max" || act === "buyN"){
     var want = act === "buy10" ? 10 : (act === "max" ? maxBuyShares(S, id) : 1);
     if(act === "buyN"){
@@ -3177,27 +3320,38 @@ function doTrade(act, id){
       if(!isFinite(want) || want < 1) want = 1;
     }
     var n = buyShares(S, id, want);
-    if(n > 0){ SFX.buy(); toast(st.label + " " + n + (n === 1 ? " share bought · " : " shares bought · ") + won(n*p)); }
+    if(n > 0){ SFX.buy(); toast(st.label + " " + n + (n === 1 ? " share bought · " : " shares bought · ") + won(n*p)); fxTxt = "+" + n + (n === 1 ? " share" : " shares") + " · -" + won(n*p); fxCls = "buy"; }
     else toast("Cash is less than one share");
   }else if(act === "short1" || act === "shortall"){
     if(!S.pro){ toast("Shorting is only available in Pro mode"); return; }
     var wantS = act === "shortall" ? maxShortShares(S, id) : 1;
     var gotS = openShort(S, id, wantS);
-    if(gotS > 0){ SFX.sell(); toast(st.label + " " + gotS + (gotS === 1 ? " share shorted (within collateral) · profit if it falls" : " shares shorted (within collateral) · profit if it falls")); }
+    if(gotS > 0){ SFX.sell(); toast(st.label + " " + gotS + (gotS === 1 ? " share shorted (within collateral) · profit if it falls" : " shares shorted (within collateral) · profit if it falls")); fxTxt = "Short " + gotS + (gotS === 1 ? " share" : " shares") + " · collateral locked"; fxCls = "sell"; }
     else toast("Not enough collateral to short");
   }else if(act === "coverall"){
     var haveS = (S.short && S.short[id]) || 0;
     var cv = closeShort(S, id, haveS);
-    if(cv > 0){ SFX.buy(); toast(st.label + " short " + cv + (cv === 1 ? " share covered · " : " shares covered · ") + won(cv*p)); }
+    if(cv > 0){ SFX.buy(); toast(st.label + " short " + cv + (cv === 1 ? " share covered · settled at year end" : " shares covered · settled at year end")); fxTxt = "Covered " + cv + (cv === 1 ? " share" : " shares"); fxCls = "buy"; }
     else toast("No short position to cover");
   }else if(act === "sell1" || act === "all"){
     var have = S.shares[id] || 0;
     var q = act === "all" ? have : 1;
     var sold = sellShares(S, id, q);
-    if(sold > 0){ SFX.sell(); toast(st.label + " " + sold + (sold === 1 ? " share sold · " : " shares sold · ") + won(sold*p)); }
+    if(sold > 0){ SFX.sell(); toast(st.label + " " + sold + (sold === 1 ? " share sold · " : " shares sold · ") + won(sold*p)); fxTxt = "-" + sold + (sold === 1 ? " share" : " shares") + " · +" + won(sold*p); fxCls = "sell"; }
     else toast("You hold no shares");
   }
-  renderRows(); renderStats();
+  if(fxTxt){
+    var fx = (px != null ? px : window.innerWidth / 2), fy = (py != null ? py : window.innerHeight * 0.55);
+    floatText(fxTxt, fx, fy - 14, fxCls);
+  }
+  var keepTop = $("list") ? $("list").scrollTop : 0;
+  renderRows();
+  if($("list")) $("list").scrollTop = keepTop;
+  if(fxTxt){
+    var cdTap = cardAt(id);
+    if(cdTap) popEl(cdTap, fxCls === "buy" ? "tap-buy" : "tap-sell");
+  }
+  renderStats();
 }
 
 /* =======================================================================
@@ -3216,6 +3370,7 @@ function settle(){
   $("cashTxt").textContent = wonShort(S.cash);
   SFX.bell();
   rollNumber($("assetTxt"), from, to, 900, wonShort);
+  popEl($("assetTxt"), "pop");
   $("assetPct").textContent = pct((to/START_CASH - 1)*100);
   $("assetPct").className = (to >= START_CASH) ? "up" : "dn";
 
@@ -3227,11 +3382,30 @@ function settle(){
       if(r.r <= -20 && (!bigDn || r.r < bigDn.r)) bigDn = r;
     }
   }
+  /* 보유 카드별 정산 플래시 + 수익률 플로팅 + 스파크 */
+  for(i=0;i<snap.rows.length;i++){
+    (function(row, idx){
+      if(!(row.shares > 0)) return;
+      setTimeout(function(){
+        var el = cardAt(row.id);
+        if(!el) return;
+        el.classList.add(row.r >= 0 ? "flash-up" : "flash-dn");
+        var rc = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+        if(rc && rc.bottom > 80 && rc.top < window.innerHeight - 70){
+          var cx = rc.left + rc.width / 2, cy = rc.top + Math.min(24, rc.height / 2);
+          floatText((row.r >= 0 ? "+" : "") + row.r.toFixed(1) + "% · " + swon(row.pnl), cx, cy, row.r >= 0 ? "gain" : "loss");
+          if(Math.abs(row.r) >= 15) sparkBurst(cx, rc.top + rc.height / 2, row.r >= 0, Math.abs(row.r) >= 30 ? 30 : 18);
+        }
+      }, 140 + idx * 55);
+    })(r, i);
+  }
   if(bigUp){
     setTimeout(function(){
-      confetti(150); SFX.fanfare();
+      confetti(150); SFX.fanfare(); flashGreen();
       bigFx("win", bigUp.label, bigUp.r);
       markCard(bigUp.id, "win");
+      var cel = cardAt(bigUp.id), rc = cel ? cel.getBoundingClientRect() : null;
+      if(rc) sparkBurst(rc.left + rc.width/2, rc.top + rc.height/2, true, 34);
     }, 620);
   }
   if(bigDn){
@@ -3239,13 +3413,15 @@ function settle(){
       shakeScreen(); flashBlue(); SFX.crash();
       bigFx("lose", bigDn.label, bigDn.r);
       markCard(bigDn.id, "lose");
+      var cel2 = cardAt(bigDn.id), rc2 = cel2 ? cel2.getBoundingClientRect() : null;
+      if(rc2) sparkBurst(rc2.left + rc2.width/2, rc2.top + rc2.height/2, false, 30);
     }, 620);
   }
-  /* big overtake and combo effects just before settlement */
   if(snap.tookLead){
-    setTimeout(function(){ confetti(140); SFX.overtake(); }, 260);
-  }else if(snap.comboBonus > 0){
-    setTimeout(function(){ SFX.combo(); }, 260);
+    setTimeout(function(){ confetti(140); SFX.overtake(); flashGold(); popEl($("rankChip"), "bump"); }, 260);
+  }
+  if(snap.comboBonus > 0){
+    setTimeout(function(){ SFX.combo(); comboFx(snap.comboStreak, snap.comboBonus); }, snap.tookLead ? 520 : 260);
   }
   setTimeout(function(){
     renderStats();
@@ -3254,6 +3430,10 @@ function settle(){
   }, 1350);
 }
 function showSettle(snap){
+  var _bf = $("bigfx"); if(_bf) _bf.classList.remove("on");
+  var _cf = $("comboFx"); if(_cf) _cf.classList.remove("on");
+  var _fl = $("floatLayer"); if(_fl) _fl.innerHTML = "";
+  var _ts = $("toast"); if(_ts) _ts.classList.remove("on");
   var yret = snap.before > 0 ? (snap.total/snap.before - 1)*100 : 0;
   $("stTitle").textContent = snap.year + " close";
   $("stYearTag").textContent = ((S.years.length - S.yi) === 0 ? "Final year" : ((S.years.length - S.yi) === 1 ? "1 year left" : (S.years.length - S.yi) + " years left"));
@@ -3301,7 +3481,7 @@ function showSettle(snap){
     html += '<div class="cbx blue">📉 Shorts closed on ' + snap.shortCount + ' names → ' + (snap.shortPnl > 0 ? '+' : '') + won(snap.shortPnl) + '</div>';
   }
   if(snap.comboBonus){
-    html += '<div class="cbx">🔥 Win streak ×' + snap.comboStreak + ' · of ' + snap.heldCount + ' holdings, ' + snap.upCount + ' rose → +' + won(snap.comboBonus) + '</div>';
+    html += '<div class="cbx combo-pop">🔥 Win streak ×' + snap.comboStreak + ' · of ' + snap.heldCount + ' holdings, ' + snap.upCount + ' rose → +' + won(snap.comboBonus) + '</div>';
   }
   /* gap to first */
   if(snap.gap){
@@ -3373,7 +3553,13 @@ function renderQuiz(){
   }
   $("quizList").innerHTML = html;
 }
-function quizSubmit(){ gradeQuiz(S); SFX.win(); showResult(); }
+function quizSubmit(){
+  var q = gradeQuiz(S), n = S.pick.length, score = q.score, bonus = q.bonusPct;
+  if(score === n){ confetti(170); SFX.fanfare(); toast("🎉 Perfect! Final assets +" + bonus + "%"); }
+  else if(score > 0){ confetti(70); SFX.win(); toast("✅ " + score + " / " + n + " correct · final assets +" + bonus + "%"); }
+  else { SFX.down(); toast("0 / " + n + " correct… try again next run!"); }
+  showResult();
+}
 function quizSkip(){ skipQuiz(S); showResult(); }
 
 /* =======================================================================
@@ -3503,7 +3689,12 @@ function showResult(){
                    "&final=" + Math.round(total) + "&years=" + S.years.length;
   guideReturn = "scr-result";
   show("scr-result");
-  SFX.win();
+  popEl($("res-tier"), "pop");
+  popEl($("res-asset"), "pop");
+  rollNumber($("res-asset"), Math.round(base * (S.final.proMult || 1)), total, 900, won);
+  if(myRank === 1){ confetti(150); SFX.overtake(); }
+  else if(myRank <= 3){ confetti(50); SFX.win(); }
+  else { SFX.win(); }
   $("btn-register").classList.remove("hide");
   $("btn-register").disabled = false;
   $("btn-register").textContent = "Add to rankings";
@@ -3682,9 +3873,9 @@ function saveCard(){
    ======================================================================= */
 function loadRank(){
   try{
-    var raw = localStorage.getItem("cc_rank_v2");
+    var raw = localStorage.getItem("cc_rank_en_v2");
     if(!raw){
-      var oldRaw = localStorage.getItem("cc_rank_v1");
+      var oldRaw = localStorage.getItem("cc_rank_en_v1");
       if(oldRaw){
         var oldArr = JSON.parse(oldRaw);
         if(Array.isArray(oldArr) && oldArr.length){
@@ -3694,7 +3885,7 @@ function loadRank(){
           });
           if(mig.length){
             mig.sort(function(a,b){ return b.assets - a.assets; });
-            localStorage.setItem("cc_rank_v2", JSON.stringify(mig));
+            localStorage.setItem("cc_rank_en_v2", JSON.stringify(mig));
             return mig;
           }
         }
@@ -3833,7 +4024,7 @@ function showRivals(){
       '<span class="nm">' + r.emoji + ' ' + escapeHtml(r.name) + (r.me ? " (you)" : "") + '</span>' +
       '<span class="dl"></span><span class="as">' + won(r.total) + '</span></div>';
   }
-  html += '<p class="note">The AI does not know future prices. Styles are <b>All-in</b> (1-2 names), <b>Diversified</b> (4 names plus dip-buying) and <b>Turtle</b> (all six equally), and nicknames are random each run.</p>';
+  html += '<p class="note">The AI does not know future prices. Styles are <b>All-in</b> (1-2 names), <b>Info</b> (spreads across 4 in year one, then buys the prior year’s worst faller) and <b>Turtle</b> (all six equally), and nicknames are random each run.</p>';
   $("rivalsBody").innerHTML = html;
   openOv("ov-rivals");
 }
@@ -3983,7 +4174,7 @@ function offerMission(){
   missionZone = [zs, zs+zw];
   $("zone").style.left = missionZone[0] + "%";
   $("zone").style.width = zw + "%";
-  missionPos = 0; missionDir = 1;
+  missionPos = 0; missionDir = 1; missionLast = 0;
   $("mk").style.left = "0%";
   openOv("ov-mission");
   missionEnd = nowMs() + 10000;
@@ -3991,10 +4182,13 @@ function offerMission(){
 }
 function runMission(){
   if(missionDone) return;
-  var left = missionEnd - nowMs();
+  var now = nowMs(), left = missionEnd - now;
   if(left <= 0){ endMission(false, "Out of time! +0pt"); return; }
   $("mtime").textContent = (left/1000).toFixed(1);
-  missionPos += missionDir * 1.55;
+  if(!missionLast) missionLast = now;
+  var dt = Math.min(0.05, Math.max(0, (now - missionLast) / 1000));
+  missionLast = now;
+  missionPos += missionDir * 96 * dt;      /* 96%/s — same speed regardless of screen refresh rate */
   if(missionPos > 100){ missionPos = 100; missionDir = -1; }
   if(missionPos < 0){ missionPos = 0; missionDir = 1; }
   $("mk").style.left = missionPos + "%";
@@ -4020,7 +4214,7 @@ function endMission(success, msg){
   $("mPt").textContent = "+" + gain + "pt";
   $("btn-mstop").classList.add("hide");
   $("btn-mskip").textContent = "Continue →";
-  if(gain === 3) SFX.win(); else if(gain === 1) SFX.up(); else SFX.fail();
+  if(gain === 3){ SFX.win(); confetti(60); popEl(box, "pop"); } else if(gain === 1){ SFX.up(); popEl(box, "pop"); } else { SFX.fail(); shakeScreen("#ov-mission .modal"); }
 }
 
 /* =======================================================================
@@ -4116,8 +4310,8 @@ function boot(){
   $("btn-lev").addEventListener("click", function(){ applyItem("lev"); });
   $("btn-sh").addEventListener("click", function(){ applyItem("shield"); });
   $("btn-png").addEventListener("click", function(){ SFX.tap(); saveCard(); });
-  $("btn-revenge").addEventListener("click", function(){ SFX.tap(); startGame(S.nick, S.mode); });
-  $("btn-revenge2").addEventListener("click", function(){ SFX.tap(); if(S) startGame(S.nick, S.mode); });
+  $("btn-revenge").addEventListener("click", function(){ SFX.tap(); startGame(S.nick, S.mode, S.pro); });
+  $("btn-revenge2").addEventListener("click", function(){ SFX.tap(); if(S) startGame(S.nick, S.mode, S.pro); });
   renderHome();
   $("btn-guide").addEventListener("click", function(){ SFX.tap(); show("scr-guide"); });
   $("btn-guide2").addEventListener("click", function(){ SFX.tap(); show("scr-guide"); });
@@ -4128,13 +4322,17 @@ function boot(){
   $("list").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("button[data-act]") : null;
     if(!b || b.disabled) return;
-    doTrade(b.getAttribute("data-act"), b.getAttribute("data-id"));
+    var rc = b.getBoundingClientRect ? b.getBoundingClientRect() : null;
+    doTrade(b.getAttribute("data-act"), b.getAttribute("data-id"), rc ? rc.left + rc.width/2 : null, rc ? rc.top + rc.height/2 : null);
   });
   $("macroBox").addEventListener("click", function(e){
     if(e.target && e.target.closest && e.target.closest("#rankChip")){ showRivals(); return; }
     this.classList.toggle("open");
     $("macroArw").textContent = this.classList.contains("open") ? "▴" : "▾";
     SFX.tap();
+  });
+  $("macroBox").addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); this.click(); }
   });
   $("btn-mute").addEventListener("click", function(){
     soundOn = !soundOn;
@@ -4201,7 +4399,7 @@ function boot(){
     list.push(rec);
     list.sort(function(a,b){ return b.assets - a.assets; });
     list = list.slice(0,30);
-    try{ localStorage.setItem("cc_rank_v2", JSON.stringify(list)); }catch(e){}
+    try{ localStorage.setItem("cc_rank_en_v2", JSON.stringify(list)); }catch(e){}
     SFX.win();
     toast("Record saved 🏆");
     $("btn-register").textContent = "Saved ✅";
@@ -4209,7 +4407,7 @@ function boot(){
     rankTab = S.pro ? "pro" : "single";
     showRank();
   });
-  $("btn-again").addEventListener("click", function(){ SFX.tap(); show("scr-home"); });
+  $("btn-again").addEventListener("click", function(){ SFX.tap(); renderHome(); show("scr-home"); });
   $("btn-share").addEventListener("click", function(){
     if(!S) return;
     var total = S.final.total, ret = S.final.ret, t = tierOf(total);
