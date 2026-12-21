@@ -1,106 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="google-adsense-account" content="ca-pub-2935953160873995">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
-<title>Privacy — QuickCalc browser extension</title>
-<meta name="description" content="QuickCalc runs entirely in your browser: no account, no uploads, no analytics. What it stores and what it never touches.">
-<link rel="canonical" href="https://rulecalc.io/quickcalc/privacy.html">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="icon-128.png" type="image/png">
-<style>
-  :root { --bg:#ffffff; --panel:#ffffff; --panel2:#f7f9fc; --line:#e5e8eb; --line-strong:#cfd8e6; --text:#191f28; --muted:#6b7684; --muted2:#8b95a1; --accent:#2563eb; --accent2:#0e9f6e; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg);
-    color: var(--text); line-height: 1.7;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px 80px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: inherit; text-decoration: none; letter-spacing: -.01em; }
-  .brand img { border-radius: 8px; }
-  header a.home { color: var(--muted); font-size: 14px; text-decoration: none; }
-  header a.home:hover { color: var(--text); }
-  h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.02em; margin: 0 0 6px; }
-  .date { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
-  h2 { font-size: 18px; margin: 34px 0 8px; letter-spacing: -.01em; }
-  p, li { color: #344054; font-size: 15.5px; }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
-  a { color: var(--accent); }
-  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
-  .box p:last-child { margin-bottom: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: #344054; }
-  th { color: var(--muted); font-weight: 600; }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13.5px; }
-  footer { margin-top: 46px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
-</style>
-<script async src="https://rulecalc.io/ga4.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이동됨 · 개인정보처리방침 | Tools Lab</title>
+<link rel="canonical" href="https://rulecalc.io/privacy.html">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=https://rulecalc.io/privacy.html">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="./"><img src="icon-128.png" width="26" height="26" alt=""> QuickCalc</a>
-    <a class="home" href="./">← Back to the tool</a>
-  </header>
-
-  <h1>Privacy</h1>
-  <p class="date">Effective 3 December 2026 · applies to the QuickCalc browser extension and to this page</p>
-
-  <p>QuickCalc is a calculator that lives in a popup. It converts meeting times between time zones using the time-zone database already in your browser, and it works out what an invoice leaves after platform fees, withholding and your own costs. This page states exactly what it touches.</p>
-
-  <div class="box">
-    <p><strong>One sentence:</strong> every number you type stays in the popup, and only your zone list and currency choice are remembered between sessions — on your device, never on a server.</p>
-  </div>
-
-  <h2>What QuickCalc handles</h2>
-  <table>
-    <tr><th>Item</th><th>Where it goes</th><th>Why</th></tr>
-    <tr><td>Rates, hours, fees, tax %, costs</td><td>Memory of the popup only</td><td>To show the net, margin and effective hourly rate</td></tr>
-    <tr><td>Chosen zones and currency</td><td><code>chrome.storage.local</code> on your device</td><td>So the popup opens where you left it</td></tr>
-    <tr><td>Your browser's IANA time-zone setting</td><td>Read once, not stored</td><td>To preselect your own zone</td></tr>
-  </table>
-
-  <h2>What it does not do</h2>
-  <ul>
-    <li>No account, sign-in or payment. Nothing to identify you.</li>
-    <li>No uploads: there is no backend, no analytics SDK and no crash reporting service.</li>
-    <li>No access to the pages you visit. QuickCalc asks for a single permission, <code>storage</code>; it cannot read tabs, history, cookies or page content.</li>
-    <li>No remote code. All logic ships inside the package.</li>
-    <li>No selling or sharing of data, because no data leaves your browser.</li>
-  </ul>
-
-  <h2>Time zones</h2>
-  <p>Conversions use <code>Intl.DateTimeFormat</code> with an explicit IANA zone, which means daylight-saving rules come from your browser's own copy of the tz database. No time-zone service is called and no request is made to compute a meeting time.</p>
-
-  <h2>Accuracy of the numbers</h2>
-  <p>Platform fee presets (Stripe, PayPal, Wise, Payoneer, Upwork, Fiverr) are starting points taken from published rate cards and change over time; every rate stays editable. QuickCalc is a planning tool, not tax or accounting advice — the invoice, the contract and the payment provider's statement are the authoritative figures.</p>
-
-  <h2>Links that leave the extension</h2>
-  <p>The popup links to related tools from the same publisher (B2B Calc Lab, Spanish and French calculator hubs, ThumbCheck). Clicking one opens a new tab; no information about you is attached to the link.</p>
-
-  <h2>This website</h2>
-  <p>This page is served by GitHub Pages. GitHub may process standard request data (IP address, browser type, time of access) to operate and secure the service; the site operator does not view or keep that data. This page sets no cookies of its own. It does load the site's Google AdSense tag, which may set advertising cookies; how to refuse them is described at <a href="https://rulecalc.io/privacy.html">rulecalc.io/privacy.html</a>. No fonts, analytics or other third-party scripts are loaded here.</p>
-
-  <h2>Children</h2>
-  <p>QuickCalc is a work tool, not directed at children, and collects nothing from anyone.</p>
-
-  <h2>Changes</h2>
-  <p>If a future version touches anything new, this page is updated and the effective date changes with it. The Chrome Web Store listing shows the current version.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about this policy: <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a>.</p>
-
-  <footer>
-    QuickCalc · <a href="./">tool</a> · <a href="https://rulecalc.io/">Tools Lab</a>
-    <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a></nav>
-</footer>
-</div>
+<h1>이 페이지는 통합되었습니다</h1>
+<p>개인정보처리방침은 <a href="https://rulecalc.io/privacy.html">https://rulecalc.io/privacy.html</a> 로 이동했습니다.</p>
+<script src="/ga4.js"></script>
 </body>
 </html>
