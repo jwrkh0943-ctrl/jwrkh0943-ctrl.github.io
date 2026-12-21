@@ -644,7 +644,7 @@
       },
       "authority": "Tesorería General de la Seguridad Social (TGSS), sistema de cotización por ingresos reales",
       "sourceUrl": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/6574",
-      "calculator": "https://rulecalc.io/es-calc/autonomo-cuota-real-2026.html",
+      "calculator": "https://rulecalc.io/es-calc/calculadora-autonomo.html",
       "checkedOn": "2026-12-07"
     },
     {
