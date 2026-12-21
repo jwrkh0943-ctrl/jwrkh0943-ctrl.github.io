@@ -58,114 +58,218 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Can I use an FHSA and the Home Buyers' Plan for the same house?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. The CRA allows an HBP withdrawal and a qualifying FHSA withdrawal for the same qualifying home, as long as you meet all of the conditions at the time of each withdrawal. For one first-time buyer that means up to $40,000 from the FHSA and up to $60,000 from the RRSP under the HBP — $100,000 in total. A couple who both qualify can each use their own accounts, which is where the $200,000 figure comes from."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "When do I have to start repaying the Home Buyers' Plan?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Normally in the second year after the year of your first withdrawal. For first withdrawals made between 1 January 2022 and 31 December 2028 the relief pushes that to the fifth year: a first withdrawal in 2026 means your first repayment year is 2031, and a withdrawal in 2028 means 2033. A first withdrawal in 2029 or later falls back to the two-year rule. The calculator applies whichever rule matches the year you buy."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How much is the minimum HBP repayment each year?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "One fifteenth of the balance, recalculated each year as the balance falls. Take $60,000 and the minimum is $4,000 a year for 15 years. If you repay more than the minimum in one year, the later minimums drop proportionally. The CRA sends an HBP statement of account with your notice of assessment that shows the exact amount for the coming year."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What happens if I don't repay the minimum?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The shortfall is added to your income on line 12900 of your return and taxed at your marginal rate, and your HBP balance drops by that amount anyway. You cannot skip a year quietly and catch up later: the CRA treats the unpaid minimum as a withdrawal from the plan. At a 29.65% rate, skipping the $4,000 minimum on a $60,000 HBP adds about $1,186 to your tax bill."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is the Home Buyers' Plan limit really $60,000?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. The limit rose from $35,000 to $60,000 for withdrawals from 2024 onward and has not changed since; the CRA's HBP pages state $60,000 as the current limit. Your own ceiling is still the smaller of $60,000 and your RRSP balance, and locked-in or group RRSPs generally cannot be used. You may participate again later if your HBP balance is zero at the start of the year of the new withdrawal."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does an FHSA contribution reduce my RRSP room?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. The FHSA is a separate registration with its own $8,000 annual and $40,000 lifetime room, so it does not touch RRSP deduction room or TFSA room. Contributing to an FHSA is deductible like an RRSP contribution, and a qualifying withdrawal is tax-free like a TFSA withdrawal, which is why the account is usually the first place a first-home saver puts money."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I carry forward unused FHSA room?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "One year only, and never more than $8,000. Unused room from a year moves to the next year, so a later year can take $16,000 — $8,000 of new room plus the $8,000 carried forward. Nothing moves beyond that: a year you skipped cannot be recovered. Room also does not exist before you open your first FHSA, so opening the account early starts the $40,000 clock at no cost."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What if I never buy a home?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The FHSA has a maximum participation period that ends on 31 December of the earliest of the 15th anniversary of opening the account, the year you turn 71, and the year after your first qualifying withdrawal. Before that date you can transfer the property directly to an RRSP or RRIF tax-deferred, or withdraw it as taxable income. After it, the account loses FHSA status and the fair market value is included in your income for that year."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does the HBP repayment give me a deduction?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. An HBP repayment is made with after-tax dollars, is not deductible, and does not use RRSP room — you can designate a contribution as a repayment even when your deduction limit is zero. That is the hidden cost of the plan: you were paid the tax back on the original contribution, and you pay it again, in effect, to rebuild the plan with money that has already been taxed."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Do I have to be a first-time home buyer for both?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes for both, with narrow exceptions such as buying for a specified disabled person or a relationship breakdown. The test is that you did not live in a home you or your spouse owned as your principal residence in the current calendar year before the withdrawal (apart from the 30 days before it) or in the previous four calendar years. The FHSA test for opening an account is similar but not identical to the test for making a qualifying withdrawal."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is it better to use the FHSA or the HBP first?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Use the FHSA first and keep the HBP for the gap. An FHSA dollar is deducted on the way in, grows tax-free, and is withdrawn without any obligation to repay. An HBP dollar is deducted on the way in but has to be repaid over 15 years with money that has already been taxed, which at a 29.65% rate costs about $0.42 of tax for every dollar you put back. The calculator's combined route fills the FHSA before it touches the RRSP for that reason."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What return should I use for the FHSA?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Whatever you expect from the investments you will actually hold. A savings account or GIC for a purchase in two or three years is closer to 2–4%, and a balanced portfolio for a purchase further out might be 5–6%. The same rate is applied to every route in the calculator, so changing it moves the dollar amounts but not the ranking: the difference between the routes comes from tax and repayment, not from market returns."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why is tax saved different when the refund is the same?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Because the refund is only half of it. In the default example every route puts the same $60,000 into registered accounts, so every route gets the same $17,790 back at 29.65%. What differs is the way out: the HBP route has to rebuild the plan with after-tax dollars, which carries $17,790 of tax inside the $60,000 of repayments, and the combined route carries $14,449 inside $48,733. The FHSA route carries none, which is why its tax saved figure is the whole refund and the others are not."
-   }
-  }
- ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use an FHSA and the Home Buyers' Plan for the same house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The CRA allows an HBP withdrawal and a qualifying FHSA withdrawal for the same qualifying home, as long as you meet all of the conditions at the time of each withdrawal. For one first-time buyer that means up to $40,000 from the FHSA and up to $60,000 from the RRSP under the HBP — $100,000 in total. A couple who both qualify can each use their own accounts, which is where the $200,000 figure comes from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I have to start repaying the Home Buyers' Plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Normally in the second year after the year of your first withdrawal. For first withdrawals made between 1 January 2022 and 31 December 2028 the relief pushes that to the fifth year: a first withdrawal in 2026 means your first repayment year is 2031, and a withdrawal in 2028 means 2033. A first withdrawal in 2029 or later falls back to the two-year rule. The calculator applies whichever rule matches the year you buy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is the minimum HBP repayment each year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One fifteenth of the balance, recalculated each year as the balance falls. Take $60,000 and the minimum is $4,000 a year for 15 years. If you repay more than the minimum in one year, the later minimums drop proportionally. The CRA sends an HBP statement of account with your notice of assessment that shows the exact amount for the coming year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I don't repay the minimum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The shortfall is added to your income on line 12900 of your return and taxed at your marginal rate, and your HBP balance drops by that amount anyway. You cannot skip a year quietly and catch up later: the CRA treats the unpaid minimum as a withdrawal from the plan. At a 29.65% rate, skipping the $4,000 minimum on a $60,000 HBP adds about $1,186 to your tax bill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Home Buyers' Plan limit really $60,000?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The limit rose from $35,000 to $60,000 for withdrawals from 2024 onward and has not changed since; the CRA's HBP pages state $60,000 as the current limit. Your own ceiling is still the smaller of $60,000 and your RRSP balance, and locked-in or group RRSPs generally cannot be used. You may participate again later if your HBP balance is zero at the start of the year of the new withdrawal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an FHSA contribution reduce my RRSP room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The FHSA is a separate registration with its own $8,000 annual and $40,000 lifetime room, so it does not touch RRSP deduction room or TFSA room. Contributing to an FHSA is deductible like an RRSP contribution, and a qualifying withdrawal is tax-free like a TFSA withdrawal, which is why the account is usually the first place a first-home saver puts money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I carry forward unused FHSA room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One year only, and never more than $8,000. Unused room from a year moves to the next year, so a later year can take $16,000 — $8,000 of new room plus the $8,000 carried forward. Nothing moves beyond that: a year you skipped cannot be recovered. Room also does not exist before you open your first FHSA, so opening the account early starts the $40,000 clock at no cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I never buy a home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FHSA has a maximum participation period that ends on 31 December of the earliest of the 15th anniversary of opening the account, the year you turn 71, and the year after your first qualifying withdrawal. Before that date you can transfer the property directly to an RRSP or RRIF tax-deferred, or withdraw it as taxable income. After it, the account loses FHSA status and the fair market value is included in your income for that year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the HBP repayment give me a deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. An HBP repayment is made with after-tax dollars, is not deductible, and does not use RRSP room — you can designate a contribution as a repayment even when your deduction limit is zero. That is the hidden cost of the plan: you were paid the tax back on the original contribution, and you pay it again, in effect, to rebuild the plan with money that has already been taxed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to be a first-time home buyer for both?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for both, with narrow exceptions such as buying for a specified disabled person or a relationship breakdown. The test is that you did not live in a home you or your spouse owned as your principal residence in the current calendar year before the withdrawal (apart from the 30 days before it) or in the previous four calendar years. The FHSA test for opening an account is similar but not identical to the test for making a qualifying withdrawal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to use the FHSA or the HBP first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the FHSA first and keep the HBP for the gap. An FHSA dollar is deducted on the way in, grows tax-free, and is withdrawn without any obligation to repay. An HBP dollar is deducted on the way in but has to be repaid over 15 years with money that has already been taxed, which at a 29.65% rate costs about $0.42 of tax for every dollar you put back. The calculator's combined route fills the FHSA before it touches the RRSP for that reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What return should I use for the FHSA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whatever you expect from the investments you will actually hold. A savings account or GIC for a purchase in two or three years is closer to 2–4%, and a balanced portfolio for a purchase further out might be 5–6%. The same rate is applied to every route in the calculator, so changing it moves the dollar amounts but not the ranking: the difference between the routes comes from tax and repayment, not from market returns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is tax saved different when the refund is the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the refund is only half of it. In the default example every route puts the same $60,000 into registered accounts, so every route gets the same $17,790 back at 29.65%. What differs is the way out: the HBP route has to rebuild the plan with after-tax dollars, which carries $17,790 of tax inside the $60,000 of repayments, and the combined route carries $14,449 inside $48,733. The FHSA route carries none, which is why its tax saved figure is the whole refund and the others are not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much TFSA room do I have in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each year adds the TFSA dollar limit to your room, and the limit is $7,000 for 2026. Add the limits for every year since you turned 18 and were a resident of Canada (2009 at the earliest), subtract everything you have contributed to every TFSA, and add back what you withdrew in 2025. Someone who has been eligible since 2009 and never contributed has $109,000. The calculator does that sum from the two year fields and the two dollar fields."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 2026 TFSA limit still $7,000, and what is 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The limit has been $7,000 since 2024, and the CRA's indexation table already sets the 2027 dollar limit at $7,500. The limit is indexed to inflation and rounded to the nearest $500, so it moves in steps rather than every year. The annual limits from 2009 are in the table above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I withdrew money and put it back the same year. Did I over-contribute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Possibly. A withdrawal is only added back as room on 1 January of the following year, so replacing it in the same calendar year counts as a new contribution against the room you had left. Anything above that room is an excess contribution taxed at 1% per month on the highest excess in each month it stays in. The order of the transactions does not matter to the CRA; only the maximum excess in the month does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the 2026 RRSP deduction limit calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The lesser of 18% of your 2025 earned income and the 2026 RRSP dollar limit of $33,810, minus your pension adjustment, plus unused room carried forward from earlier years. The limit is on your notice of assessment; the calculator reproduces the formula. Contributions made up to 1 March 2027 can be deducted on the 2026 return."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as earned income for RRSP purposes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Employment income, self-employment income, net rental income, and a short list of other amounts such as research grants and some disability benefits. Pension income, investment income, capital gains, RRSP and RRIF withdrawals, and most social benefits are not earned income, so they do not create room. That is why an early retiree living on investments still has a stale limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RRSP or TFSA — which one actually wins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rate you pay now against the rate you pay when the money comes out. A $10,000 RRSP deduction at a 29.65% marginal rate saves $2,965, and if the money comes out at 25% the RRSP leaves you ahead once that refund is reinvested. The break-even point is exactly today's rate. Below it the RRSP wins, above it the TFSA wins, and the sensitivity table shows the crossover in dollars."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I spend the refund instead of saving it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Then the RRSP loses. The account is taxed on withdrawal and nothing offsets that tax, so the TFSA wins at any positive withdrawal rate. The refund is not a bonus: it is a loan from the CRA that is settled when you withdraw. Untick 'Reinvest the refund' in the calculator to see the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I lose TFSA room if my investments fall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Room is based on contributions and withdrawals, never on the account value. A $50,000 TFSA that falls to $30,000 still has used $50,000 of room, and withdrawing the $30,000 adds back $30,000 the following year. The same rule works in your favour when the account grows: the gains never reduce future room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I moved to Canada recently. What room do I have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Room starts in the year you become a resident if you are 18 or older, and that first year counts in full. Years before you arrived do not count. Someone who landed in 2024 with no contributions has $21,000 of room for 2026 ($7,000 for 2024, 2025 and 2026). Enter your arrival year in the residency field to see it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a workplace pension reduce my RRSP room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A defined benefit or defined contribution plan reports a pension adjustment that uses up room, which is why a member of a good DB plan often has little or no room. A pension adjustment reversal adds room back when you leave a plan before vesting. The calculator takes the pension adjustment as an input and subtracts it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is an RRSP withdrawal taxed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The financial institution withholds 10% on the first $5,000, 20% from $5,000 to $15,000 and 30% above $15,000, and Quebec adds 5%, 10% and 15% of provincial tax. That withholding is a prepayment, not the final bill: the withdrawal is added to your income and taxed at your marginal rate on the return, so a large withdrawal from a low-income year can refund part of it back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use the FHSA before the RRSP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes if you are saving for a first home. The First Home Savings Account takes $8,000 a year to $40,000 lifetime, the contribution is deductible like an RRSP, and a qualifying withdrawal is tax-free like a TFSA. It does not use RRSP room, and unused room carries forward one year. The trade-off is that the money must go to a qualifying first home, or it can be moved to an RRSP later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include the Ontario Health Premium or other credits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It includes the federal and provincial brackets, the federal and provincial basic personal amounts with the federal and Manitoba clawbacks, the 16.5% Quebec abatement and the Ontario surtax. It leaves out the Ontario Health Premium, the CPP and EI contributions, the Canada employment amount, medical and tuition credits and every other credit that depends on your circumstances, so a refund that spans a bracket edge can differ by a few dollars from a full return."
+      }
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -467,9 +571,9 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     </a>
     <nav class="nav" aria-label="Calculators">
       <a href="fhsa-vs-rrsp-hbp-calculator.html">FHSA vs HBP</a>
-      <a href="tfsa-rrsp-calculator.html">TFSA &amp; RRSP</a>
+      <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-tfsa-rrsp-calculator-html">TFSA &amp; RRSP</a>
       <a href="payment-fee-calculator.html">Payment fees</a>
-      <a href="payroll-overtime-calculator.html">Payroll &amp; OT</a>
+      <a href="us-overtime-pay-calculator.html">Payroll &amp; OT</a>
       <a href="quarterly-estimated-tax-calculator.html">Estimated tax</a>
       <a href="index.html">All tools</a>
     </nav>
@@ -773,12 +877,137 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     </div>
   </section>
 
+
+<!-- Stage2 merge: jwrkh0943-ctrl.github.io/b2b-calc/tfsa-rrsp-calculator.html -->
+<details class="rc-merged-src" id="merged-jwrkh0943-ctrl-github-io-b2b-calc-tfsa-rrsp-calculator-html" style="margin:14px 0;padding:10px 14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Merged content from a previous page — TFSA vs RRSP Calculator 2026 — Room, Refund &amp;amp; Break-Even | B2B Calc Lab</summary>
+<div class="rc-merged-body">
+<section class="hero">
+    <span class="eyebrow">Canada &middot; 2026 tax year &middot; CRA figures checked 6 December 2026</span>
+    <h3>Fill the <span class="hl">TFSA</span> or take the <span class="hl">RRSP refund</span>?</h3>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
+    <p class="hero-sub">The 2026 TFSA limit is $7,000, and someone who was 18 and living in Canada when the account started has $109,000 of cumulative room. The 2026 RRSP limit is 18% of last year's earned income to a cap of $33,810. This page works out what is left of your TFSA room, what an RRSP contribution actually refunds at your combined federal-provincial rate, and the retirement rate at which the RRSP stops being the better account.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>Free &middot; no account &middot; nothing stored</span>
+      <span>Ten provinces &middot; 2026 brackets</span>
+      <span>Every figure dated and sourced</span>
+    </div>
+  </section>
+<section class="section">
+    <div class="prose">
+      <h2>How the 2026 TFSA room is built</h2>
+      <p>Contribution room is not a balance. It is a running total of the annual dollar limits for every year you were at least 18 and a resident of Canada, minus everything you have contributed, plus the withdrawals you made in the previous calendar year. Investment growth inside the account never adds room, and a loss never takes room away.</p>
+      <p>For 2026 the dollar limit is <strong>$7,000</strong>. Someone who was 18 and resident from 2009, and who has never contributed, has <strong>$109,000</strong> of room. The CRA's own worksheet (RC343) uses exactly this arithmetic, and the annual limits are fixed by year:</p>
+      <div class="tbl-wrap">
+<table class="data year-tbl">
+<thead><tr><th>Year</th><th class="n">Dollar limit</th><th class="n">Cumulative room</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="rowlabel">2009</td><td class="n">5,000</td><td class="n">5,000</td><td></td></tr>
+<tr><td class="rowlabel">2010</td><td class="n">5,000</td><td class="n">10,000</td><td></td></tr>
+<tr><td class="rowlabel">2011</td><td class="n">5,000</td><td class="n">15,000</td><td></td></tr>
+<tr><td class="rowlabel">2012</td><td class="n">5,000</td><td class="n">20,000</td><td></td></tr>
+<tr><td class="rowlabel">2013</td><td class="n">5,500</td><td class="n">25,500</td><td></td></tr>
+<tr><td class="rowlabel">2014</td><td class="n">5,500</td><td class="n">31,000</td><td></td></tr>
+<tr><td class="rowlabel">2015</td><td class="n">10,000</td><td class="n">41,000</td><td>One-year doubling to $10,000</td></tr>
+<tr><td class="rowlabel">2016</td><td class="n">5,500</td><td class="n">46,500</td><td></td></tr>
+<tr><td class="rowlabel">2017</td><td class="n">5,500</td><td class="n">52,000</td><td></td></tr>
+<tr><td class="rowlabel">2018</td><td class="n">5,500</td><td class="n">57,500</td><td></td></tr>
+<tr><td class="rowlabel">2019</td><td class="n">6,000</td><td class="n">63,500</td><td>Indexed to $6,000</td></tr>
+<tr><td class="rowlabel">2020</td><td class="n">6,000</td><td class="n">69,500</td><td></td></tr>
+<tr><td class="rowlabel">2021</td><td class="n">6,000</td><td class="n">75,500</td><td></td></tr>
+<tr><td class="rowlabel">2022</td><td class="n">6,000</td><td class="n">81,500</td><td></td></tr>
+<tr><td class="rowlabel">2023</td><td class="n">6,500</td><td class="n">88,000</td><td>Indexed to $6,500</td></tr>
+<tr><td class="rowlabel">2024</td><td class="n">7,000</td><td class="n">95,000</td><td>Indexed to $7,000</td></tr>
+<tr><td class="rowlabel">2025</td><td class="n">7,000</td><td class="n">102,000</td><td></td></tr>
+<tr><td class="rowlabel">2026</td><td class="n">7,000</td><td class="n">109,000</td><td>Current limit</td></tr>
+</tbody>
+</table>
+</div>
+      <p class="note">The 2027 dollar limit is already legislated at $7,500 by indexation, so the room on 1 January 2027 will be this year's unused room plus $7,500 plus anything you withdraw during 2026.</p>
+
+      <h3>The withdrawal rule that catches people</h3>
+      <p>Money you take out of a TFSA is added back as room on <strong>1 January of the following year</strong>, not the moment you take it out. A withdrawal in November and a replacement in December is a new contribution against whatever room is left, and an excess is taxed at 1% per month on the highest excess for each month it stays in. If you need the cash back inside the same year, keep enough unused room to cover the re-deposit.</p>
+      <p>A qualifying transfer between your own TFSAs, a direct transfer from a spouse's account after a breakdown of marriage, and the exempt contributions listed by the CRA do not use room. A transfer out to a non-registered account is a withdrawal like any other.</p>
+
+      <h3>Newcomers and leavers</h3>
+      <p>Room starts in the year you become a resident if you are 18 or older, and that first year counts in full. Years before you arrived do not count, even if you were already 18. A person who landed in 2024 and has never contributed has $21,000 of room in 2026 ($7,000 for 2024, 2025 and 2026). While you are a non-resident, no new room accrues &mdash; but the room you already had stays, and the CRA asks that you report the account on a T1 if you file.</p>
+
+      <h2>The 2026 RRSP limit, and what the refund really is</h2>
+      <p>Your 2026 deduction limit is the <strong>lesser of 18% of your 2025 earned income and $33,810</strong>, minus your pension adjustment, plus any unused room carried forward. Earned income is employment and self-employment income, net rental income and a few other amounts &mdash; pension income, investment income, capital gains and RRSP withdrawals are not earned income for this purpose.</p>
+      <p>Contributions made for the 2026 tax year can be made up to <strong>1 March 2027</strong> and still be deducted on the 2026 return. Up to $2,000 of over-contribution is allowed once in your lifetime without the 1%-per-month penalty, as long as no part of it is deducted.</p>
+      <p>The refund is not a bonus. A $10,000 deduction at a 29.65% combined rate saves $2,965 of tax, and the CRA is simply deferring tax on that $10,000 and its growth until you withdraw. Whether the deferral pays depends on the rate you pay then:</p>
+      <ul>
+        <li><strong>RRSP with the refund saved:</strong> you end with the account after withdrawal tax plus the refund and its growth. That beats the TFSA whenever your retirement rate is lower than today's rate.</li>
+        <li><strong>Break-even:</strong> exactly today's marginal rate. At 29.65% now, a 29.65% rate in retirement leaves the two accounts level; above it the TFSA wins.</li>
+        <li><strong>RRSP with the refund spent:</strong> the account is taxed at withdrawal and nothing offsets it, so the TFSA wins outright &mdash; the calculator's toggle shows how much.</li>
+      </ul>
+      <p>The other side of the coin is the withdrawal itself: an RRSP or RRIF withdrawal is withheld at 10% up to $5,000, 20% from $5,000 to $15,000 and 30% above that (Quebec adds 5%, 10% and 15% of provincial tax), and the real bill is settled on the return. RRSP room is also lost for good once used, while TFSA room comes back the next year &mdash; which is why many people keep the TFSA for money they may need and use the RRSP for money that will stay put until a lower-income year.</p>
+
+      <h2>Combined 2026 marginal rates by province</h2>
+      <p>A deduction is worth the rate on the last dollar it removes. These are the combined federal and provincial rates on ordinary income in 2026, including the basic personal amount clawback and the Ontario surtax, at six taxable incomes. The calculator uses the whole bracket structure, not just the row that happens to match.</p>
+      <div class="tbl-wrap">
+<table class="data">
+<thead><tr><th>Province</th><th class="n">$50,000</th><th class="n">$75,000</th><th class="n">$100,000</th><th class="n">$150,000</th><th class="n">$200,000</th><th class="n">$250,000</th></tr></thead>
+<tbody>
+<tr><td class="rowlabel">Ontario <small>ON</small></td><td class="n">19.05%</td><td class="n">29.65%</td><td class="n">31.48%</td><td class="n">44.97%</td><td class="n">48.26%</td><td class="n">49.82%</td></tr>
+<tr><td class="rowlabel">British Columbia <small>BC</small></td><td class="n">19.60%</td><td class="n">28.20%</td><td class="n">28.20%</td><td class="n">40.70%</td><td class="n">46.09%</td><td class="n">46.09%</td></tr>
+<tr><td class="rowlabel">Alberta <small>AB</small></td><td class="n">22.00%</td><td class="n">30.50%</td><td class="n">30.50%</td><td class="n">36.00%</td><td class="n">42.29%</td><td class="n">43.29%</td></tr>
+<tr><td class="rowlabel">Quebec <small>QC</small></td><td class="n">25.69%</td><td class="n">36.12%</td><td class="n">36.12%</td><td class="n">47.46%</td><td class="n">50.21%</td><td class="n">50.21%</td></tr>
+<tr><td class="rowlabel">Manitoba <small>MB</small></td><td class="n">26.75%</td><td class="n">33.25%</td><td class="n">37.90%</td><td class="n">43.40%</td><td class="n">46.69%</td><td class="n">47.55%</td></tr>
+<tr><td class="rowlabel">Saskatchewan <small>SK</small></td><td class="n">24.50%</td><td class="n">33.00%</td><td class="n">33.00%</td><td class="n">38.50%</td><td class="n">43.79%</td><td class="n">43.79%</td></tr>
+<tr><td class="rowlabel">Nova Scotia <small>NS</small></td><td class="n">28.95%</td><td class="n">37.17%</td><td class="n">38.00%</td><td class="n">43.50%</td><td class="n">50.29%</td><td class="n">50.29%</td></tr>
+<tr><td class="rowlabel">New Brunswick <small>NB</small></td><td class="n">23.40%</td><td class="n">34.50%</td><td class="n">34.50%</td><td class="n">42.00%</td><td class="n">48.79%</td><td class="n">48.79%</td></tr>
+<tr><td class="rowlabel">Newfoundland and Labrador <small>NL</small></td><td class="n">28.50%</td><td class="n">35.00%</td><td class="n">36.30%</td><td class="n">41.80%</td><td class="n">47.09%</td><td class="n">49.09%</td></tr>
+<tr><td class="rowlabel">Prince Edward Island <small>PE</small></td><td class="n">27.47%</td><td class="n">37.10%</td><td class="n">37.10%</td><td class="n">45.00%</td><td class="n">49.29%</td><td class="n">49.29%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Combined federal and provincial rate on ordinary income, 2026 brackets. Quebec rows are net of the 16.5% federal abatement. Ontario rows include the surtax. Manitoba rows above $200,000 include the phase-out of its basic personal amount. The territories (Yukon, Northwest Territories, Nunavut) use their own brackets and are not listed.</p>
+
+      <h2>Where the FHSA fits</h2>
+      <p>The First Home Savings Account takes $8,000 a year to a $40,000 lifetime limit, and it behaves like both accounts at once: contributions are deductible like an RRSP, and a qualifying withdrawal to buy a first home is tax-free like a TFSA. Unused room carries forward one year only. If a home is on the horizon, the FHSA usually comes before extra RRSP contributions, because it does not use RRSP room and the withdrawal does not add to income.</p>
+
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        <details><summary>How much TFSA room do I have in 2026?</summary><p>Each year adds the TFSA dollar limit to your room, and the limit is $7,000 for 2026. Add the limits for every year since you turned 18 and were a resident of Canada (2009 at the earliest), subtract everything you have contributed to every TFSA, and add back what you withdrew in 2025. Someone who has been eligible since 2009 and never contributed has $109,000. The calculator does that sum from the two year fields and the two dollar fields.</p></details>
+        <details><summary>Is the 2026 TFSA limit still $7,000, and what is 2027?</summary><p>Yes. The limit has been $7,000 since 2024, and the CRA's indexation table already sets the 2027 dollar limit at $7,500. The limit is indexed to inflation and rounded to the nearest $500, so it moves in steps rather than every year. The annual limits from 2009 are in the table above.</p></details>
+        <details><summary>I withdrew money and put it back the same year. Did I over-contribute?</summary><p>Possibly. A withdrawal is only added back as room on 1 January of the following year, so replacing it in the same calendar year counts as a new contribution against the room you had left. Anything above that room is an excess contribution taxed at 1% per month on the highest excess in each month it stays in. The order of the transactions does not matter to the CRA; only the maximum excess in the month does.</p></details>
+        <details><summary>How is the 2026 RRSP deduction limit calculated?</summary><p>The lesser of 18% of your 2025 earned income and the 2026 RRSP dollar limit of $33,810, minus your pension adjustment, plus unused room carried forward from earlier years. The limit is on your notice of assessment; the calculator reproduces the formula. Contributions made up to 1 March 2027 can be deducted on the 2026 return.</p></details>
+        <details><summary>What counts as earned income for RRSP purposes?</summary><p>Employment income, self-employment income, net rental income, and a short list of other amounts such as research grants and some disability benefits. Pension income, investment income, capital gains, RRSP and RRIF withdrawals, and most social benefits are not earned income, so they do not create room. That is why an early retiree living on investments still has a stale limit.</p></details>
+        <details><summary>RRSP or TFSA — which one actually wins?</summary><p>The rate you pay now against the rate you pay when the money comes out. A $10,000 RRSP deduction at a 29.65% marginal rate saves $2,965, and if the money comes out at 25% the RRSP leaves you ahead once that refund is reinvested. The break-even point is exactly today's rate. Below it the RRSP wins, above it the TFSA wins, and the sensitivity table shows the crossover in dollars.</p></details>
+        <details><summary>What if I spend the refund instead of saving it?</summary><p>Then the RRSP loses. The account is taxed on withdrawal and nothing offsets that tax, so the TFSA wins at any positive withdrawal rate. The refund is not a bonus: it is a loan from the CRA that is settled when you withdraw. Untick 'Reinvest the refund' in the calculator to see the difference.</p></details>
+        <details><summary>Do I lose TFSA room if my investments fall?</summary><p>No. Room is based on contributions and withdrawals, never on the account value. A $50,000 TFSA that falls to $30,000 still has used $50,000 of room, and withdrawing the $30,000 adds back $30,000 the following year. The same rule works in your favour when the account grows: the gains never reduce future room.</p></details>
+        <details><summary>I moved to Canada recently. What room do I have?</summary><p>Room starts in the year you become a resident if you are 18 or older, and that first year counts in full. Years before you arrived do not count. Someone who landed in 2024 with no contributions has $21,000 of room for 2026 ($7,000 for 2024, 2025 and 2026). Enter your arrival year in the residency field to see it.</p></details>
+        <details><summary>Does a workplace pension reduce my RRSP room?</summary><p>Yes. A defined benefit or defined contribution plan reports a pension adjustment that uses up room, which is why a member of a good DB plan often has little or no room. A pension adjustment reversal adds room back when you leave a plan before vesting. The calculator takes the pension adjustment as an input and subtracts it.</p></details>
+        <details><summary>How is an RRSP withdrawal taxed?</summary><p>The financial institution withholds 10% on the first $5,000, 20% from $5,000 to $15,000 and 30% above $15,000, and Quebec adds 5%, 10% and 15% of provincial tax. That withholding is a prepayment, not the final bill: the withdrawal is added to your income and taxed at your marginal rate on the return, so a large withdrawal from a low-income year can refund part of it back.</p></details>
+        <details><summary>Should I use the FHSA before the RRSP?</summary><p>Usually yes if you are saving for a first home. The First Home Savings Account takes $8,000 a year to $40,000 lifetime, the contribution is deductible like an RRSP, and a qualifying withdrawal is tax-free like a TFSA. It does not use RRSP room, and unused room carries forward one year. The trade-off is that the money must go to a qualifying first home, or it can be moved to an RRSP later.</p></details>
+        <details><summary>Does the calculator include the Ontario Health Premium or other credits?</summary><p>No. It includes the federal and provincial brackets, the federal and provincial basic personal amounts with the federal and Manitoba clawbacks, the 16.5% Quebec abatement and the Ontario surtax. It leaves out the Ontario Health Premium, the CPP and EI contributions, the Canada employment amount, medical and tuition credits and every other credit that depends on your circumstances, so a refund that spans a bracket edge can differ by a few dollars from a full return.</p></details>
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html" rel="nofollow">CRA &mdash; Calculate your TFSA contribution room</a> (2026 dollar limit $7,000; worksheet method)</li>
+        <li><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc343/rc343-26e.pdf" rel="nofollow">CRA RC343-26 &mdash; Worksheet: TFSA contribution room</a> (annual limits 2009&ndash;2026)</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/before.html" rel="nofollow">CRA &mdash; Before you contribute to a TFSA</a> (room accrual, 1% per month over-contribution tax)</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" rel="nofollow">CRA &mdash; MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and YAMPE</a> (2026 RRSP limit $33,810, MP limit $35,390)</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html" rel="nofollow">CRA &mdash; How contributions affect your RRSP deduction limit</a> (18% rule, 2026 limit, 1 March 2027 deadline)</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html" rel="nofollow">CRA &mdash; Current year tax rates and income brackets (2026)</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html" rel="nofollow">CRA &mdash; Indexation adjustment for personal income tax and benefit amounts</a> (BPA $16,452/$14,829; 2027 TFSA limit $7,500)</li>
+        <li><a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/" rel="nofollow">Revenu Qu&eacute;bec &mdash; Income tax rates for 2026</a></li>
+        <li><a href="https://www.taxtips.ca/taxrates/on.htm" rel="nofollow">TaxTips.ca &mdash; 2026 provincial brackets, personal amounts and surtaxes</a> (cross-check of the combined rates)</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html" rel="nofollow">CRA &mdash; First Home Savings Account</a> ($8,000 a year, $40,000 lifetime)</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</details>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="more-tools">
       <h4>More B2B tools</h4>
       <div class="mt-links">
-        <a href="tfsa-rrsp-calculator.html">TFSA vs RRSP calculator</a>
+        <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-tfsa-rrsp-calculator-html">TFSA vs RRSP calculator</a>
         <a href="quarterly-estimated-tax-calculator.html">US quarterly estimated tax</a>
         <a href="s-corp-tax-savings-calculator.html">S-corp tax savings</a>
         <a href="payment-fee-calculator.html">Payment fees &amp; reverse pricing</a>
@@ -796,18 +1025,17 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <h4>Canada</h4>
       <div class="footer-links">
         <a href="fhsa-vs-rrsp-hbp-calculator.html">FHSA vs Home Buyers' Plan</a>
-        <a href="tfsa-rrsp-calculator.html">TFSA &amp; RRSP calculator</a>
+        <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-tfsa-rrsp-calculator-html">TFSA &amp; RRSP calculator</a>
         <a href="index.html">All B2B calculators</a>
         <a href="https://rulecalc.io/privacy.html">Privacy</a>
       </div>
     </div>
   </div>
-<p><a href="https://rulecalc.io/privacy.html">Privacy</a></p>  <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a>      <a href="privacy.html">Privacy</a>
-    </nav>
+<p><a href="https://rulecalc.io/privacy.html">Privacy</a></p>  <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a></nav>
 </footer>
 </main>
 
-<script src="https://rulecalc.io/report-share.js" data-report-target="#resultCard" data-max-rows="6" data-lang="en" data-cta-href="https://rulecalc.io/b2b-calc/tfsa-rrsp-calculator.html" data-cta-label="TFSA vs RRSP calculator" data-cta-note="Free calculator"></script>
+<script src="https://rulecalc.io/report-share.js" data-report-target="#resultCard" data-max-rows="6" data-lang="en" data-cta-href="https://rulecalc.io/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html" data-cta-label="TFSA vs RRSP calculator" data-cta-note="Free calculator"></script>
 <script>
 (function (root) {
   'use strict';

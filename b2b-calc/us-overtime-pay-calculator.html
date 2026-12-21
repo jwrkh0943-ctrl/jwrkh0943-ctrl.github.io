@@ -51,21 +51,161 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Which states pay daily overtime instead of weekly only?",
-     "acceptedAnswer":{"@type":"Answer","text":"California is the state in this calculator that pays overtime by the day: 1.5 times after 8 hours in a workday, double time after 12, and premium pay on the seventh consecutive day. New York, Texas, Florida, Illinois and Washington use the federal 40-hour workweek rule, so a 10-hour Tuesday costs nothing extra if the week stays at or under 40 hours."}},
-    {"@type":"Question","name":"How much is overtime pay in 2026?",
-     "acceptedAnswer":{"@type":"Answer","text":"The federal Fair Labor Standards Act requires 1.5 times the regular rate for hours over 40 in a workweek, and California adds 2 times the regular rate for hours over 12 in a day and over 8 on the seventh consecutive day. At $22 an hour, an overtime hour is $33, and a double-time hour is $44. Bonuses that are not discretionary raise the regular rate, so the overtime hour can be worth more than 1.5 times the base wage."}},
-    {"@type":"Question","name":"Are salaried employees entitled to overtime in 2026?",
-     "acceptedAnswer":{"@type":"Answer","text":"Only if they are not exempt. The federal salary level is $684 a week ($35,568 a year) and the duties test still has to be met. California sets the bar at $1,352 a week ($70,304 a year), New York at $1,275 a week ($66,300) in New York City, Nassau, Suffolk and Westchester and $1,199.10 elsewhere, and Washington at $1,541.70 a week ($80,168.40). Illinois uses the federal $684 level."}},
-    {"@type":"Question","name":"What is the minimum wage in these states in 2026?",
-     "acceptedAnswer":{"@type":"Answer","text":"California $16.90, New York $17.00 in New York City, Nassau, Suffolk and Westchester and $16.00 elsewhere, Washington $17.13, Illinois $15.00, Florida $15.00, and Texas the federal $7.25. City and county minimums can be higher than the state rate, and the highest applicable rate applies."}},
-    {"@type":"Question","name":"How is the take-home estimate calculated?",
-     "acceptedAnswer":{"@type":"Answer","text":"Annual gross pay is the weekly total times 52. The estimate subtracts the 2026 federal standard deduction ($16,100 single, $32,200 married filing jointly), applies the 2026 federal brackets, adds Social Security at 6.2% up to $184,500 and Medicare at 1.45% plus the 0.9% additional Medicare tax above $200,000 single or $250,000 joint, then subtracts state income tax. California also withholds 1.3% state disability insurance. It assumes no itemized deductions, no pre-tax benefits and one job."}},
-    {"@type":"Question","name":"Does New York have daily overtime or a spread-of-hours payment?",
-     "acceptedAnswer":{"@type":"Answer","text":"New York overtime is weekly: hours over 40 in a workweek at 1.5 times the regular rate, with no daily threshold for most employees. Separately, the spread-of-hours rule adds one hour at the minimum wage when the gap between the start and end of a shift exceeds 10 hours, and residential workers receive premium pay after 44 hours. Neither is included in the weekly overtime figure this calculator shows."}}
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which states pay daily overtime instead of weekly only?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "California is the state in this calculator that pays overtime by the day: 1.5 times after 8 hours in a workday, double time after 12, and premium pay on the seventh consecutive day. New York, Texas, Florida, Illinois and Washington use the federal 40-hour workweek rule, so a 10-hour Tuesday costs nothing extra if the week stays at or under 40 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is overtime pay in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The federal Fair Labor Standards Act requires 1.5 times the regular rate for hours over 40 in a workweek, and California adds 2 times the regular rate for hours over 12 in a day and over 8 on the seventh consecutive day. At $22 an hour, an overtime hour is $33, and a double-time hour is $44. Bonuses that are not discretionary raise the regular rate, so the overtime hour can be worth more than 1.5 times the base wage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are salaried employees entitled to overtime in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if they are not exempt. The federal salary level is $684 a week ($35,568 a year) and the duties test still has to be met. California sets the bar at $1,352 a week ($70,304 a year), New York at $1,275 a week ($66,300) in New York City, Nassau, Suffolk and Westchester and $1,199.10 elsewhere, and Washington at $1,541.70 a week ($80,168.40). Illinois uses the federal $684 level."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum wage in these states in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "California $16.90, New York $17.00 in New York City, Nassau, Suffolk and Westchester and $16.00 elsewhere, Washington $17.13, Illinois $15.00, Florida $15.00, and Texas the federal $7.25. City and county minimums can be higher than the state rate, and the highest applicable rate applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the take-home estimate calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Annual gross pay is the weekly total times 52. The estimate subtracts the 2026 federal standard deduction ($16,100 single, $32,200 married filing jointly), applies the 2026 federal brackets, adds Social Security at 6.2% up to $184,500 and Medicare at 1.45% plus the 0.9% additional Medicare tax above $200,000 single or $250,000 joint, then subtracts state income tax. California also withholds 1.3% state disability insurance. It assumes no itemized deductions, no pre-tax benefits and one job."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does New York have daily overtime or a spread-of-hours payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New York overtime is weekly: hours over 40 in a workweek at 1.5 times the regular rate, with no daily threshold for most employees. Separately, the spread-of-hours rule adds one hour at the minimum wage when the gap between the start and end of a shift exceeds 10 hours, and residential workers receive premium pay after 44 hours. Neither is included in the weekly overtime figure this calculator shows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is overtime tax-free in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sections 224 and 225 are deductions, not exclusions. Overtime and tips stay in your gross income, your employer still withholds federal income tax, Social Security and Medicare on every dollar, and only the federal income tax on the deducted amount falls away. FICA at 7.65 percent is untouched, and most states do not follow the federal deduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is only part of my overtime deductible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The deduction covers only the FLSA overtime premium: the half-rate in time and a half. Ten overtime hours at $20 an hour are $300 of pay, made of $200 straight time and a $100 premium, so $100 is qualified overtime compensation. That is one third of the overtime pay, which is why entering total overtime pay converts to premium by dividing by three. Pay above what the FLSA requires, such as double time or a state-law daily premium, is not qualified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the 2026 limits on the tips and overtime deductions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Qualified tips are capped at $25,000 per return regardless of filing status. Qualified overtime compensation is capped at $12,500 per return, or $25,000 on a joint return. Both are reduced by $100 for each full $1,000 of MAGI above $150,000 ($300,000 on a joint return), and the reduction is applied separately to each deduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my spouse and I each claim the tips deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tips cap is one $25,000 limit per return, so two earners on a joint return share it. A married taxpayer must file jointly to claim either deduction, and both spouses need a valid Social Security number. Filing separately forfeits both deductions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the deduction replace the standard deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an additional deduction on Schedule 1-A, taken after the standard or itemized deduction, so filers who claim the standard deduction still get it. It reduces taxable income, which means the saving is your marginal rate times the deducted amount, not the full amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which tips count as qualified tips?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cash or charged tips, including tips shared through a tip pool, paid voluntarily by customers to a worker in one of the 71 occupations on the IRS list of occupations that customarily and regularly received tips on or before December 31, 2024. Mandatory service charges that a customer cannot disregard are not qualified tips, and the tips must be reported on Form W-2 box 12 code TP, a 1099 form, or Form 4137."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my employer still tax my tips and overtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The deduction changes nothing about withholding or payroll tax. Your employer reports qualified tips in box 12 code TP and qualified overtime compensation in box 12 code TT from 2026 and withholds Social Security at 6.2 percent up to the $184,500 wage base and Medicare at 1.45 percent with no cap. The deduction is claimed when you file your return in 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do states allow the tips and overtime deductions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most do not. Nine states have no wage income tax at all. Of the states that do, about a dozen adopted the federal tips deduction for 2026 and fewer adopted the overtime deduction, because the federal deductions sit below the line and never reach a state return that starts from federal AGI. Check your state's instructions before counting on a state saving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is overtime always 1.5 times the hourly wage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the federal Fair Labor Standards Act, hours over 40 in a workweek must be paid at least 1.5 times the employee's regular rate, and the regular rate is not simply the base wage: non-discretionary bonuses, shift differentials and production pay are spread across the hours worked and raise it. California adds a daily rule, 1.5 times after 8 hours in a day and 2 times after 12, so a 10-hour Tuesday costs more there than the same 50-hour week in Texas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What employer taxes does this calculator add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Social Security at 6.2 percent up to the 2026 wage base of $184,500, Medicare at 1.45 percent with no cap, federal unemployment at the 0.6 percent net rate on the first $7,000 of wages, and a state unemployment rate you set with its own wage base. Health insurance, workers' compensation, paid leave and retirement matches are not statutory everywhere, so they are left as an optional line you fill in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do salaried employees get overtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if they are not exempt. The white-collar exemption depends on the duties test and a salary threshold that regulators have changed more than once in recent years, so a salaried title alone proves nothing. This calculator models hourly pay; if you pay a salary and the role is non-exempt, convert it to an hourly equivalent first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to pay overtime or hire a part-timer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the cost of an hour, not the weekly total. At $22 an hour overtime costs $33 an hour, while a part-timer costs $22 plus payroll taxes plus the cost of recruiting and training them, roughly $26 an hour across a 20-hour week. A sustained run of overtime is therefore cheaper to hire for, while a short spike is cheaper to cover with overtime because the hire's fixed cost is paid whether the work appears or not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the true hourly cost come out higher than the wage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because every hour you pay for carries employer taxes and any benefits you fund. At $22 an hour, FICA and unemployment taxes add roughly 8 percent, and once paid time off, health cover or a retirement match is included the loaded cost commonly lands 15 to 30 percent above the wage. The calculator divides the full annual cost by the hours actually paid so you can price work from the real number."
+      }
+    }
   ]
 }
 </script>
@@ -328,7 +468,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     </a>
     <nav class="nav" aria-label="Calculators">
       <a href="payment-fee-calculator.html">Payment fees</a>
-      <a href="payroll-overtime-calculator.html">Payroll &amp; OT</a>
+      <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html">Payroll &amp; OT</a>
       <a href="us-overtime-pay-calculator.html" aria-current="page">US overtime</a>
       <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2</a>
       <a href="global-hire-cost-calculator.html">Global hiring</a>
@@ -616,7 +756,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
     </div>
     <div class="related-links">
       <a href="california-overtime-calculator.html">California daily &amp; weekly overtime</a>
-      <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost with employer taxes</a>
+      <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html">Payroll &amp; overtime cost with employer taxes</a>
       <a href="contractor-vs-employee-cost-calculator.html">1099 contractor vs W-2 employee cost</a>
       <a href="global-hire-cost-calculator.html">Global hire cost &mdash; EOR vs entity</a>
       <a href="field-service-margin-calculator.html">Field service job margin</a>
@@ -650,13 +790,383 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <p>Several cities set higher minimums than their state &mdash; New York City, Seattle, Chicago, San Francisco and Los Angeles among them. Employers must pay the highest applicable rate, so check the city rate for the work location before using the state figure as a floor.</p>
     </details>
   </section>
+
+<!-- Stage2 merge: jwrkh0943-ctrl.github.io/b2b-calc/no-tax-tips-overtime-calculator.html -->
+<details class="rc-merged-src" id="merged-jwrkh0943-ctrl-github-io-b2b-calc-no-tax-tips-overtime-calculator-html" style="margin:14px 0;padding:10px 14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Merged content from a previous page — 2026 No Tax on Tips &amp;amp; Overtime Calculator | Federal Tax Saved | B2B Calc Lab</summary>
+<div class="rc-merged-body">
+<section class="hero">
+    <span class="eyebrow">IRC &sect;224 and &sect;225 &middot; tax year 2026, filed in 2027</span>
+    <h3>Your tips and overtime are still taxed. <span class="hl">Just less.</span></h3>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
+    <p class="hero-sub">The One Big Beautiful Bill Act added two deductions for 2025 through 2028: qualified tips up to $25,000, and the half-rate premium inside your overtime up to $12,500 ($25,000 on a joint return). Both phase out above $150,000 of MAGI ($300,000 joint), both sit on top of the standard deduction, and neither touches Social Security or Medicare. Enter four numbers to see what they are actually worth on your 2026 return &mdash; and what is still withheld from every paycheck.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>2026 brackets: Rev. Proc. 2025-32</span>
+      <span>Half-premium overtime rule</span>
+      <span>Runs offline in your browser</span>
+    </div>
+  </section>
+<section class="section prose" id="m-jwrkh0943-ctrl-github-io-b2b-calc-no-tax-tips-overtime-calculator-html-method">
+    <h2>Two deductions, and the three places people get them wrong</h2>
+    <p>For tax years 2025 through 2028 the Internal Revenue Code allows two new deductions to individuals: <strong>&sect;224</strong> for qualified tips and <strong>&sect;225</strong> for qualified overtime compensation. Both are claimed on <strong>Schedule 1-A (Form 1040)</strong>, both are available whether you take the standard deduction or itemize, and both stop after 2028 unless Congress extends them.</p>
+    <p>The mistakes are consistent, so they are worth naming before the arithmetic:</p>
+    <ul>
+      <li><strong>They are deductions, not exclusions.</strong> Nothing disappears from your pay. Your gross income still includes every tip and every overtime dollar; the deduction lowers <em>taxable income</em>, so the saving is your marginal rate times the deducted amount. At 22%, a $10,000 deduction saves $2,200, not $10,000.</li>
+      <li><strong>Only the half-rate in time and a half is qualified overtime.</strong> Not the whole overtime line on your stub &mdash; one third of it, when you are paid exactly 1.5&times;.</li>
+      <li><strong>Payroll tax and most state tax ignore both.</strong> FICA is computed on the same wages as before, and a state that starts from federal AGI never sees a deduction taken below the line.</li>
+    </ul>
+
+    <h3>The overtime conversion: $6,000 of overtime pay is a $2,000 deduction</h3>
+    <p>FLSA overtime is one and a half times the regular rate. The statute deducts only the part that is <em>in excess of the regular rate</em> &mdash; the extra half. Ten overtime hours at $20 an hour are $300: $200 of straight time for the hours, plus a $100 premium. The deduction is $100.</p>
+    <p>The IRS formula is <code>FLSA hours over 40 in the workweek &times; 0.5 &times; regular rate</code>, computed week by week. So:</p>
+    <ul>
+      <li>Total overtime pay at exactly 1.5&times; &rarr; premium = <strong>total &divide; 3</strong>. This is the mode to use when you are reading a stub.</li>
+      <li>Rate and hours &rarr; premium = <strong>rate &times; 0.5 &times; overtime hours</strong>. This is the mode to use when you know your regular rate.</li>
+      <li>Double time, a holiday premium, a weekend differential or daily overtime required by a state law is <strong>not</strong> qualified. Only the amount the FLSA itself requires counts; the rest is ordinary wages.</li>
+    </ul>
+    <p>The regular rate is not the same as the base wage. Non-discretionary bonuses, shift differentials and production pay are spread across the hours worked and raise it, which raises the premium too.</p>
+
+    <h3>The tips side: an occupation list and an evidence rule</h3>
+    <p>Qualified tips must be <strong>cash or charged tips paid voluntarily by a customer</strong>, including your share of a tip pool, received in one of the <strong>71 occupations</strong> on the IRS list of occupations that customarily and regularly received tips on or before December 31, 2024. Two consequences follow:</p>
+    <ul>
+      <li><strong>A mandatory service charge is not a tip.</strong> An automatic 18% party charge that a customer cannot disregard or modify is a service charge, and the amount distributed to staff from it is not a qualified tip.</li>
+      <li><strong>It has to be reported.</strong> Tips count only to the extent they appear on Form W-2 box 12 code TP, on a 1099-NEC, 1099-MISC or 1099-K, or on Form 4137 for tips you reported yourself. From 2026 employers must report qualified tips in box 12 code TP and list up to two occupation codes in box 14b; a code 000 with no other code means the tips are not qualified. For 2025 the IRS gave employers and payors relief from separate reporting, but not for later years.</li>
+    </ul>
+    <p>Self-employed workers can claim the tips deduction too, but not above their net income from the business where the tips were earned &mdash; Schedule 1-A line 6 limits each business&rsquo;s tip amount to its profit after allocable deductions.</p>
+
+    <h3>The phaseout, in dollars</h3>
+    <p>Both deductions shrink by <strong>$100 for each full $1,000</strong> by which MAGI exceeds <strong>$150,000</strong> ($300,000 on a joint return). Two details the form makes explicit:</p>
+    <ul>
+      <li><strong>The division is floored.</strong> $150,999 of MAGI produces no reduction at all; $151,000 produces $100. Schedule 1-A line 13 says to drop the result to the next lower whole number.</li>
+      <li><strong>Each deduction is reduced separately</strong>, then added together. At $165,000 of single MAGI the reduction is $1,500, taken off the tips cap <em>and</em> off the overtime cap.</li>
+    </ul>
+    <p>The thresholds are where the deduction runs out entirely, if you have enough qualified pay to reach the cap:</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Deduction</th><th class="n">Cap, single or head of household</th><th class="n">Gone at MAGI</th><th class="n">Cap, joint</th><th class="n">Gone at MAGI</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlabel">Qualified tips &sect;224</td><td class="n">$25,000</td><td class="n">$400,000</td><td class="n">$25,000</td><td class="n">$550,000</td></tr>
+          <tr><td class="rowlabel">Qualified overtime &sect;225</td><td class="n">$12,500</td><td class="n">$275,000</td><td class="n">$25,000</td><td class="n">$550,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One more asymmetry matters to couples: the <strong>tips cap is $25,000 per return, not per person</strong>, while the overtime cap doubles on a joint return. Two earners with tips share one $25,000 limit.</p>
+
+    <h2>What still comes out of the paycheck</h2>
+    <p>Nothing about payroll changes. Your employer withholds federal income tax on the same wages, reports the two special amounts at year end, and you get the benefit only when you file.</p>
+    <ul>
+      <li><strong>FICA: 7.65%.</strong> Social Security at 6.2% on wages up to the 2026 taxable maximum of $184,500, and Medicare at 1.45% with no cap. High earners add 0.9% Medicare above $200,000 ($250,000 joint). A self-employed worker pays 15.3% instead, and the deduction does not reduce self-employment tax either.</li>
+      <li><strong>Federal withholding.</strong> The deduction does not change your W-4 or your pay stub. If your withholding was already close to your tax, the deduction shows up as a larger refund or a smaller balance due; it is not extra money in each paycheck.</li>
+      <li><strong>State income tax, mostly.</strong> The deductions sit below the line, so a state that starts from federal AGI never picks them up. Nine states have no wage income tax at all; roughly a dozen adopted the federal tips deduction for 2026 and fewer adopted the overtime one. Alabama and Georgia wrote their own smaller deductions instead of adopting the federal ones.</li>
+      <li><strong>Other Schedule 1-A items.</strong> The form also carries the new deduction for passenger vehicle loan interest (Part IV, capped at $10,000). This calculator handles Parts II and III only; if you claim the car loan interest too, your total additional deductions are larger and the tax saved is larger.</li>
+    </ul>
+
+    <h2>Is my job on the IRS tips list?</h2>
+    <p>There are 71 occupations in eight groups. Pick yours to check, then remember the other tests: the tips must be voluntary, paid in cash or by card, and reported on a W-2, 1099 or Form 4137.</p>
+    <div class="card" style="margin-top:14px">
+      <div class="field" style="margin-top:0">
+        <label for="m-jwrkh0943-ctrl-github-io-b2b-calc-no-tax-tips-overtime-calculator-html-c-occ">Your occupation <span class="hint">Treasury Tipped Occupation Code</span></label>
+        <div class="input-row">
+          <select id="m-jwrkh0943-ctrl-github-io-b2b-calc-no-tax-tips-overtime-calculator-html-c-occ" aria-label="Occupation for the qualified tips deduction">
+            <option value="">Select an occupation&hellip;</option>
+            <optgroup label="Beverage and food service">
+              <option value="101|Bartenders">101 &middot; Bartenders</option>
+              <option value="102|Wait staff">102 &middot; Wait staff</option>
+              <option value="103|Food or beverage servers, non-restaurant">103 &middot; Food or beverage servers, non-restaurant</option>
+              <option value="104|Dining room and cafeteria attendants, bartender helpers">104 &middot; Dining room and cafeteria attendants</option>
+              <option value="105|Chefs and cooks">105 &middot; Chefs and cooks</option>
+              <option value="106|Food preparation workers">106 &middot; Food preparation workers</option>
+              <option value="107|Fast food and counter workers">107 &middot; Fast food and counter workers</option>
+              <option value="108|Dishwashers">108 &middot; Dishwashers</option>
+              <option value="109|Host staff, restaurant, lounge and coffee shop">109 &middot; Host staff</option>
+              <option value="110|Bakers">110 &middot; Bakers</option>
+            </optgroup>
+            <optgroup label="Entertainment and events">
+              <option value="201|Gambling dealers">201 &middot; Gambling dealers</option>
+              <option value="202|Gambling change persons and booth cashiers">202 &middot; Gambling change persons and booth cashiers</option>
+              <option value="203|Gambling cage workers">203 &middot; Gambling cage workers</option>
+              <option value="204|Gambling and sports book writers and runners">204 &middot; Gambling and sports book writers and runners</option>
+              <option value="205|Dancers">205 &middot; Dancers</option>
+              <option value="206|Musicians and singers">206 &middot; Musicians and singers</option>
+              <option value="207|Disc jockeys, except radio">207 &middot; Disc jockeys</option>
+              <option value="208|Entertainers and performers">208 &middot; Entertainers and performers</option>
+              <option value="209|Digital content creators">209 &middot; Digital content creators</option>
+              <option value="210|Ushers, lobby attendants and ticket takers">210 &middot; Ushers and ticket takers</option>
+              <option value="211|Locker room, coatroom and dressing room attendants">211 &middot; Locker room and coatroom attendants</option>
+            </optgroup>
+            <optgroup label="Hospitality and guest services">
+              <option value="301|Baggage porters and bellhops">301 &middot; Baggage porters and bellhops</option>
+              <option value="302|Concierges">302 &middot; Concierges</option>
+              <option value="303|Hotel, motel and resort desk clerks">303 &middot; Hotel and resort desk clerks</option>
+              <option value="304|Maids and housekeeping cleaners">304 &middot; Maids and housekeeping cleaners</option>
+            </optgroup>
+            <optgroup label="Home services">
+              <option value="401|Home maintenance and repair workers">401 &middot; Home maintenance and repair workers</option>
+              <option value="402|Home landscaping and groundskeeping workers">402 &middot; Landscaping and groundskeeping</option>
+              <option value="403|Home electricians">403 &middot; Home electricians</option>
+              <option value="404|Home plumbers">404 &middot; Home plumbers</option>
+              <option value="405|Home heating and air conditioning mechanics and installers">405 &middot; HVAC mechanics and installers</option>
+              <option value="406|Home appliance installers and repairers">406 &middot; Appliance installers and repairers</option>
+              <option value="407|Home cleaning service workers">407 &middot; Home cleaning service workers</option>
+              <option value="408|Locksmiths">408 &middot; Locksmiths</option>
+              <option value="409|Roadside assistance workers">409 &middot; Roadside assistance workers</option>
+            </optgroup>
+            <optgroup label="Personal services">
+              <option value="501|Personal care and service workers">501 &middot; Personal care and service workers</option>
+              <option value="502|Private event planners">502 &middot; Private event planners</option>
+              <option value="503|Private event and portrait photographers">503 &middot; Private event and portrait photographers</option>
+              <option value="504|Private event videographers">504 &middot; Private event videographers</option>
+              <option value="505|Event officiants">505 &middot; Event officiants</option>
+              <option value="506|Pet and show animal caretakers">506 &middot; Pet and show animal caretakers</option>
+              <option value="507|Tutors">507 &middot; Tutors</option>
+              <option value="508|Nannies and babysitters">508 &middot; Nannies and babysitters</option>
+              <option value="509|Visual artists">509 &middot; Visual artists</option>
+              <option value="510|Floral designers">510 &middot; Floral designers</option>
+            </optgroup>
+            <optgroup label="Personal appearance and wellness">
+              <option value="601|Skincare specialists">601 &middot; Skincare specialists</option>
+              <option value="602|Massage therapists">602 &middot; Massage therapists</option>
+              <option value="603|Barbers, hairdressers, hairstylists and cosmetologists">603 &middot; Barbers, hairdressers and cosmetologists</option>
+              <option value="604|Shampooers">604 &middot; Shampooers</option>
+              <option value="605|Manicurists and pedicurists">605 &middot; Manicurists and pedicurists</option>
+              <option value="606|Eyebrow and eyelash technicians">606 &middot; Eyebrow and eyelash technicians</option>
+              <option value="607|Makeup artists">607 &middot; Makeup artists</option>
+              <option value="608|Exercise trainers and group fitness instructors">608 &middot; Exercise trainers and fitness instructors</option>
+              <option value="609|Tattoo artists and piercers">609 &middot; Tattoo artists and piercers</option>
+              <option value="610|Tailors">610 &middot; Tailors</option>
+              <option value="611|Shoe and leather workers and repairers">611 &middot; Shoe and leather workers and repairers</option>
+            </optgroup>
+            <optgroup label="Recreation and instruction">
+              <option value="701|Golf caddies">701 &middot; Golf caddies</option>
+              <option value="702|Self-enrichment teachers">702 &middot; Self-enrichment teachers</option>
+              <option value="703|Recreational and tour pilots">703 &middot; Recreational and tour pilots</option>
+              <option value="704|Tour guides">704 &middot; Tour guides</option>
+              <option value="705|Travel guides">705 &middot; Travel guides</option>
+              <option value="706|Sports and recreation instructors">706 &middot; Sports and recreation instructors</option>
+            </optgroup>
+            <optgroup label="Transportation and delivery">
+              <option value="801|Parking and valet attendants">801 &middot; Parking and valet attendants</option>
+              <option value="802|Taxi and rideshare drivers and chauffeurs">802 &middot; Taxi and rideshare drivers</option>
+              <option value="803|Shuttle drivers">803 &middot; Shuttle drivers</option>
+              <option value="804|Goods delivery people">804 &middot; Goods delivery people</option>
+              <option value="805|Personal vehicle and equipment cleaners">805 &middot; Car wash and detailers</option>
+              <option value="806|Private and charter bus drivers">806 &middot; Private and charter bus drivers</option>
+              <option value="807|Water taxi operators and charter boat workers">807 &middot; Water taxi and charter boat workers</option>
+              <option value="808|Rickshaw, pedicab and carriage drivers">808 &middot; Rickshaw, pedicab and carriage drivers</option>
+              <option value="809|Home movers">809 &middot; Home movers</option>
+              <option value="810|Gas pump attendants">810 &middot; Gas pump attendants</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div id="m-jwrkh0943-ctrl-github-io-b2b-calc-no-tax-tips-overtime-calculator-html-occ-result" class="callout info" style="margin-top:12px" aria-live="polite">
+        <span class="ci" aria-hidden="true">&#128269;</span>
+        <div>Pick an occupation to see whether tips from it are qualified. The full list is in <a href="https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024" target="_blank" rel="noopener">IRS, Occupations that received tips</a>.</div>
+      </div>
+    </div>
+
+    <h2>Your Schedule 1-A checklist for 2026</h2>
+    <ul class="check">
+      <li><strong>Qualified tips</strong> &mdash; Form W-2 box 12, code TP. That is the employer-reported amount on line 4 column (iii); compare it with your own tip log before you claim it.</li>
+      <li><strong>Treasury Tipped Occupation Code</strong> &mdash; Form W-2 box 14b. Up to two codes appear there. If it shows 000 and no other code, your cash tips are not qualified tips.</li>
+      <li><strong>Unreported tips</strong> &mdash; Form 4137, line 1. Only if you reported tip income yourself; line 4 column (iv) takes the larger of the two.</li>
+      <li><strong>Self-employed tips</strong> &mdash; 1099-NEC box 1b, 1099-MISC box 13(a) or 1099-K box 1(c). Capped by the net profit of that business.</li>
+      <li><strong>Qualified overtime</strong> &mdash; Form W-2 box 12, code TT. From 2026 the employer must report the FLSA half premium here, line 16 column (iii).</li>
+      <li><strong>Self-employed overtime</strong> &mdash; 1099-NEC box 1d or 1099-MISC box 14, for gig and contract work paid at an FLSA overtime rate.</li>
+      <li><strong>A valid Social Security number</strong> &mdash; for you and your spouse if you file jointly. An ITIN does not qualify for either deduction.</li>
+      <li><strong>A joint return, if you are married</strong> &mdash; married filing separately forfeits both deductions entirely.</li>
+    </ul>
+
+    <h2>Six worked examples</h2>
+    <p>All 2026 figures, standard deduction, no other income or credits. The calculator rounds to whole dollars.</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Worker and inputs</th><th class="n">Deduction</th><th class="n">Federal tax</th><th class="n">Saved</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlabel">Server, single<small>$45,000 MAGI &middot; $18,000 tips &middot; $1,500 OT premium</small></td><td class="n">$19,500</td><td class="n">$3,220 &rarr; $940</td><td class="n">$2,280</td></tr>
+          <tr><td class="rowlabel">Warehouse, single<small>$120,000 MAGI &middot; $22,000 tips &middot; $3,000 OT premium</small></td><td class="n">$25,000</td><td class="n">$17,570 &rarr; $12,070</td><td class="n">$5,500</td></tr>
+          <tr><td class="rowlabel">Bartender, single, phaseout<small>$165,000 MAGI &middot; $20,000 tips &middot; $8,000 OT premium</small></td><td class="n">$25,000</td><td class="n">$28,334 &rarr; $22,334</td><td class="n">$6,000</td></tr>
+          <tr><td class="rowlabel">Couple, joint<small>$240,000 MAGI &middot; $30,000 tips &middot; $20,000 OT premium</small></td><td class="n">$45,000</td><td class="n">$35,140 &rarr; $25,240</td><td class="n">$9,900</td></tr>
+          <tr><td class="rowlabel">Couple, joint, phaseout<small>$310,000 MAGI &middot; $15,000 tips &middot; $12,000 OT premium</small></td><td class="n">$25,000</td><td class="n">$51,868 &rarr; $45,868</td><td class="n">$6,000</td></tr>
+          <tr><td class="rowlabel">Single parent, household<small>$95,000 MAGI &middot; $9,000 tips &middot; $6,000 OT premium</small></td><td class="n">$15,000</td><td class="n">$8,488 &rarr; $6,348</td><td class="n">$2,140</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The couple at $240,000 claims $45,000 because the tips cap and the overtime cap are separate limits: their $30,000 of tips is cut to $25,000, while the whole $20,000 premium fits under the joint $25,000 overtime cap. The same couple earning $60,000 of tips would still deduct only $25,000 of them.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32</a> &mdash; 2026 rate tables (s.4.01) and standard deduction (s.4.14): $16,100 single, $24,150 head of household, $32,200 joint.</li>
+      <li>26 CFR <a href="https://www.ecfr.gov/current/title-26/section-1.224-1" target="_blank" rel="noopener">1.224-1</a> &mdash; qualified tips, the $25,000 cap, the $100 per $1,000 phaseout and the worked examples.</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf" target="_blank" rel="noopener">Schedule 1-A (Form 1040) 2026</a> &mdash; Parts II and III, lines 4&ndash;27, including the floored division at lines 13 and 25.</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" target="_blank" rel="noopener">FS-2026-13</a> &mdash; overtime FAQs: the half-premium formula, W-2 box 12 code TT and the treatment of pay above the FLSA requirement.</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-pdf/iw2w3.pdf" target="_blank" rel="noopener">2026 General Instructions for Forms W-2 and W-3</a> &mdash; box 12 code TP and box 14b Treasury Tipped Occupation Codes.</li>
+      <li>IRS, <a href="https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024" target="_blank" rel="noopener">Occupations that received tips</a> &mdash; the 71 occupations by Treasury Tipped Occupation Code (reviewed June 2026).</li>
+      <li>IRS, <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" target="_blank" rel="noopener">What the No Tax on Tips deduction means for you</a> and <a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction" target="_blank" rel="noopener">What to know about the No Tax on Overtime deduction</a>.</li>
+      <li>SSA, <a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" target="_blank" rel="noopener">2026 COLA fact sheet</a> &mdash; 7.65% employee FICA, $184,500 Social Security wage base, 0.9% additional Medicare.</li>
+      <li>NCSL, <a href="https://www.ncsl.org/news/details/states-weigh-tough-questions-on-deductions-for-tips-and-overtime" target="_blank" rel="noopener">States weigh tough questions on deductions for tips and overtime</a> (November 2026) &mdash; state conformity patchwork.</li>
+    </ul>
+  </section>
+<section class="section" id="m-jwrkh0943-ctrl-github-io-b2b-calc-no-tax-tips-overtime-calculator-html-faq">
+    <div class="section-head"><h2>Questions workers and their accountants ask</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Is my overtime tax-free in 2026?</summary>
+        <p>No. Section 225 is a deduction, not an exclusion. The overtime stays in your gross income, your employer withholds federal income tax and FICA on it exactly as before, and the deduction reduces taxable income when you file. The same is true of tips under section 224. What changes is the federal income tax bill, by your marginal rate times the deducted amount.</p>
+      </details>
+      <details>
+        <summary>Why does the calculator divide my overtime pay by three?</summary>
+        <p>Because only the half-rate premium is qualified. Ten overtime hours at $20 are $300, made of $200 of straight time and a $100 premium &mdash; and $100 is exactly one third. If you are paid more than the FLSA requires (double time, a holiday or weekend premium, or daily overtime under a state law), the qualified amount is smaller than one third, so switch to rate &times; hours and use the FLSA regular rate.</p>
+      </details>
+      <details>
+        <summary>My spouse also gets tips. Do we each get $25,000?</summary>
+        <p>No. The tips deduction is capped at $25,000 per return regardless of filing status, so a married couple shares that one limit. The overtime deduction is $12,500 per return but rises to $25,000 on a joint return. Both require a joint return: married filing separately cannot claim either.</p>
+      </details>
+      <details>
+        <summary>How exactly does the phaseout work?</summary>
+        <p>Take MAGI, subtract $150,000 ($300,000 joint). If the result is positive, divide by $1,000, drop the fraction, multiply by $100, and subtract that from each deduction separately. At $151,500 the reduction is $100; at $165,000 it is $1,500. The MAGI you test with is the MAGI before these deductions, so the deduction never lowers the threshold for itself.</p>
+      </details>
+      <details>
+        <summary>Do I have to itemize to get this?</summary>
+        <p>No. Both deductions are additional deductions on Schedule 1-A, taken after the standard or itemized deduction. A single filer with $45,000 of income takes the $16,100 standard deduction and still deducts $18,000 of tips and $1,500 of overtime premium on top of it.</p>
+      </details>
+      <details>
+        <summary>What if my W-2 has no code TP or TT?</summary>
+        <p>From 2026, employers must report qualified tips in box 12 code TP with up to two Treasury Tipped Occupation Codes in box 14b, and qualified overtime compensation in box 12 code TT. If yours are missing, ask payroll to correct the W-2 before you file; without the reported amount you cannot support the deduction. A box 14b showing only code 000 means none of the cash tips are qualified. The 2025-only relief in Notices 2025-62 and 2025-69 does not extend to 2026.</p>
+      </details>
+      <details>
+        <summary>Does this help self-employed workers?</summary>
+        <p>Yes, if the occupation is on the IRS list and the tips appear on a 1099-NEC, 1099-MISC or 1099-K, or the overtime appears on a 1099. The tips deduction is limited to the net profit of the business where the tips were earned, and neither deduction reduces self-employment tax at 15.3%.</p>
+      </details>
+      <details>
+        <summary>Will my state tax go down too?</summary>
+        <p>Usually not. The deductions sit below the line, so a state return that begins with federal AGI never picks them up. Nine states have no wage income tax; roughly a dozen adopted the federal tips deduction for 2026 and fewer adopted the overtime deduction. Some states, including Alabama and Georgia, enacted their own smaller deductions instead.</p>
+      </details>
+      <details>
+        <summary>Is the deduction my refund?</summary>
+        <p>Not exactly. The deduction lowers the tax you owe. Whether that becomes a refund depends on what was withheld from your paychecks during the year: if withholding already covered the reduced tax, you get the difference back; if it did not, you owe less than you otherwise would.</p>
+      </details>
+    </div>
+  </section>
+<section class="related">
+    <h2>Other B2B calculators</h2>
+    <div class="related-links">
+      <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html">Payroll &amp; overtime cost &mdash; FICA, FUTA and the loaded hour</a>
+      <a href="california-overtime-calculator.html">California daily overtime &mdash; 1.5&times; and double time</a>
+      <a href="contractor-vs-employee-cost-calculator.html">1099 contractor vs W-2 employee cost</a>
+      <a href="global-hire-cost-calculator.html">Global hire cost &mdash; EOR vs local entity</a>
+      <a href="index.html">All B2B calculators</a>
+    </div>
+  </section>
+</div>
+</details>
+
+<!-- Stage2 merge: jwrkh0943-ctrl.github.io/b2b-calc/payroll-overtime-calculator.html -->
+<details class="rc-merged-src" id="merged-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html" style="margin:14px 0;padding:10px 14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Merged content from a previous page — Payroll &amp;amp; Overtime Cost Calculator 2026 | Hourly Wage, FICA, FUTA, State UI | B2B Calc Lab</summary>
+<div class="rc-merged-body">
+<section class="hero">
+    <span class="eyebrow">Payroll &amp; overtime &middot; 2026 federal and California rules</span>
+    <h3>What an hour of overtime <span class="hl">really costs you</span></h3>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
+    <p class="hero-sub">Enter the hourly wage, the hours your team actually works and the overtime rule that applies. You get the weekly, monthly and annual pay for one employee, the employer taxes on top, the cost of the whole crew &mdash; and a straight comparison between paying overtime and adding a part-timer.</p>
+    <div class="hero-meta">
+      <span><span class="dot-live" aria-hidden="true"></span>FICA 7.65% &middot; FUTA 0.6%</span>
+      <span>Social Security wage base $184,500</span>
+      <span>Runs offline in your browser</span>
+    </div>
+  </section>
+<section class="section prose" id="m-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html-method">
+    <h2>How the number is built</h2>
+    <p>Payroll math goes wrong in one of two places: the overtime rate, or everything the employer pays after the wage. This page handles both, in the order a payroll run does.</p>
+
+    <h3>1. Regular time and overtime</h3>
+    <p>Under the federal Fair Labor Standards Act, hours worked over 40 in a single workweek must be paid at no less than 1.5 times the employee's <em>regular rate</em>. The regular rate is not the posted wage: non-discretionary bonuses, shift differentials and production incentives are added up and spread across the hours worked, which raises every overtime hour. The <strong>Federal</strong> setting applies that weekly rule and lets you raise the multiplier above 1.5 for a contract or a state that requires more.</p>
+    <p>The <strong>California</strong> setting also applies a daily rule, which is where out-of-state owners get surprised: hours after 8 in a day are overtime at 1.5 times, hours after 12 in a day are double time, and the weekly 40-hour rule still applies on top. Spread the same 50 hours over five 10-hour days and California pays 10 overtime hours; the federal rule pays the same 10 hours at 1.5 times, so the difference appears when a day runs past 12 hours or the week is short but the days are long.</p>
+
+    <h3>2. The premium, and what an hour really costs</h3>
+    <p>Six overtime hours at $22 cost $198 in wages, but only $66 of that is the premium &mdash; the extra half-rate you pay beyond 40 hours. The other $132 buys hours of work you needed anyway. So the useful comparison is not the weekly total but the cost of an hour: overtime is $33 an hour, while a part-timer is $22 an hour plus payroll taxes plus the cost of recruiting, equipping and training them. Spread a $1,500 onboarding over a 20-hour week and the hire lands near $26 an hour.</p>
+    <p>That is why the answer changes with volume. A short spike is cheaper to cover with overtime, because the hire's fixed cost is paid whether the work turns up or not. A run of 10 or 15 overtime hours every week is a hire you are postponing at a 50% premium on every hour.</p>
+
+    <h3>3. Employer taxes</h3>
+    <p>Employer payroll taxes in the United States are three lines. <strong>FICA</strong> is 7.65% of wages, made of 6.2% for Social Security up to the annual wage base &mdash; $184,500 for 2026 &mdash; and 1.45% for Medicare with no cap. <strong>FUTA</strong> is 6.0% on the first $7,000 of each employee's wages, reduced by a 5.4% credit to an effective 0.6% in states that are not subject to a credit reduction. <strong>State unemployment insurance</strong> is set by each state with its own rate and its own wage base, so it is an input here rather than a fixed number; $7,000 and 2.7% is a common new-employer starting point, and states such as Washington tax a much larger base.</p>
+
+    <h3>4. The loaded hourly cost</h3>
+    <p>The last figure divides the employee's full annual cost by the hours actually paid. At $22 an hour, statutory taxes add roughly 8%, so an hour that looks like $22 costs about $23.80 before a single benefit. Add health cover or a retirement match and the same hour lands 15% to 30% above the wage. Price work from that number, not the wage.</p>
+
+    <h2>What it leaves out</h2>
+    <ul>
+      <li><strong>Workers' compensation</strong> &mdash; priced per $100 of payroll by classification and state, typically 1% to 10% of wages for contractors.</li>
+      <li><strong>Paid leave</strong> &mdash; PTO, holidays and sick leave are real cost per hour worked, and several states require them.</li>
+      <li><strong>State and local payroll taxes</strong> &mdash; paid family and medical leave, local wage taxes, and credit-reduction FUTA surcharges.</li>
+      <li><strong>The seventh-consecutive-day rule</strong> in California, and any union or contract overtime above the statutory floor.</li>
+      <li><strong>Exempt salaried employees</strong> &mdash; if a role is exempt, overtime does not apply at all; the exemption depends on duties and salary, not the job title.</li>
+    </ul>
+
+    <h2>Where owners get caught</h2>
+    <ul>
+      <li><strong>Rounding the regular rate down.</strong> A $50 weekly attendance bonus on 45 hours adds $1.11 to the regular rate, and every overtime hour is paid on the higher figure.</li>
+      <li><strong>Assuming a salary means no overtime.</strong> A non-exempt salaried employee still earns overtime; convert the salary to an hourly equivalent and run the same math.</li>
+      <li><strong>Ignoring the state wage base.</strong> In states that tax a large base, unemployment insurance costs several times the $7,000-floor estimate.</li>
+      <li><strong>Treating overtime as free capacity.</strong> Sustained overtime of 10 hours a week is a hiring decision that has already been made, at premium rates, and it usually arrives with turnover.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Social Security Administration, <a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" target="_blank" rel="noopener">2026 COLA fact sheet</a> &mdash; FICA 7.65% and the $184,500 taxable maximum for 2026 (checked December 2026).</li>
+      <li>U.S. Department of Labor, <a href="https://www.dol.gov/agencies/whd/overtime" target="_blank" rel="noopener">Overtime pay</a> &mdash; the 40-hour workweek and the 1.5&times; regular-rate rule.</li>
+      <li>IRS, <a href="https://www.irs.gov/taxtopics/tc759" target="_blank" rel="noopener">Form 940 and FUTA</a> &mdash; 6.0% on the first $7,000, 5.4% maximum credit.</li>
+      <li>California Department of Industrial Relations, <a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" target="_blank" rel="noopener">Overtime FAQ</a> &mdash; daily 8/12-hour thresholds and double time.</li>
+    </ul>
+  </section>
+<section class="section" id="m-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html-faq">
+    <div class="section-head"><h2>Questions owners ask</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Is overtime always 1.5 times the hourly wage?</summary>
+        <p>At least 1.5 times the <em>regular rate</em>, which can be higher than the base wage once bonuses and differentials are included. Some states and contracts require double time, and California requires it after 12 hours in a day. Never pay less than the federal floor, even if the employee agrees to it.</p>
+      </details>
+      <details>
+        <summary>Which employer taxes are included?</summary>
+        <p>FICA at 7.65%, FUTA at the 0.6% net rate on the first $7,000, and state unemployment at the rate and wage base you enter. Health insurance, workers' compensation, paid leave and retirement matches are optional lines here because they vary by employer and state; add them in the benefits field to see the full loaded cost.</p>
+      </details>
+      <details>
+        <summary>Do salaried employees get overtime?</summary>
+        <p>Only exempt ones do not. The white-collar exemption turns on duties and a salary threshold that has changed repeatedly, so a salary alone does not settle it. If the role is non-exempt, an hourly equivalent is the honest way to cost it.</p>
+      </details>
+      <details>
+        <summary>Overtime or a part-timer &mdash; which is cheaper?</summary>
+        <p>Compare cost per hour, not the weekly total. At $22 an hour an overtime hour costs $33; a 20-hour-a-week hire costs about $26 an hour once payroll taxes and $1,500 of recruiting and onboarding are spread across the year, so a sustained need is cheaper to hire for. What overtime buys is time: no recruiting, no second person to schedule, and it stops when the busy season does. If the overtime is a few hours in a busy week, the premium stays smaller than the cost of adding anyone at all.</p>
+      </details>
+      <details>
+        <summary>Why is a 50-hour week in California different from 50 hours elsewhere?</summary>
+        <p>California applies a daily rule on top of the weekly one: after 8 hours in a day the rate rises to 1.5 times, after 12 hours to double time. Five 10-hour days produce 10 overtime hours in both systems, but a single 13-hour day produces 4 hours at 1.5 times and 1 hour at double time in California, and only weekly overtime elsewhere.</p>
+      </details>
+      <details>
+        <summary>Can I use this for a team of 20?</summary>
+        <p>Yes &mdash; the crew total multiplies the per-employee cost by the number of people paid the same way. For a mixed team, run each wage group separately and add the results, because the Social Security wage base and state unemployment base apply per employee.</p>
+      </details>
+    </div>
+  </section>
+<section class="related">
+    <h2>Other B2B calculators</h2>
+    <div class="related-links">
+      <a href="global-hire-cost-calculator.html">Global hire cost &mdash; EOR vs local entity</a>
+      <a href="field-service-margin-calculator.html">Field service job margin</a>
+      <a href="index.html">All B2B calculators</a>
+    </div>
+  </section>
+</div>
+</details>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="more-tools">
       <h4>More B2B tools</h4>
       <div class="mt-links">
         <a href="california-overtime-calculator.html">California overtime calculator</a>
-        <a href="payroll-overtime-calculator.html">Payroll &amp; overtime cost</a>
+        <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html">Payroll &amp; overtime cost</a>
         <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost calculator</a>
         <a href="global-hire-cost-calculator.html">Global hiring cost (EOR vs entity)</a>
         <a href="field-service-margin-calculator.html">Field service job margin</a>
@@ -674,7 +1184,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <div class="footer-links">
         <a href="us-overtime-pay-calculator.html">US overtime by state</a>
         <a href="california-overtime-calculator.html">California overtime</a>
-        <a href="payroll-overtime-calculator.html">Payroll &amp; overtime</a>
+        <a href="#merged-jwrkh0943-ctrl-github-io-b2b-calc-payroll-overtime-calculator-html">Payroll &amp; overtime</a>
         <a href="contractor-vs-employee-cost-calculator.html">1099 vs W-2 cost</a>
         <a href="global-hire-cost-calculator.html">Global hiring cost</a>
         <a href="crypto-1099da-calculator.html">1099-DA crypto basis</a>
@@ -687,8 +1197,7 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
       <p><a href="https://rulecalc.io/privacy.html">Privacy</a> &middot; <a href="https://rulecalc.io/">All tools</a></p>
     </div>
   </div>
-<p><a href="https://rulecalc.io/privacy.html">Privacy</a></p>  <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a>      <a href="privacy.html">Privacy</a>
-    </nav>
+<p><a href="https://rulecalc.io/privacy.html">Privacy</a></p>  <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a></nav>
 </footer>
 </main>
 
