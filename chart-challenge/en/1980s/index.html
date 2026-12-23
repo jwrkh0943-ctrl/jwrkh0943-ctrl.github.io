@@ -145,6 +145,8 @@ details.years-full table{margin-top:6px}
 .foot p{margin:0 0 6px}
 .foot a{color:var(--mut);text-underline-offset:3px}
 
+/* Site-wide report-share.js may be attached to this page; its generic Embed box and modal are not part of this mode (the page has its own Share and Print controls). */
+.rs-embed-row,.rs-modal{display:none!important}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;font-size:10.5px;line-height:1.35}
