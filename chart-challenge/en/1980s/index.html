@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W654E98LBV"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-W654E98LBV');
+</script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>1980s $10,000 Time Machine — What If You Invested $10,000 in 1980? | Chart Arcade</title>
+<meta name="description" content="Put $10,000 into the S&P 500, Apple, gold, US home prices or Treasury bills in 1980 and see what it became by 2025, on real annual returns. Free, no sign-up, one-click share and a 1-page PDF.">
+<link rel="canonical" href="https://rulecalc.io/chart-challenge/en/1980s/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/chart-challenge/en/1980s/">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/chart-challenge/en/1980s/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1980s $10,000 Time Machine — What If You Invested $10,000 in 1980? | Chart Arcade">
+<meta property="og:description" content="You have $10,000 in 1980. Split it across the S&P 500, Apple, gold, US home prices and Treasury bills, then watch it run through 45 years of crashes and booms, on real data.">
+<meta property="og:url" content="https://rulecalc.io/chart-challenge/en/1980s/">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Tools Lab · rulecalc.io">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"1980s $10,000 Time Machine — Chart Arcade","url":"https://rulecalc.io/chart-challenge/en/1980s/","applicationCategory":"GameApplication","applicationSubCategory":"Historical investing simulator","operatingSystem":"Any","gamePlatform":"Web browser","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"keywords":"what if you invested $10,000 in 1980, 1980 stock market calculator, S&P 500 total return by year, gold price history, Apple IPO 1980, Case-Shiller home price index","audience":{"@type":"Audience","audienceType":"history fans, investors, students"},"featureList":["Real 1980-2025 annual returns for the S&P 500, Apple, gold, US home prices and 3-month T-bills","One chart of your $10,000 from 1980 to 2025 with a year-by-year event line","One-click share link and a 1-page print/PDF summary","No sign-up, no email"],"description":"A free historical simulator: choose how to invest $10,000 in 1980 across the S&P 500, Apple, gold, US home prices and Treasury bills, then see what it became in 2025 using real annual returns."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the 1980s $10,000 Time Machine?","acceptedAnswer":{"@type":"Answer","text":"A free historical investing simulator. You split $10,000 in 1980 across the S&P 500, Apple, gold, US home prices and 3-month Treasury bills, then see what it became by 2025 using real annual returns, with one event line for every year."}},{"@type":"Question","name":"Is the data real?","acceptedAnswer":{"@type":"Answer","text":"Yes. Annual returns 1980-2025: S&P 500 total return and 3-month US T-bills from Aswath Damodaran (NYU Stern, histretSP); US home prices from the S&P CoreLogic Case-Shiller National Home Price Index (price only, 2025 through October); gold from the LBMA year-end price; Apple from Yahoo Finance adjusted closes (total return). Dividends are reinvested for the S&P 500 and Apple; taxes, fees and fund expenses are ignored."}},{"@type":"Question","name":"How do I share or print my result?","acceptedAnswer":{"@type":"Answer","text":"Press Share this result to copy a link and short summary that reproduce your exact allocation, or Print / Save PDF for a one-page summary. No email or account is needed."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a historical simulation for education and entertainment only. Past returns do not predict future ones."}}]}
+</script>
+<style>
+:root{
+  --paper:#faf9f6;--ink:#161513;--mut:#6b675f;--faint:#8f8a81;--line:#dcd8cf;--line2:#eceae4;
+  --up:#0b6b3a;--dn:#a3221b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input{font:inherit;color:inherit}
+a{color:inherit}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.page{max-width:740px;margin:0 auto;padding:0 20px 44px}
+@media(max-width:480px){.page{padding:0 16px 34px}}
+
+/* masthead + mode tabs */
+.mast{padding-top:max(12px,env(safe-area-inset-top))}
+.mast-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
+.brand{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;text-decoration:none}
+.brand small{font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--mut);font-size:11.5px;margin-left:6px}
+.tabs{display:flex;gap:22px;font-size:13px;font-weight:700;border-bottom:1px solid var(--ink)}
+.tabs a{padding:8px 0 8px;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;line-height:1.25}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:430px){.tabs{gap:16px;font-size:12.5px}}
+
+/* pick */
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:28px 0 8px}
+h1{font-size:clamp(31px,7.4vw,46px);line-height:1.03;letter-spacing:-.035em;margin:0 0 10px;font-weight:850}
+.deck{font-size:16.5px;line-height:1.42;color:#3a3833;margin:0 0 22px;max-width:33em}
+@media(min-width:640px){.deck{font-size:18px}}
+.alloc{border-top:1px solid var(--ink)}
+.arow{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);transition:opacity .15s}
+.arow.off{opacity:.4}
+.chk{position:relative;width:22px;height:22px;display:block;cursor:pointer}
+.chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chk .box{position:absolute;inset:0;border:1.5px solid var(--ink);display:block;pointer-events:none}
+.chk input:checked + .box:after{content:"";position:absolute;inset:3px;background:var(--ink)}
+.chk input:focus-visible + .box{outline:2px solid var(--ink);outline-offset:2px}
+.aname{font-size:16px;font-weight:800;letter-spacing:-.012em;line-height:1.25}
+.asub{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin-top:2px;line-height:1.35}
+.aamt{display:flex;align-items:baseline;gap:1px;font-size:18px;font-weight:800}
+.aamt .dl{color:var(--mut);font-weight:700}
+.aamt input{width:6ch;text-align:right;border:0;border-bottom:1px solid transparent;background:transparent;font-weight:800;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";padding:2px 0;border-radius:0;outline:none}
+.aamt input:focus{border-bottom-color:var(--ink)}
+.aamt input:disabled{color:var(--faint)}
+@media(max-width:380px){.aamt input{width:6.4ch}.aamt{font-size:16.5px}}
+.totrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0 0;font-size:13.5px}
+.totmsg{font-weight:700;font-variant-numeric:tabular-nums}
+.totmsg.over{color:var(--dn)}
+.tlink{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--mut);white-space:nowrap}
+.tlink:hover{color:var(--ink)}
+.run{display:block;width:100%;margin-top:14px;padding:17px 20px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:800;letter-spacing:-.01em;text-align:center}
+.run:active{transform:translateY(1px)}
+.run:disabled{opacity:.3;cursor:not-allowed}
+.after{font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.5}
+details.method{border-top:1px solid var(--line2);margin-top:16px;padding-top:10px;font-size:12.5px;color:var(--mut);line-height:1.6}
+details.method summary{cursor:pointer;font-weight:700;color:var(--mut);font-size:12.5px}
+details.method p{margin:8px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+
+/* result */
+#result{padding-top:26px}
+.res-kick{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.hero-lbl{font-size:14px;color:var(--mut);margin:0}
+.hero{font-size:clamp(42px,11.5vw,66px);font-weight:850;letter-spacing:-.04em;line-height:1.0;margin:2px 0 6px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";overflow-wrap:anywhere}
+.hero-sub{font-size:15px;margin:0;font-weight:600;line-height:1.45}
+.hero-sub b{font-weight:800}
+.alloc-line{font-size:12.5px;color:var(--mut);margin:9px 0 0;line-height:1.5}
+
+.chartfig{margin:26px 0 0;border-top:1px solid var(--ink);padding-top:10px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mut);font-weight:700;gap:10px;flex-wrap:wrap}
+.chart-head em{font-style:normal;font-weight:500}
+.legend{white-space:nowrap;font-weight:600}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin:0 4px 0 10px}
+.legend i.l-ref{border-top:1.5px dotted #9c968b}
+.legend i.l-me{margin-left:0}
+#chartWrap{margin-top:6px;min-height:120px}
+#chart{display:block;width:100%;height:auto}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:2px}
+#btnPlay{flex:0 0 auto}
+#yearSlider{flex:1 1 auto;min-width:0;accent-color:#161513;height:30px;margin:0;cursor:pointer}
+.yearinfo{border-top:1px solid var(--line);margin-top:4px;padding-top:10px}
+.yi-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.yi-head b{font-size:22px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#yiVal{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+#yiChg{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:auto}
+#yiEvent{margin:6px 0 0;font-size:14px;line-height:1.5;color:#3a3833;min-height:3.1em}
+
+.sec{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:30px 0 0;padding-top:12px;border-top:1px solid var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px}
+.tbl th{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--mut);text-align:right;padding:7px 0 6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child{text-align:left;padding-left:0}
+.tbl td{padding:9px 0 9px 6px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";white-space:nowrap}
+.tbl td:first-child{text-align:left;padding-left:0;white-space:normal;font-weight:700;line-height:1.3}
+.tbl .sub{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:1px}
+.tbl tr.tot td{border-top:1px solid var(--ink);border-bottom:0;font-weight:800}
+.tbl tr.me td{font-weight:800}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll .tbl{min-width:560px}
+.tscroll .tbl td:nth-child(4){white-space:normal;text-align:left;font-weight:500;font-variant-numeric:normal;color:#4a4741}
+details.years-full{margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
+details.years-full summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--mut)}
+details.years-full table{margin-top:6px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.btn{padding:14px 10px;border:1.5px solid var(--ink);font-size:15px;font-weight:800;text-align:center;background:transparent;line-height:1.2}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.hint{font-size:12.5px;color:var(--mut);margin:8px 0 0;min-height:1.3em;overflow-wrap:anywhere}
+.again{display:inline-block;margin-top:16px}
+
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;line-height:1.6;color:var(--mut)}
+.foot p{margin:0 0 6px}
+.foot a{color:var(--mut);text-underline-offset:3px}
+
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;font-size:10.5px;line-height:1.35}
+  .page{max-width:none;padding:0}
+  .mast-top,.tabs,.scrub,.actions,.hint,.again,.after,.totrow,.run,.alloc,#pick,details,.kicker{display:none!important}
+  #result{padding-top:0;display:block!important}
+  .res-kick{margin:0 0 4px}
+  .hero{font-size:32px}
+  .chartfig{margin-top:8px;padding-top:6px}
+  .yearinfo{padding-top:6px}
+  #yiEvent{min-height:0}
+  .sec{margin-top:12px;padding-top:5px}
+  .tbl{font-size:10px}
+  .tbl td{padding:4px 0 4px 6px}
+  .tbl th{padding:4px 0 3px 6px}
+  .foot{margin-top:10px;padding-top:6px;font-size:8.5px;line-height:1.45}
+  .tscroll{overflow:visible}
+  .tscroll .tbl{min-width:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="mast">
+  <div class="mast-top">
+    <a class="brand" href="/chart-challenge/en/1980s/">Tools Lab · Chart Arcade<small>$10,000 Time Machine</small></a>
+  </div>
+  <nav class="tabs" aria-label="Chart Arcade modes">
+    <a href="/chart-challenge/en/">Classic 10-Year</a>
+    <a class="on" href="/chart-challenge/en/1980s/" aria-current="page">1980s $10,000 Time Machine</a>
+  </nav>
+</header>
+
+<main>
+<!-- PICK -->
+<section id="pick" aria-labelledby="h1">
+  <p class="kicker">Chart Arcade · real 1980–2025 returns</p>
+  <h1 id="h1">1980s $10,000 Time Machine</h1>
+  <p class="deck">You have $10,000 in 1980. Pick where to put it — and watch it run through the crashes, booms and decades to 2025.</p>
+
+  <div class="alloc" role="group" aria-label="Where the $10,000 goes">
+    <div class="arow">
+      <label class="chk"><input type="checkbox" checked data-k="sp500" aria-label="Include the S&P 500"><span class="box"></span></label>
+      <div class="aname">S&amp;P 500<span class="asub">US large-cap stocks · dividends reinvested</span></div>
+      <div class="aamt"><span class="dl">$</span><input type="text" inputmode="numeric" autocomplete="off" value="2,000" data-amt="sp500" aria-label="Amount in the S&P 500"></div>
+    </div>
+    <div class="arow">
+      <label class="chk"><input type="checkbox" checked data-k="apple" aria-label="Include Apple"><span class="box"></span></label>
+      <div class="aname">Apple<span class="asub">AAPL · total return since the Dec 1980 IPO</span></div>
+      <div class="aamt"><span class="dl">$</span><input type="text" inputmode="numeric" autocomplete="off" value="2,000" data-amt="apple" aria-label="Amount in Apple"></div>
+    </div>
+    <div class="arow">
+      <label class="chk"><input type="checkbox" checked data-k="gold" aria-label="Include gold"><span class="box"></span></label>
+      <div class="aname">Gold<span class="asub">LBMA year-end price per ounce</span></div>
+      <div class="aamt"><span class="dl">$</span><input type="text" inputmode="numeric" autocomplete="off" value="2,000" data-amt="gold" aria-label="Amount in gold"></div>
+    </div>
+    <div class="arow">
+      <label class="chk"><input type="checkbox" checked data-k="home" aria-label="Include US home prices"><span class="box"></span></label>
+      <div class="aname">US Home Prices<span class="asub">Case-Shiller index, price only</span></div>
+      <div class="aamt"><span class="dl">$</span><input type="text" inputmode="numeric" autocomplete="off" value="2,000" data-amt="home" aria-label="Amount in US home prices"></div>
+    </div>
+    <div class="arow">
+      <label class="chk"><input type="checkbox" checked data-k="tbill" aria-label="Include Treasury bills"><span class="box"></span></label>
+      <div class="aname">Treasury Bills<span class="asub">3-month US T-bills · risk-free cash</span></div>
+      <div class="aamt"><span class="dl">$</span><input type="text" inputmode="numeric" autocomplete="off" value="2,000" data-amt="tbill" aria-label="Amount in Treasury bills"></div>
+    </div>
+  </div>
+
+  <div class="totrow">
+    <span class="totmsg" id="totMsg">Total $10,000 — fully invested</span>
+    <button class="tlink" id="btnEven" type="button">Split evenly</button>
+  </div>
+
+  <button class="run" id="btnRun" type="button">Run 1980 → 2025</button>
+  <p class="after">Buy and hold, no rebalancing. Each dollar compounds at that asset's real annual return.</p>
+
+</section>
+
+<!-- RESULT -->
+<section id="result" hidden aria-labelledby="heroVal">
+  <p class="res-kick">1980 → 2025 · $10,000</p>
+  <p class="hero-lbl">On December 31, 2025 your $10,000 was worth</p>
+  <p class="hero" id="heroVal">$0</p>
+  <p class="hero-sub" id="heroSub"></p>
+  <p class="alloc-line" id="allocLine"></p>
+
+  <figure class="chartfig">
+    <div class="chart-head">
+      <span>Portfolio value <em>(log scale)</em></span>
+      <span class="legend" id="legend"><i class="l-me"></i>Yours<i class="l-ref"></i>S&amp;P 500</span>
+    </div>
+    <div id="chartWrap"><svg id="chart" viewBox="0 0 640 280" role="img" aria-label="Chart of the portfolio from 1980 to 2025"></svg></div>
+    <div class="scrub">
+      <button class="tlink" id="btnPlay" type="button">▶ Play 1980–2025</button>
+      <input type="range" id="yearSlider" min="1980" max="2025" step="1" value="2025" aria-label="Pick a year">
+    </div>
+    <div class="yearinfo">
+      <div class="yi-head"><b id="yiYear">2025</b><span id="yiVal">$0</span><span id="yiChg">+0.0%</span></div>
+      <p id="yiEvent"></p>
+    </div>
+  </figure>
+
+  <h2 class="sec">Where the $10,000 ended up</h2>
+  <table class="tbl" id="tblParts">
+    <thead><tr><th>Asset</th><th>2025 value</th><th>Multiple</th><th>Per year</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2 class="sec">If you had put all $10,000 in one place</h2>
+  <table class="tbl" id="tblAll">
+    <thead><tr><th>Asset</th><th>2025 value</th><th>Multiple</th><th>Per year</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="actions">
+    <button class="btn primary" id="btnShare" type="button">Share this result</button>
+    <button class="btn" id="btnPrint" type="button">Print / Save 1-page PDF</button>
+  </div>
+  <p class="hint" id="shareHint" role="status"></p>
+  <button class="tlink again" id="btnAgain" type="button">← Change where the money went</button>
+
+  <details class="years-full">
+    <summary>Every year, 1980–2025</summary>
+    <div class="tscroll">
+      <table class="tbl" id="tblYears">
+        <thead><tr><th>Year</th><th>Portfolio</th><th>That year</th><th>What happened</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <p><b>Sources.</b> S&amp;P 500 total return, 3-month US T-bills and inflation: Aswath Damodaran, NYU Stern, Historical Returns on Stocks, Bonds and Bills (histretSP, Jan 2026). US home prices: S&amp;P CoreLogic Case-Shiller National Home Price Index (price only; 2025 through October). Gold: LBMA year-end price, USD per ounce. Apple: Yahoo Finance adjusted closes (total return); 1980 from the Dec 12, 1980 IPO. Dividends reinvested for the S&amp;P 500 and Apple; taxes, fees and fund expenses ignored.</p>
+  <p>Historical simulation for education only, not financial advice. Nothing here is a forecast.</p>
+  <p><a href="/chart-challenge/en/">Chart Arcade · Classic 10-Year game</a> · <a href="/en/">Free tools</a> · <a href="/">Tool hub</a> · <a href="/privacy.html">Privacy</a></p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+var DATA = {"meta":{"title":"1980s $10,000 Time Machine","start":1980,"end":2025,"sources":["S&P 500 total return, 3-month US T-bills, inflation (CPI-U): Aswath Damodaran, NYU Stern, Historical Returns on Stocks, Bonds and Bills (histretSP.xls, Jan 2026)","US home prices: S&P CoreLogic Case-Shiller U.S. National Home Price Index (via Shiller / Damodaran); 2025 through October","Gold: LBMA gold price, year-end, USD per troy ounce","Apple: Yahoo Finance adjusted closes (total return); 1980 from the Dec 12, 1980 IPO (first-day close) to Dec 31, 1980"],"note":"Annual nominal returns, compounded. Dividends reinvested for S&P 500 and Apple. Taxes, fees and fund expenses ignored. Historical simulation for education only, not financial advice."},"years":[1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"returns":{"sp500":[31.74,-4.7,20.42,22.34,6.15,31.24,18.49,5.81,16.54,31.48,-3.06,30.23,7.49,9.97,1.33,37.2,22.68,33.1,28.34,20.89,-9.03,-11.85,-21.97,28.36,10.74,4.83,15.61,5.48,-36.55,25.94,14.82,2.1,15.89,32.15,13.52,1.38,11.77,21.61,-4.23,31.21,18.02,28.47,-18.04,26.06,24.88,17.72],"apple":[18.7,-35.2,35.0,-18.4,19.5,-24.5,84.1,108.4,-3.4,-11.6,23.5,32.3,6.9,-50.4,35.2,-17.3,-34.5,-37.1,211.9,151.1,-71.1,47.2,-34.6,49.1,201.4,123.3,18.0,133.5,-56.9,146.9,53.1,25.6,32.6,8.1,40.6,-3.0,12.5,48.5,-5.4,89.0,82.3,34.6,-26.4,49.0,30.7,9.1],"gold":[15.19,-32.6,15.62,-16.8,-19.38,6.0,18.96,24.53,-15.26,-2.84,-3.11,-8.56,-5.73,17.68,-2.17,0.98,-4.59,-21.41,-0.83,0.85,-5.44,0.75,25.57,19.89,4.65,17.77,23.2,31.92,4.32,25.04,29.24,12.02,5.68,-27.61,0.12,-12.11,8.1,12.66,-0.93,19.08,24.17,-3.75,0.55,13.26,25.96,66.22],"home":[7.4,5.08,0.57,4.75,4.67,7.47,9.62,7.85,7.22,4.39,-0.69,-0.17,0.82,2.16,2.52,1.79,2.43,4.02,6.44,7.68,9.29,6.68,9.56,9.81,13.64,13.51,1.73,-5.4,-12.0,-3.86,-4.11,-3.89,6.44,10.71,4.51,5.2,5.3,6.21,4.52,3.69,10.43,18.87,5.67,5.64,3.96,1.58],"tbill":[11.39,14.04,11.09,8.95,9.92,7.72,6.15,5.96,6.89,8.39,7.75,5.54,3.51,3.07,4.37,5.66,5.15,5.2,4.91,4.78,6.0,3.48,1.64,1.03,1.4,3.22,4.85,4.48,1.4,0.15,0.14,0.05,0.09,0.06,0.03,0.05,0.32,0.95,1.97,2.11,0.36,0.04,2.09,5.28,5.18,4.21],"cash":[11.39,14.04,11.09,8.95,9.92,7.72,6.15,5.96,6.89,8.39,7.75,5.54,3.51,3.07,4.37,5.66,5.15,5.2,4.91,4.78,6.0,3.48,1.64,1.03,1.4,3.22,4.85,4.48,1.4,0.15,0.14,0.05,0.09,0.06,0.03,0.05,0.32,0.95,1.97,2.11,0.36,0.04,2.09,5.28,5.18,4.21]},"inflation":[12.52,8.92,3.83,3.79,3.95,3.8,1.1,4.43,4.42,4.65,6.11,3.06,2.9,2.75,2.67,2.54,3.32,1.7,1.61,2.68,3.39,1.55,2.38,1.88,3.26,3.42,2.54,4.08,0.09,2.72,1.5,2.96,1.74,1.5,0.76,0.73,2.07,2.11,1.91,2.29,1.36,7.04,6.45,3.35,2.89,2.74],"goldPrice":[589.75,397.5,459.6,382.4,308.3,326.8,388.75,484.1,410.25,398.6,386.2,353.15,332.9,391.75,383.25,387.0,369.25,290.2,287.8,290.25,274.45,276.5,347.2,416.25,435.6,513.0,632.0,833.75,869.75,1087.5,1405.5,1574.5,1664.0,1204.5,1206.0,1060.0,1145.9,1291.0,1279.0,1523.0,1891.1,1820.1,1830.1,2072.81,2610.85,4339.65],"homeIndex":[46.42,48.78,49.06,51.39,53.79,57.81,63.37,68.344,73.279,76.498,75.972,75.843,76.463,78.112,80.077,81.512,83.489,86.847,92.442,99.542,108.791,116.056,127.151,139.627,158.67,180.107,183.229,173.338,152.545,146.664,140.632,135.168,143.869,159.282,166.461,175.117,184.406,195.852,204.703,212.248,234.39,278.631,294.423,311.02,323.347,328.442],"events":{"1980":"Inflation runs at 12.5% and the Fed pushes rates near 20%. Gold peaks at $850 in January. Apple goes public on Dec 12 at $22 a share.","1981":"Reagan takes office and a deep recession begins. Gold falls 32.6%, while T-bills pay 14.0%.","1982":"The great bull market starts in August. S&P 500 +20.4%; home prices flat at +0.6%.","1983":"Recovery year: S&P 500 +22.3% and T-bills +9.0%. Apple drops 18.4%.","1984":"Inflation cools to about 4%. S&P 500 +6.1%; home prices +4.7%.","1985":"The Plaza Accord pushes the dollar down. S&P 500 +31.2%; home prices +7.5%.","1986":"The Tax Reform Act cuts rates. Apple +84.1%; S&P 500 +18.5%; gold +19.0%.","1987":"Black Monday, Oct 19: the Dow falls 22.6% in a single day. The S&P 500 still ends 1987 up 5.8%.","1988":"The post-crash climb begins. S&P 500 +16.5%; home prices +7.2%.","1989":"The Berlin Wall falls in November. S&P 500 +31.5%; T-bills +8.4%.","1990":"Recession and the Gulf War. S&P 500 -3.1%; home prices -0.7%.","1991":"A Gulf War rally: S&P 500 +30.2%; Apple +32.3%; home prices flat.","1992":"Inflation falls to 2.9%. T-bills pay just 3.5%; S&P 500 +7.5%.","1993":"S&P 500 +10.0%, but Apple drops 50.4% as its margins collapse.","1994":"The Fed raises rates sharply and the bond market crashes. S&P 500 +1.3%.","1995":"The tech boom takes off. S&P 500 +37.2%; Apple -17.3%.","1996":"Greenspan warns of 'irrational exuberance'. S&P 500 +22.7%; Apple -34.5%.","1997":"Asian financial crisis. S&P 500 +33.1%; gold -21.4%; Apple -37.1%.","1998":"Russia defaults and LTCM is bailed out. S&P 500 +28.3%; Apple +211.9%.","1999":"Dot-com mania. S&P 500 +20.9%; Apple +151.1%.","2000":"The dot-com bubble peaks in March. S&P 500 -9.0%; Apple -71.1%.","2001":"9/11 and a recession. S&P 500 -11.9%; T-bills +3.5%; home prices +6.7%.","2002":"Bear market bottom. S&P 500 -22.0%; gold +25.6%; home prices +9.6%.","2003":"The Iraq War starts and the market bottoms in March. S&P 500 +28.4%; home prices +9.8%.","2004":"The housing boom accelerates: home prices +13.6%; S&P 500 +10.7%.","2005":"Home prices +13.5%; S&P 500 +4.8%; T-bills +3.2%.","2006":"Housing peaks. Gold +23.2%; S&P 500 +15.6%.","2007":"The mortgage crisis begins. Home prices -5.4%; gold +31.9%; S&P 500 +5.5%.","2008":"Lehman Brothers fails in September. S&P 500 -36.6%; home prices -12.0%; gold +4.3%.","2009":"The market bottoms on March 9. S&P 500 +25.9%; Apple +146.9%; gold +25.0%.","2010":"Flash crash in May; the Fed launches QE2. S&P 500 +14.8%; gold +29.2%.","2011":"S&P downgrades the US credit rating; euro crisis. S&P 500 +2.1%; gold +12.0%.","2012":"QE3 and a housing recovery: home prices +6.4%; S&P 500 +15.9%; Apple +32.6%.","2013":"The taper tantrum. S&P 500 +32.1%; gold -27.6%.","2014":"Oil crashes in the autumn. S&P 500 +13.5%; Apple +40.6%.","2015":"China slowdown fears. S&P 500 ends the year up 1.4%; Apple -3.0%.","2016":"Brexit vote in June; Trump elected in November. S&P 500 +11.8%; gold +8.1%.","2017":"Tech leads: S&P 500 +21.6%; Apple +48.5%.","2018":"Fed hikes and a trade war. S&P 500 -4.2%; home prices +4.5%.","2019":"Rate-cut rally. S&P 500 +31.2%; Apple +89.0%.","2020":"COVID-19 crash in March, then a historic rebound. S&P 500 +18.0%; gold +24.2%; home prices +10.4%.","2021":"Inflation returns. S&P 500 +28.5%; home prices +18.9%; gold -3.8%.","2022":"The rate shock: S&P 500 -18.0%; gold +0.5%; home prices +5.7%.","2023":"The AI rally begins. S&P 500 +26.1%; Apple +49.0%; T-bills +5.3%.","2024":"The Fed starts cutting rates. S&P 500 +24.9%; Apple +30.7%; gold +26.0%.","2025":"Gold has its best year since 1979 (+66.2%). S&P 500 +17.7%; Apple +9.1%; T-bills +4.2%."}};
+var KEYS = ['sp500','apple','gold','home','tbill'];
+var META = {
+  sp500:{name:'S&P 500'},
+  apple:{name:'Apple'},
+  gold:{name:'Gold'},
+  home:{name:'US Home Prices'},
+  tbill:{name:'Treasury Bills'}
+};
+var T0 = 10000, N = DATA.years.length, START = DATA.years[0], END = DATA.years[N-1];
+var $ = function(id){ return document.getElementById(id); };
+
+function fmtMoney(v, cents){
+  var neg = v < 0; v = Math.abs(v);
+  var s = cents ? v.toFixed(2) : Math.round(v).toFixed(0);
+  var p = s.split('.');
+  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-$' : '$') + p.join('.');
+}
+function fmtMult(x){ return x >= 100 ? Math.round(x).toLocaleString('en-US') + '×' : x.toFixed(1) + '×'; }
+function fmtPct(x, d){
+  if (d == null) d = 1;
+  return (x < 0 ? '-' : '+') + Math.abs(x).toFixed(d) + '%';
+}
+function fmtPctBig(x){
+  return (x < 0 ? '-' : '+') + Math.abs(x).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '%';
+}
+function compound(k, amt){
+  var v = amt;
+  for (var i = 0; i < N; i++) v *= (1 + DATA.returns[k][i] / 100);
+  return v;
+}
+
+/* ---------- simulation ---------- */
+function simulate(amounts){
+  var start = {}, sum = 0;
+  KEYS.forEach(function(k){ var a = Math.max(0, Math.round(amounts[k] || 0)); start[k] = a; sum += a; });
+  if (sum > T0) return null;
+  var leftover = T0 - sum;
+  if (leftover > 0) start.tbill = (start.tbill || 0) + leftover;
+  var parts = {}, totalPath = [];
+  for (var i = 0; i <= N; i++) totalPath.push(0);
+  KEYS.forEach(function(k){
+    if (!(start[k] > 0)) return;
+    var p = [start[k]];
+    for (var i = 0; i < N; i++) p.push(p[i] * (1 + DATA.returns[k][i] / 100));
+    parts[k] = { start: start[k], path: p, end: p[N] };
+    for (var j = 0; j <= N; j++) totalPath[j] += p[j];
+  });
+  var infl = 1;
+  for (var i = 0; i < N; i++) infl *= (1 + DATA.inflation[i] / 100);
+  var ref = [T0];
+  for (var i = 0; i < N; i++) ref.push(ref[i] * (1 + DATA.returns.sp500[i] / 100));
+  return { start: start, parts: parts, totalPath: totalPath, leftover: leftover, infl: infl, ref: ref };
+}
+
+/* ---------- pick screen ---------- */
+function cbEl(k){ return document.querySelector('input[data-k="' + k + '"]'); }
+function amtEl(k){ return document.querySelector('input[data-amt="' + k + '"]'); }
+
+function readAlloc(){
+  var a = {};
+  KEYS.forEach(function(k){
+    var on = cbEl(k).checked;
+    var v = parseInt((amtEl(k).value || '').replace(/[^0-9]/g, ''), 10);
+    a[k] = on ? (isFinite(v) ? v : 0) : 0;
+  });
+  return a;
+}
+function fitAmt(inp){ inp.style.width = Math.max(1.6, (inp.value || '').length * 0.9 + 0.15) + 'ch'; }
+function paintTotal(){
+  var a = readAlloc(), sum = 0;
+  KEYS.forEach(function(k){
+    sum += a[k];
+    var on = cbEl(k).checked;
+    amtEl(k).disabled = !on;
+    amtEl(k).parentNode.parentNode.classList.toggle('off', !on);
+    if (!on) amtEl(k).value = '0';
+    fitAmt(amtEl(k));
+  });
+  var msg = $('totMsg'), run = $('btnRun');
+  if (sum === T0) { msg.textContent = 'Total $10,000 — fully invested'; msg.className = 'totmsg'; run.disabled = false; }
+  else if (sum < T0) { msg.textContent = 'Total ' + fmtMoney(sum) + ' — ' + fmtMoney(T0 - sum) + ' stays in Treasury bills'; msg.className = 'totmsg'; run.disabled = false; }
+  else { msg.textContent = 'Over by ' + fmtMoney(sum - T0) + ' — trim an amount'; msg.className = 'totmsg over'; run.disabled = true; }
+}
+function evenSplit(){
+  var on = KEYS.filter(function(k){ return cbEl(k).checked; });
+  if (!on.length) { KEYS.forEach(function(k){ amtEl(k).value = '0'; }); paintTotal(); return; }
+  var each = Math.floor(T0 / on.length), rem = T0 - each * on.length;
+  KEYS.forEach(function(k){
+    var idx = on.indexOf(k);
+    amtEl(k).value = idx < 0 ? '0' : (each + (idx === on.length - 1 ? rem : 0)).toLocaleString('en-US');
+  });
+  paintTotal();
+}
+
+/* ---------- result screen ---------- */
+var RES = null, selIdx = N, playTimer = null, playing = false;
+
+function updateURL(a){
+  try{
+    var q = '?v=' + KEYS.map(function(k){ return a[k] || 0; }).join(',');
+    history.replaceState(null, '', location.pathname + q);
+  }catch(e){}
+}
+function shareUrl(){
+  return location.origin + location.pathname + '?v=' + KEYS.map(function(k){ return RES.start[k] || 0; }).join(',');
+}
+
+function renderResult(){
+  var end = RES.totalPath[N], mult = end / T0, cagr = (Math.pow(mult, 1 / N) - 1) * 100;
+  $('heroVal').textContent = fmtMoney(end);
+  var real = end / RES.infl;
+  $('heroSub').innerHTML = '<span class="' + (end >= T0 ? 'up' : 'dn') + '">' + fmtPctBig((mult - 1) * 100) + '</span> in ' + N + ' years · <b>' + cagr.toFixed(1) + '% a year</b> · after inflation ' + fmtMoney(real) + ' in 1980 dollars';
+
+  var names = KEYS.filter(function(k){ return RES.parts[k]; }).map(function(k){ return META[k].name + ' ' + fmtMoney(RES.parts[k].start); });
+  var line = names.join(' · ');
+  if (RES.leftover > 0) line += ' (includes ' + fmtMoney(RES.leftover) + ' left unallocated)';
+  $('allocLine').textContent = line;
+
+  /* breakdown */
+  var rows = '';
+  KEYS.forEach(function(k){
+    var p = RES.parts[k];
+    if (!p) return;
+    var m = p.end / p.start;
+    rows += '<tr><td>' + META[k].name + '<span class="sub">' + fmtMoney(p.start) + ' in 1980</span></td><td>' + fmtMoney(p.end) + '</td><td>' + fmtMult(m) + '</td><td>' + fmtPct((Math.pow(m, 1 / N) - 1) * 100) + '</td></tr>';
+  });
+  rows += '<tr class="tot"><td>Total<span class="sub">' + fmtMoney(T0) + ' in 1980</span></td><td>' + fmtMoney(end) + '</td><td>' + fmtMult(mult) + '</td><td>' + fmtPct(cagr) + '</td></tr>';
+  $('tblParts').querySelector('tbody').innerHTML = rows;
+
+  /* all-in one asset */
+  var rows2 = '';
+  KEYS.forEach(function(k){
+    var v = compound(k, T0), m = v / T0;
+    rows2 += '<tr' + (RES.start[k] === T0 ? ' class="me"' : '') + '><td>' + META[k].name + '</td><td>' + fmtMoney(v) + '</td><td>' + fmtMult(m) + '</td><td>' + fmtPct((Math.pow(m, 1 / N) - 1) * 100) + '</td></tr>';
+  });
+  $('tblAll').querySelector('tbody').innerHTML = rows2;
+
+  /* every year */
+  var rows3 = '';
+  for (var i = 1; i <= N; i++){
+    var yr = START + i - 1, val = RES.totalPath[i], chg = (RES.totalPath[i] / RES.totalPath[i - 1] - 1) * 100;
+    rows3 += '<tr><td>' + yr + '</td><td>' + fmtMoney(val) + '</td><td class="' + (chg < 0 ? 'dn' : 'up') + '">' + fmtPct(chg) + '</td><td>' + (DATA.events[yr] || '') + '</td></tr>';
+  }
+  $('tblYears').querySelector('tbody').innerHTML = rows3;
+
+  /* reference line legend */
+  var allSp = RES.start.sp500 === T0;
+  $('legend').style.display = allSp ? 'none' : '';
+
+  $('yearSlider').value = END;
+  selIdx = N;
+  updateYear(N);
+  renderChart(N);
+}
+
+function updateYear(idx){
+  var yr = START + idx - 1, val = RES.totalPath[idx], prev = RES.totalPath[idx - 1], chg = (val / prev - 1) * 100;
+  $('yiYear').textContent = yr;
+  $('yiVal').textContent = fmtMoney(val);
+  $('yiChg').textContent = fmtPct(chg);
+  $('yiChg').className = chg < 0 ? 'dn' : 'up';
+  $('yiEvent').textContent = DATA.events[yr] || '';
+}
+
+/* ---------- chart ---------- */
+function renderChart(upto){
+  if (!RES) return;
+  var wrap = $('chartWrap');
+  var W = Math.max(280, Math.floor(wrap.clientWidth || 640));
+  var H = W < 520 ? 236 : 300;
+  var svg = $('chart');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+
+  var L = 44, R = 6, T = 10, B = 20;
+  var pw = W - L - R, ph = H - T - B;
+  var path = RES.totalPath, ref = RES.ref;
+  var shown = (upto == null ? N : upto);
+  if (shown < 1) shown = 1;
+
+  var all = path.concat(ref);
+  var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+  var yMin = Math.max(1, lo * 0.86), yMax = hi * 1.12;
+  if (hi === lo) { yMax = hi * 1.2; yMin = lo * 0.8; }
+  var l0 = Math.log(yMin), l1 = Math.log(yMax);
+  function lx(i){ return L + pw * i / N; }
+  function ly(v){ return T + ph * (1 - (Math.log(v) - l0) / (l1 - l0)); }
+
+  var s = '';
+  /* gridlines: 1-2-5 ticks inside the range */
+  var ticks = [];
+  for (var e = Math.floor(Math.log(yMin) / Math.LN10); e <= Math.ceil(Math.log(yMax) / Math.LN10); e++){
+    [1, 2, 5].forEach(function(m){
+      var v = m * Math.pow(10, e);
+      if (v >= yMin * 1.001 && v <= yMax * 0.999) ticks.push(v);
+    });
+  }
+  ticks.sort(function(a, b){ return a - b; });
+  var kept = [];
+  ticks.forEach(function(v){
+    if (!kept.length || Math.abs(ly(v) - ly(kept[kept.length - 1])) >= 24) kept.push(v);
+  });
+  function tickLabel(v){
+    if (v >= 1e6) { var m = v / 1e6; return '$' + (m % 1 === 0 ? m : m.toFixed(1)) + 'M'; }
+    if (v >= 1e3) { var k = v / 1e3; return '$' + (k % 1 === 0 ? k : k.toFixed(0)) + 'k'; }
+    return '$' + v;
+  }
+  kept.forEach(function(v){
+    var y = ly(v).toFixed(1);
+    s += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="#e4e1da" stroke-width="1"/>';
+    s += '<text x="' + (L - 6) + '" y="' + (parseFloat(y) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#6b675f">' + tickLabel(v) + '</text>';
+  });
+
+  /* x axis ticks */
+  var xt = pw < 460 ? [1, 16, 31, N] : [1, 11, 21, 31, 41, N];
+  var baseY = T + ph;
+  s += '<line x1="' + L + '" y1="' + baseY + '" x2="' + (W - R) + '" y2="' + baseY + '" stroke="#dcd8cf" stroke-width="1"/>';
+  xt.forEach(function(i){
+    var x = lx(i).toFixed(1);
+    s += '<line x1="' + x + '" y1="' + baseY + '" x2="' + x + '" y2="' + (baseY + 4) + '" stroke="#b9b4aa" stroke-width="1"/>';
+    var anchor = (i === N) ? 'end' : 'middle';
+    s += '<text x="' + x + '" y="' + (H - 4) + '" text-anchor="' + anchor + '" font-size="10.5" fill="#6b675f">' + (START + i - 1) + '</text>';
+  });
+
+  /* reference line (S&P 500 all-in) */
+  var dref = '';
+  for (var i = 0; i <= shown; i++) dref += (i ? 'L' : 'M') + lx(i).toFixed(1) + ' ' + ly(ref[i]).toFixed(1);
+  s += '<path d="' + dref + '" fill="none" stroke="#9c968b" stroke-width="1.4" stroke-dasharray="2 4" stroke-linecap="round"/>';
+
+  /* portfolio line */
+  var dpath = '';
+  for (var j = 0; j <= shown; j++) dpath += (j ? 'L' : 'M') + lx(j).toFixed(1) + ' ' + ly(path[j]).toFixed(1);
+  s += '<path d="' + dpath + '" fill="none" stroke="#161513" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+
+  /* selected-year marker */
+  var mx = lx(shown), my = ly(path[shown]);
+  s += '<line x1="' + mx.toFixed(1) + '" y1="' + T + '" x2="' + mx.toFixed(1) + '" y2="' + baseY + '" stroke="#161513" stroke-width="1" stroke-opacity=".28"/>';
+  s += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4.2" fill="#161513"/>';
+  s += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="2" fill="#faf9f6"/>';
+
+  svg.innerHTML = s;
+}
+
+/* ---------- play ---------- */
+function stopPlay(snap){
+  if (playTimer) { clearInterval(playTimer); playTimer = null; }
+  playing = false;
+  $('btnPlay').textContent = '▶ Play 1980–2025';
+  if (snap){
+    selIdx = N;
+    $('yearSlider').value = END;
+    updateYear(N);
+    renderChart(N);
+  }
+}
+function startPlay(){
+  if (playing) { stopPlay(true); return; }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  playing = true;
+  $('btnPlay').textContent = '■ Stop';
+  var i = 0;
+  $('yearSlider').value = START;
+  updateYear(1);
+  renderChart(1);
+  playTimer = setInterval(function(){
+    i++;
+    if (i > N) { stopPlay(true); return; }
+    selIdx = i;
+    $('yearSlider').value = START + i - 1;
+    updateYear(i);
+    renderChart(i);
+  }, 140);
+}
+
+/* ---------- run / back ---------- */
+function run(){
+  var a = readAlloc(), sum = 0;
+  KEYS.forEach(function(k){ sum += a[k]; });
+  if (sum > T0) return;
+  var r = simulate(a);
+  if (!r) return;
+  RES = r;
+  stopPlay(false);
+  $('pick').hidden = true;
+  $('result').hidden = false;
+  $('shareHint').textContent = '';
+  window.scrollTo(0, 0);
+  renderResult();
+  updateURL(a);
+  try{ if (typeof gtag === 'function') gtag('event', 'time_machine_run', { game: 'chart_arcade_1980s', sp500: a.sp500, apple: a.apple, gold: a.gold, home: a.home, tbill: a.tbill }); }catch(e){}
+}
+function backToPick(){
+  stopPlay(false);
+  $('result').hidden = true;
+  $('pick').hidden = false;
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  window.scrollTo(0, 0);
+}
+
+/* ---------- share / print ---------- */
+function shareText(){
+  var end = RES.totalPath[N], mult = end / T0, cagr = (Math.pow(mult, 1 / N) - 1) * 100;
+  var parts = KEYS.filter(function(k){ return RES.parts[k]; }).map(function(k){ return META[k].name + ' ' + fmtMoney(RES.parts[k].start); }).join(' · ');
+  return 'I put $10,000 in 1980: ' + parts + ' → ' + fmtMoney(end) + ' by 2025 (' + fmtPct((mult - 1) * 100, 0) + ', ' + cagr.toFixed(1) + '% a year).\nRun yours: ' + shareUrl();
+}
+function hint(t){ $('shareHint').textContent = t; }
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  return ok;
+}
+function doShare(){
+  var text = shareText(), url = shareUrl();
+  try{ if (typeof gtag === 'function') gtag('event', 'time_machine_share', { game: 'chart_arcade_1980s' }); }catch(e){}
+  var mobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  if (mobile && navigator.share){
+    navigator.share({ title: '1980s $10,000 Time Machine', text: text, url: url }).then(function(){ hint('Shared.'); }).catch(function(){});
+    return;
+  }
+  function done(ok){ hint(ok ? 'Copied: summary and link. Paste it anywhere.' : 'Copy this link: ' + url); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(fallbackCopy(text)); });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+/* ---------- wire up ---------- */
+KEYS.forEach(function(k){
+  cbEl(k).addEventListener('change', function(){ evenSplit(); });
+  amtEl(k).addEventListener('input', function(){
+    var d = amtEl(k).value.replace(/[^0-9]/g, '').slice(0, 7);
+    amtEl(k).value = d ? Number(d).toLocaleString('en-US') : '';
+    paintTotal();
+  });
+  amtEl(k).addEventListener('focus', function(){ try{ amtEl(k).select(); }catch(e){} });
+  amtEl(k).addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); if (!$('btnRun').disabled) run(); } });
+});
+$('btnEven').addEventListener('click', evenSplit);
+$('btnRun').addEventListener('click', run);
+$('btnAgain').addEventListener('click', backToPick);
+$('btnShare').addEventListener('click', doShare);
+$('btnPrint').addEventListener('click', function(){
+  try{ if (typeof gtag === 'function') gtag('event', 'time_machine_print', { game: 'chart_arcade_1980s' }); }catch(e){}
+  window.print();
+});
+$('btnPlay').addEventListener('click', startPlay);
+$('yearSlider').addEventListener('input', function(){
+  if (playing) stopPlay(false);
+  var yr = parseInt($('yearSlider').value, 10);
+  var idx = Math.min(N, Math.max(1, yr - START + 1));
+  selIdx = idx;
+  updateYear(idx);
+  renderChart(N);
+});
+var rzT = null;
+window.addEventListener('resize', function(){
+  clearTimeout(rzT);
+  rzT = setTimeout(function(){ if (RES && !$('result').hidden) renderChart(playing ? selIdx : N); }, 120);
+});
+window.addEventListener('beforeprint', function(){
+  if ($('result').hidden) run();
+  renderChart(N);
+});
+if (window.matchMedia){
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mq.addEventListener) mq.addEventListener('change', function(){ if (mq.matches && playing) stopPlay(true); });
+}
+
+/* init: from ?v=2000,2000,2000,2000,2000 */
+(function init(){
+  paintTotal();
+  var m = /[?&]v=([0-9,]+)/.exec(location.search || '');
+  if (!m) return;
+  var p = m[1].split(',').map(Number);
+  if (p.length !== KEYS.length || p.some(function(x){ return !isFinite(x) || x < 0; })) return;
+  var sum = p.reduce(function(a, b){ return a + b; }, 0);
+  if (sum <= 0 || sum > T0) return;
+  KEYS.forEach(function(k, i){
+    cbEl(k).checked = p[i] > 0;
+    amtEl(k).value = p[i] > 0 ? p[i].toLocaleString('en-US') : '0';
+  });
+  paintTotal();
+  run();
+})();
+})();
+</script>
+</body>
+</html>
