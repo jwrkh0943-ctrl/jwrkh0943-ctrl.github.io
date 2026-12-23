@@ -3,41 +3,7 @@ Allow: /
 
 Sitemap: https://rulecalc.io/sitemap_index.xml
 Sitemap: https://rulecalc.io/sitemap.xml
-Sitemap: https://rulecalc.io/ae-calc/sitemap.xml
-Sitemap: https://rulecalc.io/aicalc/sitemap.xml
-Sitemap: https://rulecalc.io/at-calc/sitemap.xml
-Sitemap: https://rulecalc.io/au-calc/sitemap.xml
 Sitemap: https://rulecalc.io/b2b-calc/sitemap.xml
-Sitemap: https://rulecalc.io/be-calc/sitemap.xml
-Sitemap: https://rulecalc.io/br-calc/sitemap.xml
-Sitemap: https://rulecalc.io/ca-calc/sitemap.xml
-Sitemap: https://rulecalc.io/cz-calc/sitemap.xml
-Sitemap: https://rulecalc.io/de-rechner/sitemap.xml
-Sitemap: https://rulecalc.io/dk-calc/sitemap.xml
-Sitemap: https://rulecalc.io/es-calc/sitemap.xml
-Sitemap: https://rulecalc.io/eu-trade-calc/sitemap.xml
-Sitemap: https://rulecalc.io/fi-calc/sitemap.xml
-Sitemap: https://rulecalc.io/fr-calc/sitemap.xml
-Sitemap: https://rulecalc.io/id-calc/sitemap.xml
-Sitemap: https://rulecalc.io/ie-calc/sitemap.xml
-Sitemap: https://rulecalc.io/in-calc/sitemap.xml
-Sitemap: https://rulecalc.io/it-calc/sitemap.xml
-Sitemap: https://rulecalc.io/jp-calc/sitemap.xml
-Sitemap: https://rulecalc.io/microcalc/sitemap.xml
-Sitemap: https://rulecalc.io/my-calc/sitemap.xml
-Sitemap: https://rulecalc.io/nl-calc/sitemap.xml
-Sitemap: https://rulecalc.io/no-calc/sitemap.xml
-Sitemap: https://rulecalc.io/nz-calc/sitemap.xml
-Sitemap: https://rulecalc.io/ph-calc/sitemap.xml
-Sitemap: https://rulecalc.io/pl-ksef/sitemap.xml
-Sitemap: https://rulecalc.io/pt-calc/sitemap.xml
-Sitemap: https://rulecalc.io/ro-calc/sitemap.xml
-Sitemap: https://rulecalc.io/sa-calc/sitemap.xml
-Sitemap: https://rulecalc.io/se-calc/sitemap.xml
-Sitemap: https://rulecalc.io/sg-calc/sitemap.xml
-Sitemap: https://rulecalc.io/shortsafe/sitemap.xml
 Sitemap: https://rulecalc.io/taxcheck-kr/sitemap.xml
-Sitemap: https://rulecalc.io/tw-calc/sitemap.xml
+Sitemap: https://rulecalc.io/shortsafe/sitemap.xml
 Sitemap: https://rulecalc.io/voiceready/sitemap.xml
-
-#DaumWebMasterTool:57b692ef854a5e617ed851139c7d8abda46e741327a9c97ad48e529f2177d7cc:bP4otEqnO6ueGvsUbhOWPQ==

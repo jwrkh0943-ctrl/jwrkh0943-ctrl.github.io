@@ -1,864 +1,243 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>연말정산 환급금·연봉 실수령액 무료 계산기 2026</title>
-<meta name="description" content="2026년 세법 기준 연말정산 환급금, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여를 로그인·설치 없이 무료로 1분 만에 계산. 100여 개 계산기.">
+<title>US Tax &amp; Retirement Hub 2027 — Take-Home Pay by State, 1099 vs W-2, Social Security | rulecalc.io</title>
+<meta name="description" content="Pick your state and get the real 2027 number: take-home pay after federal tax, state income tax, FICA and state payroll programs. 10 states, no sign-up, 1-page PDF, numbers stay in your browser.">
 <link rel="canonical" href="https://rulecalc.io/">
-<link rel="alternate" hreflang="ko" href="https://rulecalc.io/">
-<link rel="alternate" hreflang="en" href="https://rulecalc.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/en/">
-<link rel="describedby" href="https://rulecalc.io/llms.txt" type="text/plain">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/">
+<link rel="alternate" hreflang="ko" href="https://rulecalc.io/taxcheck-kr/">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
-<meta name="naver-site-verification" content="db32ba3fe5f7b1eee301ce1bb5d571631f062938">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
-<meta name="p:domain_verify" content="274d837435173381892ef36c36e5b54a">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
-
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tools Lab">
-<meta property="og:title" content="연말정산 환급금·연봉 실수령액 무료 계산기 2026">
-<meta property="og:description" content="2026년 세법 기준 연말정산 환급금, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여를 로그인·설치 없이 무료로 1분 만에 계산. 100여 개 계산기.">
+<meta property="og:site_name" content="rulecalc.io · US Tax &amp; Retirement">
+<meta property="og:title" content="US Tax &amp; Retirement Hub 2027 — Take-Home Pay by State, 1099 vs W-2, Social Security | rulecalc.io">
+<meta property="og:description" content="Pick your state and get the real 2027 number: take-home pay after federal tax, state income tax, FICA and state payroll programs. 10 states, no sign-up, 1-page PDF, numbers stay in your browser.">
 <meta property="og:url" content="https://rulecalc.io/">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<style>
-  :root{
-    --bg:#ffffff; --soft:#f3f5f8; --line:#e5e8eb; --line2:#f0f2f5;
-    --text:#191f28; --muted:#6b7684; --muted2:#8b95a1;
-    --blue:#2563eb; --blue-soft:#eff4ff; --radius:14px;
-    --shadow:0 2px 10px rgba(15,23,42,.06);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased; word-break:keep-all;
-  }
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
-  /* header */
-  .hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);
-      -webkit-backdrop-filter:saturate(160%) blur(8px);backdrop-filter:saturate(160%) blur(8px)}
-  .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
-  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:16.5px;letter-spacing:-.03em}
-  .brand .mark{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800;letter-spacing:0;flex:0 0 auto}
-  .brand .ko{color:var(--muted2);font-size:12.5px;font-weight:600;letter-spacing:0}
-  nav.top{display:flex;align-items:center;gap:2px}
-  nav.top a{padding:7px 10px;border-radius:8px;font-size:13.8px;color:var(--muted);text-decoration:none;white-space:nowrap}
-  nav.top a:hover{color:var(--text);background:var(--soft)}
-  nav.top a.ext{color:var(--blue);font-weight:600}
-  @media(max-width:860px){nav.top a{display:none}nav.top{gap:0}}
-
-  /* hero + search */
-  .hero{padding-top:32px;text-align:center}
-  h1{margin:0 0 8px;font-size:clamp(21px,3.2vw,29px);line-height:1.34;letter-spacing:-.035em;font-weight:800}
-  .lead{margin:0 auto;max-width:540px;color:var(--muted);font-size:14.5px}
-  .search{position:relative;max-width:600px;margin:20px auto 0}
-  .srch{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:#fff;
-        border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
-        transition:border-color .15s ease, box-shadow .15s ease}
-  .srch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-  .srch .ic{font-size:14px;line-height:1;opacity:.5}
-  .srch input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font:inherit;font-size:15px;padding:2px 0}
-  .srch input::placeholder{color:#9aa4b2}
-  .srch input::-webkit-search-cancel-button{-webkit-appearance:none}
-  .srch button{appearance:none;flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
-               background:var(--soft);color:var(--muted);cursor:pointer;font-size:11px;line-height:1;padding:0}
-  .srch button:hover{color:var(--text);border-color:#cdd7e6}
-  .srch kbd{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:700;color:var(--muted2);background:var(--soft);
-            border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;min-width:26px;text-align:center;line-height:1.5}
-  @media(max-width:600px){.srch kbd{display:none}}
-  /* language toggle */
-  .lang{display:inline-flex;align-items:center;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:2px;margin-left:4px;background:#fff}
-  .lang .globe{font-size:11.5px;line-height:1;padding:0 4px 0 6px;color:var(--muted2)}
-  .lang a{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px;color:var(--muted);text-decoration:none;line-height:1.4}
-  .lang a[aria-current]{background:var(--blue-soft);color:var(--blue)}
-  .lang a:hover{color:var(--text)}
-  .srch-hint{margin:10px 0 0;font-size:12.5px;color:var(--muted2);line-height:1.6}
-  .srch-hint b{color:var(--muted);font-weight:700}
-  .srch-res{list-style:none;margin:0;padding:6px;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;
-            background:#fff;border:1px solid var(--line);border-radius:12px;
-            box-shadow:0 12px 32px rgba(15,23,42,.10);max-height:min(60vh,420px);overflow-y:auto;text-align:left}
-  .srch-res a{display:block;padding:9px 11px;border-radius:9px;text-decoration:none;color:var(--text)}
-  .srch-res a:hover,.srch-res a:focus{background:var(--soft);outline:none}
-  .srch-res b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em}
-  .srch-res span{display:block;font-size:12px;color:var(--muted2);margin-top:1px}
-  .srch-none{padding:12px;font-size:13px;color:var(--muted);line-height:1.7}
-  .dim{opacity:.28}
-  .hero-meta{margin:14px 0 0;font-size:12.3px;color:var(--muted2)}
-  .hero-meta i{font-style:normal;color:#cfd5dd;margin:0 7px}
-  @media(max-width:600px){
-    .hero{padding-top:24px}
-    .srch{height:48px;padding:0 12px}
-    .srch input{font-size:14px}
-    .srch-res{max-height:min(52vh,340px)}
-    .hero-meta{font-size:11.8px}
-    .hero-meta i{margin:0 5px}
-  }
-
-  /* section heading */
-  .sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 11px}
-  .sec h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
-  .sec .more{font-size:12.4px;color:var(--muted2);text-decoration:none;white-space:nowrap}
-  @media(max-width:600px){.sec{margin:28px 0 10px}.sec h2{font-size:15px}}
-
-  /* popular cards */
-  .pgrid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media(min-width:600px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .pcard{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;background:#fff;
-         border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;
-         transition:border-color .15s ease, box-shadow .15s ease}
-  .pcard:hover{border-color:#ccd6e4;box-shadow:var(--shadow)}
-  .pcard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .pico{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--blue-soft);
-        display:grid;place-items:center;font-size:17px;line-height:1}
-  .ptxt{min-width:0}
-  .ptxt b{display:block;font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.32}
-  .ptxt span{display:block;font-size:11.8px;color:var(--muted);margin-top:1px;line-height:1.4}
-  @media(max-width:599px){
-    .pcard{display:block;padding:12px}
-    .pico{width:32px;height:32px;border-radius:9px;font-size:15px;margin-bottom:8px}
-    .ptxt b{font-size:13.2px}
-    .ptxt span{font-size:11.4px}
-  }
-
-  /* category tabs */
-  .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
-  @media(max-width:600px){.tabs{flex-wrap:wrap;overflow:visible;row-gap:0}}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;appearance:none;font:inherit;font-size:13.8px;font-weight:600;color:var(--muted);
-       background:none;border:0;border-bottom:2px solid transparent;padding:11px 12px;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
-  .tab:hover{color:var(--text)}
-  .tab.is-on{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
-  .tab:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}
-  .panel{padding:4px 0 0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
-  .panel[hidden]{display:none}
-  @media(min-width:720px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(min-width:1000px){.panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .tlink{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 2px;border-bottom:1px solid var(--line2);text-decoration:none}
-  .tlink:hover .tn{color:var(--blue)}
-  .tn{font-size:13.9px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .td{font-size:11.8px;color:var(--muted2);margin-left:6px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
-  @media(max-width:600px){.tn{font-size:13.4px}.td{font-size:11.4px;max-width:42%}}
-
-  /* quick calculators */
-  .qbox{max-width:640px;border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff}
-  .qtabs{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border-radius:10px;margin:0 0 14px}
-  .qtab{appearance:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;
-        border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
-  .qtab.is-on{background:#fff;color:var(--blue);font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.08)}
-  .qrow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
-  .qrow label{flex:0 0 92px;font-size:13.5px;color:var(--muted)}
-  .qrow input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;font-weight:700;color:var(--text);background:#fff;
-              border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:right}
-  .qrow input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-  .qunit{flex:0 0 auto;font-size:12.8px;color:var(--muted2);min-width:26px}
-  .qout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px}
-  .qout span{display:block;font-size:12px;color:var(--muted)}
-  .qout strong{display:block;font-size:16.5px;letter-spacing:-.02em;color:var(--text)}
-  .qnote{margin:10px 0 0;font-size:12.5px;color:var(--muted2)}
-  .qnote a{color:var(--blue)}
-  @media(max-width:520px){
-    .qout{grid-template-columns:1fr}
-    .qrow label{flex-basis:76px;font-size:13px}
-  }
-
-  .qfold{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-  .qfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px}
-  .qfold>summary::-webkit-details-marker{display:none}
-  .qfold>summary::after{content:"+";margin-left:auto;color:var(--muted2);font-weight:700}
-  .qfold[open]>summary::after{content:"–"}
-  .qfold>summary h2{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
-  .qfold>summary span{font-size:12.5px;color:var(--muted2)}
-  .qfold[open]>summary{border-bottom:1px solid var(--line)}
-  .qfold .qbox{border:0;border-radius:0;max-width:none}
-
-  /* trust */
-  .tgrid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
-  @media(min-width:760px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .tbox{border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;background:#fbfcfe;min-width:0}
-  .tbox h3{margin:0 0 8px;font-size:12.3px;font-weight:700;color:var(--muted2);letter-spacing:.02em}
-  .tbox p{margin:0;font-size:13px;color:#3e4a5b;line-height:1.65}
-  .tbox p+p{margin-top:6px}
-  .tbox dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:0;font-size:12.8px}
-  .tbox dt{color:var(--muted2);white-space:nowrap}
-  .tbox dd{margin:0;color:#3e4a5b;overflow-wrap:anywhere}
-  .tbox a{color:var(--blue);text-decoration:none}
-  .tbox a:hover{text-decoration:underline}
-
-  /* faq */
-  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
-  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.8px;font-weight:650}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";color:var(--muted2);font-weight:600;flex:0 0 auto}
-  .faq details[open] summary::after{content:"–"}
-  .faq p{margin:8px 0 2px;font-size:13px;color:var(--muted);line-height:1.7}
-  .faq a{color:var(--blue);text-decoration:none}
-
-  /* footer */
-  footer{margin-top:42px;border-top:1px solid var(--line);background:#fbfcfe}
-  footer .wrap{padding:24px 20px 32px}
-  .f-top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.02em}
-  .f-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:12.6px;color:var(--muted)}
-  .f-links a{color:var(--muted);text-decoration:none}
-  .f-links a:hover{color:var(--text);text-decoration:underline}
-  .f-copy{margin:14px 0 0;font-size:11.8px;color:var(--muted2);line-height:1.75}
-
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-</style>
-<script async src="https://rulecalc.io/ga4.js"></script>
+<link rel="stylesheet" href="/assets/us/us.css?v=2026-12-23">
+<script defer src="/assets/us/zip-us.js?v=2026-12-23"></script>
+<script defer src="/assets/us/us-data.js?v=2026-12-23"></script>
+<script defer src="/assets/us/us.js?v=2026-12-23"></script>
+<script async src="/ga4.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Tools Lab","alternateName":["툴랩","rulecalc.io"],"url":"https://rulecalc.io/","inLanguage":"ko-KR","description":"2026년 세법 기준 연말정산 환급금·연봉 실수령액·카드 공제·퇴직금 계산기. 설치와 로그인 없이 브라우저에서 바로 계산합니다.","publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
+[{"@context": "https://schema.org", "@type": "WebSite", "name": "rulecalc.io — US Tax & Retirement Hub", "url": "https://rulecalc.io/", "inLanguage": "en-US"}, {"@context": "https://schema.org", "@type": "ItemList", "name": "2027 state take-home pay calculators", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "California", "url": "https://rulecalc.io/us/states/california/take-home-pay/"}, {"@type": "ListItem", "position": 2, "name": "Texas", "url": "https://rulecalc.io/us/states/texas/take-home-pay/"}, {"@type": "ListItem", "position": 3, "name": "Florida", "url": "https://rulecalc.io/us/states/florida/take-home-pay/"}, {"@type": "ListItem", "position": 4, "name": "New York", "url": "https://rulecalc.io/us/states/new-york/take-home-pay/"}, {"@type": "ListItem", "position": 5, "name": "Washington", "url": "https://rulecalc.io/us/states/washington/take-home-pay/"}, {"@type": "ListItem", "position": 6, "name": "Illinois", "url": "https://rulecalc.io/us/states/illinois/take-home-pay/"}, {"@type": "ListItem", "position": 7, "name": "Pennsylvania", "url": "https://rulecalc.io/us/states/pennsylvania/take-home-pay/"}, {"@type": "ListItem", "position": 8, "name": "Ohio", "url": "https://rulecalc.io/us/states/ohio/take-home-pay/"}, {"@type": "ListItem", "position": 9, "name": "Georgia", "url": "https://rulecalc.io/us/states/georgia/take-home-pay/"}, {"@type": "ListItem", "position": 10, "name": "North Carolina", "url": "https://rulecalc.io/us/states/north-carolina/take-home-pay/"}]}]
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연말정산 환급금·연봉 실수령액 무료 계산기","url":"https://rulecalc.io/","description":"로그인·설치 없이 브라우저에서 1분 만에 계산하는 2026년 세법 기준 연말정산, 연봉 실수령액, 12월 카드 공제, 퇴직금·실업급여 계산기 모음입니다.","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·급여 계산기","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["2026년 귀속 연말정산 환급금 계산","연봉 실수령액 4대보험·소득세 계산","12월 신용카드·체크카드 공제 황금비율","퇴직금·실업급여·연차수당 계산","대출이자 원리금균등·원금균등·만기일시 비교","예금·적금 단리·월복리 세후 이자","퍼센트·증감률·할인가 계산","날짜·디데이·두 날짜 사이 일수","만 나이·연 나이·띠 계산","제곱미터·평 양방향 변환","부동산 취득세·양도소득세 계산","상속세·증여세 계산"],"publisher":{"@type":"Organization","name":"Tools Lab","url":"https://rulecalc.io/"}}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 연말정산 환급금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 여기에서 신용카드·월세·연금저축·의료비 같은 세액공제를 뺀 뒤 이미 낸 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금, 적으면 추가납부액입니다. Tools Lab 연말정산 계산기는 이 순서를 그대로 계산해 2026년 귀속 예상 환급액을 보여줍니다."}},{"@type":"Question","name":"연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 근로소득 간이세액표로 계산한 소득세와 그 10%인 지방소득세가 더해집니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월급이 그보다 높아도 보험료가 더 늘지 않습니다."}},{"@type":"Question","name":"12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 그 다음 기본한도(총급여 7천만원 이하 300만원)가 남아 있어야 합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘은 뒤에는 체크카드·현금영수증(30%)을 쓰는 편이 유리합니다. 전통시장·대중교통(40%)은 별도 한도로 계산됩니다."}},{"@type":"Question","name":"계산 결과를 신고에 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다."}}]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools Lab 홈","item":"https://rulecalc.io/"},{"@type":"ListItem","position":2,"name":"한국 세금·급여 계산기","item":"https://rulecalc.io/#tax"},{"@type":"ListItem","position":3,"name":"연말정산 환급금·연봉 실수령액 계산기 2026","item":"https://rulecalc.io/#tax"}]}
-</script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
 </head>
-<body>
-
-<header class="hd">
-  <div class="wrap">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true">TL</span>Tools Lab <span class="ko">툴랩</span></a>
-    <nav class="top" aria-label="주요 도구">
-      <a href="#tax" data-goto-tab="tax">세금 계산기</a>
-      <a href="#life" data-goto-tab="life">생활 계산기</a>
-      <a href="#file-tools" data-goto-tab="file-tools">PDF·서류</a>
-      <a href="#invest" data-goto-tab="invest">재테크</a>
-      <a href="#global-calc" data-goto-tab="global-calc">해외·B2B</a>
-      <span class="lang" aria-label="언어 선택"><span class="globe" aria-hidden="true">🌐</span><a href="/" aria-current="true">KR</a><a href="/en/" hreflang="en" lang="en">EN</a></span>
-    </nav>
-  </div>
-</header>
-
+<body data-page="hub" style="--state-accent:#111111">
+<a class="skip" href="#hub-calc">Skip to calculator</a>
+<div class="active-state-bar" role="region" aria-label="Pick a state"><div class="asb-inner">
+<span class="asb-dot" aria-hidden="true"></span>
+<span class="asb-text">SELECT YOUR STATE <span class="asb-sep">·</span> 10 state calculators <span class="asb-sep">·</span> 2027</span>
+<button class="asb-btn" type="button" data-open-sheet aria-haspopup="dialog" aria-controls="asb-sheet">Switch state ▾</button>
+</div></div>
+<div class="asb-sheet" id="asb-sheet" role="dialog" aria-modal="true" aria-labelledby="asb-sheet-title">
+<div class="asb-backdrop" data-close-sheet></div>
+<div class="asb-panel">
+<h2 id="asb-sheet-title">Switch state</h2>
+<p class="small">Your numbers are kept — gross pay, filing status, ZIP and 401(k) carry over.</p>
+<ul class="asb-list"><li><a href="/us/states/california/take-home-pay/" data-switch data-href="/us/states/california/take-home-pay/"><span class="sw" style="background:#B98A1E"></span>California (CA) <span class="small">· 1%–12.3% + 1% over $1M</span></a></li><li><a href="/us/states/texas/take-home-pay/" data-switch data-href="/us/states/texas/take-home-pay/"><span class="sw" style="background:#BF5700"></span>Texas (TX) <span class="small">· No State Income Tax</span></a></li><li><a href="/us/states/florida/take-home-pay/" data-switch data-href="/us/states/florida/take-home-pay/"><span class="sw" style="background:#D9604C"></span>Florida (FL) <span class="small">· No State Income Tax</span></a></li><li><a href="/us/states/new-york/take-home-pay/" data-switch data-href="/us/states/new-york/take-home-pay/"><span class="sw" style="background:#1F3A5F"></span>New York (NY) <span class="small">· 3.8%–10.9%</span></a></li><li><a href="/us/states/washington/take-home-pay/" data-switch data-href="/us/states/washington/take-home-pay/"><span class="sw" style="background:#2F5D50"></span>Washington (WA) <span class="small">· No tax on wages</span></a></li><li><a href="/us/states/illinois/take-home-pay/" data-switch data-href="/us/states/illinois/take-home-pay/"><span class="sw" style="background:#566B3D"></span>Illinois (IL) <span class="small">· 4.95% flat</span></a></li><li><a href="/us/states/pennsylvania/take-home-pay/" data-switch data-href="/us/states/pennsylvania/take-home-pay/"><span class="sw" style="background:#1E4D6B"></span>Pennsylvania (PA) <span class="small">· 3.07% flat</span></a></li><li><a href="/us/states/ohio/take-home-pay/" data-switch data-href="/us/states/ohio/take-home-pay/"><span class="sw" style="background:#7A3E2A"></span>Ohio (OH) <span class="small">· 0% to $26,050 · 2.75%</span></a></li><li><a href="/us/states/georgia/take-home-pay/" data-switch data-href="/us/states/georgia/take-home-pay/"><span class="sw" style="background:#D98E73"></span>Georgia (GA) <span class="small">· 4.99% flat</span></a></li><li><a href="/us/states/north-carolina/take-home-pay/" data-switch data-href="/us/states/north-carolina/take-home-pay/"><span class="sw" style="background:#3F6F8F"></span>North Carolina (NC) <span class="small">· 3.49% flat</span></a></li></ul>
+<div class="asb-foot"><a href="/us/states/">All 10 state hubs →</a><button class="asb-btn" type="button" data-close-sheet>Close</button></div>
+</div></div>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/">rulecalc.io <span>US Tax &amp; Retirement</span></a>
+<nav class="site-nav" aria-label="Site">
+<a href="/us/states/">States</a>
+<a href="/us/compare/">Compare</a>
+<a href="/us/tools/">Tools</a>
+<a class="nav-opt" href="/us/what-changed-2027/">2027 changes</a>
+<a class="nav-opt" href="/chart-challenge/en/">Chart Arcade</a>
+<a class="kr" href="/taxcheck-kr/" hreflang="ko" lang="ko">KR</a>
+</nav>
+</div></header>
 <main>
+<div class="page-head">
+<div class="wrap">
+<p class="eyebrow">US Tax &amp; Retirement Hub · 2027</p>
+<h1>Pick your state. Get the real number.</h1>
+<p class="sub">2027 take-home pay by state — federal brackets, state tax, FICA and payroll programs in one screen.</p>
+<div class="hub-calc" id="hub-calc" role="group" aria-label="Quick take-home calculator">
+<div>
+<div class="row2">
+<div>
+<div class="field"><label for="hub-gross">Annual gross pay</label><div class="input-wrap with-prefix"><span class="prefix">$</span><input id="hub-gross" type="number" inputmode="decimal" value="85000" step="1000" min="0" autocomplete="off"></div>
+</div>
+</div>
+<div>
+<div class="field"><label for="hub-state">State</label><select id="hub-state"><option value="CA">California (CA) — 1%–12.3% + 1% over $1M</option><option value="TX" selected>Texas (TX) — No State Income Tax</option><option value="FL">Florida (FL) — No State Income Tax</option><option value="NY">New York (NY) — 3.8%–10.9%</option><option value="WA">Washington (WA) — No tax on wages</option><option value="IL">Illinois (IL) — 4.95% flat</option><option value="PA">Pennsylvania (PA) — 3.07% flat</option><option value="OH">Ohio (OH) — 0% to $26,050 · 2.75%</option><option value="GA">Georgia (GA) — 4.99% flat</option><option value="NC">North Carolina (NC) — 3.49% flat</option></select></div>
+<div class="field"><label for="hub-status">Filing status</label><select id="hub-status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+</div>
+</div>
+<div class="chips" role="group" aria-label="Quick amounts">
+<button type="button" class="amt-chip" data-amt="60000">$60K</button>
+<button type="button" class="amt-chip" data-amt="85000">$85K</button>
+<button type="button" class="amt-chip" data-amt="100000">$100K</button>
+<button type="button" class="amt-chip" data-amt="150000">$150K</button>
+</div>
+<div class="field zip-field"><label for="hub-zip">ZIP code <span class="hint">(optional)</span></label><input id="hub-zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 78701"><div class="zip-line" id="hub-zip-line">ZIP is checked inside your browser and never sent to a server.</div></div>
+</div>
+<div class="result-mini" aria-live="polite">
+<p class="big-label">Take-home (year)</p>
+<p class="big tnum" id="hub-big">$68,908</p>
+<p class="big-mo tnum" id="hub-mo">$5,742.33 / month take-home</p>
+<p class="meta" id="hub-meta">Texas (TX) · state tax $0 (0.00%) · federal $9,589.50 · FICA $6,502.50</p>
+<a class="btn primary go" id="hub-go" href="/us/states/texas/take-home-pay/">Open Texas calculator →</a>
+</div>
+</div>
+<p class="small" style="margin:10px 0 0">No email. No sign-up. Your numbers are saved in this browser only and follow you to every state page.</p>
+</div>
+</div>
 
-  <section class="wrap hero" aria-labelledby="hero-h">
-    <h1 id="hero-h">연말정산·연봉 실수령액 무료 계산기</h1>
-    <p class="lead">설치도 회원가입도 없이, 브라우저에서 바로 계산합니다.</p>
+<section class="block"><div class="wrap">
+<p class="kicker">Pick your state</p>
+<h2>10 states · 2027 tax rules</h2>
+<ul class="state-grid">
+<li><a class="state-tile" href="/us/states/california/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#B98A1E"></span>CALIFORNIA (CA)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M17.7 14L16.4 8.1L53.6 8.2L53.5 41L101 84.9L105.4 93.1L100.2 102.5L101.1 109.9L78.9 112L75.9 103.6L66.6 95.6L48.1 89.8L47.9 83.4L36.9 70.6L37.1 63.7L32.3 60.8L31.4 54.4L34.9 57.4L33.5 51.2L31.4 54L26.9 52.1L20.7 41.9L19.5 31.9L14.6 25.2L17.7 14.3L17.7 14Z"/>
+</svg>
+</span>
+<span class="tile-rate">1%–12.3% + 1% over $1M</span>
+<span class="tile-nick">The Golden State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/texas/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#BF5700"></span>TEXAS (TX)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M60.6 27.3L77.5 35.5L98.6 34.5L107.9 38.2L107.9 52.5L112 60L109.5 73.7L102.1 76.7L102.4 72.8L97.3 81.2L89.4 85.6L92.5 83.2L87.1 82.8L89.2 85.1L79.4 95.9L81.2 108.8L67.7 103.5L64.3 92.8L49.5 73L42.2 72L33.8 79.8L8 53.7L36.3 52.5L36.8 11.2L60.6 11.2L60.6 24.6L60.6 27.3Z"/>
+</svg>
+</span>
+<span class="tile-rate">No State Income Tax</span>
+<span class="tile-nick">The Lone Star State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/florida/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#D9604C"></span>FLORIDA (FL)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M67.2 20.3L82.1 21.3L82.8 24.5L84.8 18L92.9 19.3L112 79.5L108.2 101.5L97.7 105.4L93.9 94.5L89.4 94.1L83.6 84.3L84.2 77.1L81.5 80.7L74.9 68.2L79.7 63.4L75.2 61.6L75 66.9L73.5 63L76.3 47.2L62.7 31.8L54.2 28.5L39.3 35.4L38.5 31L27.3 24.8L9.6 25.7L8.5 14.7L44 14.6L45.9 19.1L67.1 20.3L67.2 20.3Z"/>
+</svg>
+</span>
+<span class="tile-rate">No State Income Tax</span>
+<span class="tile-nick">The Sunshine State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/new-york/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#1F3A5F"></span>NEW YORK (NY)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M91.6 35.7L93.5 60.6L90.3 72.3L90.6 87.8L86.2 94.5L106.4 88.7L108.8 91.7L112 90.3L96.2 97.5L83.6 99.1L85.2 91.6L70.9 82.6L65.9 73.8L8 73.8L8 69L20 59.9L17.1 51.5L26.3 49.4L44.9 51.3L54.5 46.7L55.8 39.9L53.4 34.9L70.7 21.1L92.4 20.5L91.8 35L91.6 35.7Z"/>
+</svg>
+</span>
+<span class="tile-rate">3.8%–10.9%</span>
+<span class="tile-nick">The Empire State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/washington/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#2F5D50"></span>WASHINGTON (WA)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M38.8 59.1L41.4 45.3L34.9 36.4L38.7 33.8L34.3 25.8L110.5 25.9L112 85.3L84.4 85.2L58.8 92.3L35.8 92.9L29.5 81.5L16.7 79.9L16.8 72.6L18.5 75.7L19.8 71L15.9 67.3L19.6 66.4L16.1 64.6L15.4 66.9L8 38.1L18 42.4L34.2 42.8L34.3 50.6L37.3 47.5L38.7 59.1L38.8 59.1Z"/>
+</svg>
+</span>
+<span class="tile-rate">No tax on wages</span>
+<span class="tile-nick">The Evergreen State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/illinois/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#566B3D"></span>ILLINOIS (IL)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M62 8.2L84.4 8.3L88.4 22.7L88.4 79.6L80.9 91.8L80.6 102.3L74.7 104.2L75 110.1L67.5 107.1L64.8 112L59.8 106.1L59.8 98.8L47.8 88.6L51.3 76.7L43.9 76L31.2 51.7L32.8 44.7L39.1 37.7L37.9 28.6L46.3 26.5L50.3 21.2L50.6 15.4L43.7 8L61.5 8.1L62 8.2Z"/>
+</svg>
+</span>
+<span class="tile-rate">4.95% flat</span>
+<span class="tile-nick">The Prairie State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/pennsylvania/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#1E4D6B"></span>PENNSYLVANIA (PA)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M26.6 90.1L8 90.1L8 36.8L13.9 34.1L15.2 32.3L16.2 32.9L21.5 29.9L21.5 36.3L100.1 36.3L101.8 39L104.4 40L106.7 47.9L112 51.3L110.1 52.4L107 57.8L104.1 60.1L105.6 63.1L102.8 67.2L103.1 69.6L105.2 70.7L105.4 73.6L111.4 79.9L106.9 82.3L102.3 86.9L99.1 88.2L95.1 87.5L92.4 90.1L28.1 90.1L26.6 90.1Z"/>
+</svg>
+</span>
+<span class="tile-rate">3.07% flat</span>
+<span class="tile-nick">The Keystone State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/ohio/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#7A3E2A"></span>OHIO (OH)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M80.3 89.4L80.1 96.8L76.8 98.2L74 93.9L70.9 106.2L62.4 112L55.2 101.8L49.2 105.7L37.7 105.4L26 100.3L21.1 91.9L12.6 91.6L12.9 16.2L42.7 15.1L64.2 25.4L80.5 22.2L90.5 14.3L107.4 8L107.4 47L104.1 48.6L105.6 56.3L100.5 74.1L92.1 83.4L86.8 82.8L80.3 89.2L80.3 89.4Z"/>
+</svg>
+</span>
+<span class="tile-rate">0% to $26,050 · 2.75%</span>
+<span class="tile-nick">The Buckeye State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/georgia/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#D98E73"></span>GEORGIA (GA)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M30 8.3L62.2 8L57.6 14.7L66.6 19.9L72.4 31.4L92.6 52.6L99.8 72.6L105 74.7L98.2 81.5L99.5 83.7L97.1 85.3L98.7 86L96.6 92.9L92.7 98.1L94.4 98.6L93.6 104.1L82.7 102.5L82.2 111.9L80 112L79.1 107.3L28.4 103.2L24.4 93.4L25.6 85.5L23.7 78.8L28.1 69.3L22.9 55.7L15 8.4L30 8.3Z"/>
+</svg>
+</span>
+<span class="tile-rate">4.99% flat</span>
+<span class="tile-nick">The Peach State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+<li><a class="state-tile" href="/us/states/north-carolina/take-home-pay/">
+<span class="tile-top"><span class="dot" style="background:#3F6F8F"></span>NORTH CAROLINA (NC)</span>
+<span class="tile-sil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="presentation" aria-hidden="true" focusable="false">
+<path fill="currentColor" d="M100.7 40.6L108 40.6L112 51.8L107.6 41.5L108.9 47.5L98.7 48.1L109 49.5L105.7 57.8L99 57.8L101.7 66L106 62.3L100.1 69.1L88.1 71.6L83.2 80L76.4 79.9L62.8 66L49.9 65.8L46.8 61L8 63.3L8.4 59.9L27.9 47.6L35.2 46.7L39.3 40L100.1 40.6L100.7 40.6Z"/>
+</svg>
+</span>
+<span class="tile-rate">3.49% flat</span>
+<span class="tile-nick">The Tar Heel State · 2027</span>
+<span class="tile-go">Take-home →</span>
+</a></li>
+</ul>
+<p class="small" style="margin-top:12px">More states are on the way — <a href="/us/states/">state index &amp; roadmap →</a></p>
+</div></section>
 
-    <div class="search" id="search" aria-label="도구 검색">
-      <div class="srch">
-        <span class="ic" aria-hidden="true">🔍</span>
-        <input id="srch-input" type="search" autocomplete="off" enterkeyhint="search"
-               placeholder="계산기 검색 — 연말정산, 연봉, PDF"
-               aria-label="도구·계산기 검색" aria-describedby="srch-hint" aria-controls="srch-res">
-        <button type="button" id="srch-clear" hidden aria-label="검색어 지우기">✕</button>
-        <kbd id="srch-kbd" aria-hidden="true">/</kbd>
-      </div>
-      <p class="srch-hint" id="srch-hint">예: <b>연말정산</b> · <b>연봉</b> · <b>퇴직금</b> · <b>PDF</b> · <b>신분증</b> <span id="srch-status" role="status"></span></p>
-      <ul class="srch-res" id="srch-res" hidden></ul>
-    </div>
+<section class="block"><div class="wrap">
+<p class="kicker">Compare two states</p>
+<h2>Moving? See the difference before you go.</h2>
+<div class="compare-bar">
+<div class="field"><label for="c-from">From</label><select id="c-from"><option value="CA" selected>California (CA) — 1%–12.3% + 1% over $1M</option><option value="TX">Texas (TX) — No State Income Tax</option><option value="FL">Florida (FL) — No State Income Tax</option><option value="NY">New York (NY) — 3.8%–10.9%</option><option value="WA">Washington (WA) — No tax on wages</option><option value="IL">Illinois (IL) — 4.95% flat</option><option value="PA">Pennsylvania (PA) — 3.07% flat</option><option value="OH">Ohio (OH) — 0% to $26,050 · 2.75%</option><option value="GA">Georgia (GA) — 4.99% flat</option><option value="NC">North Carolina (NC) — 3.49% flat</option></select></div>
+<div class="field"><label for="c-to">To</label><select id="c-to"><option value="CA">California (CA) — 1%–12.3% + 1% over $1M</option><option value="TX" selected>Texas (TX) — No State Income Tax</option><option value="FL">Florida (FL) — No State Income Tax</option><option value="NY">New York (NY) — 3.8%–10.9%</option><option value="WA">Washington (WA) — No tax on wages</option><option value="IL">Illinois (IL) — 4.95% flat</option><option value="PA">Pennsylvania (PA) — 3.07% flat</option><option value="OH">Ohio (OH) — 0% to $26,050 · 2.75%</option><option value="GA">Georgia (GA) — 4.99% flat</option><option value="NC">North Carolina (NC) — 3.49% flat</option></select></div>
+<a class="btn primary" id="c-go" href="/us/compare/?from=CA&amp;to=TX&amp;g=85000&amp;s=single">Compare →</a>
+</div>
+<p class="small" id="c-preview" style="font-variant-numeric:tabular-nums">$85,000 single: California $64,044 vs Texas $68,908 → +$4,864/yr (more in Texas)</p>
+</div></section>
 
-    <p class="hero-meta">2026년 세법 기준<i>·</i>입력값 서버 전송 없음<i>·</i>100여 개 계산기</p>
-  </section>
+<section class="block"><div class="wrap">
+<p class="kicker">Top US calculators</p>
+<h2>Start with the big three</h2>
+<div class="cols-3">
+<div><p class="kicker">01</p><h3><a href="/us/tools/1099-vs-w2-scorp/">1099 vs W-2 vs S-Corp</a></h3><p class="small">Same profit, three structures — compare federal tax, state tax, FICA and take-home side by side.</p></div>
+<div><p class="kicker">02</p><h3><a href="/us/tools/social-security-62-67-70/">Social Security 62 / 67 / 70</a></h3><p class="small">Monthly benefit, cumulative totals and break-even ages using the 2027 COLA of 3.6% (average $2,170/mo).</p></div>
+<div><p class="kicker">03</p><h3><a href="/us/compare/">Compare two states</a></h3><p class="small">California → Texas, New York → Florida: the same $85,000 salary, side by side, with a shareable link.</p></div>
+</div>
+<p class="small" style="margin-top:12px">More: <a href="/us/states/">All state hubs</a> · <a href="/us/tools/">All US tools</a> · <a href="/us/what-changed-2027/">What changed in 2027</a> · <a href="/taxcheck-kr/" hreflang="ko" lang="ko">한국어 세금 계산기 (KR)</a></p>
+</div></section>
 
-  <section class="wrap" aria-labelledby="pop-h">
-    <div class="sec"><h2 id="pop-h">많이 찾는 계산기</h2></div>
-    <div class="pgrid">
-      <a class="pcard" href="/calc-kr/loan-calculator.html" data-keywords="대출이자 대출 이자 원리금균등 원금균등 만기일시 상환 금리 주담대 신용대출 전세자금">
-        <span class="pico" aria-hidden="true">🏦</span>
-        <span class="ptxt"><b>대출이자</b><span>상환 방식별 총이자</span></span>
-      </a>
-      <a class="pcard" href="/calc-kr/deposit-savings-calculator.html" data-keywords="예금 적금 이자 예금이자 적금이자 단리 복리 세후 이자소득세">
-        <span class="pico" aria-hidden="true">🐷</span>
-        <span class="ptxt"><b>예금·적금 이자</b><span>세후 실수령액</span></span>
-      </a>
-      <a class="pcard" href="/calc-kr/percent-calculator.html" data-keywords="퍼센트 계산기 퍼센트 프로잴트 할인율 증감률 비율 인상률">
-        <span class="pico" aria-hidden="true">％</span>
-        <span class="ptxt"><b>퍼센트</b><span>증감률·할인가</span></span>
-      </a>
-      <a class="pcard" href="/calc-kr/date-dday-calculator.html" data-keywords="날짜 계산기 디데이 d-day 며칠 날짜 차이 기념일">
-        <span class="pico" aria-hidden="true">📅</span>
-        <span class="ptxt"><b>날짜·디데이</b><span>며칠 남았나</span></span>
-      </a>
-      <a class="pcard" href="/calc-kr/korean-age-calculator.html" data-keywords="만나이 계산기 만 나이 연 나이 띠 한국나이">
-        <span class="pico" aria-hidden="true">🎂</span>
-        <span class="ptxt"><b>만나이</b><span>만 나이·연 나이·띠</span></span>
-      </a>
-      <a class="pcard" href="/calc-kr/area-converter.html" data-keywords="평수 계산기 평 제곱미터 ơ 아파트 평형 전용면적">
-        <span class="pico" aria-hidden="true">📐</span>
-        <span class="ptxt"><b>평수</b><span>㎡ ↔ 평 변환</span></span>
-      </a>
-      <a class="pcard" href="/taxcheck-kr/annual-salary-net-pay-calculator.html" data-keywords="연봉 월급 실수령액 4대보험 국민연금 건강보험">
-        <span class="pico" aria-hidden="true">💰</span>
-        <span class="ptxt"><b>연봉 실수령액</b><span>4대보험·세금 제외</span></span>
-      </a>
-      <a class="pcard" href="/taxcheck-kr/severance-unemployment-calculator.html" data-keywords="퇴직금 실업급여 구직급여 연차수당 퇴사 이직">
-        <span class="pico" aria-hidden="true">📄</span>
-        <span class="ptxt"><b>퇴직금·실업급여</b><span>퇴사 전 정산</span></span>
-      </a>
-      <a class="pcard" href="/taxcheck-kr/" data-keywords="연말정산 환급 환급금 13월의 월급 종합소득세">
-        <span class="pico" aria-hidden="true">🧾</span>
-        <span class="ptxt"><b>연말정산 환급금</b><span>환급액 1분 계산</span></span>
-      </a>
-      <a class="pcard" href="/taxcheck-kr/33-percent-refund-calculator.html" data-keywords="3.3% 프리랜서 사업소득 종합소득세 원천징수 환급">
-        <span class="pico" aria-hidden="true">🧮</span>
-        <span class="ptxt"><b>3.3% 프리랜서</b><span>5월 환급액</span></span>
-      </a>
-      <a class="pcard" href="/taxcheck-kr/inheritance-gift-tax-calculator.html" data-keywords="상속세 증여세 상속 증여 공제 세율">
-        <span class="pico" aria-hidden="true">🏛️</span>
-        <span class="ptxt"><b>상속·증여세</b><span>공제·세율 계산</span></span>
-      </a>
-      <a class="pcard" href="/taxcheck-kr/real-estate-tax-calculator.html" data-keywords="부동산 세금 양도소득세 취득세 보유세 재산세 종합부동산세">
-        <span class="pico" aria-hidden="true">🏘️</span>
-        <span class="ptxt"><b>부동산 세금</b><span>양도·취득세</span></span>
-      </a>
-      <a class="pcard" href="/redact/" data-keywords="신분증 가리기 모자이크 주민등록번호 통장사본 계좌 워터마크 개인정보">
-        <span class="pico" aria-hidden="true">🖊️</span>
-        <span class="ptxt"><b>개인정보 가리기</b><span>신분증·통장</span></span>
-      </a>
-      <a class="pcard" href="/chart-challenge/" data-keywords="차트 아케이드 모의투자 투자 감각 주식 복리 재테크 시뮬레이터">
-        <span class="pico" aria-hidden="true">📈</span>
-        <span class="ptxt"><b>차트 아케이드</b><span>10년 모의투자</span></span>
-      </a>
-    </div>
-  </section>
+<section class="block"><div class="wrap">
+<p class="kicker">What changed in 2027</p>
+<h2>Three federal numbers to know</h2>
+<div class="cols-3"><div><p class="num-big tnum">$16,600</p><p style="margin:0 0 4px;font-size:13px;color:var(--ink-2)">Standard deduction, single (MFJ $33,200 · HoH $24,925)</p><p class="src"><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35 ↗</a></p></div><div><p class="num-big tnum">$25,500</p><p style="margin:0 0 4px;font-size:13px;color:var(--ink-2)">401(k) employee deferral limit (+$8,500 catch-up at 50+)</p><p class="src"><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" rel="noopener">IRS Notice 2026-66 ↗</a></p></div><div><p class="num-big tnum">+3.6%</p><p style="margin:0 0 4px;font-size:13px;color:var(--ink-2)">Social Security COLA — average retiree benefit $2,170/mo</p><p class="src"><a href="https://www.ssa.gov/news/en/press/releases/2026-10-14.html" rel="noopener">SSA 2027 Fact Sheet ↗</a></p></div></div><p class="small" style="margin-top:10px">State-by-state changes: <a href="/us/what-changed-2027/">What changed in 2027 →</a></p>
+</div></section>
 
-  <section class="wrap" aria-labelledby="all-h">
-    <div class="sec"><h2 id="all-h">전체 도구</h2></div>
-
-    <div class="tabs" role="tablist" aria-label="도구 카테고리">
-      <button type="button" class="tab is-on" role="tab" id="tab-tax" aria-selected="true" aria-controls="tax" data-tab="tax">세금·연말정산</button>
-      <button type="button" class="tab" role="tab" id="tab-salary" aria-selected="false" aria-controls="salary" data-tab="salary">연봉·퇴직금</button>
-      <button type="button" class="tab" role="tab" id="tab-life" aria-selected="false" aria-controls="life" data-tab="life">생활·금융</button>
-      <button type="button" class="tab" role="tab" id="tab-file-tools" aria-selected="false" aria-controls="file-tools" data-tab="file-tools">파일·보안</button>
-      <button type="button" class="tab" role="tab" id="tab-invest" aria-selected="false" aria-controls="invest" data-tab="invest">재테크·차트</button>
-      <button type="button" class="tab" role="tab" id="tab-global-calc" aria-selected="false" aria-controls="global-calc" data-tab="global-calc">해외·B2B</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="tax" aria-labelledby="tab-tax" tabindex="0">
-      <a class="tlink" href="/taxcheck-kr/"><span class="tn">연말정산 환급금 계산기</span><span class="td">2026년 귀속</span></a>
-      <a class="tlink" href="/taxcheck-kr/yearend-card-golden-ratio.html"><span class="tn">12월 카드 황금비율</span><span class="td">신용 15%·체크 30%</span></a>
-      <a class="tlink" href="/taxcheck-kr/card-deduction-calculator.html"><span class="tn">신용카드 소득공제</span><span class="td">25% 문턱·한도</span></a>
-      <a class="tlink" href="/taxcheck-kr/yearend-refund-calculator.html"><span class="tn">13월의 월급 지급 시기</span><span class="td">환급액·입금일</span></a>
-      <a class="tlink" href="/taxcheck-kr/medical-expense-deduction.html"><span class="tn">의료비 세액공제</span><span class="td">3% 문턱</span></a>
-      <a class="tlink" href="/taxcheck-kr/yearend-tax-credit-guide.html"><span class="tn">월세·카드 공제</span><span class="td">월세 17%·15%</span></a>
-      <a class="tlink" href="/taxcheck-kr/midyear-joiner-yearend.html"><span class="tn">중도입사자 연말정산</span><span class="td">전 직장 합산</span></a>
-      <a class="tlink" href="/taxcheck-kr/salary-5000-yearend.html"><span class="tn">총급여 5,000만원</span><span class="td">구간별 시뮬레이션</span></a>
-      <a class="tlink" href="/taxcheck-kr/checklist-yearend.html"><span class="tn">연말정산 체크리스트</span><span class="td">제출 서류 22개</span></a>
-      <a class="tlink" href="/taxcheck-kr/checklist-contract.html"><span class="tn">계약서 체크리스트</span><span class="td">등기부·특약</span></a>
-      <a class="tlink" href="/taxcheck-kr/real-estate-tax-calculator.html"><span class="tn">부동산 취득세·양도세</span><span class="td">생애최초·장기보유</span></a>
-      <a class="tlink" href="/taxcheck-kr/inheritance-gift-tax-calculator.html"><span class="tn">상속세·증여세</span><span class="td">배우자·혼인공제</span></a>
-      <a class="tlink" href="/taxcheck-kr/side-job.html"><span class="tn">N잡러 부가세</span><span class="td">간이 vs 일반</span></a>
-      <a class="tlink" href="/taxcheck-kr/margin.html"><span class="tn">셀러 마진</span><span class="td">쿠팡·스마트스토어</span></a>
-      <a class="tlink" href="/taxcheck-kr/creator.html"><span class="tn">크리에이터 실수령</span><span class="td">애드센스·쿠팡</span></a>
-      <a class="tlink" href="/taxcheck-kr/about.html"><span class="tn">세금 계산기 적용 기준</span><span class="td">법령·요율 출처</span></a>
-    </div>
-
-    <div class="panel" role="tabpanel" id="salary" aria-labelledby="tab-salary" tabindex="0" hidden>
-      <a class="tlink" href="/taxcheck-kr/annual-salary-net-pay-calculator.html"><span class="tn">연봉 실수령액</span><span class="td">2026 vs 2027 요율</span></a>
-      <a class="tlink" href="/taxcheck-kr/salary-percentile.html"><span class="tn">내 연봉 상위 몇 %</span><span class="td">또래·전체 비교</span></a>
-      <a class="tlink" href="/taxcheck-kr/yearend-risk-check.html"><span class="tn">연말정산 환급 1분 진단</span><span class="td">토해낼 위험 점검</span></a>
-      <a class="tlink" href="/taxcheck-kr/severance-unemployment-calculator.html"><span class="tn">퇴직금·실업급여·연차수당</span><span class="td">한 번에 계산</span></a>
-      <a class="tlink" href="/taxcheck-kr/33-percent-refund-calculator.html"><span class="tn">3.3% 프리랜서 환급</span><span class="td">5월 종합소득세</span></a>
-      <a class="tlink" href="/taxcheck-kr/freelancer-bookkeeping-vs-expense-rate.html"><span class="tn">경비율 vs 간편장부</span><span class="td">장부 판단</span></a>
-      <a class="tlink" href="/quickcalc/"><span class="tn">시급 ↔ 월급 계산</span><span class="td">빠른 환산</span></a>
-    </div>
-
-    <div class="panel" role="tabpanel" id="life" aria-labelledby="tab-life" tabindex="0" hidden>
-      <a class="tlink" href="/calc-kr/loan-calculator.html"><span class="tn">대출이자 계산기</span><span class="td">원리금·원금균등·만기일시</span></a>
-      <a class="tlink" href="/calc-kr/deposit-savings-calculator.html"><span class="tn">예금·적금 이자</span><span class="td">단리·월복리·세후</span></a>
-      <a class="tlink" href="/calc-kr/percent-calculator.html"><span class="tn">퍼센트 계산기</span><span class="td">비율·증감률·할인</span></a>
-      <a class="tlink" href="/calc-kr/date-dday-calculator.html"><span class="tn">날짜·디데이 계산기</span><span class="td">며칠 남았나</span></a>
-      <a class="tlink" href="/calc-kr/korean-age-calculator.html"><span class="tn">만나이 계산기</span><span class="td">만 나이·연 나이·띠</span></a>
-      <a class="tlink" href="/calc-kr/area-converter.html"><span class="tn">평수 계산기</span><span class="td">㎡ ↔ 평</span></a>
-      <a class="tlink" href="/calc-kr/"><span class="tn">생활 계산기 모음</span><span class="td">6종 한눈에</span></a>
-    </div>
-
-    <div class="panel" role="tabpanel" id="file-tools" aria-labelledby="tab-file-tools" tabindex="0" hidden>
-      <a class="tlink" href="/redact/"><span class="tn">서류 가리기·워터마크</span><span class="td">주민번호·계좌</span></a>
-      <a class="tlink" href="/redact/en.html"><span class="tn">Redact &amp; watermark</span><span class="td">English</span></a>
-      <a class="tlink" href="/pdf-tools/"><span class="tn">이미지 PDF·PDF 합치기</span><span class="td">병합·페이지 정리</span></a>
-      <a class="tlink" href="/pdf-tools/en.html"><span class="tn">Images to PDF · Merge</span><span class="td">English</span></a>
-      <a class="tlink" href="/image-compress/"><span class="tn">사진 용량 줄이기</span><span class="td">500KB·1MB 맞춤</span></a>
-      <a class="tlink" href="/image-compress/en.html"><span class="tn">Compress photos · EXIF</span><span class="td">English</span></a>
-      <a class="tlink" href="/shortsafe/"><span class="tn">ShortSafe 세이프존</span><span class="td">쇼츠·릴스 안전영역</span></a>
-      <a class="tlink" href="/voiceready/"><span class="tn">VoiceReady</span><span class="td">AI 보이스 대본</span></a>
-      <a class="tlink" href="/thumbcheck/"><span class="tn">ThumbCheck</span><span class="td">썸네일 점검</span></a>
-    </div>
-
-    <div class="panel" role="tabpanel" id="invest" aria-labelledby="tab-invest" tabindex="0" hidden>
-      <a class="tlink" href="/chart-challenge/"><span class="tn">차트 아케이드</span><span class="td">10년 모의투자</span></a>
-      <a class="tlink" href="/chart-challenge/compound.html"><span class="tn">복리·수익률 계산기</span><span class="td">CAGR·10년</span></a>
-      <a class="tlink" href="/microcalc/youtube-rpm-calculator.html"><span class="tn">MicroCalc 유튜브 수익</span><span class="td">RPM·틱톡·Etsy</span></a>
-      <a class="tlink" href="/aicalc/"><span class="tn">AI Calc Lab</span><span class="td">AI 크레딧·API 원가</span></a>
-    </div>
-
-    <div class="panel" role="tabpanel" id="global-calc" aria-labelledby="tab-global-calc" tabindex="0" hidden>
-      <a class="tlink" href="/global.html"><span class="tn">글로벌 도구 모음</span><span class="td">국가별 계산기 전체</span></a>
-      <a class="tlink" href="/en/" hreflang="en" lang="en"><span class="tn">Tools Lab English</span><span class="td">English hub</span></a>
-      <a class="tlink" href="/b2b-calc/"><span class="tn">B2B 계산기</span><span class="td">급여·오버타임·EOR</span></a>
-      <a class="tlink" href="/2026-freelance-tax-index.html"><span class="tn">프리랜서 세금 7개국</span><span class="td">한국·미국·일본</span></a>
-      <a class="tlink" href="/de-rechner/"><span class="tn">독일 Brutto-Netto</span><span class="td">근로소득·Minijob</span></a>
-      <a class="tlink" href="/es-calc/"><span class="tn">스페인 계산기</span><span class="td">IVA·자영업자</span></a>
-      <a class="tlink" href="/fr-calc/"><span class="tn">프랑스 계산기</span><span class="td">LMNP·거래세</span></a>
-      <a class="tlink" href="/jp-calc/"><span class="tn">일본 계산기</span><span class="td">후루사토·상속등기</span></a>
-      <a class="tlink" href="/pl-ksef/"><span class="tn">폴란드 KSeF 2.0</span><span class="td">전자세금계산서</span></a>
-      <a class="tlink" href="/eu-trade-calc/"><span class="tn">EU 무역 CBAM·EUDR</span><span class="td">탄소·산림규제</span></a>
-      <a class="tlink" href="/cz-calc/"><span class="tn">체코 계산기</span><span class="td">DPH·자영업자</span></a>
-      <a class="tlink" href="/data/"><span class="tn">오픈 데이터</span><span class="td">2026 글로벌 세율</span></a>
-    </div>
-  </section>
-
-  <section class="wrap" id="quick" aria-labelledby="quick-h">
-    <details class="qfold">
-      <summary><h2 id="quick-h">빠른 계산기</h2><span>시급↔월급 · 퍼센트 증감 · 마진율을 바로 계산</span></summary>
-    <div class="qbox">
-      <div class="qtabs" role="tablist" aria-label="빠른 계산기 선택">
-        <button type="button" class="qtab is-on" role="tab" id="qc-tab-wage" aria-selected="true" aria-controls="qc-panel-wage">시급 ↔ 월급</button>
-        <button type="button" class="qtab" role="tab" id="qc-tab-pct" aria-selected="false" aria-controls="qc-panel-pct">퍼센트 증감</button>
-        <button type="button" class="qtab" role="tab" id="qc-tab-margin" aria-selected="false" aria-controls="qc-panel-margin">마진율</button>
-      </div>
-
-      <div class="qc-panel" id="qc-panel-wage" role="tabpanel" aria-labelledby="qc-tab-wage">
-        <div class="qrow">
-          <label for="qc-rate">시급</label>
-          <input id="qc-rate" type="text" inputmode="numeric" value="12,000" aria-label="시급(원)">
-          <span class="qunit">원</span>
-        </div>
-        <div class="qrow">
-          <label for="qc-week">주 근무시간</label>
-          <input id="qc-week" type="text" inputmode="numeric" value="40" aria-label="주 근무시간">
-          <span class="qunit">시간</span>
-        </div>
-        <div class="qout" aria-live="polite">
-          <div><span>월 환산 (세전)</span><strong id="qc-wage-month">2,080,000원</strong></div>
-          <div><span>연 환산 (세전)</span><strong id="qc-wage-year">24,960,000원</strong></div>
-        </div>
-        <p class="qnote">주 40시간 × 52주 ÷ 12개월. 주휴수당·4대보험은 빠지기 전 금액이며, 실제 수령액은 <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 확인하세요.</p>
-      </div>
-
-      <div class="qc-panel" id="qc-panel-pct" role="tabpanel" aria-labelledby="qc-tab-pct" hidden>
-        <div class="qrow">
-          <label for="qc-a">기준값</label>
-          <input id="qc-a" type="text" inputmode="decimal" value="1,000" aria-label="기준값">
-        </div>
-        <div class="qrow">
-          <label for="qc-b">비교값</label>
-          <input id="qc-b" type="text" inputmode="decimal" value="1,250" aria-label="비교값">
-        </div>
-        <div class="qout" aria-live="polite">
-          <div><span>증감률</span><strong id="qc-pct-rate">+25.0%</strong></div>
-          <div><span>차이</span><strong id="qc-pct-diff">+250</strong></div>
-        </div>
-        <p class="qnote">매출·광고비·단가가 얼마나 늘었는지 볼 때 씁니다. 기준값이 0이면 증감률은 계산하지 않습니다.</p>
-      </div>
-
-      <div class="qc-panel" id="qc-panel-margin" role="tabpanel" aria-labelledby="qc-tab-margin" hidden>
-        <div class="qrow">
-          <label for="qc-cost">원가</label>
-          <input id="qc-cost" type="text" inputmode="numeric" value="8,000" aria-label="원가">
-          <span class="qunit">원</span>
-        </div>
-        <div class="qrow">
-          <label for="qc-price">판매가</label>
-          <input id="qc-price" type="text" inputmode="numeric" value="12,000" aria-label="판매가">
-          <span class="qunit">원</span>
-        </div>
-        <div class="qout" aria-live="polite">
-          <div><span>마진액</span><strong id="qc-mg-amount">4,000원</strong></div>
-          <div><span>마진율 / 마크업</span><strong id="qc-mg-rate">33.3% / 50.0%</strong></div>
-        </div>
-        <p class="qnote">마진율은 판매가 대비, 마크업은 원가 대비 비율입니다. 수수료·배송비까지 넣은 마진은 <a href="/taxcheck-kr/margin.html">셀러 마진 계산기</a>에서 확인하세요.</p>
-      </div>
-    </div>
-    </details>
-  </section>
-
-  <section class="wrap" id="trust" aria-labelledby="trust-h">
-    <div class="sec"><h2 id="trust-h">사이트 정보</h2><span class="more">최종 업데이트 2026-12-14</span></div>
-    <div class="tgrid">
-      <div class="tbox">
-        <h3>운영 주체</h3>
-        <dl>
-          <dt>상호</dt><dd>아뜰리에랩 (Atelier Lab)</dd>
-          <dt>브랜드</dt><dd>Tools Lab · rulecalc.io</dd>
-            <dt>사업자</dt><dd>583-20-02461</dd>
-          <dt>문의</dt><dd><a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a></dd>
-        </dl>
-        <p style="margin-top:8px"><a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/terms.html">이용약관</a></p>
-      </div>
-      <div class="tbox">
-        <h3>데이터 처리</h3>
-        <p><b>입력값·파일은 서버로 전송되지 않습니다.</b> 모든 계산과 사진·PDF 변환은 방문자의 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다.</p>
-        <p>회원가입·로그인·결제 정보를 요구하지 않습니다. 운영 비용은 페이지에 표시되는 광고로 충당합니다.</p>
-      </div>
-      <div class="tbox">
-        <h3>계산 기준</h3>
-        <p>2026년 귀속 세법과 2026년 12월 요율표를 반영했고, 2027년 요율이 확정된 항목은 함께 비교할 수 있습니다.</p>
-        <p>법령·요율이 바뀌면 페이지의 적용 기준일과 계산식을 갱신합니다. 계산 근거와 출처는 각 계산기 화면에 표시합니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap faq" id="faq" aria-labelledby="faq-h">
-    <div class="sec"><h2 id="faq-h">자주 묻는 질문</h2></div>
-
-    <details>
-      <summary>2026년 연말정산 환급금은 어떻게 계산하나요?</summary>
-      <p>총급여에서 근로소득공제와 기본공제를 뺀 과세표준에 세율을 적용해 결정세액을 구하고, 신용카드·월세·연금저축·의료비 같은 세액공제를 빼고 기납부세액과 비교합니다. 낸 세금이 결정세액보다 많으면 차액이 환급금입니다. <a href="/taxcheck-kr/">연말정산 계산기</a>가 같은 순서로 계산합니다.</p>
-    </details>
-
-    <details>
-      <summary>연봉 실수령액에서 4대보험과 세금은 얼마나 빠지나요?</summary>
-      <p>2026년 근로자 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.9448%, 고용보험 0.9%입니다. 여기에 간이세액표 기준 소득세와 그 10%의 지방소득세가 더해집니다. <a href="/taxcheck-kr/annual-salary-net-pay-calculator.html">연봉 실수령액 계산기</a>에서 직접 확인할 수 있습니다.</p>
-    </details>
-
-    <details>
-      <summary>12월에 카드를 얼마나 써야 소득공제가 가장 커지나요?</summary>
-      <p>카드·현금영수증 사용액이 총급여의 25%를 넘어야 하고 기본한도가 남아 있어야 합니다. 문턱까지는 신용카드(15%)로, 넘은 뒤에는 체크카드·현금영수증(30%)으로 채우는 편이 유리합니다. <a href="/taxcheck-kr/yearend-card-golden-ratio.html">12월 카드 황금비율 계산기</a>로 확인하세요.</p>
-    </details>
-
-    <details>
-      <summary>계산 결과를 신고에 그대로 써도 되나요?</summary>
-      <p>참고용 추정치입니다. 실제 환급·납부액은 소득·공제 항목과 연도별 세법에 따라 달라지므로, 신고 전에는 국세청 홈택스나 세무 전문가의 확인을 권합니다.</p>
-    </details>
-  </section>
-
+<section class="block"><div class="wrap">
+<p class="kicker">Also on rulecalc.io</p>
+<p style="margin:0"><a href="/chart-challenge/en/">Chart Arcade 1980s</a> — a free 10-year stock market game, no signup. · <a href="/en/">Privacy tools that never upload your file</a> · <a href="/taxcheck-kr/" hreflang="ko" lang="ko">한국어 계산기 (KR)</a></p>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="f-top"><span class="mark" aria-hidden="true" style="width:24px;height:24px;border-radius:7px;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800">TL</span>Tools Lab</div>
-    <div class="f-links">
-      <a href="/about.html">소개</a>
-      <a href="/contact.html">문의</a>
-      <a href="/terms.html">이용약관</a>
-      <a href="/privacy.html">개인정보처리방침</a>
-      <a href="https://serverdex.io" target="_blank" rel="noopener">Serverdex</a>
-    </div>
-    <p class="f-copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io<br>계산 결과는 참고용이며, 세무·법률 자문을 대신하지 않습니다. 입력값과 파일은 서버로 전송되지 않습니다.</p>
-  </div>
-</footer>
-
-<script>
-(function(){
-  'use strict';
-  var num = function (v) { return Number(String(v).replace(/[^0-9.-]/g, '')) || 0; };
-  var comma = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
-  function bond(input){
-    input.addEventListener('input', function(){
-      var caret = input.selectionStart, before = input.value.slice(0, caret).replace(/[^0-9.-]/g, '').length;
-      var raw = String(input.value).replace(/[^0-9.-]/g, '');
-      var neg = raw.charAt(0) === '-';
-      var digits = raw.replace(/[^0-9]/g, '');
-      if (digits === '') { input.value = neg ? '-' : ''; return; }
-      var out = (neg ? '-' : '') + digits.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      input.value = out;
-      if (document.activeElement === input) {
-        var pos = 0, seen = 0;
-        while (pos < out.length && seen < before) { if (/[0-9]/.test(out[pos])) seen++; pos++; }
-        try { input.setSelectionRange(pos, pos); } catch (e) {}
-      }
-      render();
-    });
-  }
-  var el = function (id) { return document.getElementById(id); };
-
-  function renderWage(){
-    var rate = num(el('qc-rate').value), week = Math.min(168, Math.max(0, num(el('qc-week').value)));
-    var month = rate * week * 52 / 12, year = rate * week * 52;
-    el('qc-wage-month').textContent = comma(month) + '원';
-    el('qc-wage-year').textContent = comma(year) + '원';
-  }
-  function renderPct(){
-    var a = num(el('qc-a').value), b = num(el('qc-b').value), diff = b - a;
-    el('qc-pct-diff').textContent = (diff > 0 ? '+' : '') + comma(diff);
-    if (a === 0) { el('qc-pct-rate').textContent = '—'; return; }
-    var pct = diff / Math.abs(a) * 100;
-    el('qc-pct-rate').textContent = (pct > 0 ? '+' : '') + pct.toFixed(1) + '%';
-  }
-  function renderMargin(){
-    var c = num(el('qc-cost').value), p = num(el('qc-price').value), m = p - c;
-    el('qc-mg-amount').textContent = comma(m) + '원';
-    var rate = p > 0 ? m / p * 100 : null, mark = c > 0 ? m / c * 100 : null;
-    el('qc-mg-rate').textContent = (rate === null ? '—' : rate.toFixed(1) + '%') + ' / ' + (mark === null ? '—' : mark.toFixed(1) + '%');
-  }
-  function render(){ renderWage(); renderPct(); renderMargin(); }
-
-  var qcTabs = [['qc-tab-wage','qc-panel-wage'],['qc-tab-pct','qc-panel-pct'],['qc-tab-margin','qc-panel-margin']];
-  qcTabs.forEach(function(pair){
-    el(pair[0]).addEventListener('click', function(){
-      qcTabs.forEach(function(other){
-        var on = other[0] === pair[0];
-        el(other[0]).classList.toggle('is-on', on);
-        el(other[0]).setAttribute('aria-selected', on ? 'true' : 'false');
-        el(other[1]).hidden = !on;
-      });
-    });
-  });
-  ['qc-rate','qc-week','qc-a','qc-b','qc-cost','qc-price'].forEach(function(id){ bond(el(id)); });
-  render();
-})();
-</script>
-
-<script>
-(function(){
-  'use strict';
-
-  /* ---------- category tabs ---------- */
-  var TABS = ['tax','salary','life','file-tools','invest','global-calc'];
-  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var panels = {};
-  TABS.forEach(function(k){ panels[k] = document.getElementById(k); });
-
-  function activate(key, scroll){
-    if (TABS.indexOf(key) === -1) { return; }
-    tabBtns.forEach(function(b){
-      var on = b.getAttribute('data-tab') === key;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-    });
-    TABS.forEach(function(k){ if (panels[k]) { panels[k].hidden = (k !== key); } });
-    try { history.replaceState(null, '', location.pathname + location.search + '#' + key); } catch (e) {}
-    if (scroll) {
-      var top = document.querySelector('.tabs');
-      if (top) { var y = top.getBoundingClientRect().top + window.pageYOffset - 64; window.scrollTo({ top: y, behavior: 'smooth' }); }
-    }
-  }
-
-  tabBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      activate(b.getAttribute('data-tab'), false);
-      try { if (window.gtag) { window.gtag('event', 'hub_tab', { tab_name: b.getAttribute('data-tab') }); } } catch (e) {}
-    });
-    b.addEventListener('keydown', function(e){
-      var i = TABS.indexOf(b.getAttribute('data-tab'));
-      if (e.key === 'ArrowRight') { e.preventDefault(); activate(TABS[(i + 1) % TABS.length], false); tabBtns[(i + 1) % TABS.length].focus(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); activate(TABS[(i + TABS.length - 1) % TABS.length], false); tabBtns[(i + TABS.length - 1) % TABS.length].focus(); }
-    });
-  });
-
-  document.querySelectorAll('[data-goto-tab]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      activate(a.getAttribute('data-goto-tab'), true);
-    });
-  });
-
-  var hash = (location.hash || '').replace('#', '');
-  if (TABS.indexOf(hash) !== -1) { activate(hash, false); }
-
-  /* ---------- search ---------- */
-  var TOOLS = [
-    {t:'대출이자 계산기', d:'원리금균등·원금균등·만기일시 총이자 비교', u:'/calc-kr/loan-calculator.html', k:'대출이자 대출 이자 원리금균등 원금균등 만기일시 상환 금리 주담대 신용대출 전세'},
-    {t:'예금·적금 이자 계산기', d:'단리·월복리 · 세후 실수령 이자', u:'/calc-kr/deposit-savings-calculator.html', k:'예금 적금 이자 단리 월복리 복리 세후 이자소득세 비과세 세금우대'},
-    {t:'퍼센트 계산기', d:'N%·비율·증감률·할인가 즉시 계산', u:'/calc-kr/percent-calculator.html', k:'퍼센트 프로잴트 할인 할인율 증감률 인상률 비율 계산'},
-    {t:'날짜·디데이 계산기', d:'며칠 남았나 · N일 후 · 두 날짜 사이', u:'/calc-kr/date-dday-calculator.html', k:'날짜 계산기 디데이 d-day 며칠 일수 기념일 두 날짜'},
-    {t:'만나이 계산기', d:'만 나이·연 나이·띠·법적 기준', u:'/calc-kr/korean-age-calculator.html', k:'만나이 만 나이 연 나이 한국나이 띠 생년월일'},
-    {t:'평수 계산기', d:'㎡ ↔ 평 양방향 변환 · 아파트 평형표', u:'/calc-kr/area-converter.html', k:'평수 평 제곱미터 ơ 아파트 평형 전용면적 면적'},
-    {t:'생활 계산기 모음', d:'대출·예금·퍼센트·날짜·만나이·평수', u:'/calc-kr/', k:'생활 계산기 모음 금융'},
-    {t:'연말정산 환급금 계산기', d:'2026년 귀속 · 카드·월세·연금 반영', u:'/taxcheck-kr/', k:'연말정산 환급 환급금 13월의 월급 종합소득세 원천징수 세금'},
-    {t:'연봉 실수령액 계산기', d:'4대보험·소득세 뺀 월 실수령액', u:'/taxcheck-kr/annual-salary-net-pay-calculator.html', k:'연봉 월급 실수령액 4대보험 국민연금 건강보험 급여'},
-    {t:'내 연봉 상위 몇 % (연봉 백분위)', d:'또래·전체와 비교', u:'/taxcheck-kr/salary-percentile.html', k:'연봉 상위 백분위 순위 또래 통계 비교'},
-    {t:'이미지 PDF 변환 · PDF 합치기', d:'사진→A4 PDF, PDF 병합·페이지 정리', u:'/pdf-tools/', k:'pdf 이미지 사진 합치기 병합 페이지 삭제 순서 변환 스캔'},
-    {t:'Images to PDF · Merge PDFs (English)', d:'Photos to A4 PDF, merge and reorder', u:'/pdf-tools/en.html', k:'pdf merge images jpg convert pages reorder'},
-    {t:'사진 용량 줄이기 · 위치정보(EXIF) 삭제', d:'500KB·1MB 맞춤 · GPS 제거', u:'/image-compress/', k:'사진 용량 줄이기 압축 이미지 500kb 1mb exif 위치정보 gps 삭제'},
-    {t:'12월 카드 황금비율 계산기', d:'신용 15%·체크 30%·전통시장 40%', u:'/taxcheck-kr/yearend-card-golden-ratio.html', k:'12월 카드 신용카드 체크카드 소득공제 황금비율'},
-    {t:'퇴직금·실업급여·연차수당 계산기', d:'퇴사·이직 전 정산', u:'/taxcheck-kr/severance-unemployment-calculator.html', k:'퇴직금 실업급여 구직급여 연차수당 퇴사 이직'},
-    {t:'부동산 취득세·양도소득세 계산기', d:'생애최초 감면·장기보유특별공제', u:'/taxcheck-kr/real-estate-tax-calculator.html', k:'부동산 취득세 양도세 양도소득세 중개보수 장기보유특별공제 집'},
-    {t:'상속세·증여세 계산기', d:'배우자공제·혼인공제·10년 합산', u:'/taxcheck-kr/inheritance-gift-tax-calculator.html', k:'상속세 증여세 배우자공제 혼인공제 출산공제 사전증여'},
-    {t:'13월의 월급 · 환급금 지급 시기', d:'환급액과 입금 시점', u:'/taxcheck-kr/yearend-refund-calculator.html', k:'13월의 월급 환급금 지급시기 환급'},
-    {t:'신용카드 소득공제 계산기', d:'25% 문턱과 한도', u:'/taxcheck-kr/card-deduction-calculator.html', k:'신용카드 소득공제 25% 문턱 한도 체크카드'},
-    {t:'의료비 세액공제 계산기', d:'3% 문턱 · 안경 50만원', u:'/taxcheck-kr/medical-expense-deduction.html', k:'의료비 세액공제 안경 콘택트렌즈 실손보험 산후조리원'},
-    {t:'중도입사자 연말정산', d:'전 직장 소득 합산', u:'/taxcheck-kr/midyear-joiner-yearend.html', k:'중도입사 이직 연말정산 전직장 합산'},
-    {t:'총급여 5,000만원 연말정산', d:'구간별 환급액 시뮬레이션', u:'/taxcheck-kr/salary-5000-yearend.html', k:'총급여 5000만원 연말정산 환급'},
-    {t:'월세·카드 공제 계산기', d:'월세 17%·15% 절세액', u:'/taxcheck-kr/yearend-tax-credit-guide.html', k:'월세 세액공제 월세 카드 공제 절세'},
-    {t:'3.3% 프리랜서 환급 계산기', d:'5월 종합소득세', u:'/taxcheck-kr/33-percent-refund-calculator.html', k:'3.3% 프리랜서 사업소득 종합소득세 원천징수'},
-    {t:'경비율 vs 간편장부', d:'프리랜서 장부 판단', u:'/taxcheck-kr/freelancer-bookkeeping-vs-expense-rate.html', k:'경비율 간편장부 장부 프리랜서 세금'},
-    {t:'N잡러 부가세 계산기', d:'간이 vs 일반 과세', u:'/taxcheck-kr/side-job.html', k:'N잡 부가세 간이과세 일반과세 사업자'},
-    {t:'크리에이터 실수령 계산기', d:'애드센스·쿠팡 수익', u:'/taxcheck-kr/creator.html', k:'크리에이터 유튜버 실수령 애드센스 쿠팡 수익'},
-    {t:'셀러 마진 계산기', d:'쿠팡·스마트스토어 수수료', u:'/taxcheck-kr/margin.html', k:'마진 셀러 쿠팡 스마트스토어 수수료 판매'},
-    {t:'연말정산 체크리스트', d:'제출 서류 22개 · 월세·안경·기부금', u:'/taxcheck-kr/checklist-yearend.html', k:'연말정산 서류 체크리스트 제출 월세 안경 기부금 맞벌이 중도입사'},
-    {t:'전월세·입사 계약서 체크리스트', d:'등기부·특약·신분증 마스킹', u:'/taxcheck-kr/checklist-contract.html', k:'계약서 전월세 등기부등본 특약 신분증 근로계약서 보증금'},
-    {t:'연말정산 환급 1분 진단', d:'토해낼 위험 점검', u:'/taxcheck-kr/yearend-risk-check.html', k:'연말정산 진단 토해냄 추가납부 위험 점검'},
-    {t:'신분증·통장사본 가리기 & 워터마크', d:'주민번호·계좌 가리기 · 서버 전송 0%', u:'/redact/', k:'신분증 모자이크 가리기 주민등록번호 통장사본 계좌 워터마크 마스킹 개인정보'},
-    {t:'Redact ID & watermark (English)', d:'Black out ID numbers, add watermark', u:'/redact/en.html', k:'redact id passport watermark mosaic privacy blur'},
-    {t:'Compress photos & strip EXIF (English)', d:'Fit 500KB, remove GPS', u:'/image-compress/en.html', k:'compress image size reduce exif gps remove photo'},
-    {t:'글로벌 도구 모음', d:'해외 계산기·규제 도구 전체', u:'/global.html', k:'글로벌 해외 전세계 global tools'},
-    {t:'Tools Lab English', d:'English hub', u:'/en/', k:'english global tools hub'},
-    {t:'ShortSafe — 쇼츠 세이프존 체커', d:'릴스·틱톡·클립 안전 영역', u:'/shortsafe/', k:'쇼츠 릴스 틱톡 세이프존 클립 쇼핑쇼츠'},
-    {t:'VoiceReady — AI 보이스 대본 점검', d:'나레이션 길이·크레딧', u:'/voiceready/', k:'보이스 나레이션 tts 대본 elevenlabs'},
-    {t:'ThumbCheck — 썸네일 점검', d:'썸네일·이미지 확인', u:'/thumbcheck/', k:'썸네일 이미지 점검'},
-    {t:'QuickCalc — 시급·월급 빠른 계산', d:'시급↔월급·퍼센트·마진', u:'/quickcalc/', k:'시급 월급 퍼센트 마진 빠른 계산'},
-    {t:'차트 아케이드 — 10년 모의투자 챌린지', d:'복리 체험 · 투자 감각 테스트', u:'/chart-challenge/', k:'차트 아케이드 모의투자 타임머신 투자 감각 주식 복리 재테크 시뮬레이터 챌린지'},
-    {t:'복리·수익률 계산기 (CAGR)', d:'10년 뒤 최종 금액·연평균 수익률', u:'/chart-challenge/compound.html', k:'복리 계산기 수익률 cagr 적립식 투자 재테크 원금 납입'},
-    {t:'MicroCalc — 크리에이터 수익 계산', d:'유튜브 RPM·틱톡·Etsy', u:'/microcalc/youtube-rpm-calculator.html', k:'유튜브 수익 rpm 틱톡 etsy pod 크리에이터'},
-    {t:'AI Calc Lab — AI 원가 계산', d:'AI 크레딧·API 비용', u:'/aicalc/', k:'ai 크레딧 api 원가 비용'},
-    {t:'B2B 계산기 모음', d:'급여·오버타임·EOR·규제', u:'/b2b-calc/', k:'b2b 급여 오버타임 eor 규제 글로벌'},
-    {t:'2026 프리랜서 세금 7개국 비교', d:'한국 3.3%·미국 1099·일본', u:'/2026-freelance-tax-index.html', k:'프리랜서 세금 7개국 1099 인보이스 비교'},
-    {t:'오픈 데이터 (2026 글로벌 세율)', d:'JSON·CSV로 내려받기', u:'/data/', k:'데이터 세율 json csv 오픈'},
-    {t:'독일 계산기', d:'Brutto-Netto·Minijob', u:'/de-rechner/', k:'독일 germany brutto netto minijob'},
-    {t:'스페인 계산기', d:'IVA·자영업자', u:'/es-calc/', k:'스페인 spain iva autónomo'},
-    {t:'프랑스 계산기', d:'LMNP·거래세', u:'/fr-calc/', k:'프랑스 france lmnp'},
-    {t:'일본 계산기', d:'후루사토·상속등기', u:'/jp-calc/', k:'일본 japan 후루사토 상속'},
-    {t:'폴란드 KSeF 2.0', d:'전자세금계산서', u:'/pl-ksef/', k:'폴란드 poland ksef 세금계산서'},
-    {t:'EU 무역 CBAM·EUDR', d:'탄소국경·산림규제', u:'/eu-trade-calc/', k:'eu cbam eudr 무역 탄소'},
-    {t:'체코 계산기', d:'DPH·자영업자', u:'/cz-calc/', k:'체코 czech dph'},
-    {t:'세금 계산기 적용 기준 · 출처', d:'법령·요율 근거', u:'/taxcheck-kr/about.html', k:'소개 기준 출처 세금체크 법령 요율'}
-  ];
-
-  var input = document.getElementById('srch-input');
-  var clearBtn = document.getElementById('srch-clear');
-  var res = document.getElementById('srch-res');
-  var status = document.getElementById('srch-status');
-  var hint = document.getElementById('srch-hint');
-  var HINT_DEFAULT = hint ? hint.innerHTML : '';
-  if (!input || !res) { return; }
-
-  var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-  function chosung(str){
-    var out = '';
-    for (var i = 0; i < str.length; i++){
-      var c = str.charCodeAt(i);
-      if (c >= 0xAC00 && c <= 0xD7A3) out += CHO[Math.floor((c - 0xAC00) / 588)];
-      else out += str.charAt(i);
-    }
-    return out;
-  }
-  function norm(str){ return String(str || '').toLowerCase().replace(/[\s·.,()\-_/]+/g, ''); }
-
-  var items = TOOLS.map(function(o){
-    return {
-      t: o.t, d: o.d, u: o.u,
-      hay: norm(o.t + ' ' + o.k + ' ' + o.d),
-      cho: chosung((o.t + ' ' + o.k).replace(/\s+/g, ''))
-    };
-  });
-
-  function track(term, url){
-    try { if (window.gtag) { window.gtag('event', 'hub_search', { search_term: term, target: url, page_location: location.href }); } } catch(e){}
-  }
-
-  function clearDim(){
-    var d = document.querySelectorAll('.dim');
-    for (var i = 0; i < d.length; i++) d[i].classList.remove('dim');
-  }
-
-  function dimPageCards(q){
-    var cards = document.querySelectorAll('.pcard');
-    if (!q){ clearDim(); return; }
-    for (var i = 0; i < cards.length; i++){
-      var el = cards[i];
-      var txt = norm(el.textContent + ' ' + (el.getAttribute('data-keywords') || '') + ' ' + (el.getAttribute('href') || ''));
-      el.classList.toggle('dim', txt.indexOf(q) === -1 && chosung(txt).indexOf(q) === -1);
-    }
-  }
-
-  function render(){
-    var raw = input.value.trim();
-    clearBtn.hidden = raw === '';
-    var q = norm(raw);
-    if (q.length < 1){
-      res.hidden = true; res.innerHTML = '';
-      if (hint) hint.innerHTML = HINT_DEFAULT;
-      clearDim();
-      return;
-    }
-    var isCho = /^[ㄱ-ㅎ]+$/.test(q);
-    var found = items.filter(function(it){
-      if (isCho) return it.cho.indexOf(q) !== -1;
-      return it.hay.indexOf(q) !== -1;
-    }).map(function(it){
-      var titleHit = norm(it.t).indexOf(q);
-      var score = 0;
-      if (!isCho && titleHit === 0) score = 3;
-      else if (!isCho && titleHit > 0) score = 2;
-      else score = 1;
-      if (norm(it.u).indexOf(q) !== -1) score = Math.max(score, 2);
-      return { it: it, score: score };
-    }).sort(function(a, b){
-      if (b.score !== a.score) return b.score - a.score;
-      return a.it.t.length - b.it.t.length;
-    }).slice(0, 8);
-
-    if (!found.length){
-      res.innerHTML = '<li class="srch-none">‘' + raw.replace(/</g, '&lt;') + '’에 맞는 도구가 없습니다.<br>다른 낱말로 찾아보시거나 아래 목록을 둘러보세요.</li>';
-      res.hidden = false;
-      if (hint) hint.innerHTML = '‘' + raw.replace(/</g, '&lt;') + '’ <b>0개</b>';
-      dimPageCards(q);
-      return;
-    }
-    var html = '';
-    for (var i = 0; i < found.length; i++){
-      var it = found[i].it;
-      html += '<li><a href="' + it.u + '" data-u="' + it.u + '"><b>' + it.t + '</b><span>' + it.d + '</span></a></li>';
-    }
-    res.innerHTML = html;
-    res.hidden = false;
-    if (hint) hint.innerHTML = '‘' + raw.replace(/</g, '&lt;') + '’ <b>' + found.length + '개</b>';
-    dimPageCards(q);
-  }
-
-  input.addEventListener('input', render);
-  input.addEventListener('focus', function(){ if (input.value.trim()) render(); });
-  input.addEventListener('keydown', function(e){
-    if (e.key === 'Escape'){ input.value = ''; render(); input.blur(); }
-    if (e.key === 'Enter'){
-      var first = res.querySelector('a');
-      if (first){ track(input.value.trim(), first.getAttribute('data-u')); location.href = first.getAttribute('href'); }
-    }
-  });
-  clearBtn.addEventListener('click', function(){ input.value = ''; render(); input.focus(); });
-  res.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a') : null;
-    if (a) track(input.value.trim(), a.getAttribute('data-u'));
-  });
-  document.addEventListener('click', function(e){
-    if (!e.target.closest || !e.target.closest('.search')){ res.hidden = true; }
-  });
-
-  /* ?q= 로 들어온 경우 검색어를 채워 결과를 바로 보여줍니다 */
-  try {
-    var qs = new URLSearchParams(location.search).get('q');
-    if (qs && qs.trim()) { input.value = qs.trim(); render(); }
-  } catch (e) {}
-})();
-</script>
-<script>
-/* 검색 단축키: / 또는 Ctrl+K(⌘K) → 검색창 포커스 */
-(function(){
-  var input = document.getElementById('srch-input');
-  if (!input) return;
-  var kbd = document.getElementById('srch-kbd');
-  try {
-    var ua = navigator.userAgent || '';
-    var mac = /Mac|iPhone|iPad|iPod/.test(ua);
-    if (kbd) kbd.textContent = mac ? '⌘ K' : 'Ctrl K';
-  } catch (e) {}
-  document.addEventListener('keydown', function(e){
-    if (e.defaultPrevented || e.isComposing) return;
-    var t = e.target;
-    var tag = (t && t.tagName ? t.tagName : '').toLowerCase();
-    var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable);
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) {
-      e.preventDefault();
-      input.focus();
-      if (input.select) input.select();
-      return;
-    }
-    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault();
-      input.focus();
-    }
-  }, true);
-})();
-</script>
-<script src="/bookmark.js" defer></script>
-<script src="https://rulecalc.io/report-share.js" data-lang="ko"></script>
+<footer class="site-foot"><div class="wrap">
+<a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a> <a href="/taxcheck-kr/" hreflang="ko" lang="ko">한국어 (KR)</a> <a href="/global/">Archive</a> <a href="/llms.txt">llms.txt</a>
+<p class="copy">© 2026 아뜰리에랩 (Atelier Lab) · Tools Lab · rulecalc.io · Business registration no. 583-20-02461. Educational estimate only — not tax advice. Numbers stay in your browser; ZIP is checked locally and never sent to a server.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
