@@ -1,0 +1,1864 @@
+{
+ "meta": {
+  "generated": "2026-12-23",
+  "taxYear": 2027,
+  "source": "rulecalc.io US state renewal Phase 2",
+  "note": "status=provisional marks schedules whose 2027 figures were not yet published by the state on 2026-12-23."
+ },
+ "federal": {
+  "year": 2027,
+  "stdDed": {
+   "single": 16600,
+   "mfj": 33200,
+   "hoh": 24925
+  },
+  "addl65": {
+   "single": 2100,
+   "mfj": 1700,
+   "hoh": 2100
+  },
+  "brackets": {
+   "single": [
+    [
+     12800,
+     0.1
+    ],
+    [
+     52025,
+     0.12
+    ],
+    [
+     109125,
+     0.22
+    ],
+    [
+     208325,
+     0.24
+    ],
+    [
+     264550,
+     0.32
+    ],
+    [
+     661375,
+     0.35
+    ],
+    [
+     1000000000000.0,
+     0.37
+    ]
+   ],
+   "mfj": [
+    [
+     25600,
+     0.1
+    ],
+    [
+     104050,
+     0.12
+    ],
+    [
+     218250,
+     0.22
+    ],
+    [
+     416650,
+     0.24
+    ],
+    [
+     529100,
+     0.32
+    ],
+    [
+     793650,
+     0.35
+    ],
+    [
+     1000000000000.0,
+     0.37
+    ]
+   ],
+   "hoh": [
+    [
+     18250,
+     0.1
+    ],
+    [
+     69650,
+     0.12
+    ],
+    [
+     109100,
+     0.22
+    ],
+    [
+     208300,
+     0.24
+    ],
+    [
+     264550,
+     0.32
+    ],
+    [
+     661350,
+     0.35
+    ],
+    [
+     1000000000000.0,
+     0.37
+    ]
+   ]
+  },
+  "ssWageBase": 192300,
+  "ssRate": 0.062,
+  "medicareRate": 0.0145,
+  "addlMedicare": {
+   "single": 200000,
+   "mfj": 250000,
+   "hoh": 200000,
+   "rate": 0.009
+  },
+  "limits": {
+   "k401_2027": 25500,
+   "k401_2026": 24500,
+   "catchup50": 8500,
+   "catchup6063": 11750,
+   "ira_2027": 7500,
+   "iraCatchup": 1100,
+   "hsaSelf": 4500,
+   "hsaFamily": 9000
+  },
+  "ssCola2027": 3.6,
+  "avgRetireeBenefit2027": 2170,
+  "sources": [
+   {
+    "label": "IRS IR-2026-133 — 2027 inflation adjustments (Nov 5, 2026)",
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+   },
+   {
+    "label": "IRS Rev. Proc. 2026-35 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+   },
+   {
+    "label": "IRS IR-2026-136 — 401(k) limit $25,500 for 2027",
+    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+   },
+   {
+    "label": "SSA — 2027 COLA 3.6% (Oct 14, 2026)",
+    "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html"
+   }
+  ],
+  "whatChanged": [
+   {
+    "num": "$16,600",
+    "label": "Standard deduction, single (MFJ $33,200 · HoH $24,925)",
+    "src": "IRS Rev. Proc. 2026-35",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+   },
+   {
+    "num": "$25,500",
+    "label": "401(k) employee deferral limit (+$8,500 catch-up at 50+)",
+    "src": "IRS Notice 2026-66",
+    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+   },
+   {
+    "num": "+3.6%",
+    "label": "Social Security COLA — average retiree benefit $2,170/mo",
+    "src": "SSA 2027 Fact Sheet",
+    "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html"
+   }
+  ]
+ },
+ "states": [
+  {
+   "code": "CA",
+   "name": "California",
+   "slug": "california",
+   "nickname": "The Golden State",
+   "accent": "#B98A1E",
+   "accentTextOk": false,
+   "taxLine": "1%–12.3% + 1% over $1M",
+   "hero": "Nine brackets, a 1% surcharge over $1M, and a 1.4% SDI payroll tax with no wage cap.",
+   "taxAuthority": "California Franchise Tax Board (FTB)",
+   "incomeTax": {
+    "type": "progressive",
+    "rate2026": "1%–12.3% + 1% over $1M",
+    "rate2027": "1%–12.3% + 1% over $1M",
+    "topRate": 13.3,
+    "status": "provisional",
+    "statusNote": "FTB has not yet published the 2027 rate schedule; the 2026 schedule (3.4% inflation-indexed) is used.",
+    "stdDed": {
+     "single": 5900,
+     "mfj": 11800,
+     "hoh": 11800
+    },
+    "brackets": {
+     "single": [
+      [
+       11456,
+       0.01
+      ],
+      [
+       27157,
+       0.02
+      ],
+      [
+       42861,
+       0.04
+      ],
+      [
+       59498,
+       0.06
+      ],
+      [
+       75197,
+       0.08
+      ],
+      [
+       384109,
+       0.093
+      ],
+      [
+       460927,
+       0.103
+      ],
+      [
+       768213,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ],
+     "mfj": [
+      [
+       22912,
+       0.01
+      ],
+      [
+       54314,
+       0.02
+      ],
+      [
+       85722,
+       0.04
+      ],
+      [
+       118996,
+       0.06
+      ],
+      [
+       150394,
+       0.08
+      ],
+      [
+       768218,
+       0.093
+      ],
+      [
+       921854,
+       0.103
+      ],
+      [
+       1536426,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ],
+     "hoh": [
+      [
+       11456,
+       0.01
+      ],
+      [
+       27157,
+       0.02
+      ],
+      [
+       42861,
+       0.04
+      ],
+      [
+       59498,
+       0.06
+      ],
+      [
+       75197,
+       0.08
+      ],
+      [
+       384109,
+       0.093
+      ],
+      [
+       460927,
+       0.103
+      ],
+      [
+       768213,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ]
+    },
+    "surtax": {
+     "threshold": 1000000,
+     "rate": 0.01,
+     "label": "Mental Health Services Tax (1% over $1M)"
+    },
+    "deduct401k": true,
+    "notes": "Brackets are inflation-indexed each fall. MFJ thresholds are double the single schedule. 1% surcharge applies to taxable income over $1M (top 13.3%)."
+   },
+   "payroll": {
+    "sdi": {
+     "rate": 0.014,
+     "cap": null,
+     "label": "SDI",
+     "note": "1.4% in 2027 (was 1.3% in 2026), no wage cap — CA State Controller Payroll Letter #26-016"
+    }
+   },
+   "retirement": {
+    "ss": "Exempt — Social Security is not taxed by California",
+    "pension401k": "Fully taxable — 401(k), IRA and pension income is ordinary income",
+    "ira": "Fully taxable — no age-based exclusion",
+    "note": "Military retirement pay may be excluded up to $20,000 (AGI limits)."
+   },
+   "whatChanged": [
+    {
+     "num": "1.4%",
+     "label": "SDI rate 1.3% → 1.4%, no wage cap (EDD 2027)",
+     "src": "CA State Controller Payroll Letter #26-016",
+     "url": "https://www.sco.ca.gov/Files-PPSD-Letters/Payr/pay26-016.pdf"
+    },
+    {
+     "num": "$75,197",
+     "label": "Where the 9.3% bracket starts (single, 2026 schedule — provisional for 2027)",
+     "src": "FTB 2026 Tax Rate Schedules",
+     "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+    },
+    {
+     "num": "+1%",
+     "label": "Mental Health Services Tax over $1M stays — top rate 13.3%",
+     "src": "FTB — Mental Health Services Tax",
+     "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "label": "FTB — 2026 Tax Rate Schedules (PDF)",
+     "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+    },
+    {
+     "label": "FTB — Social Security and California tax",
+     "url": "https://www.ftb.ca.gov/file/personal/income-types/social-security.html"
+    },
+    {
+     "label": "CA State Controller — Payroll Letter #26-016 (SDI 2027 1.4%)",
+     "url": "https://www.sco.ca.gov/Files-PPSD-Letters/Payr/pay26-016.pdf"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "Progressive, 1% → 12.3% in 9 brackets, plus 1% over $1M (13.3% top)"
+    ],
+    [
+     "Standard deduction (2026 schedule)",
+     "$5,900 single · $11,800 MFJ · $11,800 HoH"
+    ],
+    [
+     "Payroll tax",
+     "SDI 1.4% on wages, no wage cap (2027)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Fully taxable as ordinary income"
+    ],
+    [
+     "Local income taxes",
+     "None"
+    ],
+    [
+     "Tax authority",
+     "California Franchise Tax Board (FTB)"
+    ]
+   ],
+   "zipPrefixes": "900–961",
+   "faq": [
+    [
+     "Does California have a state income tax in 2027?",
+     "Yes. California uses a nine-bracket progressive schedule from 1% to 12.3%, plus a 1% Mental Health Services Tax on taxable income over $1M (top 13.3%). The 2027 schedule was not yet published by the FTB on December 23, 2026, so this calculator uses the 2026 schedule, marked provisional."
+    ],
+    [
+     "How much California income tax is withheld on $85,000 (single)?",
+     "On $85,000 single, California taxable income is $79,100 after the $5,900 standard deduction. The 2026 schedule gives $3,673.86 of state income tax — about 4.32% of gross — plus $1,190.00 of SDI at 1.4%."
+    ],
+    [
+     "Does California tax Social Security?",
+     "No. Social Security benefits are exempt from California income tax (FTB Schedule CA). 401(k), IRA and pension income, however, are fully taxable as ordinary income with no age-based exclusion."
+    ],
+    [
+     "What is the California SDI rate for 2027?",
+     "1.4% of wages with no wage cap, up from 1.3% in 2026 (State Controller Payroll Letter #26-016). Workers pay it on wages up to any amount — it is separate from income tax and shown on the result card."
+    ],
+    [
+     "Why does this page say 'provisional' for California?",
+     "The FTB publishes the inflation-indexed schedule each fall. No 2027 schedule had been posted as of December 23, 2026, so the calculator applies the 2026 thresholds and flags them provisional. When the FTB releases the 2027 schedule, the data file is updated and the tag disappears."
+    ],
+    [
+     "Does the calculator include federal tax and FICA?",
+     "Yes. It computes 2027 federal income tax (IRS Rev. Proc. 2026-35), Social Security at 6.2% up to $192,300, Medicare at 1.45%, the 0.9% additional Medicare over $200,000 (single) / $250,000 (MFJ), California income tax and SDI."
+    ]
+   ]
+  },
+  {
+   "code": "TX",
+   "name": "Texas",
+   "slug": "texas",
+   "nickname": "The Lone Star State",
+   "accent": "#BF5700",
+   "accentTextOk": true,
+   "taxLine": "No State Income Tax",
+   "hero": "No state income tax on wages, 401(k), pensions or Social Security — federal tax and FICA only.",
+   "taxAuthority": "Texas Comptroller of Public Accounts",
+   "incomeTax": {
+    "type": "none",
+    "rate2026": "0%",
+    "rate2027": "0%",
+    "topRate": 0,
+    "status": "final",
+    "statusNote": "Texas does not impose a personal income tax (constitutionally limited).",
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ]
+    },
+    "notes": "State revenue comes from sales tax, property tax and the franchise tax."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt — no state income tax",
+    "pension401k": "Exempt — no state income tax",
+    "ira": "Exempt — no state income tax",
+    "note": "Only federal tax applies to retirement income."
+   },
+   "whatChanged": [
+    {
+     "num": "$0",
+     "label": "Texas state income tax in 2027 — unchanged",
+     "src": "Texas Comptroller",
+     "url": "https://comptroller.texas.gov/taxes/"
+    },
+    {
+     "num": "$2.65M",
+     "label": "Franchise tax no-tax-due threshold (2026 and 2027)",
+     "src": "TX Comptroller — Franchise Tax",
+     "url": "https://comptroller.texas.gov/taxes/franchise/index.php/taxes/"
+    },
+    {
+     "num": "0.75%",
+     "label": "Franchise tax rate (0.375% retail/wholesale)",
+     "src": "TX Comptroller — Franchise Tax",
+     "url": "https://comptroller.texas.gov/taxes/franchise/index.php/taxes/"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Texas Comptroller — Franchise Tax rates and thresholds",
+     "url": "https://comptroller.texas.gov/taxes/franchise/index.php/taxes/"
+    },
+    {
+     "label": "Texas Comptroller — Form 05-915 instructions (PDF)",
+     "url": "https://comptroller.texas.gov/forms/05-915.pdf"
+    },
+    {
+     "label": "Texas Comptroller — Taxes (no personal income tax)",
+     "url": "https://comptroller.texas.gov/taxes/"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "None (0%)"
+    ],
+    [
+     "Standard deduction",
+     "Not applicable — no state income tax"
+    ],
+    [
+     "Payroll tax",
+     "None (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Not taxed (no state income tax)"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Not taxed (no state income tax)"
+    ],
+    [
+     "Business tax",
+     "Franchise tax 0.75% (0.375% retail); no tax due below $2.65M in 2026–2027"
+    ],
+    [
+     "Tax authority",
+     "Texas Comptroller of Public Accounts"
+    ]
+   ],
+   "zipPrefixes": "750–799, 885",
+   "faq": [
+    [
+     "Does Texas have a state income tax in 2027?",
+     "No. Texas has no personal income tax, so wages, 401(k) withdrawals, pensions and Social Security are taxed only by the federal government (and FICA applies to wages)."
+    ],
+    [
+     "How much take-home pay do I get on $85,000 in Texas?",
+     "For a single filer on $85,000, the 2027 federal income tax is $9,589.50 and FICA is $6,502.50 (6.2% Social Security + 1.45% Medicare). With $0 state income tax, take-home is $68,908 a year — $5,742 a month."
+    ],
+    [
+     "What is Texas's standard deduction?",
+     "Texas has no state standard deduction because it has no state income tax. The calculator still applies the 2027 federal standard deduction of $16,600 (single) / $33,200 (MFJ) / $24,925 (HoH)."
+    ],
+    [
+     "Does Texas tax retirement income?",
+     "No. Social Security, pensions, 401(k) and IRA withdrawals are not subject to Texas income tax. Only federal income tax applies."
+    ],
+    [
+     "What changed in Texas taxes for 2027?",
+     "Nothing on personal income tax. For businesses, the franchise tax no-tax-due threshold stays at $2,650,000 for 2026 and 2027, with rates of 0.75% (0.375% for retail and wholesale)."
+    ],
+    [
+     "Does the calculator include property tax or sales tax?",
+     "No. It estimates income tax, FICA and payroll programs only. Texas property tax and the 8.25% combined sales tax are not included."
+    ]
+   ]
+  },
+  {
+   "code": "FL",
+   "name": "Florida",
+   "slug": "florida",
+   "nickname": "The Sunshine State",
+   "accent": "#D9604C",
+   "accentTextOk": true,
+   "taxLine": "No State Income Tax",
+   "hero": "No state income tax on wages or retirement income. Amendment 3 raises the homestead exemption to $150,000 in 2027.",
+   "taxAuthority": "Florida Department of Revenue",
+   "incomeTax": {
+    "type": "none",
+    "rate2026": "0%",
+    "rate2027": "0%",
+    "topRate": 0,
+    "status": "final",
+    "statusNote": "Florida's constitution (Art. VII, §5) prohibits a personal income tax.",
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ]
+    },
+    "notes": "No personal income tax; intangible asset tax repealed."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt — no state income tax",
+    "pension401k": "Exempt — no state income tax",
+    "ira": "Exempt — no state income tax",
+    "note": "Only federal tax applies."
+   },
+   "whatChanged": [
+    {
+     "num": "$0",
+     "label": "Florida state income tax in 2027 — unchanged",
+     "src": "Florida DOR",
+     "url": "https://floridarevenue.com/taxes/Pages/default.aspx"
+    },
+    {
+     "num": "$150,000",
+     "label": "Homestead exemption (non-school) from Jan 1, 2027 — Amendment 3",
+     "src": "FL Division of Elections — Amendment 3",
+     "url": "https://constitutionalinitiatives.dos.fl.gov/Home/InitDetail?account=10&seqnum=110"
+    },
+    {
+     "num": "5%",
+     "label": "Non-homestead assessment cap cut from 10% to 5%",
+     "src": "Miami-Dade Property Appraiser",
+     "url": "https://www.miamidadepa.gov/pa/amendment-3.page"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Florida Division of Elections — Amendment 3 (2026-11-03)",
+     "url": "https://constitutionalinitiatives.dos.fl.gov/Home/InitDetail?account=10&seqnum=110"
+    },
+    {
+     "label": "Miami-Dade Property Appraiser — Amendment 3",
+     "url": "https://www.miamidadepa.gov/pa/amendment-3.page"
+    },
+    {
+     "label": "Florida Department of Revenue — Taxes",
+     "url": "https://floridarevenue.com/taxes/Pages/default.aspx"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "None (0%)"
+    ],
+    [
+     "Standard deduction",
+     "Not applicable — no state income tax"
+    ],
+    [
+     "Payroll tax",
+     "None (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Not taxed (no state income tax)"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Not taxed (no state income tax)"
+    ],
+    [
+     "Property tax change",
+     "Homestead exemption up to $150,000 (non-school) from 2027-01-01"
+    ],
+    [
+     "Tax authority",
+     "Florida Department of Revenue"
+    ]
+   ],
+   "zipPrefixes": "320–349",
+   "faq": [
+    [
+     "Does Florida have a state income tax in 2027?",
+     "No. Florida's constitution bars a personal income tax, so wages and retirement income face federal tax only (plus FICA on wages)."
+    ],
+    [
+     "What is Florida's take-home pay on $85,000 (single)?",
+     "$68,908 a year ($5,742 a month) — $9,589.50 federal income tax and $6,502.50 FICA, with $0 state income tax using the 2027 federal brackets."
+    ],
+    [
+     "Does Florida tax Social Security or pensions?",
+     "No. Social Security, pensions, 401(k) and IRA withdrawals are not subject to Florida income tax."
+    ],
+    [
+     "What is Amendment 3 and does it change income tax?",
+     "Amendment 3, approved November 3, 2026, raises the homestead property tax exemption for non-school taxes to as much as $150,000 starting January 1, 2027 (up from about $51,411), and cuts the non-homestead assessment cap from 10% to 5%. It does not change income tax, which stays at zero."
+    ],
+    [
+     "Does the calculator include property tax savings?",
+     "No. It estimates income tax, FICA and payroll programs only. The Amendment 3 homestead exemption affects property tax bills, not take-home pay."
+    ],
+    [
+     "What changed in Florida taxes for 2027?",
+     "No income tax change. From January 1, 2027 the non-school homestead exemption rises to up to $150,000, rising to $250,000 in 2028 and indexed after that; the non-homestead assessment cap drops to 5%."
+    ]
+   ]
+  },
+  {
+   "code": "NY",
+   "name": "New York",
+   "slug": "new-york",
+   "nickname": "The Empire State",
+   "accent": "#1F3A5F",
+   "accentTextOk": true,
+   "taxLine": "3.8%–10.9%",
+   "hero": "Nine brackets with the lowest five cut by 0.1 point for 2027; Social Security is exempt and $20,000 of retirement income is excluded at 59½+.",
+   "taxAuthority": "New York State Department of Taxation and Finance",
+   "incomeTax": {
+    "type": "progressive",
+    "rate2026": "3.9%–10.9%",
+    "rate2027": "3.8%–10.9%",
+    "topRate": 10.9,
+    "status": "provisional",
+    "statusNote": "2027 rates follow the FY2026 budget middle-class tax cut (Tax Law §601); confirm with the 2027 IT-201 instructions when posted.",
+    "stdDed": {
+     "single": 8000,
+     "mfj": 16050,
+     "hoh": 11200
+    },
+    "brackets": {
+     "single": [
+      [
+       8500,
+       0.038
+      ],
+      [
+       11700,
+       0.043
+      ],
+      [
+       13900,
+       0.0505
+      ],
+      [
+       80650,
+       0.053
+      ],
+      [
+       215400,
+       0.058
+      ],
+      [
+       1077550,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ],
+     "mfj": [
+      [
+       17150,
+       0.038
+      ],
+      [
+       23600,
+       0.043
+      ],
+      [
+       27900,
+       0.0505
+      ],
+      [
+       161550,
+       0.053
+      ],
+      [
+       323200,
+       0.058
+      ],
+      [
+       2155350,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ],
+     "hoh": [
+      [
+       12800,
+       0.038
+      ],
+      [
+       17650,
+       0.043
+      ],
+      [
+       20900,
+       0.0505
+      ],
+      [
+       107650,
+       0.053
+      ],
+      [
+       269300,
+       0.058
+      ],
+      [
+       1616450,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "notes": "2027: the five lowest rates fall 0.1 point to 3.8 / 4.3 / 5.05 / 5.3 / 5.8%. Rates of 6.85% and up are unchanged. High earners ($100k+) are subject to a recapture that phases out the benefit of the lower brackets. NYC and Yonkers local taxes are not included."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt — Social Security benefits are fully excluded",
+    "pension401k": "Private pension, 401(k) and IRA: up to $20,000 per person excluded at age 59½+ (2027); NY State, local and federal pensions fully excluded",
+    "ira": "Up to $20,000 excluded at 59½+",
+    "note": "Public pensions are fully excluded; private retirement income gets the $20,000 exclusion."
+   },
+   "whatChanged": [
+    {
+     "num": "3.8%",
+     "label": "Lowest rate 3.9% → 3.8% (2027 budget cut)",
+     "src": "NY Governor FY2026 budget",
+     "url": "https://www.governor.ny.gov/news/money-your-pockets-governor-hochul-signs-new-legislation-cut-taxes-middle-class-new-yorkers"
+    },
+    {
+     "num": "−0.1pt",
+     "label": "Each of the five lowest brackets cut by 0.1 point",
+     "src": "NY Tax Law §601",
+     "url": "https://www.tax.ny.gov/pit/file/information_for_seniors.htm"
+    },
+    {
+     "num": "$20,000",
+     "label": "Retirement income exclusion per person at 59½+ — unchanged",
+     "src": "NY Tax Dept — Retired persons",
+     "url": "https://www.tax.ny.gov/pit/file/information_for_seniors.htm"
+    }
+   ],
+   "sources": [
+    {
+     "label": "NY Tax Dept — Information for retired persons (2026-12-01)",
+     "url": "https://www.tax.ny.gov/pit/file/information_for_seniors.htm"
+    },
+    {
+     "label": "NY 2026 Form IT-201-I (instructions)",
+     "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm"
+    },
+    {
+     "label": "Governor FY2026 budget — middle-class tax cut (2025-05-09)",
+     "url": "https://www.governor.ny.gov/news/money-your-pockets-governor-hochul-signs-new-legislation-cut-taxes-middle-class-new-yorkers"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "3.8% → 10.9% in 9 brackets (five lowest rates cut 0.1pt)"
+    ],
+    [
+     "Standard deduction",
+     "$8,000 single · $16,050 MFJ · $11,200 HoH"
+    ],
+    [
+     "Payroll tax",
+     "None state-wide (NYC/Yonkers handled on the return)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Private: up to $20,000/person excluded at 59½+ · public pensions fully excluded"
+    ],
+    [
+     "Local income taxes",
+     "NYC and Yonkers resident taxes not included"
+    ],
+    [
+     "Tax authority",
+     "NY State Department of Taxation and Finance"
+    ]
+   ],
+   "zipPrefixes": "100–149, 005",
+   "faq": [
+    [
+     "What are the New York 2027 income tax rates?",
+     "Nine brackets from 3.8% to 10.9%. For 2027 the five lowest rates each drop 0.1 point: 3.8%, 4.3%, 5.05%, 5.3% and 5.8%; 6.85% and above are unchanged. The change comes from the FY2026 budget middle-class tax cut, so treat the 2027 table as provisional until the IT-201 instructions post."
+    ],
+    [
+     "How much New York income tax on $85,000 (single)?",
+     "Taxable income is $77,000 after the $8,000 standard deduction. The 2027 brackets give $3,916.00 of NY State income tax — about $85 less than under the 2026 rates. High earners ($100k+) face a recapture that reduces the benefit of the lower brackets."
+    ],
+    [
+     "Does New York tax Social Security?",
+     "No. Social Security benefits are fully excluded from New York income tax. New York State, local and federal pensions are also fully excluded."
+    ],
+    [
+     "How does New York tax 401(k) and IRA withdrawals?",
+     "Private pension, 401(k) and IRA income is excluded up to $20,000 per person each year once you are 59½ or older (2027). Amounts above $20,000 are taxable at ordinary rates."
+    ],
+    [
+     "Does the calculator include NYC or Yonkers tax?",
+     "No. Only NY State income tax is computed. NYC residents pay an additional city tax of roughly 3.078%–3.876% and Yonkers adds a surcharge; add them separately if you live there."
+    ],
+    [
+     "Why does New York show 'provisional'?",
+     "The 2027 rate cut is set in Tax Law §601 under the FY2026 budget, but the Department of Taxation and Finance had not posted 2027 IT-201 guidance on December 23, 2026. The table is updated when the official schedule is published."
+    ]
+   ]
+  },
+  {
+   "code": "WA",
+   "name": "Washington",
+   "slug": "washington",
+   "nickname": "The Evergreen State",
+   "accent": "#2F5D50",
+   "accentTextOk": true,
+   "taxLine": "No tax on wages",
+   "hero": "No income tax on wages or retirement income — but workers pay WA Cares 0.58% and Paid Leave 0.8484% on wages.",
+   "taxAuthority": "Washington State Department of Revenue",
+   "incomeTax": {
+    "type": "none",
+    "rate2026": "0% on wages · 7% capital gains over $290,000",
+    "rate2027": "0% on wages · 7% capital gains over $290,000",
+    "topRate": 0,
+    "status": "provisional",
+    "statusNote": "Capital-gains deduction $290,000 is the 2026 DOR table; 2027 amount not yet posted (DOR publishes each October).",
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0
+      ]
+     ]
+    },
+    "notes": "No tax on wages, salaries, 401(k), IRA, pensions or Social Security. A 7% excise tax applies to long-term capital gains above the standard deduction ($290,000 in 2026). Retirement account transactions are exempt."
+   },
+   "payroll": {
+    "waCares": {
+     "rate": 0.0058,
+     "wageCap": null,
+     "label": "WA Cares",
+     "note": "0.58% of wages, no wage cap (2027 wage base $37,705 used for benefits)"
+    },
+    "paidLeave": {
+     "rate": 0.008484,
+     "cap": 192300,
+     "label": "WA Paid Leave",
+     "note": "Total premium 0.92% → 1.20%; employee share 70.7% = 0.8484% up to the SS wage base $192,300"
+    }
+   },
+   "retirement": {
+    "ss": "Exempt — no state income tax",
+    "pension401k": "Exempt — no state income tax (retirement accounts also exempt from the capital-gains tax)",
+    "ira": "Exempt",
+    "note": "Only federal tax applies."
+   },
+   "whatChanged": [
+    {
+     "num": "$290,000",
+     "label": "Capital-gains standard deduction (2026 DOR table; 2027 not yet posted)",
+     "src": "WA DOR — Capital gains tax",
+     "url": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+    },
+    {
+     "num": "0.58%",
+     "label": "WA Cares premium on wages — unchanged for 2027",
+     "src": "WA Cares Fund FAQ",
+     "url": "https://wacaresfund.wa.gov/toolkit/faq"
+    },
+    {
+     "num": "0.8484%",
+     "label": "Employee Paid Leave share — total premium rises 0.92% → 1.20%",
+     "src": "WA Paid Leave",
+     "url": "https://paidleave.wa.gov/"
+    }
+   ],
+   "sources": [
+    {
+     "label": "WA DOR — Capital gains tax (updated amounts)",
+     "url": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+    },
+    {
+     "label": "WA Cares Fund — FAQ",
+     "url": "https://wacaresfund.wa.gov/toolkit/faq"
+    },
+    {
+     "label": "WA Paid Leave",
+     "url": "https://paidleave.wa.gov/"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "None on wages or retirement income; 7% capital-gains excise above $290,000"
+    ],
+    [
+     "Standard deduction",
+     "Not applicable to wages; $290,000 capital-gains deduction (2026 table)"
+    ],
+    [
+     "Payroll tax",
+     "WA Cares 0.58% of wages · Paid Leave employee 0.8484% up to $192,300"
+    ],
+    [
+     "Social Security",
+     "Not taxed (no state income tax)"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Not taxed (no state income tax)"
+    ],
+    [
+     "Future change",
+     "ESSB 6346 — 9.9% on income over $1M from 2028-01-01 (not shown in 2027 results)"
+    ],
+    [
+     "Tax authority",
+     "Washington State Department of Revenue"
+    ]
+   ],
+   "zipPrefixes": "980–994",
+   "faq": [
+    [
+     "Does Washington have a state income tax in 2027?",
+     "No tax on wages, salaries, 401(k), IRA, pension or Social Security income. Washington does levy a 7% excise tax on long-term capital gains above the standard deduction ($290,000 in the 2026 DOR table; the 2027 amount had not been posted on December 23, 2026)."
+    ],
+    [
+     "What payroll taxes come out of a Washington paycheck?",
+     "Besides federal tax and FICA, workers pay WA Cares at 0.58% of wages (no cap) and the employee share of Paid Leave at 0.8484% of wages up to $192,300. On $85,000 that is $493.00 + $721.14 = $1,214.14."
+    ],
+    [
+     "What is the take-home on $85,000 in Washington (single)?",
+     "$67,693.86 a year ($5,641 a month): $9,589.50 federal income tax, $6,502.50 FICA, and $1,214.14 for WA Cares and Paid Leave."
+    ],
+    [
+     "Will Washington have an income tax in 2028?",
+     "ESSB 6346, signed March 30, 2026, adds a 9.9% tax on income over $1M starting January 1, 2028, with a standard deduction of $1M. It faces legal challenges and a possible referendum, and it is not applied to 2027 results."
+    ],
+    [
+     "Does Washington tax retirement income?",
+     "No. Social Security, pensions, 401(k) and IRA withdrawals are not taxed, and retirement account transactions are exempt from the capital-gains tax."
+    ],
+    [
+     "Why does Washington show 'provisional'?",
+     "The 2027 capital-gains deduction is not yet in the DOR table, so the page uses the 2026 official amount ($290,000) and tags it provisional."
+    ]
+   ]
+  },
+  {
+   "code": "IL",
+   "name": "Illinois",
+   "slug": "illinois",
+   "nickname": "The Prairie State",
+   "accent": "#566B3D",
+   "accentTextOk": true,
+   "taxLine": "4.95% flat",
+   "hero": "A 4.95% flat rate with no standard deduction — and retirement income (401(k), IRA, pensions) is fully exempt.",
+   "taxAuthority": "Illinois Department of Revenue",
+   "incomeTax": {
+    "type": "flat",
+    "rate2026": "4.95%",
+    "rate2027": "4.95%",
+    "topRate": 4.95,
+    "status": "final",
+    "statusNote": "35 ILCS 5/201 sets a 4.95% flat rate indefinitely.",
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "exemption": {
+     "single": 3025,
+     "mfj": 6050,
+     "hoh": 3025
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0.0495
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0.0495
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0.0495
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "notes": "No standard deduction. Personal exemption $3,025 per person for 2027 (IDOR 2026-12-18); exemption phases out at $250k (single) / $500k (joint) AGI."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt",
+    "pension401k": "Fully exempt — 401(k), IRA and pension income is not taxed by Illinois (IDOR Pub 120), including early withdrawals and Roth conversions",
+    "ira": "Exempt",
+    "note": "One of the most retirement-friendly states for 401(k) and IRA income."
+   },
+   "whatChanged": [
+    {
+     "num": "4.95%",
+     "label": "Flat income tax rate — unchanged for 2027",
+     "src": "IL DOR — Income Tax Rates",
+     "url": "https://tax.illinois.gov/research/taxrates/income.html"
+    },
+    {
+     "num": "$3,025",
+     "label": "Personal exemption rises from $2,925 to $3,025 (2027 withholding)",
+     "src": "IL DOR FY 2027-01 Bulletin",
+     "url": "https://tax.illinois.gov/research/publications/bulletins.html"
+    },
+    {
+     "num": "$0",
+     "label": "Illinois tax on 401(k), IRA and pension income — unchanged",
+     "src": "IL DOR Pub 120 Retirement Income",
+     "url": "https://tax.illinois.gov/research/publications/pubs/retirement-income.html"
+    }
+   ],
+   "sources": [
+    {
+     "label": "IL DOR — Income Tax Rates",
+     "url": "https://tax.illinois.gov/research/taxrates/income.html"
+    },
+    {
+     "label": "IL DOR — Pub 120 Retirement Income",
+     "url": "https://tax.illinois.gov/research/publications/pubs/retirement-income.html"
+    },
+    {
+     "label": "IL DOR — FY 2027-01 Bulletin",
+     "url": "https://tax.illinois.gov/research/publications/bulletins.html"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "4.95% flat"
+    ],
+    [
+     "Standard deduction",
+     "None (personal exemption $3,025 per person instead)"
+    ],
+    [
+     "Payroll tax",
+     "None for employees (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Fully exempt from Illinois income tax"
+    ],
+    [
+     "Local income taxes",
+     "None"
+    ],
+    [
+     "Tax authority",
+     "Illinois Department of Revenue"
+    ]
+   ],
+   "zipPrefixes": "600–629",
+   "faq": [
+    [
+     "What is the Illinois income tax rate for 2027?",
+     "4.95% flat, unchanged (35 ILCS 5/201). Illinois has no standard deduction; instead it allows a personal exemption of $3,025 per person for 2027, up from $2,925."
+    ],
+    [
+     "How much Illinois income tax on $85,000 (single)?",
+     "$85,000 minus the $3,025 personal exemption is $81,975, taxed at 4.95% = $4,057.76. That is on top of $9,589.50 federal income tax and $6,502.50 FICA, for take-home of $64,850.24."
+    ],
+    [
+     "Does Illinois tax retirement income?",
+     "No. Social Security, pensions, 401(k) and IRA withdrawals are fully exempt from Illinois income tax (IDOR Pub 120), including early withdrawals and Roth conversions. That makes Illinois a strong state for Roth conversion ladders."
+    ],
+    [
+     "Does Illinois allow 401(k) deductions?",
+     "Yes. Pre-tax 401(k) contributions reduce Illinois taxable income as they do federally. Illinois has no separate deduction cap beyond the federal limit ($25,500 in 2027)."
+    ],
+    [
+     "What changed in Illinois taxes for 2027?",
+     "The rate stays 4.95%. The personal exemption rises to $3,025 for 2027 withholding (IDOR, December 18, 2026). Qualified small business stock gains and the partnership PTE methodology were also addressed in recent legislation."
+    ],
+    [
+     "Does the calculator include local taxes?",
+     "Illinois has no local income taxes. The calculator covers federal income tax, FICA and the 4.95% Illinois income tax after the personal exemption."
+    ]
+   ]
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania",
+   "slug": "pennsylvania",
+   "nickname": "The Keystone State",
+   "accent": "#1E4D6B",
+   "accentTextOk": true,
+   "taxLine": "3.07% flat",
+   "hero": "A 3.07% flat tax on gross pay with no standard deduction — and retirement income is exempt once you meet the age rules.",
+   "taxAuthority": "Pennsylvania Department of Revenue",
+   "incomeTax": {
+    "type": "flat",
+    "rate2026": "3.07%",
+    "rate2027": "3.07%",
+    "topRate": 3.07,
+    "status": "final",
+    "statusNote": "No 2027 change announced; 3.07% flat since 2004.",
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0.0307
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0.0307
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0.0307
+      ]
+     ]
+    },
+    "deduct401k": false,
+    "localInput": true,
+    "notes": "3.07% on eight classes of income. No standard deduction, no personal exemption, and 401(k) deferrals are not deductible for PA. Local Earned Income Tax is 0.5%–1% in most places (Philadelphia 3.75%)."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt",
+    "pension401k": "Exempt once retirement requirements are met — employer pensions after retirement, 401(k) after retirement, IRA at 59½+",
+    "ira": "Exempt at 59½+",
+    "note": "Early distributions (above contributions) can be taxable."
+   },
+   "whatChanged": [
+    {
+     "num": "3.07%",
+     "label": "Flat rate — unchanged for 2027",
+     "src": "PA DOR — Personal Income Tax",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-581.pdf"
+    },
+    {
+     "num": "$0",
+     "label": "Standard deduction — Pennsylvania has none",
+     "src": "PA DOR — REV-581",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-581.pdf"
+    },
+    {
+     "num": "4.5%",
+     "label": "Inheritance tax on transfers to direct descendants (reference)",
+     "src": "PA DOR — REV-581",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-581.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "label": "PA DOR — REV-581 Personal Income Tax FAQ (PDF)",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-581.pdf"
+    },
+    {
+     "label": "PA DOR — Personal Income Tax",
+     "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
+    },
+    {
+     "label": "PA DOR — Forms and publications",
+     "url": "https://www.pa.gov/agencies/revenue/resources/forms-and-publications.html"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "3.07% flat"
+    ],
+    [
+     "Standard deduction",
+     "None"
+    ],
+    [
+     "Payroll tax",
+     "None for employees (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Exempt at retirement / 59½+ (early distributions may be taxable)"
+    ],
+    [
+     "Local income tax",
+     "Optional: Earned Income Tax 0.5%–1% (Philadelphia 3.75%)"
+    ],
+    [
+     "Tax authority",
+     "Pennsylvania Department of Revenue"
+    ]
+   ],
+   "zipPrefixes": "150–196",
+   "faq": [
+    [
+     "What is the Pennsylvania income tax rate for 2027?",
+     "3.07% flat, with no announced change for 2027. Pennsylvania taxes gross compensation directly — there is no standard deduction, and 401(k) deferrals are not deductible for state purposes."
+    ],
+    [
+     "How much Pennsylvania income tax on $85,000?",
+     "$85,000 × 3.07% = $2,609.50. That is added to federal income tax and FICA; if you also pay a 1% local Earned Income Tax, add $850.00."
+    ],
+    [
+     "Does Pennsylvania tax retirement income?",
+     "Social Security is exempt. Employer pensions are exempt once you meet the retirement requirements, IRAs are exempt at 59½+, and 401(k) distributions are exempt after retirement. Early distributions above your contributions may be taxable."
+    ],
+    [
+     "Does Pennsylvania allow a 401(k) deduction?",
+     "No. PA personal income tax starts from gross compensation, so pre-tax 401(k) contributions are still taxed at 3.07%. Enter them in the calculator and you will see the state tax does not change."
+    ],
+    [
+     "How does the local Earned Income Tax work?",
+     "Most municipalities and school districts levy 0.5%–1% on earned income (Philadelphia 3.75%). Enter your rate in the 'Local earned income tax %' field to include it; the default is 0%."
+    ],
+    [
+     "What changed in Pennsylvania taxes for 2027?",
+     "No rate or base change was announced. The 3.07% rate, the absence of a standard deduction, and the retirement-income exclusion remain as before. Inheritance tax to direct descendants is 4.5%."
+    ]
+   ]
+  },
+  {
+   "code": "OH",
+   "name": "Ohio",
+   "slug": "ohio",
+   "nickname": "The Buckeye State",
+   "accent": "#7A3E2A",
+   "accentTextOk": true,
+   "taxLine": "0% to $26,050 · 2.75%",
+   "hero": "Zero tax on the first $26,050, then a flat 2.75% — plus a retirement-income credit of up to $200 for lower incomes.",
+   "taxAuthority": "Ohio Department of Taxation",
+   "incomeTax": {
+    "type": "flat-oh",
+    "rate2026": "0% ≤ $26,050, then 2.75%",
+    "rate2027": "0% ≤ $26,050, then 2.75%",
+    "topRate": 2.75,
+    "status": "final",
+    "statusNote": "R.C. 5747.02 (HB 96): 2026 and thereafter. The $26,050 threshold is frozen for 2026–2027 (indexing resumes in August 2027).",
+    "zeroUpTo": 26050,
+    "base": 332,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       26050,
+       0
+      ],
+      [
+       1000000000000.0,
+       0.0275
+      ]
+     ],
+     "mfj": [
+      [
+       26050,
+       0
+      ],
+      [
+       1000000000000.0,
+       0.0275
+      ]
+     ],
+     "hoh": [
+      [
+       26050,
+       0
+      ],
+      [
+       1000000000000.0,
+       0.0275
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "localInput": true,
+    "notes": "Ohio starts from federal AGI (so pre-tax 401(k) reduces Ohio taxable income). Tax = $332 + 2.75% of income over $26,050. School district income tax (0.25%–1.5%) and municipal tax are separate; add a school district rate in the optional field. Business income over $250,000 is taxed at 3%."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt (federal tax applies)",
+    "pension401k": "Taxable — private pensions, 401(k) and IRA income is taxed, with a retirement-income credit up to $200 (MAGI under $100k) and a $50 senior credit at 65+",
+    "ira": "Taxable",
+    "note": "Military and railroad retirement pay are exempt."
+   },
+   "whatChanged": [
+    {
+     "num": "$26,050",
+     "label": "Zero-tax threshold — frozen for 2026 and 2027",
+     "src": "R.C. 5747.02",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+    },
+    {
+     "num": "2.75%",
+     "label": "Flat rate above $26,050 (with $332 base) — unchanged",
+     "src": "Ohio Tax — What's New",
+     "url": "https://tax.ohio.gov/individual/who-must-file/whats-new"
+    },
+    {
+     "num": "$200",
+     "label": "Retirement-income credit max (MAGI under $100,000); $50 senior credit at 65+",
+     "src": "Ohio Tax — Senior citizens",
+     "url": "https://tax.ohio.gov/individual/file-now/senior-citizens-and-ohio-income-tax"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Ohio Tax — What's New",
+     "url": "https://tax.ohio.gov/individual/who-must-file/whats-new"
+    },
+    {
+     "label": "R.C. 5747.02 (Ohio Revised Code)",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+    },
+    {
+     "label": "Ohio Tax — Senior Citizens and Ohio Income Tax",
+     "url": "https://tax.ohio.gov/individual/file-now/senior-citizens-and-ohio-income-tax"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "0% up to $26,050; then $332 + 2.75% of the excess"
+    ],
+    [
+     "Standard deduction",
+     "None (Ohio starts from federal AGI)"
+    ],
+    [
+     "Payroll tax",
+     "None for employees (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Taxable, with a retirement-income credit up to $200"
+    ],
+    [
+     "Local income tax",
+     "Optional: school district 0.25%–1.5% (enter your rate)"
+    ],
+    [
+     "Tax authority",
+     "Ohio Department of Taxation"
+    ]
+   ],
+   "zipPrefixes": "430–459",
+   "faq": [
+    [
+     "What is the Ohio income tax for 2027?",
+     "Income up to $26,050 is taxed at 0%. Above that, tax is $332 plus 2.75% of the excess over $26,050 (R.C. 5747.02, '2026 and thereafter'). The threshold is frozen for 2026–2027."
+    ],
+    [
+     "How much Ohio income tax on $85,000?",
+     "$332 + 2.75% × ($85,000 − $26,050) = $332 + $1,621.13 = $1,953.13 for 2027. Ohio starts from federal AGI, so a pre-tax 401(k) contribution reduces this amount."
+    ],
+    [
+     "Does Ohio tax Social Security and retirement income?",
+     "Social Security is exempt. Private pensions, 401(k) and IRA income are taxable, but households with MAGI under $100,000 can claim a retirement-income credit of up to $200, and taxpayers 65+ get a $50 senior credit."
+    ],
+    [
+     "What is the Ohio school district income tax?",
+     "Some school districts levy 0.25%–1.5% on traditional tax base, which includes retirement income. Enter your rate in the optional field to include it; municipal income tax is separate and not included."
+    ],
+    [
+     "Why is the Ohio tax on $85,000 not simply 2.75% of $85,000?",
+     "Because the first $26,050 is taxed at 0% and the $332 base applies to income above it. Multiplying $85,000 by 2.75% would overstate the tax by about $384."
+    ],
+    [
+     "What changed in Ohio taxes for 2027?",
+     "No rate change: the 0% threshold stays at $26,050 and the flat rate at 2.75%. Starting in 2027, taxpayers may ask withholding on private pension income, and the retirement-income credit up to $200 remains."
+    ]
+   ]
+  },
+  {
+   "code": "GA",
+   "name": "Georgia",
+   "slug": "georgia",
+   "nickname": "The Peach State",
+   "accent": "#D98E73",
+   "accentTextOk": false,
+   "taxLine": "4.99% flat",
+   "hero": "A 4.99% flat rate after a $15,000 standard deduction — and retirees 65+ can exclude up to $70,000 of retirement income in 2027.",
+   "taxAuthority": "Georgia Department of Revenue",
+   "incomeTax": {
+    "type": "flat",
+    "rate2026": "4.99%",
+    "rate2027": "4.99%",
+    "topRate": 4.99,
+    "status": "provisional",
+    "statusNote": "2027 stays at 4.99% unless three revenue tests are met by December 1, which would cut it to 4.865% (HB 463).",
+    "stdDed": {
+     "single": 15000,
+     "mfj": 30000,
+     "hoh": 15000
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0.0499
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0.0499
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0.0499
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "notes": "Flat 4.99% (HB 463, signed May 11, 2026). Standard deduction $15,000 single / $30,000 MFJ. If revenue tests are met the 2027 rate would drop to 4.865% with standard deduction $15,375 / $30,750."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt",
+    "pension401k": "65+: retirement income exclusion rises to $70,000 in 2027; $35,000 for other eligible taxpayers. Overtime and tips exempt through 2028",
+    "ira": "Same $70,000 65+ exclusion",
+    "note": "Retirement exclusion applies to pension, 401(k) and IRA income."
+   },
+   "whatChanged": [
+    {
+     "num": "$70,000",
+     "label": "Retirement income exclusion for 65+ ($65,000 → $70,000, no conditions)",
+     "src": "GA HB 463",
+     "url": "https://www.legis.ga.gov/api/legislation/document/20252026/249080"
+    },
+    {
+     "num": "$15,000",
+     "label": "Standard deduction single ($30,000 MFJ) — $15,375/$30,750 if revenue tests are met",
+     "src": "GA DOR — Important Tax Updates",
+     "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+    },
+    {
+     "num": "4.99%",
+     "label": "Flat rate — drops to 4.865% only if three revenue triggers are met",
+     "src": "Governor's press release (2026-05-11)",
+     "url": "https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Georgia Governor — press release (2026-05-11)",
+     "url": "https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth"
+    },
+    {
+     "label": "Georgia HB 463 (PDF)",
+     "url": "https://www.legis.ga.gov/api/legislation/document/20252026/249080"
+    },
+    {
+     "label": "GA DOR — Important Tax Updates",
+     "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "4.99% flat (4.865% if three revenue tests are met)"
+    ],
+    [
+     "Standard deduction",
+     "$15,000 single · $30,000 MFJ · $15,000 HoH"
+    ],
+    [
+     "Payroll tax",
+     "None for employees (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "65+ exclusion $70,000 (2027); $35,000 other eligible filers"
+    ],
+    [
+     "Local income taxes",
+     "None"
+    ],
+    [
+     "Tax authority",
+     "Georgia Department of Revenue"
+    ]
+   ],
+   "zipPrefixes": "300–319, 398–399",
+   "faq": [
+    [
+     "What is the Georgia income tax rate for 2027?",
+     "The baseline is a flat 4.99% (HB 463), with a standard deduction of $15,000 (single) or $30,000 (MFJ). If three revenue tests set by the law are met, the rate falls to 4.865% and the deduction rises to $15,375 / $30,750 — the DOR had not announced this by December 23, 2026, so the page uses 4.99% and tags it provisional."
+    ],
+    [
+     "How much Georgia income tax on $85,000 (single)?",
+     "($85,000 − $15,000) × 4.99% = $3,493.00. With $9,589.50 federal income tax and $6,502.50 FICA, take-home is $65,415.00."
+    ],
+    [
+     "How does Georgia's $70,000 retirement exclusion work?",
+     "For 2027, taxpayers 65 and older can exclude up to $70,000 of retirement income (pensions, 401(k), IRA) — up from $65,000 and with no strings attached. Other eligible taxpayers get $35,000. That is why an $80,000 pension for a 65+ retiree is taxed on only $10,000."
+    ],
+    [
+     "Does Georgia tax Social Security?",
+     "No. Social Security benefits are exempt from Georgia income tax."
+    ],
+    [
+     "What about overtime and tips in Georgia?",
+     "HB 463 exempts overtime pay and tips from Georgia income tax through the end of 2028. Those amounts are not separated in this take-home estimate."
+    ],
+    [
+     "Does Georgia have local income taxes?",
+     "No. Georgia has no local income taxes, so the calculator covers federal income tax, FICA and the 4.99% state tax (after the standard deduction and any taxable 401(k) deferrals)."
+    ]
+   ]
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina",
+   "slug": "north-carolina",
+   "nickname": "The Tar Heel State",
+   "accent": "#3F6F8F",
+   "accentTextOk": true,
+   "taxLine": "3.49% flat",
+   "hero": "The 3.49% flat rate takes effect in 2027 (down from 3.99%) — but private retirement income is taxed while Social Security and Bailey pensions are not.",
+   "taxAuthority": "North Carolina Department of Revenue",
+   "incomeTax": {
+    "type": "flat",
+    "rate2026": "3.99%",
+    "rate2027": "3.49%",
+    "topRate": 3.49,
+    "status": "final",
+    "statusNote": "S.L. 2026-41 (SB 257, signed July 7, 2026) sets 3.49% for 2027 with no conditions.",
+    "stdDed": {
+     "single": 12750,
+     "mfj": 25500,
+     "hoh": 19125
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "brackets": {
+     "single": [
+      [
+       1000000000000.0,
+       0.0349
+      ]
+     ],
+     "mfj": [
+      [
+       1000000000000.0,
+       0.0349
+      ]
+     ],
+     "hoh": [
+      [
+       1000000000000.0,
+       0.0349
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "notes": "Flat 3.49% in 2027, down from 3.99%. Standard deduction fixed at $12,750 single / $25,500 MFJ / $19,125 HoH (no extra for 65+). Scheduled to fall to 3.24% by 2030 and 2.99% by 2033."
+   },
+   "payroll": {},
+   "retirement": {
+    "ss": "Exempt",
+    "pension401k": "Taxable at 3.49% — private pension, 401(k) and IRA income. Bailey Decision (public/federal/military pensions from 5+ years of service before Aug 12, 1989) and 20-year military pensions are exempt",
+    "ira": "Taxable",
+    "note": "No age-based retirement subtraction."
+   },
+   "whatChanged": [
+    {
+     "num": "3.49%",
+     "label": "Flat rate 3.99% → 3.49% (S.L. 2026-41)",
+     "src": "NC SB 257 analysis",
+     "url": "https://dashboard.ncleg.gov/api/Services/BillSummary/2025/S257-SMSV-136(sl)-v-4"
+    },
+    {
+     "num": "$12,750",
+     "label": "Standard deduction — unchanged ($25,500 MFJ · $19,125 HoH)",
+     "src": "NCDOR — Tax Rate Schedules",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules"
+    },
+    {
+     "num": "3.24%",
+     "label": "Rate scheduled to fall by 2030 (2.99% by 2033)",
+     "src": "NCDOR — Tax Rate Schedules",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules"
+    }
+   ],
+   "sources": [
+    {
+     "label": "NC General Assembly — SB 257 (S.L. 2026-41) summary",
+     "url": "https://dashboard.ncleg.gov/api/Services/BillSummary/2025/S257-SMSV-136(sl)-v-4"
+    },
+    {
+     "label": "NCDOR — Tax Rate Schedules",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules"
+    },
+    {
+     "label": "NCDOR — Bailey Decision (state and local retirement benefits)",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/bailey-decision-concerning-federal-state-and-local-retirement-benefits"
+    }
+   ],
+   "facts": [
+    [
+     "2027 state income tax",
+     "3.49% flat (down from 3.99%)"
+    ],
+    [
+     "Standard deduction",
+     "$12,750 single · $25,500 MFJ · $19,125 HoH"
+    ],
+    [
+     "Payroll tax",
+     "None for employees (federal FICA only)"
+    ],
+    [
+     "Social Security",
+     "Exempt"
+    ],
+    [
+     "401(k) / IRA / pension",
+     "Taxable at 3.49% · Bailey Decision and 20-year military pensions exempt"
+    ],
+    [
+     "Future rates",
+     "3.24% by 2030, 2.99% by 2033 (scheduled)"
+    ],
+    [
+     "Tax authority",
+     "North Carolina Department of Revenue"
+    ]
+   ],
+   "zipPrefixes": "270–289",
+   "faq": [
+    [
+     "What is the North Carolina income tax rate for 2027?",
+     "3.49% flat — down from 3.99% in 2026, signed as S.L. 2026-41 (SB 257). The standard deduction is $12,750 single, $25,500 MFJ and $19,125 head of household, with no extra amount at 65+"
+    ],
+    [
+     "How much North Carolina income tax on $85,000 (single)?",
+     "($85,000 − $12,750) × 3.49% = $2,521.53. With $9,589.50 federal income tax and $6,502.50 FICA, take-home is $66,386.47."
+    ],
+    [
+     "Does North Carolina tax retirement income?",
+     "Social Security and railroad retirement are exempt. Private pensions, 401(k) and IRA withdrawals are taxed at 3.49% with no age-based subtraction. Pensions covered by the Bailey Decision (public, federal or military service of 5+ years before August 12, 1989) and 20-year military pensions are exempt."
+    ],
+    [
+     "What is the Bailey Decision?",
+     "A 1989 court ruling — and NCDOR's policy since — that exempts retirement benefits paid to certain government employees who had five or more years of creditable service before August 12, 1989. Retirees should confirm their status with NCDOR before counting on it."
+    ],
+    [
+     "Does North Carolina allow a 401(k) deduction?",
+     "Yes, pre-tax 401(k) contributions reduce North Carolina taxable income, just as they do federally. NC starts from federal AGI."
+    ],
+    [
+     "What changed in North Carolina taxes for 2027?",
+     "The flat rate drops from 3.99% to 3.49% (S.L. 2026-41). The standard deduction is unchanged. Future scheduled rates are 3.24% by 2030 and 2.99% by 2033."
+    ]
+   ]
+  }
+ ]
+}
