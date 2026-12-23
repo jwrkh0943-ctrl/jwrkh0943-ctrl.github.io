@@ -60,7 +60,7 @@ jobs:
           DRY = os.environ.get("RC_DRY") == "1"
 
           SKIP_SCHEMA = re.compile(
-              r"(^|/)(404|privacy[^/]*|terms|about|dev-tests|uc-test|"
+              r"(^|/)(404|privacy[^/]*|terms|about|contact|dev-tests|uc-test|"
               r"google[0-9a-f]+|naver[0-9a-f]+|yandex_[^/]*)\.html$", re.I)
 
           LANG_OK = set("ko en es fr ja de cs pl id it nl pt zh ar sv da no nb fi ro tr ca he".split())
