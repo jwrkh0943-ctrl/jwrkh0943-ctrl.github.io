@@ -1,0 +1,29 @@
+State emblem stamps (assets/us/emblems/*.svg): original 1-color line-art + silhouette marks
+drawn for rulecalc.io (2026-12-23). Each pairs the state's official flower with an official
+state bird / animal / fruit / insect symbol; symbols were verified against state government
+and official sources:
+
+CA  California Poppy (state flower, 1903) · California Quail (state bird, 1931)
+    California State Library — State Symbols; CA State Capitol Museum.
+TX  Bluebonnet (state flower, 1901) · Texas Longhorn (state large mammal, 1995)
+    Texas State Library and Archives Commission — Texas State Symbols.
+FL  Orange Blossom (state flower, 1909) · Florida Panther (state animal, 1982)
+    Florida Department of State — Florida State Symbols.
+NY  Rose (state flower, 1955) · Eastern Bluebird (state bird, 1970)
+    New York State Library — New York State Emblems (State Law Art. 6 §75, §78).
+WA  Coast Rhododendron (state flower, 1959) · Willow Goldfinch (state bird, 1951)
+    Washington State Legislature — RCW 1.20.030, 1.20.040.
+IL  Violet (state flower, 1908) · Northern Cardinal (state bird, 1929)
+    Illinois Department of Natural Resources — Illinois State Symbols.
+PA  Mountain Laurel (state flower, 1933) · Ruffed Grouse (state bird, 1931)
+    Pennsylvania State Archives — State Symbols; PA Game Commission.
+OH  Scarlet Carnation (state flower, 1904) · Ladybug (state insect, 1975)
+    Ohio Revised Code §5.02; Ohio Department of Natural Resources — State Symbols.
+GA  Cherokee Rose (state floral emblem, 1916) · Peach (state fruit, 1995)
+    Georgia Code §50-3-53, §50-3-70 (Georgia Secretary of State, Georgia's official state symbols).
+NC  Dogwood (state flower, 1941) · Gray Squirrel (state mammal, 1969)
+    North Carolina General Statutes §145-1, §145-5 (NC Secretary of State — State Symbols).
+
+Map silhouettes (assets/us/states/*.svg): simplified from US Census Bureau cartographic
+boundary data (public domain) via github.com/glynnbird/usstatesgeojson.
+Decorative use only.

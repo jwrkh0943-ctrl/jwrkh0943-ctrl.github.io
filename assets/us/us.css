@@ -29,8 +29,9 @@ button{cursor:pointer}
 .active-state-bar{position:sticky;top:0;z-index:50;min-height:36px;background:var(--paper);border-bottom:1px solid var(--rule-2);display:flex;align-items:center;gap:8px;padding:0 16px;font:600 12px/1.2 var(--font-sans);letter-spacing:.06em}
 .active-state-bar .asb-inner{max-width:var(--content);margin:0 auto;width:100%;display:flex;align-items:center;gap:8px;min-height:36px}
 .asb-dot{width:8px;height:8px;border-radius:50%;background:var(--state-accent);flex:0 0 auto}
-.asb-mini{width:20px;height:20px;flex:0 0 auto;color:var(--state-accent);opacity:.85;display:inline-flex}
-.asb-mini svg{width:20px;height:20px;display:block}
+.asb-mini{width:22px;height:22px;flex:0 0 auto;color:var(--state-ink,var(--state-accent));display:inline-flex}
+.asb-mini svg{width:22px;height:22px;display:block}
+.asb-mini svg path{fill:currentColor;fill-opacity:.28;stroke:currentColor;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .asb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .asb-text .asb-sep{color:var(--ink-3);margin:0 4px}
 .asb-btn{margin-left:auto;height:32px;padding:0 10px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper);font:600 12px/1 var(--font-sans);letter-spacing:.02em;white-space:nowrap}
@@ -56,7 +57,6 @@ button{cursor:pointer}
 .site-nav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px;flex-wrap:wrap}
 .site-nav a{color:var(--ink-2);text-decoration:none}
 .site-nav a:hover{color:var(--ink);text-decoration:underline}
-.site-nav .kr{border:1px solid var(--rule-2);padding:3px 7px;border-radius:var(--radius);font-weight:600;letter-spacing:.04em}
 
 /* ── Page head / hero ─────────────────────────────────────── */
 .page-head{position:relative;overflow:hidden;border-bottom:1px solid var(--rule-soft)}
@@ -66,8 +66,19 @@ button{cursor:pointer}
 .eyebrow em{font:italic 400 13px/1.2 var(--font-serif);letter-spacing:.02em;text-transform:none;color:var(--ink-2)}
 h1{font:700 32px/1.15 var(--font-serif);letter-spacing:-.01em;margin:0 0 6px}
 .sub{font-size:15px;color:var(--ink-2);margin:0}
-.state-sil{position:absolute;top:40px;right:24px;width:220px;height:220px;color:var(--state-accent);opacity:.08;pointer-events:none;z-index:0}
+/* State head: emblem stamp + stronger map silhouette + symbol caption */
+.state-head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy mark";column-gap:22px;align-items:center}
+.state-head-copy{grid-area:copy;min-width:0}
+.state-mark{grid-area:mark;display:flex;align-items:center;gap:10px}
+.state-emblem{width:94px;height:94px;flex:0 0 auto;display:block;color:var(--state-ink,var(--state-accent))}
+.state-emblem svg{width:100%;height:100%;display:block}
+.state-sil{width:168px;height:168px;flex:0 0 auto;display:block;color:var(--state-ink,var(--state-accent))}
 .state-sil svg{width:100%;height:100%;display:block}
+.state-sil svg path{fill:currentColor;fill-opacity:.24;stroke:currentColor;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.state-caption{font:500 12px/1.4 var(--font-sans);letter-spacing:.02em;color:var(--ink-2);margin:8px 0 0}
+.state-caption .sc-code{font-weight:700;letter-spacing:.08em}
+.state-caption .sc-sep{color:var(--ink-3);margin:0 2px}
+.state-caption em{font:italic 400 13px/1.3 var(--font-serif);color:var(--ink-2)}
 h2{font:700 20px/1.3 var(--font-serif);margin:0 0 12px}
 h3{font:600 16px/1.35 var(--font-sans);margin:0 0 8px}
 .kicker{font:600 11px/1.2 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
@@ -142,8 +153,15 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
 .state-tile:hover{border-color:var(--rule)}
 .state-tile .tile-top{display:flex;align-items:center;gap:6px;font:600 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase}
 .state-tile .tile-top .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-.state-tile .tile-sil{width:100%;height:64px;color:var(--state-accent);opacity:.16;margin:6px 0 4px;display:flex;align-items:center;justify-content:center}
-.state-tile .tile-sil svg{width:64px;height:64px}
+.state-tile .tile-art{display:flex;align-items:center;justify-content:center;gap:8px;height:72px;margin:6px 0 4px;color:var(--state-ink,var(--state-accent))}
+.state-tile .tile-emblem{width:56px;height:56px;flex:0 0 auto;display:block}
+.state-tile .tile-emblem svg{width:100%;height:100%;display:block}
+.state-tile .tile-sil{width:64px;height:64px;flex:0 0 auto;display:block}
+.state-tile .tile-sil svg{width:100%;height:100%;display:block}
+.state-tile .tile-sil svg path{fill:currentColor;fill-opacity:.24;stroke:currentColor;stroke-width:1.6px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.state-tile .tile-sym{font:500 11px/1.35 var(--font-sans);letter-spacing:.01em;color:var(--ink-2);margin-top:4px}
+.state-tile .tile-sym b{font-weight:700;letter-spacing:.06em}
+.state-tile .tile-sym .sc-sep{color:var(--ink-3);margin:0 1px}
 .state-tile .tile-rate{font:700 15px/1.25 var(--font-serif);margin-top:auto}
 .state-tile .tile-nick{font:italic 400 12px/1.3 var(--font-serif);color:var(--ink-3);margin-top:2px}
 .state-tile .tile-go{font:600 11px/1.3 var(--font-sans);letter-spacing:.04em;margin-top:6px;color:var(--ink-2)}
@@ -196,7 +214,12 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
   main > .page-head, main > .wrap, main > section{display:none!important}
   .print-only{display:block!important}
   main{padding:0;margin:0}
-  .print-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px;font-size:10px;color:#333}
+  .print-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px;font-size:10px;color:#333}
+  .print-head .ph-id{display:flex;align-items:center;gap:7px}
+  .print-head .ph-emblem,.print-head .ph-sil{display:block;flex:0 0 auto;color:#111}
+  .print-head .ph-emblem svg,.print-head .ph-sil svg{display:block;width:40px;height:40px}
+  .print-head .ph-sil svg path{fill:#111;fill-opacity:.2;stroke:#111;stroke-width:1.4px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .print-head .ph-symbols{font:italic 9px/1.35 Georgia,serif;color:#333;margin-top:2px}
   .print-head .ph-left{font:700 14px/1.2 var(--font-serif)}
   .print-head .ph-right{text-align:right}
   .print-sheet h1{font-size:20px;margin:0 0 4px}
@@ -218,7 +241,16 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
   .hub-calc{grid-template-columns:1fr;gap:12px;padding:12px}
   .hub-calc .result-mini{border-left:0;border-top:1px solid var(--rule-2);padding-left:0;padding-top:10px}
   .state-grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  .state-sil{width:96px;height:96px;top:34px;right:10px;opacity:.06}
+  .state-head-grid{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mark copy";column-gap:10px;align-items:start}
+  .state-mark{flex-direction:column;gap:4px}
+  .state-emblem{width:50px;height:50px}
+  .state-sil{width:52px;height:52px}
+  .state-caption{font-size:11.5px;margin-top:6px}
+  .state-caption em{font-size:12px}
+  .state-tile .tile-art{height:56px;gap:6px}
+  .state-tile .tile-emblem{width:44px;height:44px}
+  .state-tile .tile-sil{width:48px;height:48px}
+  .state-tile .tile-sym{font-size:10.5px}
   .big{font-size:40px}
   .hub-calc .result-mini .big{font-size:36px}
   .cols-3{grid-template-columns:repeat(3,1fr)}
@@ -233,6 +265,15 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
 }
 @media (max-width:380px){
   .big{font-size:36px}
+}
+
+@media (max-width:720px){
+  .hub-calc .row2{display:flex;flex-wrap:wrap;column-gap:12px}
+  .hub-calc .row2 > div{display:contents}
+  .hub-gross-field{flex:1 1 calc(50% - 6px);order:1;min-width:0}
+  .hub-status-field{flex:1 1 calc(50% - 6px);order:2;min-width:0}
+  .hub-state-field{flex:1 1 100%;order:3;min-width:0}
+  .hub-calc .row2 .field{margin-bottom:8px}
 }
 
 /* ── Convenience: quick amount chips + living-units line ───── */

@@ -71,10 +71,10 @@
     } else if (it.type === 'flat') {
       var ex = it.exemption ? (it.exemption[st] || 0) : 0;
       taxable = Math.max(0, income - (it.deduct401k === false ? 0 : k) - sd - ex);
-      tax = taxable * it.rate2027;
+      tax = taxable * (it.topRate / 100);
     } else if (it.type === 'flat-oh') {
       taxable = Math.max(0, income - k);
-      tax = taxable <= it.zeroUpTo ? 0 : (it.base + it.rate2027 * (taxable - it.zeroUpTo));
+      tax = taxable <= it.zeroUpTo ? 0 : (it.base + (it.topRate / 100) * (taxable - it.zeroUpTo));
     } else if (it.type === 'none') {
       taxable = 0; tax = 0;
     }
@@ -448,8 +448,16 @@
       r.extras.forEach(function (e) { rows += '<tr><td>' + e.label + '</td><td class="num">−' + money2(e.amount) + '</td></tr>'; });
       rows += '<tr><td>FICA (Social Security ' + money2(r.fed.ss) + ' + Medicare ' + money2(r.fed.medicare + r.fed.addlMedicare) + ')</td><td class="num">−' + money2(r.fica) + '</td></tr>';
       rows += '<tr class="ps-total"><td>Take-home pay — ' + S.name + ' (' + code + '), 2027</td><td class="num">' + money2(r.takeHome) + ' / yr · ' + money2(r.monthly) + ' / mo</td></tr>';
+      var emEl = document.querySelector('.state-emblem svg'), silEl = document.querySelector('.state-sil svg');
+      var emSvg = emEl ? emEl.outerHTML : '', silSvg = silEl ? silEl.outerHTML : '';
+      var symCap = document.body.getAttribute('data-state-symbol') || '';
       ps.innerHTML =
-        '<div class="print-head"><div class="ph-left">● 2027 ' + S.name.toUpperCase() + ' (' + code + ') Take-Home Summary</div><div class="ph-right">rulecalc.io · Generated ' + today + '</div></div>' +
+        '<div class="print-head"><div class="ph-id">' +
+        (emSvg ? '<span class="ph-emblem">' + emSvg + '</span>' : '') +
+        (silSvg ? '<span class="ph-sil">' + silSvg + '</span>' : '') +
+        '<div><div class="ph-left">● 2027 ' + S.name.toUpperCase() + ' (' + code + ') Take-Home Summary</div>' +
+        (symCap ? '<div class="ph-symbols">' + symCap + '</div>' : '') + '</div></div>' +
+        '<div class="ph-right">rulecalc.io · Generated ' + today + '</div></div>' +
         '<h1>' + S.name + ' Take-Home Pay — ' + STATUS_LABEL[r.status] + ' · ' + money(r.gross) + ' gross</h1>' +
         '<p style="margin:0 0 6px">Take-home ' + money(r.takeHome) + ' / yr (' + money(r.monthly) + '/mo) · Total tax ' + money(r.totalTax) + ' (' + pct(r.effTotal) + ')</p>' +
         '<table><tbody>' + rows + '</tbody></table>' +
@@ -502,6 +510,7 @@
       setText('hub-big', money(r.takeHome));
       setText('hub-mo', money(r.monthly) + ' / month take-home');
       setText('hub-meta', S.name + ' (' + code + ') · state tax ' + money(r.stateTax) + ' (' + pct(r.effState) + ') · federal ' + money(r.fed.tax) + ' · FICA ' + money(r.fica));
+      setText('hub-state-hint', S.taxLine);
       var go = $('#hub-go'); if (go) { go.href = '/us/states/' + S.slug + '/take-home-pay/' + buildQuery({ g: Math.max(0, num(gEl.value, 0)), s: subEl ? subEl.value : 'single', zip: zipEl ? zipEl.value : '' }); go.textContent = 'Open ' + S.name + ' calculator →'; }
       var line = $('#hub-zip-line');
       if (line) {
