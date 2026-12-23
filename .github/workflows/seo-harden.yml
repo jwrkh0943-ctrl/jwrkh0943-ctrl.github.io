@@ -329,7 +329,7 @@ jobs:
               text, ch = add_robots(text)
               stats["robots"] = int(ch)
 
-              is_tool = not SKIP_SCHEMA.search(rel) and not rel.startswith("en/") and not rel.startswith("us/") and not rel.startswith("chart-challenge/")  # /en/ hub, US pages and Chart Arcade: no report-share embed widget
+              is_tool = not SKIP_SCHEMA.search(rel) and rel != "index.html" and not rel.startswith("en/") and not rel.startswith("us/") and not rel.startswith("chart-challenge/")  # /en/ hub, US pages and Chart Arcade: no report-share embed widget
               if is_tool:
                   url = (re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)', text, re.I) or [None, ""])[1]
                   title = strip_tags((re.search(r"<title>(.*?)</title>", text, re.S | re.I) or [None, ""])[1])
