@@ -1,0 +1,4 @@
+State silhouette outlines: simplified from US Census Bureau cartographic boundary data via
+the public-domain usstatesgeojson dataset (github.com/glynnbird/usstatesgeojson), simplified
+with Douglas-Peucker (own script) into a single 120x120 viewBox path per state. US Government
+work / public domain. Decorative use only.
