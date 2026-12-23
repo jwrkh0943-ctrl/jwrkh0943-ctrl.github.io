@@ -27,9 +27,6 @@
 <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099 vs W-2 vs S-Corp Calculator 2027 — After-Tax Take-Home by State | rulecalc.io", "description": "Compare 1099 contractor, W-2 employee and S-Corp on the same business profit for 2027: federal tax, state tax, SE tax vs FICA, employer payroll tax and take-home. State selector, no sign-up.", "url": "https://rulecalc.io/us/tools/1099-vs-w2-scorp/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Tax Hub", "item": "https://rulecalc.io/"}, {"@type": "ListItem", "position": 2, "name": "US tools", "item": "https://rulecalc.io/us/tools/"}, {"@type": "ListItem", "position": 3, "name": "1099 vs W-2 vs S-Corp"}]}]
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the 1099 self-employment tax calculated?","acceptedAnswer":{"@type":"Answer","text":"15.3% on 92.35% of net profit: 12.4% Social Security up to the 2027 wage base of $192,300, plus 2.9% Medicare, plus 0.9% additional Medicare above $200,000 single / $250,000 joint. Half of the SE tax is deductible for income tax."}},{"@type":"Question","name":"How does the S-Corp save money?","acceptedAnswer":{"@type":"Answer","text":"An S-Corp pays FICA only on the salary it pays you; the remaining profit passes through as distributions not subject to Social Security or Medicare tax. The employer half of FICA (7.65% of salary) is deductible as a business expense. The saving must exceed the cost of running payroll and a separate business tax return."}},{"@type":"Question","name":"Why does the S-Corp salary percentage matter?","acceptedAnswer":{"@type":"Answer","text":"The IRS requires reasonable compensation. A higher salary raises payroll tax; a lower salary increases distributions but risks the IRS reclassifying them as wages. The default 40% is a common starting point — change it to compare."}},{"@type":"Question","name":"Does the calculator include the QBI deduction?","acceptedAnswer":{"@type":"Answer","text":"No. The 20% qualified business income deduction (Section 199A) is excluded so the comparison stays simple; it lowers income tax for many 1099 workers and S-Corp owners and would narrow the gap between the three."}},{"@type":"Question","name":"Which is better in California or Washington?","acceptedAnswer":{"@type":"Answer","text":"California charges SDI (1.4%) on W-2 wages and S-Corp salary but not on 1099 profit; Washington charges WA Cares and Paid Leave on wages only. Switch the state selector to see the exact numbers for your state."}}]}
-</script>
 </head>
 <body data-page="comp" style="--state-accent:#111111">
 <a class="skip" href="#comp">Skip to calculator</a>
@@ -61,8 +58,6 @@
 <div class="page-head"><div class="wrap">
 <p class="eyebrow">1099 vs W-2 vs S-CORP · 2027</p>
 <h1>1099 vs W-2 vs S-Corp — same profit, three take-homes</h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
-
 <p class="sub">Default: $85,000 business profit, single, Texas — switch state to see how state tax changes the winner.</p>
 <nav class="small" aria-label="Breadcrumb" style="margin-top:6px"><a href="/">US Tax Hub</a> / <a href="/us/tools/">US tools</a> / <span aria-current="page">1099 vs W-2 vs S-Corp</span></nav>
 </div></div>
@@ -123,8 +118,5 @@
 <script>
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.amt-chip').forEach(function(b){b.addEventListener('click',function(){var g=document.getElementById('s-profit');if(g){g.value=b.getAttribute('data-amt');g.dispatchEvent(new Event('input',{bubbles:true}));}});});});
 </script>
-
-<script src="https://rulecalc.io/url-state.js" defer></script>
-<script src="https://rulecalc.io/report-share.js" data-lang="en"></script>
 </body>
 </html>
