@@ -25,7 +25,7 @@ gtag('js',new Date());gtag('config','G-W654E98LBV');
 <meta property="og:site_name" content="Tools Lab · rulecalc.io">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Chart Arcade — Free Stock Market Simulation Game","alternateName":"차트 아케이드","url":"https://rulecalc.io/chart-challenge/en/","applicationCategory":"GameApplication","applicationSubCategory":"Stock market simulation game","operatingSystem":"Any","gamePlatform":"Web browser","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"keywords":"free stock market simulation game, 10 year stock simulator, historical stock trading game no login, beat the market game, stock chart game","audience":{"@type":"Audience","audienceType":"beginner investors, chart and trading game players"},"featureList":["10-year stock simulator on real 2016-2025 price history","Free stock market simulation game, no login or install","100 seconds a year with a news flash at 50 seconds","Six anonymous stocks drawn from a pool of 60","Ten AI rivals racing you every year","Who-was-who quiz worth up to +40%","1080x1350 result card PNG to share"],"description":"A free stock market simulation game with no login. Each run draws six anonymous stocks from a pool of 60 real companies and you trade them for ten years of actual 2016-2025 returns, 100 seconds a year, with a news flash at 50 seconds. Ten AI rivals race you, pro mode allows short selling, and a final quiz lets you name the companies for up to +40%."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Chart Arcade — Free Stock Market Simulation Game","url":"https://rulecalc.io/chart-challenge/en/","applicationCategory":"GameApplication","applicationSubCategory":"Stock market simulation game","operatingSystem":"Any","gamePlatform":"Web browser","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"keywords":"free stock market simulation game, 10 year stock simulator, historical stock trading game no login, beat the market game, stock chart game","audience":{"@type":"Audience","audienceType":"beginner investors, chart and trading game players"},"featureList":["10-year stock simulator on real 2016-2025 price history","Free stock market simulation game, no login or install","100 seconds a year with a news flash at 50 seconds","Six anonymous stocks drawn from a pool of 60","Ten AI rivals racing you every year","Who-was-who quiz worth up to +40%","1080x1350 result card PNG to share"],"description":"A free stock market simulation game with no login. Each run draws six anonymous stocks from a pool of 60 real companies and you trade them for ten years of actual 2016-2025 returns, 100 seconds a year, with a news flash at 50 seconds. Ten AI rivals race you, pro mode allows short selling, and a final quiz lets you name the companies for up to +40%."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it really free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes — 100% free. There is no sign-up, no login, no install and no payment: open the page and press Start now. The optional nickname only labels your entry on the rankings."}},{"@type":"Question","name":"Is the price data real?","acceptedAnswer":{"@type":"Answer","text":"The year-by-year returns are the real ones for 60 companies in 2016-2025. Names, tickers and real price levels are removed, and the share price is rescaled into the $150-$1,000 range. Dividends, taxes and commissions are not modelled."}},{"@type":"Question","name":"How long does one run take?","acceptedAnswer":{"@type":"Answer","text":"The 10-year full course takes about 16 minutes at 100 seconds a year; the random 5-year speed run about 8 minutes. A news flash lands at 50 seconds, and Next year skips the rest of the year."}},{"@type":"Question","name":"What are the AI rivals — can they see the future?","acceptedAnswer":{"@type":"Answer","text":"Ten rivals start with the same $10,000 and never see future prices; they only guess, each with its own style (all-in, tips, buy-and-hold). Buying a signal at the info exchange is the honest way to finish in the top two."}},{"@type":"Question","name":"Is this real money? Can I really beat the market?","acceptedAnswer":{"@type":"Answer","text":"No. It is an educational historical stock trading game and its gains are not real money. Records stay in this browser's storage and are never sent to a server. Beating the market here tests your instincts; it is not a forecast."}},{"@type":"Question","name":"Does it work on a phone, and can I share the result?","acceptedAnswer":{"@type":"Answer","text":"Yes. On a narrow screen the cards collapse to one column. A run ends with an investor grade badge and a 1080x1350 result card PNG you can post."}}]}
@@ -576,15 +576,15 @@ h1 em{font-style:normal;color:var(--blue)}
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 
-/* ---------- V4.2: 연출 강화 · 마커 시인성 ---------- */
-/* 보너스 미션: 초록 존 + 고대비 마커 (라이트 배경에서도 선명하게) */
+/* ---------- V4.2: stronger effects · marker visibility ---------- */
+/* bonus mission: green zone + high-contrast marker */
 .track{background:linear-gradient(180deg,#f8fafc,#eef4ff);border-color:#cbd5e1;box-shadow:inset 0 1px 4px rgba(15,23,42,.06)}
 .track .zone{background:linear-gradient(180deg,rgba(16,185,129,.42),rgba(16,185,129,.16));
   border-left:2px solid #059669;border-right:2px solid #059669;box-shadow:inset 0 0 12px rgba(16,185,129,.25)}
 .track .mk{position:absolute;top:-2px;bottom:-2px;width:10px;border-radius:5px;
   background:linear-gradient(180deg,#0f172a,#1d4ed8);border:2px solid #ffffff;
   box-shadow:0 0 0 2px #0f172a,0 0 16px rgba(29,78,216,.8);transform:translateX(-50%);z-index:2}
-/* 플로팅 수익/체결 텍스트 */
+/* floating profit / fill text */
 #floatLayer{position:fixed;inset:0;pointer-events:none;z-index:72;overflow:hidden}
 .ftx{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:13.5px;letter-spacing:-.02em;
   white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(17,24,39,.9);color:#fff;
@@ -594,7 +594,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .ftx.loss{background:linear-gradient(90deg,#1d4ed8,#0369a1);font-size:15px;padding:5px 12px}
 @keyframes ftxUp{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-78%) scale(1.08)}
   32%{transform:translate(-50%,-86%) scale(1)}100%{opacity:0;transform:translate(-50%,-195%) scale(.96)}}
-/* 콤보 배지 */
+/* combo badge */
 #comboFx{position:fixed;left:50%;top:23%;transform:translate(-50%,-50%);z-index:74;pointer-events:none;
   display:none;text-align:center;max-width:92vw}
 #comboFx.on{display:block;animation:comboIn 1.95s cubic-bezier(.2,.9,.3,1.25) both}
@@ -608,7 +608,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
   28%{transform:translate(-50%,-50%) scale(1) rotate(0)}
   78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
-/* 카드 정산 플래시 · 매매 펄스 */
+/* card settlement flash · trade pulse */
 .cd.flash-up{animation:cdFlashUp 1.15s ease-out both}
 .cd.flash-dn{animation:cdFlashDn 1.15s ease-out both}
 @keyframes cdFlashUp{0%{box-shadow:0 0 0 0 rgba(220,38,38,0);background:#fff}
@@ -621,15 +621,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .cd.tap-sell{animation:tapSell .42s ease-out}
 @keyframes tapBuy{0%{transform:scale(1)}35%{transform:scale(1.015);box-shadow:0 0 0 2px rgba(37,99,235,.45)}100%{transform:scale(1)}}
 @keyframes tapSell{0%{transform:scale(1)}35%{transform:scale(.99);box-shadow:0 0 0 2px rgba(11,143,94,.45)}100%{transform:scale(1)}}
-/* 화면 플래시 색 */
+/* screen flash colour */
 #flash.amber{background:rgba(245,158,11,.22)}
 #flash.gold{background:rgba(245,158,11,.16)}
 #flash.green{background:rgba(16,185,129,.18)}
-/* 속보 배너 강조 */
+/* breaking-news banner emphasis */
 #flashStrip.live{box-shadow:inset 0 0 0 1px rgba(183,121,31,.35)}
 #flashStrip.live > span:first-child{display:inline-block;animation:bellShake .6s ease-in-out 2}
 @keyframes bellShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
-/* 결과 화면 등장 */
+/* result screen entrance */
 .tier.pop{animation:tierPop .75s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes tierPop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
 .pop{animation:finalPop .6s cubic-bezier(.2,.9,.3,1.2) both}
@@ -646,18 +646,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .tm-tabs a.on{color:#191f28;border-bottom-color:#191f28}
 .tm-tabs a:active{opacity:.7}
 @media (max-width:380px){.tm-tabs a{font-size:12px;padding:8px 4px 7px}}
+
+/* rulecalc.io clean top bar (paper aesthetic) */
+.rc-top{border-bottom:1px solid #ECECE6;background:#fff}
+.rc-top-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;min-height:48px;flex-wrap:wrap}
+.rc-brand{font:700 15px/1 'Source Serif 4','Newsreader',Georgia,'Times New Roman',serif;letter-spacing:.01em;color:#111;text-decoration:none;white-space:nowrap}
+.rc-brand span{font:600 11px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6B66;margin-left:8px}
+.rc-nav{margin-left:auto;display:flex;align-items:center;gap:16px;font:400 13px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;flex-wrap:wrap}
+.rc-nav a{color:#3B3B38;text-decoration:none}
+.rc-nav a:hover{color:#111;text-decoration:underline}
+@media(max-width:720px){.rc-top-in{padding:0 16px;min-height:40px;gap:8px}.rc-brand span{display:none}.rc-nav{gap:12px;font-size:12.5px}}
+@media(max-width:400px){.rc-nav{gap:10px;font-size:12px}}
 </style>
 </head>
 <body>
 
 <!-- HOME -->
 <section id="scr-home" class="screen on">
+<header class="rc-top"><div class="rc-top-in">
+<a class="rc-brand" href="/">rulecalc.io <span>US Tax &amp; Retirement</span></a>
+<nav class="rc-nav" aria-label="Site">
+<a href="/us/states/">States</a>
+<a href="/us/compare/">Compare</a>
+<a href="/us/tools/">Tools</a>
+<a href="/chart-challenge/en/1980s/">Chart Arcade</a>
+</nav>
+</div></header>
   <div class="home-in home-min">
-    <div class="langsw"><a href="/chart-challenge/" hreflang="ko">KR</a><span>|</span><a class="on" href="/chart-challenge/en/" aria-current="page">EN</a></div>
     <div class="home-top">
-      <div class="logo">📈 Tools Lab · Chart Arcade</div>
       <h1>$10,000 to<br><em>survive ten years</em></h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
 
       <p class="sub">Six nameless stocks · <b>100 seconds</b> a year · real historical price lines<br>
         <span id="poolLine" style="font-size:12.5px;color:#6b7684">A new start year and a new set of stocks every run.</span></p>
@@ -702,7 +719,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
         <p>Trades are in <b>whole shares</b>, never fractions. You compete every year against <b>10 AI rivals</b> who start with the same money and <b>cannot see future prices</b>. Six stocks are drawn fresh each run from a pool of 60.</p>
         <p>After the last year a <b>who-was-who quiz</b> opens. Each correct answer adds +5% to your final assets, and a perfect six adds another +10% (max +40%). Results are saved as an <b>investor grade badge</b> and a <b>result card PNG</b>.</p>
         <div class="linkrow">
-          <a href="/chart-challenge/compound.html">Compound calculator (KR)</a>
+          <a href="/chart-challenge/compound.html">Compound calculator</a>
           <a href="/en/">All free tools</a>
           <a href="/">Tool hub</a>
         </div>
@@ -726,8 +743,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
         </div>
       </details>
       <p class="disc" style="margin-top:18px;text-align:left">
-        © 2026 Tools Lab · rulecalc.io · <a href="mailto:jwrkh0943@gmail.com">jwrkh0943@gmail.com</a><br>
+        © 2026 Atelier Lab · Tools Lab · rulecalc.io<br>
         Every calculation and every game runs 100% in your browser. Inputs and game records are never sent to a server and are stored only on this device. · Last updated 2026-12-18<br>
+        <a href="/us/states/">States</a> · <a href="/us/compare/">Compare</a> · <a href="/us/tools/">Tools</a> · <a href="/chart-challenge/en/1980s/">Chart Arcade</a><br>
         <a href="/en/about.html">About</a> · <a href="/en/contact.html">Contact</a> ·
         <a href="/en/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>
       </p>
@@ -847,7 +865,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
         Work out the return and compounding ideas this game uses for yourself.
       </div>
       <div class="linkrow">
-        <a id="lnk-compound" href="/chart-challenge/compound.html">Compound calculator (KR)</a>
+        <a id="lnk-compound" href="/chart-challenge/compound.html">Compound calculator</a>
         <a href="/en/">Free tools</a>
         <a href="/">Tool hub</a>
       </div>
@@ -3392,7 +3410,7 @@ function settle(){
       if(r.r <= -20 && (!bigDn || r.r < bigDn.r)) bigDn = r;
     }
   }
-  /* 보유 카드별 정산 플래시 + 수익률 플로팅 + 스파크 */
+  /* per-card settlement flash + return float + spark */
   for(i=0;i<snap.rows.length;i++){
     (function(row, idx){
       if(!(row.shares > 0)) return;

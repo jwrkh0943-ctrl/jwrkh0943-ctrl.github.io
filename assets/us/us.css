@@ -32,7 +32,7 @@ button{cursor:pointer}
 .asb-mini{width:22px;height:22px;flex:0 0 auto;color:var(--state-ink,var(--state-accent));display:inline-flex}
 .asb-mini svg{width:22px;height:22px;display:block}
 .asb-mini svg path{fill:currentColor;fill-opacity:.28;stroke:currentColor;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.asb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.asb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;min-width:0}
 .asb-text .asb-sep{color:var(--ink-3);margin:0 4px}
 .asb-btn{margin-left:auto;height:32px;padding:0 10px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper);font:600 12px/1 var(--font-sans);letter-spacing:.02em;white-space:nowrap}
 .asb-btn:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -153,7 +153,7 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
 .state-tile:hover{border-color:var(--rule)}
 .state-tile .tile-top{display:flex;align-items:center;gap:6px;font:600 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase}
 .state-tile .tile-top .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-.state-tile .tile-art{display:flex;align-items:center;justify-content:center;gap:8px;height:72px;margin:6px 0 4px;color:var(--state-ink,var(--state-accent))}
+.state-tile .tile-art{display:flex;align-items:center;justify-content:center;gap:8px;height:68px;margin:8px 0 8px;color:var(--state-ink,var(--state-accent))}
 .state-tile .tile-emblem{width:56px;height:56px;flex:0 0 auto;display:block}
 .state-tile .tile-emblem svg{width:100%;height:100%;display:block}
 .state-tile .tile-sil{width:64px;height:64px;flex:0 0 auto;display:block}
@@ -182,6 +182,17 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper);font:600 12px/1 var(--font-sans);text-decoration:none;color:var(--ink)}
 .chip:hover{background:var(--ink);color:#fff}
 .chip .dot{width:7px;height:7px;border-radius:50%}
+
+/* ── Below-the-fold accordions (closed by default, full DOM for SEO) ── */
+details.acc{border-top:1px solid var(--rule-soft);padding:0}
+details.acc:last-child{border-bottom:1px solid var(--rule-soft)}
+details.acc > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;font:600 15px/1.4 var(--font-sans);color:var(--ink);cursor:pointer;list-style:none}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary::after{content:"+";font:400 20px/1 var(--font-sans);color:var(--ink-3);flex:0 0 auto}
+details.acc[open] > summary::after{content:"–"}
+details.acc[open] > summary{padding-bottom:8px}
+details.acc .acc-body{padding:0 0 20px}
+details.acc .acc-body > h2{font-size:18px;margin:0 0 10px}
 
 /* ── FAQ / sources ────────────────────────────────────────── */
 .faq details{border-bottom:1px solid var(--rule-soft);padding:10px 0}
@@ -260,6 +271,7 @@ table.t tr.diff td{border-bottom:1px solid var(--rule-2);font-weight:600}
   .cols-3 .src{font-size:10px}
   .page-head .wrap{padding-top:12px;padding-bottom:10px}
   .asb-text{font-size:11px}
+  .asb-extra{display:none}
   section.block{padding:24px 0}
   .actions .btn{flex:1 1 auto;padding:0 10px}
 }

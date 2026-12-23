@@ -31,14 +31,26 @@ gtag('js',new Date());gtag('config','G-W654E98LBV');
 </script>
 <style>
 :root{
-  --paper:#faf9f6;--ink:#161513;--mut:#6b675f;--faint:#8f8a81;--line:#dcd8cf;--line2:#eceae4;
-  --up:#0b6b3a;--dn:#a3221b;
+  --paper:#FFFFFF;--paper-2:#FAFAF8;--ink:#111111;--mut:#6B6B66;--faint:#8F8F88;--line:#D8D8D2;--line2:#ECECE6;
+  --up:#1B5E3A;--dn:#9B1C1C;
+  --font-serif:"Source Serif 4","Newsreader",Georgia,"Times New Roman",serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:var(--font-sans);
   font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+/* site top bar — same 1px paper header as the rulecalc.io US pages */
+.rc-top{border-bottom:1px solid var(--line2);background:var(--paper)}
+.rc-top-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;min-height:48px;flex-wrap:wrap}
+.rc-brand{font:700 15px/1 var(--font-serif);letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.rc-brand span{font:600 11px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-left:8px}
+.rc-nav{margin-left:auto;display:flex;align-items:center;gap:16px;font:400 13px/1.2 var(--font-sans);flex-wrap:wrap}
+.rc-nav a{color:#3B3B38;text-decoration:none}
+.rc-nav a:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:720px){.rc-top-in{padding:0 16px;min-height:40px;gap:8px}.rc-brand span{display:none}.rc-nav{gap:12px;font-size:12.5px}}
+@media(max-width:400px){.rc-nav{gap:10px;font-size:12px}}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 input{font:inherit;color:inherit}
 a{color:inherit}
@@ -47,19 +59,16 @@ a{color:inherit}
 @media(max-width:480px){.page{padding:0 16px 34px}}
 
 /* masthead + mode tabs */
-.mast{padding-top:max(12px,env(safe-area-inset-top))}
-.mast-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
-.brand{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;text-decoration:none}
-.brand small{font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--mut);font-size:11.5px;margin-left:6px}
-.tabs{display:flex;gap:22px;font-size:13px;font-weight:700;border-bottom:1px solid var(--ink)}
-.tabs a{padding:8px 0 8px;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;line-height:1.25}
+.mast{padding-top:18px}
+.tabs{display:flex;gap:22px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line2)}
+.tabs a{padding:8px 0;text-decoration:none;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap;line-height:1.25}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
 @media(max-width:430px){.tabs{gap:16px;font-size:12.5px}}
 
 /* pick */
-.kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:28px 0 8px}
-h1{font-size:clamp(31px,7.4vw,46px);line-height:1.03;letter-spacing:-.035em;margin:0 0 10px;font-weight:850}
-.deck{font-size:16.5px;line-height:1.42;color:#3a3833;margin:0 0 22px;max-width:33em}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:28px 0 8px}
+h1{font-family:var(--font-serif);font-size:clamp(30px,7vw,44px);line-height:1.08;letter-spacing:-.01em;margin:22px 0 10px;font-weight:700}
+.deck{font-size:16.5px;line-height:1.5;color:#3B3B38;margin:0 0 22px;max-width:33em}
 @media(min-width:640px){.deck{font-size:18px}}
 .alloc{border-top:1px solid var(--ink)}
 .arow{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);transition:opacity .15s}
@@ -82,7 +91,7 @@ h1{font-size:clamp(31px,7.4vw,46px);line-height:1.03;letter-spacing:-.035em;marg
 .totmsg.over{color:var(--dn)}
 .tlink{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--mut);white-space:nowrap}
 .tlink:hover{color:var(--ink)}
-.run{display:block;width:100%;margin-top:14px;padding:17px 20px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:800;letter-spacing:-.01em;text-align:center}
+.run{display:block;width:100%;margin-top:14px;padding:16px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:2px;font-size:16px;font-weight:600;letter-spacing:0;text-align:center}
 .run:active{transform:translateY(1px)}
 .run:disabled{opacity:.3;cursor:not-allowed}
 .after{font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.5}
@@ -94,7 +103,7 @@ details.method p{margin:8px 0 0;font-size:12.5px;color:var(--mut);line-height:1.
 #result{padding-top:26px}
 .res-kick{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
 .hero-lbl{font-size:14px;color:var(--mut);margin:0}
-.hero{font-size:clamp(42px,11.5vw,66px);font-weight:850;letter-spacing:-.04em;line-height:1.0;margin:2px 0 6px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";overflow-wrap:anywhere}
+.hero{font-family:var(--font-serif);font-size:clamp(42px,11.5vw,66px);font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:2px 0 6px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";overflow-wrap:anywhere}
 .hero-sub{font-size:15px;margin:0;font-weight:600;line-height:1.45}
 .hero-sub b{font-weight:800}
 .alloc-line{font-size:12.5px;color:var(--mut);margin:9px 0 0;line-height:1.5}
@@ -118,7 +127,7 @@ details.method p{margin:8px 0 0;font-size:12.5px;color:var(--mut);line-height:1.
 #yiChg{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:auto}
 #yiEvent{margin:6px 0 0;font-size:14px;line-height:1.5;color:#3a3833;min-height:3.1em}
 
-.sec{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:30px 0 0;padding-top:12px;border-top:1px solid var(--ink)}
+.sec{font-family:var(--font-serif);font-size:20px;font-weight:700;letter-spacing:0;line-height:1.3;margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line2)}
 .tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px}
 .tbl th{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--mut);text-align:right;padding:7px 0 6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl th:first-child{text-align:left;padding-left:0}
@@ -135,23 +144,21 @@ details.years-full summary{cursor:pointer;font-size:12.5px;font-weight:700;color
 details.years-full table{margin-top:6px}
 
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-.btn{padding:14px 10px;border:1.5px solid var(--ink);font-size:15px;font-weight:800;text-align:center;background:transparent;line-height:1.2}
+.btn{padding:13px 10px;border:1px solid var(--ink);border-radius:2px;font-size:14px;font-weight:600;text-align:center;background:transparent;line-height:1.2}
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn:active{transform:translateY(1px)}
 .hint{font-size:12.5px;color:var(--mut);margin:8px 0 0;min-height:1.3em;overflow-wrap:anywhere}
 .again{display:inline-block;margin-top:16px}
 
-.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;line-height:1.6;color:var(--mut)}
+.foot{margin-top:34px;border-top:1px solid var(--ink);padding-top:14px;font-size:11.5px;line-height:1.6;color:var(--mut)}
 .foot p{margin:0 0 6px}
 .foot a{color:var(--mut);text-underline-offset:3px}
 
-/* Site-wide report-share.js may be attached to this page; its generic Embed box and modal are not part of this mode (the page has its own Share and Print controls). */
-.rs-embed-row,.rs-modal{display:none!important}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;font-size:10.5px;line-height:1.35}
   .page{max-width:none;padding:0}
-  .mast-top,.tabs,.scrub,.actions,.hint,.again,.after,.totrow,.run,.alloc,#pick,details,.kicker{display:none!important}
+  .rc-top,.mast-top,.tabs,.scrub,.actions,.hint,.again,.after,.totrow,.run,.alloc,#pick,details,.kicker{display:none!important}
   #result{padding-top:0;display:block!important}
   .res-kick{margin:0 0 4px}
   .hero{font-size:32px}
@@ -170,12 +177,18 @@ details.years-full table{margin-top:6px}
 </style>
 </head>
 <body>
+<header class="rc-top"><div class="rc-top-in">
+<a class="rc-brand" href="/">rulecalc.io <span>US Tax &amp; Retirement</span></a>
+<nav class="rc-nav" aria-label="Site">
+<a href="/us/states/">States</a>
+<a href="/us/compare/">Compare</a>
+<a href="/us/tools/">Tools</a>
+<a href="/chart-challenge/en/1980s/">Chart Arcade</a>
+</nav>
+</div></header>
 <div class="page">
 
 <header class="mast">
-  <div class="mast-top">
-    <a class="brand" href="/chart-challenge/en/1980s/">Tools Lab · Chart Arcade<small>$10,000 Time Machine</small></a>
-  </div>
   <nav class="tabs" aria-label="Chart Arcade modes">
     <a href="/chart-challenge/en/">Classic 10-Year</a>
     <a class="on" href="/chart-challenge/en/1980s/" aria-current="page">1980s $10,000 Time Machine</a>
@@ -185,10 +198,7 @@ details.years-full table{margin-top:6px}
 <main>
 <!-- PICK -->
 <section id="pick" aria-labelledby="h1">
-  <p class="kicker">Chart Arcade · real 1980–2025 returns</p>
   <h1 id="h1">1980s $10,000 Time Machine</h1>
-<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
-
   <p class="deck">You have $10,000 in 1980. Pick where to put it — and watch it run through the crashes, booms and decades to 2025.</p>
 
   <div class="alloc" role="group" aria-label="Where the $10,000 goes">
@@ -287,7 +297,7 @@ details.years-full table{margin-top:6px}
 <footer class="foot">
   <p><b>Sources.</b> S&amp;P 500 total return, 3-month US T-bills and inflation: Aswath Damodaran, NYU Stern, Historical Returns on Stocks, Bonds and Bills (histretSP, Jan 2026). US home prices: S&amp;P CoreLogic Case-Shiller National Home Price Index (price only; 2025 through October). Gold: LBMA year-end price, USD per ounce. Apple: Yahoo Finance adjusted closes (total return); 1980 from the Dec 12, 1980 IPO. Dividends reinvested for the S&amp;P 500 and Apple; taxes, fees and fund expenses ignored.</p>
   <p>Historical simulation for education only, not financial advice. Nothing here is a forecast.</p>
-  <p><a href="/chart-challenge/en/">Chart Arcade · Classic 10-Year game</a> · <a href="/en/">Free tools</a> · <a href="/">Tool hub</a> · <a href="/privacy.html">Privacy</a></p>
+  <p><a href="/us/states/">States</a> · <a href="/us/compare/">Compare</a> · <a href="/us/tools/">Tools</a> · <a href="/chart-challenge/en/1980s/">Chart Arcade</a> · <a href="/chart-challenge/en/">Chart Arcade · Classic 10-Year</a> · <a href="/privacy.html">Privacy</a></p>
 </footer>
 
 </div>
@@ -690,7 +700,6 @@ if (window.matchMedia){
 })();
 })();
 </script>
-<script src="https://rulecalc.io/report-share.js" data-lang="en"></script>
 
 <script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
