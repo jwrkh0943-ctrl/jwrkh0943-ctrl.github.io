@@ -58,6 +58,8 @@
 <div class="page-head"><div class="wrap">
 <p class="eyebrow">1099 vs W-2 vs S-CORP · 2027</p>
 <h1>1099 vs W-2 vs S-Corp — same profit, three take-homes</h1>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
 <p class="sub">Default: $85,000 business profit, single, Texas — switch state to see how state tax changes the winner.</p>
 <nav class="small" aria-label="Breadcrumb" style="margin-top:6px"><a href="/">US Tax Hub</a> / <a href="/us/tools/">US tools</a> / <span aria-current="page">1099 vs W-2 vs S-Corp</span></nav>
 </div></div>
@@ -118,5 +120,7 @@
 <script>
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.amt-chip').forEach(function(b){b.addEventListener('click',function(){var g=document.getElementById('s-profit');if(g){g.value=b.getAttribute('data-amt');g.dispatchEvent(new Event('input',{bubbles:true}));}});});});
 </script>
+
+<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
