@@ -847,7 +847,7 @@
      ]
     },
     "deduct401k": true,
-    "notes": "2027: the five lowest rates fall 0.1 point to 3.8 / 4.3 / 5.05 / 5.3 / 5.8%. Rates of 6.85% and up are unchanged. High earners ($100k+) are subject to a recapture that phases out the benefit of the lower brackets. NYC and Yonkers local taxes are not included."
+    "notes": "2027: the five lowest rates fall 0.1 point to 3.8 / 4.3 / 5.05 / 5.3 / 5.8%. Rates of 6.85% and up are unchanged. High earners (NY AGI above $107,650 single / $161,550 married filing jointly) are subject to a recapture that phases out the benefit of the lower brackets. NYC and Yonkers local taxes are not included."
    },
    "payroll": {},
    "retirement": {
@@ -928,7 +928,7 @@
     ],
     [
      "How much New York income tax on $85,000 (single)?",
-     "Taxable income is $77,000 after the $8,000 standard deduction. The 2027 brackets give $3,916.00 of NY State income tax — about $85 less than under the 2026 rates. High earners ($100k+) face a recapture that reduces the benefit of the lower brackets."
+     "Taxable income is $77,000 after the $8,000 standard deduction. The 2027 brackets give $3,916.00 of NY State income tax — about $85 less than under the 2026 rates. High earners (NY AGI above $107,650 single / $161,550 married filing jointly) face a recapture that reduces the benefit of the lower brackets."
     ],
     [
      "Does New York tax Social Security?",
@@ -1342,7 +1342,7 @@
     },
     {
      "label": "PA DOR — Forms and publications",
-     "url": "https://www.pa.gov/agencies/revenue/resources/forms-and-publications.html"
+     "url": "https://www.pa.gov/agencies/revenue/resources.html"
     }
    ],
    "facts": [
