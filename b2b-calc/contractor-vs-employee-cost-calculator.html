@@ -298,7 +298,22 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
 @media print{
   .site-header,.site-footer,.calc-card,.cta-card,.related,.theme-toggle{display:none!important}
   .result-card{box-shadow:none;border-color:#bbb}
-}</style>
+}
+/* Related US tax & take-home calculators (rulecalc.io) — added 2026-12-25 */
+.us-cross{margin:40px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);max-width:100%}
+.us-cross h2{margin:0 0 6px;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.us-cross-lead{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.us-cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.us-cross-item{display:block;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);color:var(--text-2);text-decoration:none;overflow-wrap:anywhere}
+.us-cross-item b{display:block;font-size:14.5px;font-weight:750;color:var(--brand);line-height:1.3}
+.us-cross-item span{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.45}
+.us-cross-item .k{display:inline-block;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.us-cross-item:hover{border-color:var(--brand);text-decoration:none}
+.us-cross-item:hover b{text-decoration:underline}
+.us-cross-item.is-featured{background:var(--brand-soft);border-color:var(--brand)}
+@media(max-width:760px){.us-cross{margin-top:28px;padding:16px}.us-cross-grid{grid-template-columns:1fr}}
+@media print{.us-cross{display:none!important}}
+</style>
   <script async src="https://rulecalc.io/ga4.js"></script>
 <link rel="stylesheet" href="nav.css?v=1">
 </head><body>
@@ -742,6 +757,28 @@ table.data tr.is-active td{background:color-mix(in srgb,var(--brand-soft) 55%,tr
   render();
 })();
 </script>
+  <section class="us-cross" aria-labelledby="us-cross-title">
+    <h2 id="us-cross-title">Related 2027 US Tax &amp; Take-Home Calculators</h2>
+    <p class="us-cross-lead">From rulecalc.io &middot; free, no sign-up, runs in your browser.</p>
+    <div class="us-cross-grid">
+      <a class="us-cross-item" href="https://rulecalc.io/">
+        <span class="k">All states</span>
+        <b>US Take-Home Pay by State 2027</b>
+        <span>Pick your state and see 2027 take-home pay after federal and state tax.</span>
+      </a>
+      <a class="us-cross-item" href="https://rulecalc.io/us/tools/1099-vs-w2-scorp/">
+        <span class="k">1099 · W-2 · S-Corp</span>
+        <b>1099 vs W-2 vs S-Corp Calculator</b>
+        <span>Same profit, three take-homes — compare the taxes side by side.</span>
+      </a>
+      <a class="us-cross-item" href="https://rulecalc.io/us/states/california/take-home-pay/">
+        <span class="k">California</span>
+        <b>California Take-Home Pay Calculator 2027</b>
+        <span>What a California paycheck really nets after federal tax, FICA, CA income tax and SDI.</span>
+      </a>
+    </div>
+  </section>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="more-tools">

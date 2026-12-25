@@ -719,7 +719,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
         <p>Trades are in <b>whole shares</b>, never fractions. You compete every year against <b>10 AI rivals</b> who start with the same money and <b>cannot see future prices</b>. Six stocks are drawn fresh each run from a pool of 60.</p>
         <p>After the last year a <b>who-was-who quiz</b> opens. Each correct answer adds +5% to your final assets, and a perfect six adds another +10% (max +40%). Results are saved as an <b>investor grade badge</b> and a <b>result card PNG</b>.</p>
         <div class="linkrow">
-          <a href="/chart-challenge/compound.html">Compound calculator</a>
+          <a href="/chart-challenge/en/1980s/">1980s $10,000 Time Machine</a>
           <a href="/en/">All free tools</a>
           <a href="/">Tool hub</a>
         </div>
@@ -744,7 +744,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
       </details>
       <p class="disc" style="margin-top:18px;text-align:left">
         © 2026 Atelier Lab · Tools Lab · rulecalc.io<br>
-        Every calculation and every game runs 100% in your browser. Inputs and game records are never sent to a server and are stored only on this device. · Last updated 2026-12-18<br>
+        Every calculation and every game runs 100% in your browser. Inputs and game records are never sent to a server and are stored only on this device. · Last updated 2026-12-25<br>
         <a href="/us/states/">States</a> · <a href="/us/compare/">Compare</a> · <a href="/us/tools/">Tools</a> · <a href="/chart-challenge/en/1980s/">Chart Arcade</a><br>
         <a href="/en/about.html">About</a> · <a href="/en/contact.html">Contact</a> ·
         <a href="/en/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>
@@ -865,7 +865,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
         Work out the return and compounding ideas this game uses for yourself.
       </div>
       <div class="linkrow">
-        <a id="lnk-compound" href="/chart-challenge/compound.html">Compound calculator</a>
+        <a id="lnk-compound" href="/chart-challenge/en/1980s/">1980s $10,000 Time Machine</a>
         <a href="/en/">Free tools</a>
         <a href="/">Tool hub</a>
       </div>
@@ -878,7 +878,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 <section id="scr-guide" class="screen">
   <div class="wrap guide">
     <div class="backbtn"><button id="btn-back">← Back</button></div>
-    <h1 style="font-size:24px;margin:8px 0 4px">Charts and compounding guide</h1>
+    <h2 style="font-size:24px;margin:8px 0 4px">Charts and compounding guide</h2>
     <p style="color:var(--dim);font-size:13px;margin:0">Background that doubles the fun. Educational, not investment advice.</p>
 
     <h2>1. How to read an anonymous chart</h2>
@@ -905,7 +905,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
       ≈ 226x
     </div>
     <p>On the other side, <b>-50%</b> needs +100% just to get back to even. One large loss erases years of gains, which is why the level-2 signal costs more than the rumour in this game.</p>
-    <p><a href="/chart-challenge/compound.html">→ Try it yourself in the compound calculator</a></p>
+    <p><a href="/chart-challenge/en/1980s/">→ Try it yourself in the 1980s $10,000 Time Machine</a></p>
 
     <h2>4. Diversifying versus concentrating</h2>
     <p>Spreading across six stocks gives up the best single outcome but truncates the worst. Piling into one pushes your rank to an extreme. The AI rivals work the same way: the all-in type piles into one or two names, the info type spreads across four and then buys last year's faller, and the turtle splits six ways equally.</p>
@@ -3712,9 +3712,6 @@ function showResult(){
   }
   $("res-reveal").innerHTML = html;
 
-  var lc = $("lnk-compound");
-  if(lc) lc.href = "/chart-challenge/compound.html?init=" + Math.round(S.startTotal) +
-                   "&final=" + Math.round(total) + "&years=" + S.years.length;
   guideReturn = "scr-result";
   show("scr-result");
   popEl($("res-tier"), "pop");
