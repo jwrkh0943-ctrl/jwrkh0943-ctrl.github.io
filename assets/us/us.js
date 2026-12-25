@@ -636,14 +636,49 @@
       tb.innerHTML = html;
       replaceUrl({ p: profit, s: status, st: code, pct: p });
       saveLS({ g: profit, s: status, state: code, pct: p });
+      renderCompPrint(r, profit, status, code, p);
+    }
+    function renderCompPrint(r, profit, status, code, p) {
+      var ps = $('#print-sheet'); if (!ps) return;
+      var today = new Date().toISOString().slice(0, 10), S = BY[code];
+      function tr(label, vals, cls) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td>' + vals.map(function (v) { return '<td class="num">' + v + '</td>'; }).join('') + '</tr>';
+      }
+      var rows = '';
+      rows += tr('Business profit (before tax)', [money2(profit), money2(profit), money2(profit)]);
+      rows += tr('Salary / W-2 wages', [money2(profit), '$0', money2(r.scorp.salary)]);
+      rows += tr('S-Corp distributions', ['—', '—', money2(r.scorp.distributions)]);
+      rows += tr('Employer payroll tax (S-Corp only)', ['—', '—', money2(r.scorp.employerFica)]);
+      rows += tr('Federal income tax', [money2(r.w2.fed.tax), money2(r.p1099.fedTax), money2(r.scorp.fedTax)]);
+      rows += tr('State income tax', [money2(r.w2.stateTax), money2(r.p1099.stateTax), money2(r.scorp.stateTax)]);
+      rows += tr('State payroll programs', [money2(r.w2.extraTotal), '$0', money2(r.scorp.stateExtras)]);
+      rows += tr('Social Security + Medicare (SE tax)', [money2(r.w2.fica), money2(r.p1099.seTax), money2(r.scorp.employeeFica)]);
+      rows += tr('Total tax', [money2(r.w2.totalTax), money2(r.p1099.totalTax), money2(r.scorp.totalTax)], 'ps-total');
+      rows += tr('<b>Take-home (year)</b>', ['<b>' + money(r.w2.takeHome) + '</b>', '<b>' + money(r.p1099.takeHome) + '</b>', '<b>' + money(r.scorp.takeHome) + '</b>']);
+      rows += tr('Take-home (month)', [money(r.w2.takeHome / 12), money(r.p1099.takeHome / 12), money(r.scorp.takeHome / 12)]);
+      ps.innerHTML = '<div class="print-head"><div class="ph-id"><div><div class="ph-left">● 2027 1099 vs W-2 vs S-CORP — ' + S.name.toUpperCase() + ' (' + code + ')</div></div></div><div class="ph-right">rulecalc.io · Generated ' + today + '</div></div>' +
+        '<h1>1099 vs W-2 vs S-Corp — ' + STATUS_LABEL[status] + ' · ' + money(profit) + ' profit · S-Corp salary ' + p + '%</h1>' +
+        '<table><thead><tr><th>Line</th><th class="num">W-2</th><th class="num">1099</th><th class="num">S-Corp</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p style="margin:6px 0 0;font-size:10px;color:#444">Assumptions: 2027 federal brackets and standard deduction (IRS Rev. Proc. 2026-35); FICA 6.2% Social Security up to ' + money(F.ssWageBase) + ' + 1.45% Medicare; 1099 self-employment tax 15.3% on 92.35% of profit; S-Corp employer FICA 7.65% of salary; state rules per ' + S.name + ' 2027 schedule. Excludes the 20% QBI deduction, health insurance, retirement contributions and S-Corp administration costs.</p>' +
+        '<div class="print-foot">Educational estimate only — not tax advice. Verify with the IRS and the ' + (S.taxAuthority || 'state tax authority') + '. rulecalc.io — no sign-up, numbers stay in your browser.</div>';
     }
     [pf, sf, stf, pctf].forEach(function (el) { el.addEventListener('input', render); el.addEventListener('change', render); });
+    bindShare();
     render();
   }
 
   /* =========================================================
      Social Security 62 / 67 / 70
      ========================================================= */
+  function bindShare() {
+    var pr = $('#btn-print'), pdf = $('#btn-save-pdf'), sh = $('#btn-share');
+    if (pdf) pdf.addEventListener('click', function () { window.print(); });
+    if (pr) pr.addEventListener('click', function () { window.print(); });
+    if (sh) sh.addEventListener('click', function () {
+      var url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast(url); }); } else { toast(url); }
+    });
+  }
   function initSS() {
     var pf = $('#ss-pia'), ff = $('#ss-fra'), lf = $('#ss-life');
     if (!pf) return;
@@ -666,8 +701,27 @@
       setText('ss-life-label', String(Math.round(life)));
       replaceUrl({ pia: pia, fra: fra, life: life });
       saveLS({ pia: pia, fra: fra, life: life });
+      renderSSPrint(r, pia, fra, life);
+    }
+    function renderSSPrint(r, pia, fra, life) {
+      var ps = $('#print-sheet'); if (!ps) return;
+      var today = new Date().toISOString().slice(0, 10);
+      var r62 = r.rows[0], r67 = r.rows[1], r70 = r.rows[2];
+      function be(v) { return v ? 'age ' + v.toFixed(1) : 'not in range'; }
+      var rows = '';
+      rows += '<tr><td>Claim at 62</td><td class="num">' + money2(r62.monthly) + '</td><td class="num">' + money(r62.annual) + ' / yr</td><td class="num">' + money(r62.cum80) + '</td><td class="num">' + money(r62.cum90) + '</td></tr>';
+      rows += '<tr><td>Claim at 67</td><td class="num">' + money2(r67.monthly) + '</td><td class="num">' + money(r67.annual) + ' / yr</td><td class="num">' + money(r67.cum80) + '</td><td class="num">' + money(r67.cum90) + '</td></tr>';
+      rows += '<tr><td>Claim at 70</td><td class="num">' + money2(r70.monthly) + '</td><td class="num">' + money(r70.annual) + ' / yr</td><td class="num">' + money(r70.cum80) + '</td><td class="num">' + money(r70.cum90) + '</td></tr>';
+      rows += '<tr class="ps-total"><td>Cumulative by life expectancy (age ' + Math.round(life) + ')</td><td class="num">' + money(r62.cumLife) + '</td><td class="num">' + money(r67.cumLife) + '</td><td class="num">' + money(r70.cumLife) + '</td><td class="num"></td></tr>';
+      ps.innerHTML = '<div class="print-head"><div class="ph-id"><div><div class="ph-left">● 2027 SOCIAL SECURITY 62 / 67 / 70 — CLAIMING SUMMARY</div></div></div><div class="ph-right">rulecalc.io · Generated ' + today + '</div></div>' +
+        '<h1>Social Security 62 vs 67 vs 70 — FRA benefit ' + money(pia) + ' · FRA ' + fra + '</h1>' +
+        '<p style="margin:0 0 6px">Monthly check: 62 ' + money2(r62.monthly) + ' · 67 ' + money2(r67.monthly) + ' · 70 ' + money2(r70.monthly) + '</p>' +
+        '<table><thead><tr><th>Claim age</th><th class="num">Monthly</th><th class="num">Per year</th><th class="num">By age 80</th><th class="num">By age 90</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p style="margin:6px 0 0;font-size:10px;color:#444">Break-even ages: 62 vs 67 ' + be(r.be62_67) + ' · 67 vs 70 ' + be(r.be67_70) + ' · 62 vs 70 ' + be(r.be62_70) + '. In today\u2019s dollars; 2027 COLA 3.6% (SSA); no COLA compounding, taxes or investment return assumed.</p>' +
+        '<div class="print-foot">Educational estimate only — not financial advice. Verify with the SSA. rulecalc.io — no sign-up, numbers stay in your browser.</div>';
     }
     [pf, ff, lf].forEach(function (el) { el.addEventListener('input', render); el.addEventListener('change', render); });
+    bindShare();
     render();
   }
 

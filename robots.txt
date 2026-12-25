@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rulecalc.io/sitemap_index.xml
 Sitemap: https://rulecalc.io/sitemap.xml
-Sitemap: https://rulecalc.io/b2b-calc/sitemap.xml
-Sitemap: https://rulecalc.io/taxcheck-kr/sitemap.xml
-Sitemap: https://rulecalc.io/shortsafe/sitemap.xml
-Sitemap: https://rulecalc.io/voiceready/sitemap.xml
