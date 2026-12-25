@@ -18,6 +18,31 @@ Each page carries the date its prices or legal rules were checked and links the 
 
 - [Global Tax & B2B Calculators — 20+ countries](global.html): English. The index of every non-Korean calculator: country payroll and tax hubs, US/UK/Canada tax, B2B pricing and hiring, EU regulation, creator and AI tools.
 
+## US Tax & Retirement Hub (2027)
+
+State take-home pay, 1099 vs W-2 vs S-Corp and Social Security claiming for tax year 2027. All calculators run in the browser; no sign-up.
+
+- [US Tax & Retirement Hub 2027](us/): English. Pick a state, see take-home pay after federal tax, state income tax, FICA and state payroll programs.
+- [Compare two states](us/compare/): same salary in two or three states, yearly difference, shareable link.
+- [1099 vs W-2 vs S-Corp calculator](us/tools/1099-vs-w2-scorp/): same profit, three structures, federal and state tax compared.
+- [Social Security 62 / 67 / 70 calculator](us/tools/social-security-62-67-70/): monthly benefit, cumulative totals and break-even ages with the 2027 COLA of 3.6%.
+- [What changed in 2027](us/what-changed-2027/): federal brackets, 401(k) limit, Social Security COLA and state rate changes.
+- [US tools index](us/tools/): all US tax and retirement calculators.
+- [State tax hubs](us/states/): all 10 state guides.
+
+### State tax guides (2027) and take-home calculators
+
+- [California tax guide 2027 — 9 brackets, 1.4% SDI, Prop 13 & retirement rules](us/states/california/): guide. Calculator: [take-home pay](us/states/california/take-home-pay/).
+- [Texas tax guide 2027 — no income tax, 1.40% property tax trade-off & franchise tax](us/states/texas/): guide. Calculator: [take-home pay](us/states/texas/take-home-pay/).
+- [Florida tax guide 2027 — no income tax, Amendment 3 homestead exemption & retirement](us/states/florida/): guide. Calculator: [take-home pay](us/states/florida/take-home-pay/).
+- [New York tax guide 2027 — 3.8%–10.9% brackets, NYC & Yonkers taxes, $20,000 retirement exclusion](us/states/new-york/): guide. Calculator: [take-home pay](us/states/new-york/take-home-pay/).
+- [Washington tax guide 2027 — no wage tax, WA Cares, Paid Leave & the 2028 income tax](us/states/washington/): guide. Calculator: [take-home pay](us/states/washington/take-home-pay/).
+- [Illinois tax guide 2027 — 4.95% flat rate, retirement exempt, 1.88% property tax](us/states/illinois/): guide. Calculator: [take-home pay](us/states/illinois/take-home-pay/).
+- [Pennsylvania tax guide 2027 — 3.07% flat rate, local EIT (Philadelphia 3.735%) & retirement](us/states/pennsylvania/): guide. Calculator: [take-home pay](us/states/pennsylvania/take-home-pay/).
+- [Ohio tax guide 2027 — 0% to $26,050, 2.75% above, city tax & $200 retirement credit](us/states/ohio/): guide. Calculator: [take-home pay](us/states/ohio/take-home-pay/).
+- [Georgia tax guide 2027 — 4.99% flat rate, $15,000 deduction, $70,000 retirement exclusion](us/states/georgia/): guide. Calculator: [take-home pay](us/states/georgia/take-home-pay/).
+- [North Carolina tax guide 2027 — 3.49% flat rate, Bailey Decision & private retirement tax](us/states/north-carolina/): guide. Calculator: [take-home pay](us/states/north-carolina/take-home-pay/).
+
 ## Korean-language tools
 
 Everyday money and content tasks in Korean.
