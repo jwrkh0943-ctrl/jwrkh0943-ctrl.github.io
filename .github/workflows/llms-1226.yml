@@ -1,0 +1,44 @@
+name: rulecalc llms 1226
+
+# One-off: applies the 2026-12-26 /llms.txt refresh from us-deploy/llms-1226.json
+# (base64 file map). Commits and removes the payload + this workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rulecalc-main-write
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply payload
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+          data = json.load(open('us-deploy/llms-1226.json', encoding='utf-8'))
+          n = 0
+          for path, b64 in data['files'].items():
+              assert not path.startswith('/') and '..' not in path.split('/'), path
+              os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+              with open(path, 'wb') as fh:
+                  fh.write(base64.b64decode(b64))
+              n += 1
+          print('wrote', n, 'files')
+          for p in ('us-deploy/llms-1226.json', '.github/workflows/llms-1226.yml'):
+              if os.path.exists(p):
+                  os.remove(p)
+          PY
+          git config user.name "jwrkh0943-ctrl"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          git commit -q -m "docs(rulecalc): refresh /llms.txt — US 2027 hub, B2B payroll, interactive tools, official sources, updated 2026-12-26"
+          for i in 1 2 3; do
+            if git push -q; then echo "pushed"; break; fi
+            git pull -q --rebase origin main
+          done
