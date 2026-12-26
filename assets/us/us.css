@@ -327,3 +327,15 @@ details.acc .acc-body > h2{font-size:18px;margin:0 0 10px}
   .brand span{display:none}
 }
 .hub-calc .chips{margin:2px 0 8px}
+
+/* ---- Embed this calculator + ?embed=1 mode (2026-12-26) ---- */
+.embed-block{padding:28px 0}
+.embed-box{border:1px solid var(--rule-2);border-radius:var(--radius);background:var(--paper-2);padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.embed-lead{margin:0;font-size:14px;color:var(--ink-2)}
+.embed-panel{width:100%;display:flex;flex-direction:column;gap:8px}
+.embed-panel[hidden]{display:none}
+.embed-code{width:100%;min-height:88px;resize:vertical;font:12px/1.55 var(--font-mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:var(--radius);padding:8px 10px}
+.embed-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.embed-copied{font-size:13px;font-weight:600;color:var(--positive)}
+html.embed-mode .site-head,html.embed-mode .site-foot,html.embed-mode .active-state-bar,html.embed-mode .skip,html.embed-mode .asb-sheet,html.embed-mode .toast,html.embed-mode .embed-block,html.embed-mode .no-print{display:none!important}
+html.embed-mode main{padding-bottom:12px}

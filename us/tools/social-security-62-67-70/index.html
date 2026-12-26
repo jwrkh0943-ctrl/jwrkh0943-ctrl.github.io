@@ -23,11 +23,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="rulecalc.io — 2027 US take-home pay by state">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/us/us.css?v=2026-12-25">
+<link rel="stylesheet" href="/assets/us/us.css?v=2026-12-26">
 <script defer src="/assets/us/zip-us.js?v=2026-12-25"></script>
 <script defer src="/assets/us/us-data.js?v=2026-12-25"></script>
 <script defer src="/assets/us/us.js?v=2026-12-25"></script>
 <script async src="/ga4.js"></script>
+<script defer src="/assets/us/embed.js?v=2026-12-26"></script>
 <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Social Security 62 vs 67 vs 70 Calculator 2027 | rulecalc.io", "description": "Claim at 62, 67 or 70? Enter your Full Retirement Age benefit (2027 average $2,170/mo) and life expectancy to see monthly checks and break-even ages.", "url": "https://rulecalc.io/us/tools/social-security-62-67-70/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do you lose by claiming at 62?", "acceptedAnswer": {"@type": "Answer", "text": "With a Full Retirement Age of 67, claiming at 62 cuts your benefit by 30% (5/9 of 1% per month for the first 36 months, 5/12 of 1% beyond). $2,170 at 67 becomes $1,519.00 at 62."}}, {"@type": "Question", "name": "How much more do you get by waiting until 70?", "acceptedAnswer": {"@type": "Answer", "text": "Delayed retirement credits add 2/3 of 1% per month — 8% a year — for 36 months, so a $2,170 benefit at 67 becomes $2,690.80 at 70 (124%)."}}, {"@type": "Question", "name": "When is the break-even age?", "acceptedAnswer": {"@type": "Answer", "text": "For a $2,170 FRA benefit, claiming at 62 vs 67 breaks even around age 78.7; 67 vs 70 around age 82.5; 62 vs 70 around age 80.3. Past that age, waiting pays more in total."}}, {"@type": "Question", "name": "How is the break-even calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Break-even is the age when the total dollars received from one claiming age overtake another. Waiting from 67 to 70 forgoes 36 monthly checks but adds 24% to every later check, so the gap closes in the early 80s. The figure ignores taxes, COLA compounding and any investment return on money taken early."}}, {"@type": "Question", "name": "Is the 2027 COLA included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as context: the 2027 COLA is 3.6% and the average retired-worker benefit is about $2,170/mo. The comparison is in today's dollars, so the COLA applies equally to every claiming age."}}, {"@type": "Question", "name": "Is Social Security taxed by the federal government?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 85% of benefits can be subject to federal income tax depending on your combined income: 0% below $25,000 single / $32,000 joint, up to 50% between that and $34,000 / $44,000, and up to 85% above."}}, {"@type": "Question", "name": "Which of the ten states tax Social Security?", "acceptedAnswer": {"@type": "Answer", "text": "None of the ten. Social Security is exempt in California, New York, Illinois, Pennsylvania, Ohio, Georgia and North Carolina, and Texas, Florida and Washington have no income tax at all. Private 401(k), IRA and pension income is where the states differ — see the state table above."}}, {"@type": "Question", "name": "Does where I live change my Social Security check?", "acceptedAnswer": {"@type": "Answer", "text": "Not the federal benefit — the SSA pays the same amount anywhere. What changes is the tax on it: state tax applies only where private retirement income is taxable, which among these ten is North Carolina (3.49%), Ohio (with credits) and Georgia (above the $70,000 exclusion at 65+)."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Tax Hub", "item": "https://rulecalc.io/"}, {"@type": "ListItem", "position": 2, "name": "US tools", "item": "https://rulecalc.io/us/tools/"}, {"@type": "ListItem", "position": 3, "name": "Social Security 62/67/70"}]}]
 </script>
@@ -132,6 +133,21 @@
 </section>
 </div>
 <div class="print-only print-sheet" id="print-sheet" aria-hidden="true"></div>
+<section class="block embed-block" id="embed">
+<div class="wrap">
+<div class="embed-box">
+<p class="embed-lead">Put this calculator on your own site or blog with one iframe — free, no sign-up.</p>
+<button type="button" class="btn embed-toggle" aria-expanded="false" aria-controls="embed-panel">Embed this calculator</button>
+<div class="embed-panel" id="embed-panel" hidden>
+<textarea class="embed-code" id="embed-code" readonly rows="3" spellcheck="false" aria-label="Embed code"><iframe src="https://rulecalc.io/us/tools/social-security-62-67-70/?embed=1" width="100%" height="680" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"></iframe><p style="font-size:12px;">Powered by <a href="https://rulecalc.io/us/tools/social-security-62-67-70/" target="_blank" rel="noopener">rulecalc.io</a></p></textarea>
+<div class="embed-actions">
+<button type="button" class="btn primary embed-copy" data-embed-copy>Copy Embed Code</button>
+<span class="embed-copied" role="status" aria-live="polite"></span>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a> <a href="/us/what-changed-2027/">2027 changes</a> <a href="/global/">Archive</a> <a href="/llms.txt">llms.txt</a> <a href="https://serverdex.io" target="_blank" rel="noopener">Featured on Serverdex</a>

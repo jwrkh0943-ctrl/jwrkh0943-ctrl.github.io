@@ -23,11 +23,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="rulecalc.io — 2027 US take-home pay by state">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/us/us.css?v=2026-12-25">
+<link rel="stylesheet" href="/assets/us/us.css?v=2026-12-26">
 <script defer src="/assets/us/zip-us.js?v=2026-12-25"></script>
 <script defer src="/assets/us/us-data.js?v=2026-12-25"></script>
 <script defer src="/assets/us/us.js?v=2026-12-25"></script>
 <script async src="/ga4.js"></script>
+<script defer src="/assets/us/embed.js?v=2026-12-26"></script>
 <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099 vs W-2 vs S-Corp Calculator 2027 | rulecalc.io", "description": "1099 vs W-2 vs S-Corp on the same 2027 business profit: federal tax, state tax, SE tax vs FICA, employer payroll tax and take-home. No sign-up.", "url": "https://rulecalc.io/us/tools/1099-vs-w2-scorp/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the 1099 self-employment tax calculated?", "acceptedAnswer": {"@type": "Answer", "text": "15.3% on 92.35% of net profit: 12.4% Social Security up to the 2027 wage base of $192,300, plus 2.9% Medicare, plus 0.9% additional Medicare above $200,000 single / $250,000 joint. Half of the SE tax is deductible for income tax."}}, {"@type": "Question", "name": "How does the S-Corp save money?", "acceptedAnswer": {"@type": "Answer", "text": "An S-Corp pays FICA only on the salary it pays you; the remaining profit passes through as distributions not subject to Social Security or Medicare tax. The employer half of FICA (7.65% of salary) is deductible as a business expense. The saving must exceed the cost of running payroll and a separate business tax return."}}, {"@type": "Question", "name": "Why does the S-Corp salary percentage matter?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS requires reasonable compensation. A higher salary raises payroll tax; a lower salary increases distributions but risks the IRS reclassifying them as wages. The default 40% is a common starting point — change it to compare."}}, {"@type": "Question", "name": "Does the calculator include the QBI deduction?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 20% qualified business income deduction (Section 199A) is excluded so the comparison stays simple; it lowers income tax for many 1099 workers and S-Corp owners and would narrow the gap between the three."}}, {"@type": "Question", "name": "Which is better in California or Washington?", "acceptedAnswer": {"@type": "Answer", "text": "California charges SDI (1.4%) on W-2 wages and S-Corp salary but not on 1099 profit; Washington charges WA Cares and Paid Leave on wages only. That narrows the W-2 vs 1099 gap: at $85,000 it is $2,996.51 in California and $2,972.37 in Washington, against $4,186.51 in Texas or New York. Switch the state selector to see the exact numbers."}}, {"@type": "Question", "name": "Where does an S-Corp save the most in this set?", "acceptedAnswer": {"@type": "Answer", "text": "At $85,000 profit and a 40% salary: California $66,872.75 vs $64,044.14 for the W-2 ($2,828.61 more), Washington $70,295.06 vs $67,693.86 ($2,601.20), New York $2,010.57, Georgia $2,002.51, Illinois $2,001.47, North Carolina $1,963.50, Pennsylvania $1,952.57, Ohio $1,944.25, and Texas and Florida $1,872.72. The saving is payroll tax, not state income tax, and it has to exceed roughly $1,000–$2,000 of payroll and filing costs."}}, {"@type": "Question", "name": "Why is the 1099 number lower than W-2 in the same state?", "acceptedAnswer": {"@type": "Answer", "text": "A 1099 contractor pays both halves of Social Security and Medicare — 15.3% on 92.35% of profit — while a W-2 employee pays 7.65%. On $85,000 the self-employment tax is $12,010.12 against $6,502.50 of FICA; only half of the SE tax is deductible for income tax, so the 1099 view lands about $4,186.51 lower in a state with no wage-only payroll program."}}, {"@type": "Question", "name": "Do S-Corp distributions get taxed by the state?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every income-tax state here (California, New York, Illinois, Pennsylvania, Ohio, Georgia, North Carolina) taxes S-Corp distributions as ordinary income at the same rates as wages; Texas, Florida and Washington do not levy an income tax. What changes by state is which payroll programs apply to the salary portion."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Tax Hub", "item": "https://rulecalc.io/"}, {"@type": "ListItem", "position": 2, "name": "US tools", "item": "https://rulecalc.io/us/tools/"}, {"@type": "ListItem", "position": 3, "name": "1099 vs W-2 vs S-Corp"}]}]
 </script>
@@ -149,6 +150,21 @@
 </section>
 </div>
 <div class="print-only print-sheet" id="print-sheet" aria-hidden="true"></div>
+<section class="block embed-block" id="embed">
+<div class="wrap">
+<div class="embed-box">
+<p class="embed-lead">Put this calculator on your own site or blog with one iframe — free, no sign-up.</p>
+<button type="button" class="btn embed-toggle" aria-expanded="false" aria-controls="embed-panel">Embed this calculator</button>
+<div class="embed-panel" id="embed-panel" hidden>
+<textarea class="embed-code" id="embed-code" readonly rows="3" spellcheck="false" aria-label="Embed code"><iframe src="https://rulecalc.io/us/tools/1099-vs-w2-scorp/?embed=1" width="100%" height="680" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"></iframe><p style="font-size:12px;">Powered by <a href="https://rulecalc.io/us/tools/1099-vs-w2-scorp/" target="_blank" rel="noopener">rulecalc.io</a></p></textarea>
+<div class="embed-actions">
+<button type="button" class="btn primary embed-copy" data-embed-copy>Copy Embed Code</button>
+<span class="embed-copied" role="status" aria-live="polite"></span>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a> <a href="/us/what-changed-2027/">2027 changes</a> <a href="/global/">Archive</a> <a href="/llms.txt">llms.txt</a> <a href="https://serverdex.io" target="_blank" rel="noopener">Featured on Serverdex</a>
