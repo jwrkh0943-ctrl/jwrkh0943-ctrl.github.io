@@ -28,6 +28,7 @@
 <script defer src="/assets/us/us-data.js?v=2026-12-25"></script>
 <script defer src="/assets/us/us.js?v=2026-12-25"></script>
 <script async src="/ga4.js"></script>
+<script defer src="/assets/us/embed.js?v=2026-12-26"></script>
 <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compare Two States 2027: Take-Home Pay Side by Side", "description": "Compare 2027 take-home pay in two or three states on the same salary: state tax, payroll programs, federal tax and FICA. Shareable link, no sign-up.", "url": "https://rulecalc.io/us/compare/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the yearly difference calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each state's 2027 take-home pay on the same gross salary, filing status and 401(k) contribution. The difference is the \"To\" state's take-home minus the \"From\" state's take-home. Federal tax and FICA are identical in every state, so the gap comes from state income tax and state payroll programs (CA SDI, WA Cares, WA Paid Leave)."}}, {"@type": "Question", "name": "Why does California look lower than its tax rate suggests?", "acceptedAnswer": {"@type": "Answer", "text": "California adds SDI at 1.4% of wages (no cap) on top of income tax, and its brackets are progressive: on $85,000 single the state income tax is $3,673.86 (4.32%) plus $1,190.00 SDI. On $150,000 the 9.3% bracket applies to more of the income, so the gap widens."}}, {"@type": "Question", "name": "Does the comparison include property tax, sales tax or cost of living?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares state income tax, state payroll programs, federal income tax and FICA only. Property tax, sales tax, housing costs and local city taxes (NYC, Yonkers, PA local EIT, Ohio municipal and school district taxes) are not included — each state guide explains the local layer."}}, {"@type": "Question", "name": "Can I share the comparison?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press \"Copy link\" — the URL carries gross pay, filing status and the state codes (for example ?from=CA&to=TX&g=85000&s=single). No account is needed and your numbers are never sent to a server."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Tax Hub", "item": "https://rulecalc.io/"}, {"@type": "ListItem", "position": 2, "name": "Compare two states"}]}]
 </script>
@@ -101,6 +102,16 @@
 <a class="chip" href="/us/compare/?from=GA&to=FL&g=85000&s=single">Georgia → Florida</a>
 <a class="chip" href="/us/compare/?from=PA&to=OH&g=85000&s=single">Pennsylvania → Ohio</a>
 </p>
+</section>
+<section class="block" id="salary-deep-dives">
+<p class="kicker">Salary deep dives · 2027</p>
+<h2>By salary: what $100K, $120K and $150K actually keep</h2>
+<p class="lead">Three full write-ups with the line-by-line math, the marginal rate on the next dollar, the property and sales tax trade-off and each state's residency traps.</p>
+<div class="table-wrap"><table class="t"><thead><tr><th>Salary (single, 2027)</th><th>Comparison</th><th class="num">California / New York</th><th class="num">Texas / Florida</th></tr></thead><tbody>
+<tr><td><a href="/us/compare/100k-california-vs-texas-2027/"><b>$100,000 — California vs Texas vs Florida</b></a></td><td>0% income tax vs property &amp; sales tax trade-off, cost of living</td><td class="num">$72,991.64</td><td class="num">$79,460.50</td></tr>
+<tr><td><a href="/us/compare/120k-california-vs-texas-2027/"><b>$120,000 — California vs Texas vs Florida</b></a></td><td>Bracket jumps, the $25,500 401(k) lever, 1099 vs W-2 vs S-Corp</td><td class="num">$84,921.64</td><td class="num">$93,530.50</td></tr>
+<tr><td><a href="/us/compare/150k-new-york-vs-florida-2027/"><b>$150,000 — New York vs Florida vs Texas</b></a></td><td>NYC tax $5,378.92, recapture and the 183-day residency rule</td><td class="num">$106,482.25</td><td class="num">$114,150.00</td></tr>
+</tbody></table></div>
 </section>
 <section class="block">
 <p class="kicker">All 10 states · $85,000 single</p>

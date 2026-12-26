@@ -339,3 +339,17 @@ details.acc .acc-body > h2{font-size:18px;margin:0 0 10px}
 .embed-copied{font-size:13px;font-weight:600;color:var(--positive)}
 html.embed-mode .site-head,html.embed-mode .site-foot,html.embed-mode .active-state-bar,html.embed-mode .skip,html.embed-mode .asb-sheet,html.embed-mode .toast,html.embed-mode .embed-block,html.embed-mode .no-print{display:none!important}
 html.embed-mode main{padding-bottom:12px}
+
+/* ---- 2026 vs 2027 data report + salary deep dives (2026-12-26) ---- */
+.chart-figure{margin:18px 0 4px;border:1px solid var(--rule-2);border-radius:var(--radius);background:var(--paper-2);padding:14px 16px}
+.chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-figure svg{display:block;width:100%;min-width:620px;height:auto}
+@media (max-width:720px){.chart-figure svg{min-width:600px}}
+.chart-figure figcaption{font-size:12px;color:var(--ink-3);margin-top:8px}
+.report-table th{white-space:nowrap}
+.positive{color:var(--positive)}
+.report-cite{font-size:14px;color:var(--ink-2);margin:14px 0 0}
+.table-wrap + h3{margin-top:22px}
+html.embed-mode body[data-page="compare"] .page-head{display:none!important}
+section[id],h3[id]{scroll-margin-top:56px}
+@media (max-width:720px){.chart-figure{padding:10px}}

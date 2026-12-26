@@ -19,6 +19,10 @@ Take-home pay by state, 1099 vs W-2 vs S-Corp and Social Security claiming for t
 - [1099 vs W-2 vs S-Corp calculator](https://rulecalc.io/us/tools/1099-vs-w2-scorp/): same profit, three structures, federal and state tax compared.
 - [Social Security 62 / 67 / 70 calculator](https://rulecalc.io/us/tools/social-security-62-67-70/): monthly benefit, cumulative totals and break-even ages with the 2027 COLA of 3.6%.
 - [What changed in 2027](https://rulecalc.io/us/what-changed-2027/): federal brackets, 401(k) limit, Social Security COLA and state rate changes.
+- [Compare $100,000: California vs Texas vs Florida (2027)](https://rulecalc.io/us/compare/100k-california-vs-texas-2027/) — take-home pay, SDI 1.4%, property and sales tax trade-off, cost of living.
+- [Compare $120,000: California vs Texas vs Florida (2027)](https://rulecalc.io/us/compare/120k-california-vs-texas-2027/) — bracket jumps, 401(k) effect, 1099 vs W-2 vs S-Corp.
+- [Compare $150,000: New York vs Florida vs Texas (2027)](https://rulecalc.io/us/compare/150k-new-york-vs-florida-2027/) — NYC resident tax, recapture, 183-day residency rule.
+- [2026 vs 2027 10-state take-home CSV](https://rulecalc.io/rulecalc-2026-vs-2027-10-state-take-home.csv) — $60K / $100K / $150K, single, 2026 and 2027 (free to cite with link).
 
 ### State tax guides (2027) and take-home pay calculators
 
