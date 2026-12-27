@@ -44,9 +44,15 @@ Take-home pay by state, 1099 vs W-2 vs S-Corp and Social Security claiming for t
 - [US overtime pay calculator by state](https://rulecalc.io/b2b-calc/us-overtime-pay-calculator.html): English. Hourly wage and weekly overtime turned into weekly, monthly and annual pay: employer FICA at 7.65%, FUTA, state unemployment, the loaded cost per hour and the 8/12-hour daily rules in California, New York, Texas, Florida, Illinois and Washington.
 - [California daily & weekly overtime calculator](https://rulecalc.io/b2b-calc/california-overtime-calculator.html): English. 1.5x after 8 hours a day, 2x after 12, weekly overtime after 40 and the seventh-consecutive-day rule, compared with the federal 40-hour rule.
 
+## Chart Arcade — free historical stock market simulator
+
+Chart Arcade is Atelier Lab's free browser-based stock market simulation game. No sign-up, no login, no install, no payment. It uses real historical annual returns, but company names, tickers and real price levels are hidden, so players decide from the chart and the era around them. Educational and for entertainment only: gains are not real money, it is not investment advice, and nothing in it is a forecast. Game records stay in the browser's local storage.
+
+- [Chart Arcade — Free Stock Market Simulation Game (2016–2025)](https://rulecalc.io/chart-challenge/en/): English. Start with $10,000 and trade six anonymized stocks drawn each run from a pool of 60 real companies, on their actual 2016–2025 annual returns rescaled to the $150–$1,000 range. 100 seconds per year; whole shares only; positions are sold automatically at year end. Two lengths: the 10-year full course (2016–2025, about 16 minutes) and a 5-year speed run (five random consecutive years inside 2016–2025, about 8 minutes). 10 AI rivals start with the same $10,000 and cannot see future prices. The last year ends with a who-was-who quiz (up to +40%), an investor grade badge and a shareable 1080×1350 result card (PNG).
+- [Chart Arcade — 1980s $10,000 Time Machine](https://rulecalc.io/chart-challenge/en/1980s/): English. Put $10,000 in 1980 into the S&P 500, Apple, gold, US home prices or 3-month Treasury bills, in any split, and see what it became by the end of 2025 on real annual returns (buy and hold). Sources: Aswath Damodaran (NYU Stern), S&P CoreLogic Case-Shiller, LBMA, Yahoo Finance. One-click share and a 1-page PDF.
+
 ## Interactive tools
 
-- [Chart Arcade 1980s — $10,000 Time Machine](https://rulecalc.io/chart-challenge/en/1980s/): English. Put $10,000 into the S&P 500, Apple, gold, US home prices or Treasury bills in 1980 and see what it became by 2025, on real annual returns. Free, no sign-up, one-click share and a 1-page PDF.
 - [Color Splash Survivors](https://rulecalc.io/color-splash-survivors/): Korean and English. Atelier Lab's free browser game: cute atelier heroes wash away ink monsters with toy weapons in a casual survivors-style action game, playable in the browser or installed as an app.
 
 ## Official data sources
