@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-25",
+  "generated": "2026-12-27",
   "taxYear": 2027,
   "source": "rulecalc.io US state renewal Phase 2",
-  "note": "status=provisional marks schedules whose 2027 figures were not yet published by the state on 2026-12-23."
+  "note": "status=provisional marks schedules whose 2027 figures were not yet published by the state on 2026-12-23. rules2026 holds the tax-year-2026 federal and state rules used for the \"vs. 2026 rules\" comparison line."
  },
  "federal": {
   "year": 2027,
@@ -1003,7 +1003,7 @@
      "rate": 0.008484,
      "cap": 192300,
      "label": "WA Paid Leave",
-     "note": "Total premium 0.92% → 1.20%; employee share 70.7% = 0.8484% up to the SS wage base $192,300"
+     "note": "Total premium 1.13% (2026) → 1.20% (2027); employee share 71.43% = 0.8072% in 2026, 70.70% = 0.8484% in 2027, up to the SS wage base $192,300"
     }
    },
    "retirement": {
@@ -1027,7 +1027,7 @@
     },
     {
      "num": "0.8484%",
-     "label": "Employee Paid Leave share — total premium rises 0.92% → 1.20%",
+     "label": "Employee Paid Leave share in 2027 (0.8072% in 2026) — total premium rises 1.13% → 1.20% (WA ESD)",
      "src": "WA Paid Leave",
      "url": "https://paidleave.wa.gov/"
     }
@@ -1860,5 +1860,512 @@
     ]
    ]
   }
- ]
+ ],
+ "rules2026": {
+  "year": 2026,
+  "name": "Tax year 2026 rules",
+  "federal": {
+   "year": 2026,
+   "stdDed": {
+    "single": 16100,
+    "mfj": 32200,
+    "hoh": 24150
+   },
+   "addl65": {
+    "single": 2050,
+    "mfj": 1650,
+    "hoh": 2050
+   },
+   "brackets": {
+    "single": [
+     [
+      12400,
+      0.1
+     ],
+     [
+      50400,
+      0.12
+     ],
+     [
+      105700,
+      0.22
+     ],
+     [
+      201775,
+      0.24
+     ],
+     [
+      256225,
+      0.32
+     ],
+     [
+      640600,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ],
+    "mfj": [
+     [
+      24800,
+      0.1
+     ],
+     [
+      100800,
+      0.12
+     ],
+     [
+      211400,
+      0.22
+     ],
+     [
+      403550,
+      0.24
+     ],
+     [
+      512450,
+      0.32
+     ],
+     [
+      768700,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ],
+    "hoh": [
+     [
+      17700,
+      0.1
+     ],
+     [
+      67450,
+      0.12
+     ],
+     [
+      105700,
+      0.22
+     ],
+     [
+      201750,
+      0.24
+     ],
+     [
+      256200,
+      0.32
+     ],
+     [
+      640600,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ]
+   },
+   "ssWageBase": 184500,
+   "ssRate": 0.062,
+   "medicareRate": 0.0145,
+   "addlMedicare": {
+    "single": 200000,
+    "mfj": 250000,
+    "hoh": 200000,
+    "rate": 0.009
+   },
+   "limits": {
+    "k401": 24500
+   },
+   "source": "IRS Rev. Proc. 2025-32; IRS Notice 2025-67; SSA 2026 wage base $184,500"
+  },
+  "states": {
+   "CA": {
+    "type": "progressive",
+    "topRate": 13.3,
+    "stdDed": {
+     "single": 5900,
+     "mfj": 11800,
+     "hoh": 11800
+    },
+    "brackets": {
+     "single": [
+      [
+       11456,
+       0.01
+      ],
+      [
+       27157,
+       0.02
+      ],
+      [
+       42861,
+       0.04
+      ],
+      [
+       59498,
+       0.06
+      ],
+      [
+       75197,
+       0.08
+      ],
+      [
+       384109,
+       0.093
+      ],
+      [
+       460927,
+       0.103
+      ],
+      [
+       768213,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ],
+     "mfj": [
+      [
+       22912,
+       0.01
+      ],
+      [
+       54314,
+       0.02
+      ],
+      [
+       85722,
+       0.04
+      ],
+      [
+       118996,
+       0.06
+      ],
+      [
+       150394,
+       0.08
+      ],
+      [
+       768218,
+       0.093
+      ],
+      [
+       921854,
+       0.103
+      ],
+      [
+       1536426,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ],
+     "hoh": [
+      [
+       11456,
+       0.01
+      ],
+      [
+       27157,
+       0.02
+      ],
+      [
+       42861,
+       0.04
+      ],
+      [
+       59498,
+       0.06
+      ],
+      [
+       75197,
+       0.08
+      ],
+      [
+       384109,
+       0.093
+      ],
+      [
+       460927,
+       0.103
+      ],
+      [
+       768213,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ]
+    },
+    "surtax": {
+     "threshold": 1000000,
+     "rate": 0.01,
+     "label": "Mental Health Services Tax (1% over $1M)"
+    },
+    "deduct401k": true,
+    "localInput": false,
+    "payroll": {
+     "sdi": {
+      "rate": 0.013,
+      "cap": null
+     }
+    }
+   },
+   "TX": {
+    "type": "none",
+    "topRate": 0,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "payroll": {}
+   },
+   "FL": {
+    "type": "none",
+    "topRate": 0,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "payroll": {}
+   },
+   "NY": {
+    "type": "progressive",
+    "topRate": 10.9,
+    "stdDed": {
+     "single": 8000,
+     "mfj": 16050,
+     "hoh": 11200
+    },
+    "brackets": {
+     "single": [
+      [
+       8500,
+       0.039
+      ],
+      [
+       11700,
+       0.044
+      ],
+      [
+       13900,
+       0.0515
+      ],
+      [
+       80650,
+       0.054
+      ],
+      [
+       215400,
+       0.059
+      ],
+      [
+       1077550,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ],
+     "mfj": [
+      [
+       17150,
+       0.039
+      ],
+      [
+       23600,
+       0.044
+      ],
+      [
+       27900,
+       0.0515
+      ],
+      [
+       161550,
+       0.054
+      ],
+      [
+       323200,
+       0.059
+      ],
+      [
+       2155350,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ],
+     "hoh": [
+      [
+       12800,
+       0.039
+      ],
+      [
+       17650,
+       0.044
+      ],
+      [
+       20900,
+       0.0515
+      ],
+      [
+       107650,
+       0.054
+      ],
+      [
+       269300,
+       0.059
+      ],
+      [
+       1616450,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "payroll": {}
+   },
+   "WA": {
+    "type": "none",
+    "topRate": 0,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "payroll": {
+     "waCares": {
+      "rate": 0.0058,
+      "wageCap": null
+     },
+     "paidLeave": {
+      "rate": 0.00807159,
+      "cap": 184500
+     }
+    }
+   },
+   "IL": {
+    "type": "flat",
+    "topRate": 4.95,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "exemption": {
+     "single": 2925,
+     "mfj": 5850,
+     "hoh": 2925
+    },
+    "deduct401k": true,
+    "payroll": {}
+   },
+   "PA": {
+    "type": "flat",
+    "topRate": 3.07,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": false,
+    "localInput": true,
+    "payroll": {}
+   },
+   "OH": {
+    "type": "flat-oh",
+    "topRate": 2.75,
+    "zeroUpTo": 26050,
+    "base": 332,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": true,
+    "localInput": true,
+    "payroll": {}
+   },
+   "GA": {
+    "type": "flat",
+    "topRate": 4.99,
+    "stdDed": {
+     "single": 15000,
+     "mfj": 30000,
+     "hoh": 15000
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": true,
+    "payroll": {}
+   },
+   "NC": {
+    "type": "flat",
+    "topRate": 3.99,
+    "stdDed": {
+     "single": 12750,
+     "mfj": 25500,
+     "hoh": 19125
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": true,
+    "payroll": {}
+   }
+  }
+ }
 }

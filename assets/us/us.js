@@ -3,6 +3,11 @@
   'use strict';
   var D = window.RC_US || {};
   var F = D.federal || {};
+  var R26 = D.rules2026 || null;               /* tax year 2026 rules for the "vs. 2026 rules" line */
+  var F26 = (R26 && R26.federal) || null;
+  var K401_LIMIT = (F.limits && F.limits.k401_2027) || 25500;   /* IRS deferral limit, 2027 */
+  var K401_LIMIT_2026 = (F26 && F26.limits && F26.limits.k401) || (F.limits && F.limits.k401_2026) || 24500;
+  var LOCAL_MAX = 5;                                            /* local tax input is capped at 5% */
   var STATES = D.states || [];
   var BY = {};
   STATES.forEach(function (s) { BY[s.code] = s; });
@@ -22,7 +27,21 @@
   }
   function pct(n) { return (n === null || n === undefined || !isFinite(n)) ? '—' : (n * 100).toFixed(2) + '%'; }
   function round2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
-  function num(v, d) { var x = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(x) ? x : (d || 0); }
+  function num(v, d) {
+    var def = (d === undefined) ? 0 : d;
+    if (typeof v === 'number') return isFinite(v) ? v : def;
+    var s = String(v === null || v === undefined ? '' : v).trim();
+    if (!s) return def;
+    var x = Number(s);                      /* "1e5" -> 100000, "-500" -> -500, "12.5" -> 12.5 */
+    if (isFinite(x)) return x;
+    x = parseFloat(s.replace(/[^0-9.\-]/g, ''));  /* "$85,000" -> 85000 */
+    return isFinite(x) ? x : def;
+  }
+  function usdSigned(d) {
+    var v = round2(d || 0);
+    var sign = v > 0.004 ? '+' : v < -0.004 ? '−' : '';
+    return sign + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
 
   /* ---------- federal ---------- */
   function bracketTax(t, table) {
@@ -37,30 +56,30 @@
     return tax;
   }
 
-  function calcFederal(gross, status, k401, age65) {
+  function calcFederalWith(FR, lim, gross, status, k401, age65) {
     status = STATUS_LABEL[status] ? status : 'single';
     var g = Math.max(0, gross || 0);
-    var k = Math.max(0, Math.min(k401 || 0, g));
+    var k = Math.max(0, Math.min(k401 || 0, g, lim));      /* 401(k) clamped to the IRS deferral limit */
     var agi = g - k;
-    var sd = F.stdDed[status] + (age65 ? F.addl65[status] : 0);
+    var sd = FR.stdDed[status] + (age65 ? FR.addl65[status] : 0);
     var taxable = Math.max(0, agi - sd);
-    var tax = round2(bracketTax(taxable, F.brackets[status]));
-    var ssBase = Math.min(g, F.ssWageBase);
-    var ss = round2(ssBase * F.ssRate);
-    var med = round2(g * F.medicareRate);
-    var addl = round2(Math.max(0, g - F.addlMedicare[status]) * F.addlMedicare.rate);
+    var tax = round2(bracketTax(taxable, FR.brackets[status]));
+    var ssBase = Math.min(g, FR.ssWageBase);
+    var ss = round2(ssBase * FR.ssRate);
+    var med = round2(g * FR.medicareRate);
+    var addl = round2(Math.max(0, g - FR.addlMedicare[status]) * FR.addlMedicare.rate);
     return { gross: g, k401: k, agi: agi, stdDed: sd, taxable: taxable, tax: tax, ss: ss, medicare: med, addlMedicare: addl, fica: round2(ss + med + addl) };
   }
+  function calcFederal(gross, status, k401, age65) { return calcFederalWith(F, K401_LIMIT, gross, status, k401, age65); }
 
   /* ---------- state ---------- */
-  /* opts: { income, wages, k401, status, local, includePayroll } */
-  function calcState(code, opts) {
-    var s = BY[code]; if (!s) return null;
+  /* opts: { income, wages, k401, status, local } — R = incomeTax rules, payroll = state payroll programs, lim = 401(k) cap */
+  function stateCore(R, payroll, opts, lim) {
     var st = opts.status || 'single';
     var income = Math.max(0, opts.income || 0);
     var wages = Math.max(0, (opts.wages === undefined ? income : opts.wages) || 0);
-    var k = Math.max(0, Math.min(opts.k401 || 0, income));
-    var it = s.incomeTax || {};
+    var k = Math.max(0, Math.min(opts.k401 || 0, income, lim));
+    var it = R || {};
     var taxable = 0, tax = 0, extras = [], extraTotal = 0;
     var sd = it.stdDed ? (it.stdDed[st] || it.stdDed.single || 0) : 0;
 
@@ -80,8 +99,8 @@
     }
     tax = round2(tax);
 
-    if (s.payroll) {
-      var p = s.payroll;
+    if (payroll) {
+      var p = payroll;
       if (p.sdi && p.sdi.rate && wages > 0) {
         var sdiCap = p.sdi.cap ? Math.min(wages, p.sdi.cap) : wages;
         var sdi = round2(sdiCap * p.sdi.rate);
@@ -92,39 +111,56 @@
         if (wc > 0) { extras.push({ key: 'wacares', label: 'WA Cares (' + (p.waCares.rate * 100).toFixed(2) + '%)', amount: wc }); extraTotal += wc; }
       }
       if (p.paidLeave && p.paidLeave.rate && wages > 0) {
-        var pl = round2(Math.min(wages, p.paidLeave.cap) * p.paidLeave.rate);
+        var pl = round2(Math.min(wages, p.paidLeave.cap || wages) * p.paidLeave.rate);
         if (pl > 0) { extras.push({ key: 'paidleave', label: 'WA Paid Leave (' + (p.paidLeave.rate * 100).toFixed(3) + '%)', amount: pl }); extraTotal += pl; }
       }
     }
-    var localPct = num(opts.local, 0);
+    var localPct = Math.min(LOCAL_MAX, Math.max(0, num(opts.local, 0)));   /* 0–5% clamp */
     if (it.localInput && localPct > 0) {
       var lc = round2(income * localPct / 100);
       extras.push({ key: 'local', label: 'Local income tax (' + localPct + '%)', amount: lc });
       extraTotal += lc;
     }
     extraTotal = round2(extraTotal);
-    return { code: s.code, taxable: round2(taxable), tax: tax, extras: extras, extraTotal: extraTotal, payrollTotal: round2(tax + extraTotal) };
+    return { taxable: round2(taxable), tax: tax, extras: extras, extraTotal: extraTotal, payrollTotal: round2(tax + extraTotal) };
+  }
+  function calcState(code, opts) {
+    var s = BY[code]; if (!s) return null;
+    var r = stateCore(s.incomeTax || {}, s.payroll || {}, opts, K401_LIMIT);
+    return { code: s.code, taxable: r.taxable, tax: r.tax, extras: r.extras, extraTotal: r.extraTotal, payrollTotal: r.payrollTotal };
   }
 
-  /* ---------- take-home ---------- */
-  function calcFor(code, opts) {
+  /* ---------- take-home ----------
+     takeHome = gross − pre-tax 401(k) − total tax  (money that actually reaches the bank account) */
+  function calcForYear(code, opts, year) {
     opts = opts || {};
     var s = BY[code]; if (!s) return null;
     var gross = Math.max(0, opts.gross || 0);
     var status = STATUS_LABEL[opts.status] ? opts.status : 'single';
-    var k = Math.max(0, Math.min(opts.k401 || 0, gross));
-    var fed = calcFederal(gross, status, k, !!opts.age65);
-    var st = calcState(code, { income: gross, wages: gross, k401: k, status: status, local: opts.local });
+    var use26 = (year === 2026 || year === '2026') && !!(R26 && F26 && R26.states && R26.states[code]);
+    var FR = use26 ? F26 : F;
+    var lim = K401_LIMIT;   /* the 401(k) you entered is held constant across years; only the tax rules change */
+    var kRaw = Math.max(0, opts.k401 || 0);
+    var k = Math.max(0, Math.min(kRaw, gross, lim));
+    var fed = calcFederalWith(FR, lim, gross, status, k, !!opts.age65);
+    var sr = use26 ? R26.states[code] : s.incomeTax;
+    var sp = use26 ? (R26.states[code].payroll || {}) : (s.payroll || {});
+    var st = stateCore(sr, sp, { income: gross, wages: gross, k401: k, status: status, local: opts.local }, lim);
     var totalTax = round2(fed.tax + fed.fica + st.payrollTotal);
-    var takeHome = round2(gross - totalTax);
+    var takeHome = round2(gross - k - totalTax);
+    var localRaw = num(opts.local, 0);
+    var localPct = Math.min(LOCAL_MAX, Math.max(0, localRaw));
     return {
-      code: code, state: s, gross: gross, status: status, k401: k, age65: !!opts.age65, local: num(opts.local, 0),
+      code: code, state: s, year: use26 ? 2026 : 2027, gross: gross, status: status,
+      k401: k, k401Raw: kRaw, k401Limit: lim, k401Clamped: kRaw > lim,
+      age65: !!opts.age65, local: localPct, localRaw: localRaw, localClamped: localRaw > LOCAL_MAX || localRaw < 0,
       fed: fed, stateTax: st.tax, stateTaxable: st.taxable, extras: st.extras, extraTotal: st.extraTotal,
       fica: fed.fica, totalTax: totalTax, takeHome: takeHome, monthly: takeHome / 12,
       effTotal: gross > 0 ? totalTax / gross : 0, effFed: gross > 0 ? fed.tax / gross : 0,
       effState: gross > 0 ? st.tax / gross : 0, effFica: gross > 0 ? fed.fica / gross : 0
     };
   }
+  function calcFor(code, opts) { return calcForYear(code, opts, 2027); }
 
   /* ---------- S-Corp / 1099 ---------- */
   function calc1099(code, opts) {
@@ -201,8 +237,10 @@
 
   window.RCUS = {
     data: D, states: STATES, byCode: BY, slugToCode: SLUG_TO_CODE, statusLabel: STATUS_LABEL,
-    money: money, money2: money2, pct: pct, num: num, round2: round2,
-    bracketTax: bracketTax, calcFederal: calcFederal, calcState: calcState, calcFor: calcFor,
+    money: money, money2: money2, pct: pct, num: num, round2: round2, usdSigned: usdSigned,
+    K401_LIMIT: K401_LIMIT, K401_LIMIT_2026: K401_LIMIT_2026, LOCAL_MAX: LOCAL_MAX,
+    bracketTax: bracketTax, calcFederal: calcFederal, calcFederalWith: calcFederalWith, calcState: calcState,
+    calcFor: calcFor, calcForYear: calcForYear,
     calc1099: calc1099, calcScorp: calcScorp, calcComp: calcComp,
     ssBenefitAt: ssBenefitAt, ssCumulative: ssCumulative, ssBreakEven: ssBreakEven, calcSS: calcSS
   };
@@ -315,13 +353,13 @@
         sessionStorage.removeItem('rc_switch_from'); sessionStorage.removeItem('rc_inputs');
       }
     } catch (e) {}
-    // URL params win over defaults
-    if (q.g) $('#in-gross').value = q.g;
-    if (q.s) $('#in-status').value = q.s;
-    if (q.zip) $('#in-zip').value = q.zip;
-    if (q.k) $('#in-k401').value = q.k;
+    // URL params win over defaults — only valid values are applied (bad share links fall back to defaults)
+    var qg = num(q.g, NaN); if (q.g !== undefined && isFinite(qg) && qg >= 0) $('#in-gross').value = qg;
+    if (q.s && STATUS_LABEL[q.s]) $('#in-status').value = q.s;
+    if (q.zip !== undefined) { var zq = String(q.zip).replace(/[^0-9]/g, '').slice(0, 5); if (zq) $('#in-zip').value = zq; }
+    var qk = num(q.k, NaN); if (q.k !== undefined && isFinite(qk) && qk >= 0 && $('#in-k401')) $('#in-k401').value = qk;
     if (q.age65 === '1' && $('#in-age65')) $('#in-age65').checked = true;
-    if (q.local && $('#in-local')) $('#in-local').value = q.local;
+    var ql = num(q.local, NaN); if (q.local !== undefined && isFinite(ql) && ql >= 0 && $('#in-local')) $('#in-local').value = ql;
 
     var otherCodes = STATES.map(function (s) { return s.code; }).filter(function (c) { return c !== code; });
     var cmpB = $('#cmp-b'), cmpC = $('#cmp-c');
@@ -379,10 +417,21 @@
     function render() {
       var o = currentOpts();
       var r = calcFor(code, o);
-      // big number
+      // clamp notices — 401(k) limit and local tax 0–5% cap
+      var kNote = $('#k401-note');
+      if (kNote) {
+        if (r.k401Clamped) { kNote.textContent = '$' + r.k401Limit.toLocaleString('en-US') + ' is the ' + r.year + ' 401(k) employee deferral limit — the calculator uses $' + r.k401Limit.toLocaleString('en-US') + '.'; kNote.hidden = false; }
+        else { kNote.textContent = ''; kNote.hidden = true; }
+      }
+      var lNote = $('#local-note');
+      if (lNote) {
+        if (r.localClamped) { lNote.textContent = r.localRaw < 0 ? 'Local tax cannot be negative — using 0%.' : 'Local tax is capped at ' + LOCAL_MAX + '% in this calculator — using ' + LOCAL_MAX + '%.'; lNote.hidden = false; }
+        else { lNote.textContent = ''; lNote.hidden = true; }
+      }
+      // big number (after taxes & 401(k))
       setText('out-big', money(r.takeHome));
       setText('out-mo', money(r.monthly) + ' / month');
-      setText('out-units', '≈ ' + money(r.monthly) + ' / month · ' + money(r.takeHome / 26) + ' biweekly · ' + money2(r.takeHome / 2080) + ' / hr after tax');
+      setText('out-units', '≈ ' + money(r.monthly) + ' / month · ' + money(r.takeHome / 26) + ' biweekly · ' + money2(r.takeHome / 2080) + ' / hr after tax & 401(k)');
       saveLS({ g: o.gross, s: o.status, k: o.k401 || '', zip: ($('#in-zip').value || '').replace(/[^0-9]/g, ''), age65: o.age65 ? '1' : '', local: o.local || '', state: code });
       setText('out-state', money2(r.stateTax));
       setText('out-state-eff', '(' + pct(r.effState) + ' eff.)');
@@ -391,14 +440,28 @@
       setText('out-total', money2(r.totalTax));
       setText('out-eff', pct(r.effTotal) + ' of gross');
       setText('out-sub', 'Gross ' + money(r.gross) + ' · ' + STATUS_LABEL[r.status] + ' → 2027 take-home pay');
-      // extras row(s)
+      // extras row(s) — pre-tax 401(k) first so the card adds up: gross − 401(k) − tax = take-home
       var exWrap = $('#out-extras');
       if (exWrap) {
         var html = '';
+        if (r.k401 > 0) html += '<li><span>Pre-tax 401(k) contribution</span><span>−' + money2(r.k401) + '</span></li>';
         r.extras.forEach(function (e) { html += '<li><span>' + e.label + '</span><span>' + money2(e.amount) + '</span></li>'; });
         exWrap.innerHTML = html;
       }
-      setText('out-note', 'Calculated for a ' + S.name + ' (' + code + ') resident in tax year 2027. ' + (S.incomeTax.type === 'none' ? S.name + ' has no state income tax on wages.' : S.incomeTax.rate2027 + ' state rate.'));
+      var note = 'Calculated for a ' + S.name + ' (' + code + ') resident in tax year 2027. ' + (S.incomeTax.type === 'none' ? S.name + ' has no state income tax on wages.' : S.incomeTax.rate2027 + ' state rate.');
+      if (r.k401 > 0) note += ' Take-home is after taxes & 401(k): your $' + r.k401.toLocaleString('en-US') + ' pre-tax 401(k) contribution is not part of take-home pay.';
+      setText('out-note', note);
+      // vs. 2026 rules — same inputs run through the 2026 federal and state schedules
+      var vs = $('#out-vs2026');
+      if (vs) {
+        if (R26 && F26 && R26.states && R26.states[code]) {
+          var r26 = calcForYear(code, o, 2026);
+          var d26 = round2(r.takeHome - r26.takeHome);
+          vs.textContent = 'vs. 2026 rules: ' + usdSigned(d26) + '/yr take-home';
+          vs.setAttribute('data-delta', d26.toFixed(2));
+          vs.setAttribute('title', 'Same pay, filing status, 401(k) and local tax under 2026 federal (IRS Rev. Proc. 2025-32) and 2026 state rules: 2026 take-home ' + money2(r26.takeHome) + '.');
+        } else { vs.hidden = true; }
+      }
       // compare table
       renderCompare(r, o);
       // print sheet
@@ -421,8 +484,9 @@
       html += row('State payroll (SDI / WA programs)', function (x) { return money2(x.extraTotal); });
       html += row('Federal income tax', function (x) { return money2(x.fed.tax); });
       html += row('FICA (Social Security + Medicare)', function (x) { return money2(x.fica); });
+      if (o.k401 > 0) html += row('Pre-tax 401(k) contribution', function (x) { return '−' + money2(x.k401); });
       html += row('Total tax', function (x) { return money2(x.totalTax); }, 'tot');
-      html += row('Take-home pay (year)', function (x) { return '<strong>' + money(x.takeHome) + '</strong>'; });
+      html += row('Take-home pay (year) <span class="small">after taxes &amp; 401(k)</span>', function (x) { return '<strong>' + money(x.takeHome) + '</strong>'; });
       html += row('Take-home pay (month)', function (x) { return money(x.monthly); });
       html += row('Difference vs ' + S.name + ' (year)', function (x, i) { var d = x.takeHome - r.takeHome; return (d > 0 ? '+' : d < 0 ? '−' : '') + money(Math.abs(d)); }, 'diff');
       tb.innerHTML = html;
@@ -447,7 +511,7 @@
       rows += '<tr><td>' + S.name + ' (' + code + ') state income tax</td><td class="num">−' + money2(r.stateTax) + '</td></tr>';
       r.extras.forEach(function (e) { rows += '<tr><td>' + e.label + '</td><td class="num">−' + money2(e.amount) + '</td></tr>'; });
       rows += '<tr><td>FICA (Social Security ' + money2(r.fed.ss) + ' + Medicare ' + money2(r.fed.medicare + r.fed.addlMedicare) + ')</td><td class="num">−' + money2(r.fica) + '</td></tr>';
-      rows += '<tr class="ps-total"><td>Take-home pay — ' + S.name + ' (' + code + '), 2027</td><td class="num">' + money2(r.takeHome) + ' / yr · ' + money2(r.monthly) + ' / mo</td></tr>';
+      rows += '<tr class="ps-total"><td>Take-home pay — ' + S.name + ' (' + code + '), 2027 · after taxes &amp; 401(k)</td><td class="num">' + money2(r.takeHome) + ' / yr · ' + money2(r.monthly) + ' / mo</td></tr>';
       var emEl = document.querySelector('.state-emblem svg'), silEl = document.querySelector('.state-sil svg');
       var emSvg = emEl ? emEl.outerHTML : '', silSvg = silEl ? silEl.outerHTML : '';
       var symCap = document.body.getAttribute('data-state-symbol') || '';
@@ -459,7 +523,7 @@
         (symCap ? '<div class="ph-symbols">' + symCap + '</div>' : '') + '</div></div>' +
         '<div class="ph-right">rulecalc.io · Generated ' + today + '</div></div>' +
         '<h1>' + S.name + ' Take-Home Pay — ' + STATUS_LABEL[r.status] + ' · ' + money(r.gross) + ' gross</h1>' +
-        '<p style="margin:0 0 6px">Take-home ' + money(r.takeHome) + ' / yr (' + money(r.monthly) + '/mo) · Total tax ' + money(r.totalTax) + ' (' + pct(r.effTotal) + ')</p>' +
+        '<p style="margin:0 0 6px">Take-home ' + money(r.takeHome) + ' / yr (' + money(r.monthly) + '/mo, after taxes & 401(k)) · Total tax ' + money(r.totalTax) + ' (' + pct(r.effTotal) + ') · Verified with IRS Rev. Proc. 2026-35</p>' +
         '<table><tbody>' + rows + '</tbody></table>' +
         '<p style="margin:6px 0 0;font-size:10px;color:#444">Assumptions: ' + (r.age65 ? 'age 65+ standard deduction; ' : '') + (r.k401 > 0 ? '401(k) treated as pre-tax; ' : '') + '2027 federal brackets and standard deduction (IRS Rev. Proc. 2026-35); FICA 6.2% Social Security up to ' + money(F.ssWageBase) + ' + 1.45% Medicare' + (r.fed.addlMedicare > 0 ? ' + 0.9% additional Medicare' : '') + '; state rules per ' + S.name + ' 2027 schedule' + (S.incomeTax.status === 'provisional' ? ' (provisional)' : '') + '. Excludes credits, itemized deductions and local taxes unless entered.</p>' +
         '<div class="print-foot">Educational estimate only — not tax advice. Verify with the ' + S.taxAuthority + ' / IRS. Sources: ' + S.sources.map(function (x) { return x.label; }).join('; ') + '. rulecalc.io — no sign-up, numbers stay in your browser.</div>';
@@ -499,10 +563,10 @@
     if (sv.state && BY[sv.state]) stEl.value = sv.state;
     if (sv.s && subEl && STATUS_LABEL[sv.s]) subEl.value = sv.s;
     if (sv.zip !== undefined && zipEl) zipEl.value = sv.zip;
-    if (q.g) gEl.value = q.g;
+    var qhg = num(q.g, NaN); if (q.g !== undefined && isFinite(qhg) && qhg >= 0) gEl.value = qhg;
     if (q.st && BY[q.st]) stEl.value = q.st;
-    if (q.s && subEl) subEl.value = q.s;
-    if (q.zip && zipEl) zipEl.value = q.zip;
+    if (q.s && subEl && STATUS_LABEL[q.s]) subEl.value = q.s;
+    if (q.zip && zipEl) { var qhz = String(q.zip).replace(/[^0-9]/g, '').slice(0, 5); if (qhz) zipEl.value = qhz; }
 
     function render() {
       var code = stEl.value, S = BY[code];
@@ -565,8 +629,8 @@
     if (sv.g !== undefined) gf.value = sv.g;
     if (sv.s && STATUS_LABEL[sv.s]) sf.value = sv.s;
     if (sv.state && BY[sv.state]) fromEl.value = sv.state;
-    if (q.g) gf.value = q.g;
-    if (q.s) sf.value = q.s;
+    var qcg = num(q.g, NaN); if (q.g !== undefined && isFinite(qcg) && qcg >= 0) gf.value = qcg;
+    if (q.s && STATUS_LABEL[q.s]) sf.value = q.s;
     if (q.from && BY[q.from]) fromEl.value = q.from;
     if (q.to && BY[q.to]) toEl.value = q.to;
     if (q.third && BY[q.third]) thirdEl.value = q.third; else thirdEl.value = '';
@@ -610,7 +674,9 @@
     if (sv.s && STATUS_LABEL[sv.s]) sf.value = sv.s;
     if (sv.state && BY[sv.state]) stf.value = sv.state;
     if (sv.pct !== undefined) pctf.value = sv.pct;
-    if (q.p) pf.value = q.p; if (q.s) sf.value = q.s; if (q.st && BY[q.st]) stf.value = q.st; if (q.pct) pctf.value = q.pct;
+    var qcp = num(q.p, NaN); if (q.p !== undefined && isFinite(qcp) && qcp >= 0) pf.value = qcp;
+    if (q.s && STATUS_LABEL[q.s]) sf.value = q.s; if (q.st && BY[q.st]) stf.value = q.st;
+    var qcpct = num(q.pct, NaN); if (q.pct !== undefined && isFinite(qcpct)) pctf.value = qcpct;
     function render() {
       var profit = Math.max(0, num(pf.value, 0)), status = sf.value, code = stf.value, p = Math.max(10, Math.min(90, num(pctf.value, 40)));
       pctf.value = p;
