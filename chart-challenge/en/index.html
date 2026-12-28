@@ -83,8 +83,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .mode.on,.pmode.on{background:rgba(37,99,235,.06);border-color:var(--neon);color:#1d4ed8}
 .pmode.on{background:rgba(234,88,12,.07);border-color:#ea580c;color:#c2410c}
 .cta{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:13px;
-  background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;font-weight:900;font-size:16.5px;
-  box-shadow:0 8px 22px rgba(37,99,235,.18)}
+  background:#2563eb;color:#ffffff;font-weight:900;font-size:16.5px;
+  box-shadow:0 4px 12px rgba(37,99,235,.16)}
 .cta:active{transform:translateY(1px)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
 .ghost{height:44px;border-radius:11px;border:1px solid var(--line2);background:#ffffff;font-weight:700;font-size:13.5px;color:#374151}
@@ -186,7 +186,7 @@ h1 em{font-style:normal;color:var(--blue)}
   max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .modal .sheet-body{padding-bottom:14px}
 .modal-foot{flex:0 0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#ffffff}
-.btn-p{width:100%;height:50px;border-radius:12px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;font-weight:900;font-size:15px}
+.btn-p{width:100%;height:50px;border-radius:12px;background:#2563eb;color:#ffffff;font-weight:900;font-size:15px}
 .btn-p:active{transform:translateY(1px)}
 .btn-p:disabled{opacity:.45}
 .btn-s{width:100%;height:46px;border-radius:11px;border:1px solid var(--line2);background:#ffffff;font-weight:800;color:#374151}
@@ -335,7 +335,7 @@ h1 em{font-style:normal;color:var(--blue)}
 #flash{position:fixed;inset:0;pointer-events:none;z-index:55;background:rgba(217,45,32,.28);opacity:0;transition:opacity .12s}
 #flash.on{opacity:1}
 #countBig{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font-size:120px;font-weight:900;color:#d92d20;
-  text-shadow:0 0 40px rgba(217,45,32,.55);opacity:0;pointer-events:none;z-index:70;font-variant-numeric:tabular-nums;line-height:1}
+  text-shadow:none;opacity:0;pointer-events:none;z-index:70;font-variant-numeric:tabular-nums;line-height:1}
 #countBig.on{animation:cbp .95s ease-out}
 @keyframes cbp{0%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}18%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
 .shake{animation:shk .5s}
@@ -408,8 +408,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .sharecard{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:14px;border:1px solid var(--line);
   box-shadow:0 6px 20px rgba(15,23,42,.09);background:#fff}
 .revbtn{width:100%;min-height:58px;border-radius:14px;margin:2px 0 10px;padding:9px 12px;
-  background:linear-gradient(180deg,#f97316,#ea580c);color:#fff;font-weight:900;font-size:15.5px;line-height:1.3;
-  box-shadow:0 10px 24px rgba(234,88,12,.26);animation:revPulse 2.2s ease-in-out infinite}
+  background:#ea580c;color:#fff;font-weight:900;font-size:15.5px;line-height:1.3;
+  box-shadow:0 4px 12px rgba(234,88,12,.2)}
 .revbtn small{display:block;font-size:11px;font-weight:800;opacity:.93;margin-top:3px;letter-spacing:0}
 @keyframes revPulse{0%,100%{box-shadow:0 8px 20px rgba(234,88,12,.2)}50%{box-shadow:0 13px 32px rgba(234,88,12,.44)}}
 .regret{margin:0 0 10px;padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.5
@@ -429,8 +429,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .act-row button{height:30px;border-radius:7px;padding:0 8px;font-size:11px;font-weight:900;background:rgba(234,88,12,.1);
   border:1px solid rgba(234,88,12,.36);color:#9a3d00;white-space:nowrap}
 .act-row button:disabled{opacity:.42}
-.rk.me{animation:rkPulse 1.9s ease-in-out infinite}
-@keyframes rkPulse{0%,100%{box-shadow:0 0 0 rgba(37,99,235,0)}50%{box-shadow:0 0 0 3px rgba(37,99,235,.13)}}
+.rk.me{outline:2px solid rgba(37,99,235,.28);outline-offset:-2px}
 .nxtline{font-size:10.5px;font-weight:900;color:#c2410c;margin-top:2px}
 .rtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:8px 14px 0;flex:0 0 auto}
 .rtabs button{height:36px;border-radius:9px;border:1px solid var(--line2);background:#f7f9fc;font-weight:800;font-size:11.5px;color:#4e5968;padding:0 2px}
@@ -489,8 +488,8 @@ h1 em{font-style:normal;color:var(--blue)}
   text-shadow:0 4px 24px rgba(0,0,0,.35)}
 #bigfx .bf-s{margin-top:8px;font-size:15px;font-weight:900;color:#fff;background:rgba(17,24,39,.72);
   border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;display:inline-block;backdrop-filter:blur(4px)}
-#bigfx.win .bf-t{color:#fff;text-shadow:0 0 18px rgba(239,68,68,.75),0 4px 22px rgba(0,0,0,.3)}
-#bigfx.lose .bf-t{color:#dbeafe;text-shadow:0 0 18px rgba(37,99,235,.8),0 4px 22px rgba(217,229,255,.35)}
+#bigfx.win .bf-t{color:#fff;text-shadow:none}
+#bigfx.lose .bf-t{color:#dbeafe;text-shadow:none}
 #bigfx.lose .bf-s{background:rgba(30,64,175,.8);border-color:rgba(191,219,254,.5)}
 .goldring{position:absolute;inset:0;border-radius:12px;pointer-events:none;box-shadow:0 0 0 2px #f59e0b,0 0 26px rgba(245,158,11,.55);
   animation:goldPulse 1.1s ease-out 3}
@@ -599,8 +598,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
   display:none;text-align:center;max-width:92vw}
 #comboFx.on{display:block;animation:comboIn 1.95s cubic-bezier(.2,.9,.3,1.25) both}
 #comboFx .cb-t{display:inline-block;font-size:24px;font-weight:900;letter-spacing:-.03em;
-  color:#fff;background:linear-gradient(90deg,#ea580c,#f59e0b);padding:9px 20px;border-radius:999px;
-  box-shadow:0 10px 30px rgba(234,88,12,.45),0 0 0 3px rgba(255,255,255,.75);white-space:nowrap}
+  color:#fff;background:#ea580c;padding:9px 20px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(234,88,12,.26);white-space:nowrap}
 #comboFx .cb-s{margin-top:6px;font-size:13px;font-weight:900;color:#9a3d00;
   text-shadow:0 1px 0 rgba(255,255,255,.9)}
 @keyframes comboIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-4deg)}
@@ -635,8 +634,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .pop{animation:finalPop .6s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes finalPop{0%{opacity:.35;transform:scale(.9)}60%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
 .mres.pop{animation:finalPop .45s cubic-bezier(.2,.9,.3,1.2) both}
-.hb-row.me .l{animation:meGlow 1.6s ease-in-out 2}
-@keyframes meGlow{0%,100%{text-shadow:none}50%{text-shadow:0 0 12px rgba(37,99,235,.55)}}
+.hb-row.me .l{font-weight:900}
 .cbx.combo-pop{animation:comboPop .8s cubic-bezier(.2,.9,.3,1.35) both}
 @keyframes comboPop{0%{transform:scale(.94)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){ .ftx,#comboFx.on,.cd.flash-up,.cd.flash-dn,.tier.pop,.pop,.cbx.combo-pop{animation-duration:.01s!important} }
@@ -657,6 +655,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .rc-nav a:hover{color:#111;text-decoration:underline}
 @media(max-width:720px){.rc-top-in{padding:0 16px;min-height:40px;gap:8px}.rc-brand span{display:none}.rc-nav{gap:12px;font-size:12.5px}}
 @media(max-width:400px){.rc-nav{gap:10px;font-size:12px}}
+
+/* ---------- 2026-12-29 P1: result-screen actions (1200×630 card + US paycheck link) ---------- */
+.res-actions{display:grid;gap:8px;margin:12px 0 2px}
+.ra-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:12px;
+  font-weight:900;font-size:15px;text-decoration:none;line-height:1.25;padding:6px 10px;text-align:center}
+.ra-card{background:#2563eb;color:#fff}
+.ra-card:active{background:#1d4ed8}
+.ra-pay{background:#fff;color:#1d4ed8;border:1px solid rgba(37,99,235,.35);font-weight:800;font-size:14.5px}
+.ra-pay:active{background:rgba(37,99,235,.05)}
 </style>
 </head>
 <body>
@@ -826,6 +833,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
     <div class="mini" style="margin-top:8px">
       <button class="ghost" id="btn-png">🖼️ Save image (PNG)</button>
       <button class="ghost" id="btn-share">📋 Copy text</button>
+    </div>
+    <div class="res-actions">
+      <button class="ra-btn ra-card" id="btn-rescard" type="button">🖼️ Save Result Card</button>
+      <a class="ra-btn ra-pay" id="lnk-paycheck" href="https://rulecalc.io/us/">Check Your Real 2027 Paycheck →</a>
     </div>
 
     <div class="hb" id="res-holdings"></div>
@@ -3869,6 +3880,91 @@ function drawShareCard(){
   c.fillStyle = "#8b95a1"; c.font = cf(700, 26);
   c.fillText("rulecalc.io/chart-challenge/en/  ·  100% free · records stay on this device", W/2, 1300);
 }
+/* 2026-12-29 P1: 1200×630 result card (PNG) + share line ("I turned $10K into $XX,XXX…") */
+function resultShareLine(){
+  if(!S) return "";
+  return "I turned $10K into " + won(S.final.total) + " in Chart Arcade — beat my score → https://rulecalc.io/chart-challenge/en/";
+}
+function resultCardHoldings(){
+  var lsnap = (S.log && S.log.length) ? S.log[S.log.length-1] : null, out = [], i;
+  if(lsnap && lsnap.rows){
+    for(i=0;i<lsnap.rows.length;i++) if(lsnap.rows[i].shares > 0) out.push(lsnap.rows[i].label + " " + lsnap.rows[i].shares + " sh");
+  }
+  return out.length ? out.join(" · ") : "All cash in the final year";
+}
+function drawResultCard630(){
+  var W = 1200, H = 630;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var c = cv.getContext("2d");
+  var total = S.final.total, ret = S.final.ret, gd = gradeOf(ret), mult = total / START_CASH;
+  var fin = standings(S), rk = rankOf(fin), topPct = topPctOf(mult);
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#2563eb"; c.fillRect(0, 0, W, 12);
+  c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.fillStyle = "#2563eb"; c.font = cf(800, 26); c.fillText("CHART ARCADE", 64, 64);
+  var hw = c.measureText("CHART ARCADE").width;
+  c.fillStyle = "#8b95a1"; c.font = cf(700, 20);
+  c.fillText(S.years[0] + "–" + S.years[S.years.length-1] + " · " + S.years.length + " years · real historical prices", 64 + hw + 26, 64);
+  c.textAlign = "center";
+  c.font = cf(400, 94); c.fillStyle = "#111827"; c.fillText(gd.emoji, 1010, 176);
+  c.font = cf(900, 36); c.fillStyle = "#191f28"; c.fillText(gd.name, 1010, 232);
+  c.font = cf(800, 23); c.fillStyle = "#1d4ed8";
+  c.fillText("Top " + topPct + "% · AI rivals " + rk + "/" + fin.length, 1010, 270);
+  c.textAlign = "left";
+  c.fillStyle = "#191f28"; c.font = cf(900, 62);
+  c.fillText("I turned $10,000 into", 64, 168);
+  c.font = cf(900, 114);
+  c.fillStyle = ret >= 0 ? "#0b8f5e" : "#d92d20";
+  var big = won(total);
+  c.fillText(big, 64, 288);
+  var bw = c.measureText(big).width;
+  c.fillStyle = "#191f28"; c.font = cf(900, 52);
+  c.fillText(pct(ret), 64 + bw + 22, 286);
+  c.fillStyle = "#4e5968"; c.font = cf(700, 25);
+  c.fillText("Grade " + gd.name + " · quiz " + S.quiz.score + "/6 · " + S.trades + " trades · " + (S.nick || "Anonymous"), 64, 356);
+  c.fillStyle = "#4e5968"; c.font = cf(700, 23);
+  wrapText(c, "Final holdings: " + resultCardHoldings(), 64, 398, 1070, 32, 2);
+  c.fillStyle = "#e5e8eb"; c.fillRect(64, 548, 1072, 1.5);
+  c.textAlign = "left"; c.fillStyle = "#191f28"; c.font = cf(800, 26);
+  c.fillText("rulecalc.io/chart-challenge/en/", 64, 592);
+  c.textAlign = "right"; c.fillStyle = "#8b95a1"; c.font = cf(700, 20);
+  c.fillText("100% free · no login · records stay on this device", 1136, 592);
+  return cv;
+}
+function saveResultCard(){
+  if(!S) return;
+  var cv;
+  try{ cv = drawResultCard630(); }catch(e){ toast("Could not draw the card"); return; }
+  var line = resultShareLine();
+  var copied = function(){ toast("Result card saved · share text copied"); };
+  var copyLine = function(){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(line).then(copied, function(){ fallbackCopy(line); copied(); });
+      }else{ fallbackCopy(line); copied(); }
+    }catch(e){ fallbackCopy(line); copied(); }
+  };
+  try{
+    if(cv.toBlob){
+      cv.toBlob(function(b){
+        if(!b){ toast("Could not create the image"); return; }
+        var a = document.createElement("a");
+        a.download = "chart-arcade-result-card.png";
+        a.href = URL.createObjectURL(b);
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 2000);
+        copyLine();
+      }, "image/png");
+    }else{
+      var a2 = document.createElement("a");
+      a2.download = "chart-arcade-result-card.png";
+      a2.href = cv.toDataURL("image/png");
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      copyLine();
+    }
+  }catch(e){ toast("Saving was blocked — long-press the card to save it"); }
+}
+
 function saveCard(){
   var cv = $("shareCanvas");
   if(!cv) return;
@@ -4335,6 +4431,7 @@ function boot(){
   $("btn-lev").addEventListener("click", function(){ applyItem("lev"); });
   $("btn-sh").addEventListener("click", function(){ applyItem("shield"); });
   $("btn-png").addEventListener("click", function(){ SFX.tap(); saveCard(); });
+  $("btn-rescard").addEventListener("click", function(){ SFX.tap(); saveResultCard(); });
   $("btn-revenge").addEventListener("click", function(){ SFX.tap(); startGame(S.nick, S.mode, S.pro); });
   $("btn-revenge2").addEventListener("click", function(){ SFX.tap(); if(S) startGame(S.nick, S.mode, S.pro); });
   renderHome();

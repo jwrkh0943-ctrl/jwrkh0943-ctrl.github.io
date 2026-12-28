@@ -361,3 +361,12 @@ section[id],h3[id]{scroll-margin-top:56px}
 .field-note{font-size:12px;color:var(--ink-2);margin:4px 0 0;line-height:1.4}
 .field-note[hidden]{display:none}
 .methodology-table td:first-child{white-space:nowrap}
+
+/* ── 2026-12-29 scenario check card (unique per state) + verified line on all US pages ── */
+.scenario-card{border:1px solid var(--rule-2);border-radius:var(--radius);padding:16px 18px;background:var(--paper-2)}
+.scenario-card .kicker{margin:0 0 8px}
+.scenario-card .sc-line{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.scenario-card .sc-line b{color:var(--ink)}
+.scenario-card .sc-mistake{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--rule-soft);font-size:14px;line-height:1.55;color:var(--ink)}
+.verified-line{font-size:11px;color:var(--ink-3);margin:10px 0 0;line-height:1.45}
+@media (max-width:520px){.scenario-card{padding:13px 14px}.scenario-card .sc-line,.scenario-card .sc-mistake{font-size:13px}}

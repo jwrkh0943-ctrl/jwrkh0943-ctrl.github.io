@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-27",
+  "generated": "2026-12-29",
   "taxYear": 2027,
   "source": "rulecalc.io US state renewal Phase 2",
   "note": "status=provisional marks schedules whose 2027 figures were not yet published by the state on 2026-12-23. rules2026 holds the tax-year-2026 federal and state rules used for the \"vs. 2026 rules\" comparison line."
