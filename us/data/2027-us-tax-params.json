@@ -1,0 +1,1824 @@
+{
+ "name": "rulecalc.io — 2026–2027 US federal and state take-home / payroll tax parameters",
+ "description": "Machine-readable tax parameters used by the rulecalc.io US take-home pay calculators: 2027 and 2026 federal brackets, standard deductions, FICA, Social Security wage base, 401(k)/IRA limits, 10 state income tax schedules, state payroll programs, local-tax inputs, retirement treatments and official sources.",
+ "publisher": "Tools Lab · rulecalc.io (Atelier Lab)",
+ "url": "https://rulecalc.io/us/data/2027-us-tax-params.json",
+ "methodology_url": "https://rulecalc.io/us/methodology/",
+ "calculator_url": "https://rulecalc.io/",
+ "last_verified": "2026-12",
+ "last_verified_date": "2026-12-29",
+ "tax_years": [
+  2026,
+  2027
+ ],
+ "license": "https://rulecalc.io/terms.html",
+ "notes": [
+  "These are the exact values the rulecalc.io calculator engine loads (assets/us/us-data.js is built from the same source objects).",
+  "Bracket tables are annual marginal brackets: [upper_bound_of_bracket, marginal_rate]; the last entry uses 1e12 to mean no upper bound.",
+  "income_tax.status = \"provisional\" marks a 2027 state schedule whose 2027 figures the state had not published when last checked; the state's 2026 schedule (plus any announced rate change) is used.",
+  "Local taxes (NYC, Yonkers, PA local EIT, OH municipal/school-district) are not in the default result; PA and OH accept a local rate input (0–5%).",
+  "Take-home pay = gross − pre-tax 401(k) − total tax (federal income tax + FICA + state income tax + state payroll programs + local tax). See methodology_url for assumptions and exclusions.",
+  "Educational estimate only, not tax advice."
+ ],
+ "federal": {
+  "2027": {
+   "year": 2027,
+   "stdDed": {
+    "single": 16600,
+    "mfj": 33200,
+    "hoh": 24925
+   },
+   "addl65": {
+    "single": 2100,
+    "mfj": 1700,
+    "hoh": 2100
+   },
+   "brackets": {
+    "single": [
+     [
+      12800,
+      0.1
+     ],
+     [
+      52025,
+      0.12
+     ],
+     [
+      109125,
+      0.22
+     ],
+     [
+      208325,
+      0.24
+     ],
+     [
+      264550,
+      0.32
+     ],
+     [
+      661375,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ],
+    "mfj": [
+     [
+      25600,
+      0.1
+     ],
+     [
+      104050,
+      0.12
+     ],
+     [
+      218250,
+      0.22
+     ],
+     [
+      416650,
+      0.24
+     ],
+     [
+      529100,
+      0.32
+     ],
+     [
+      793650,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ],
+    "hoh": [
+     [
+      18250,
+      0.1
+     ],
+     [
+      69650,
+      0.12
+     ],
+     [
+      109100,
+      0.22
+     ],
+     [
+      208300,
+      0.24
+     ],
+     [
+      264550,
+      0.32
+     ],
+     [
+      661350,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ]
+   },
+   "ssWageBase": 192300,
+   "ssRate": 0.062,
+   "medicareRate": 0.0145,
+   "addlMedicare": {
+    "single": 200000,
+    "mfj": 250000,
+    "hoh": 200000,
+    "rate": 0.009
+   },
+   "limits": {
+    "k401_2027": 25500,
+    "k401_2026": 24500,
+    "catchup50": 8500,
+    "catchup6063": 11750,
+    "ira_2027": 7500,
+    "iraCatchup": 1100,
+    "hsaSelf": 4500,
+    "hsaFamily": 9000
+   },
+   "ssCola2027": 3.6,
+   "avgRetireeBenefit2027": 2170,
+   "sources": [
+    {
+     "label": "IRS IR-2026-133 — 2027 inflation adjustments (Nov 5, 2026)",
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+    },
+    {
+     "label": "IRS Rev. Proc. 2026-35 (PDF)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    },
+    {
+     "label": "IRS IR-2026-136 — 401(k) limit $25,500 for 2027",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+    },
+    {
+     "label": "SSA — 2027 COLA 3.6% (Oct 14, 2026)",
+     "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html"
+    }
+   ],
+   "whatChanged": [
+    {
+     "num": "$16,600",
+     "label": "Standard deduction, single (MFJ $33,200 · HoH $24,925)",
+     "src": "IRS Rev. Proc. 2026-35",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    },
+    {
+     "num": "$25,500",
+     "label": "401(k) employee deferral limit (+$8,500 catch-up at 50+)",
+     "src": "IRS Notice 2026-66",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+    },
+    {
+     "num": "+3.6%",
+     "label": "Social Security COLA — average retiree benefit $2,170/mo",
+     "src": "SSA 2027 Fact Sheet",
+     "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html"
+    }
+   ]
+  },
+  "2026": {
+   "year": 2026,
+   "stdDed": {
+    "single": 16100,
+    "mfj": 32200,
+    "hoh": 24150
+   },
+   "addl65": {
+    "single": 2050,
+    "mfj": 1650,
+    "hoh": 2050
+   },
+   "brackets": {
+    "single": [
+     [
+      12400,
+      0.1
+     ],
+     [
+      50400,
+      0.12
+     ],
+     [
+      105700,
+      0.22
+     ],
+     [
+      201775,
+      0.24
+     ],
+     [
+      256225,
+      0.32
+     ],
+     [
+      640600,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ],
+    "mfj": [
+     [
+      24800,
+      0.1
+     ],
+     [
+      100800,
+      0.12
+     ],
+     [
+      211400,
+      0.22
+     ],
+     [
+      403550,
+      0.24
+     ],
+     [
+      512450,
+      0.32
+     ],
+     [
+      768700,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ],
+    "hoh": [
+     [
+      17700,
+      0.1
+     ],
+     [
+      67450,
+      0.12
+     ],
+     [
+      105700,
+      0.22
+     ],
+     [
+      201750,
+      0.24
+     ],
+     [
+      256200,
+      0.32
+     ],
+     [
+      640600,
+      0.35
+     ],
+     [
+      1000000000000.0,
+      0.37
+     ]
+    ]
+   },
+   "ssWageBase": 184500,
+   "ssRate": 0.062,
+   "medicareRate": 0.0145,
+   "addlMedicare": {
+    "single": 200000,
+    "mfj": 250000,
+    "hoh": 200000,
+    "rate": 0.009
+   },
+   "limits": {
+    "k401": 24500
+   },
+   "source": "IRS Rev. Proc. 2025-32; IRS Notice 2025-67; SSA 2026 wage base $184,500"
+  }
+ },
+ "states": {
+  "2027": {
+   "CA": {
+    "name": "California",
+    "slug": "california",
+    "tax_authority": "California Franchise Tax Board (FTB)",
+    "income_tax": {
+     "type": "progressive",
+     "rate2026": "1%–12.3% + 1% over $1M",
+     "rate2027": "1%–12.3% + 1% over $1M",
+     "topRate": 13.3,
+     "status": "provisional",
+     "statusNote": "FTB has not yet published the 2027 rate schedule; the 2026 schedule (3.4% inflation-indexed) is used.",
+     "stdDed": {
+      "single": 5900,
+      "mfj": 11800,
+      "hoh": 11800
+     },
+     "brackets": {
+      "single": [
+       [
+        11456,
+        0.01
+       ],
+       [
+        27157,
+        0.02
+       ],
+       [
+        42861,
+        0.04
+       ],
+       [
+        59498,
+        0.06
+       ],
+       [
+        75197,
+        0.08
+       ],
+       [
+        384109,
+        0.093
+       ],
+       [
+        460927,
+        0.103
+       ],
+       [
+        768213,
+        0.113
+       ],
+       [
+        1000000000000.0,
+        0.123
+       ]
+      ],
+      "mfj": [
+       [
+        22912,
+        0.01
+       ],
+       [
+        54314,
+        0.02
+       ],
+       [
+        85722,
+        0.04
+       ],
+       [
+        118996,
+        0.06
+       ],
+       [
+        150394,
+        0.08
+       ],
+       [
+        768218,
+        0.093
+       ],
+       [
+        921854,
+        0.103
+       ],
+       [
+        1536426,
+        0.113
+       ],
+       [
+        1000000000000.0,
+        0.123
+       ]
+      ],
+      "hoh": [
+       [
+        11456,
+        0.01
+       ],
+       [
+        27157,
+        0.02
+       ],
+       [
+        42861,
+        0.04
+       ],
+       [
+        59498,
+        0.06
+       ],
+       [
+        75197,
+        0.08
+       ],
+       [
+        384109,
+        0.093
+       ],
+       [
+        460927,
+        0.103
+       ],
+       [
+        768213,
+        0.113
+       ],
+       [
+        1000000000000.0,
+        0.123
+       ]
+      ]
+     },
+     "surtax": {
+      "threshold": 1000000,
+      "rate": 0.01,
+      "label": "Mental Health Services Tax (1% over $1M)"
+     },
+     "deduct401k": true,
+     "notes": "Brackets are inflation-indexed each fall. MFJ thresholds are double the single schedule. 1% surcharge applies to taxable income over $1M (top 13.3%)."
+    },
+    "payroll": {
+     "sdi": {
+      "rate": 0.014,
+      "cap": null,
+      "label": "SDI",
+      "note": "1.4% in 2027 (was 1.3% in 2026), no wage cap — CA State Controller Payroll Letter #26-016"
+     }
+    },
+    "retirement": {
+     "ss": "Exempt — Social Security is not taxed by California",
+     "pension401k": "Fully taxable — 401(k), IRA and pension income is ordinary income",
+     "ira": "Fully taxable — no age-based exclusion",
+     "note": "Military retirement pay may be excluded up to $20,000 (AGI limits)."
+    },
+    "sources": [
+     {
+      "label": "FTB — 2026 Tax Rate Schedules (PDF)",
+      "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+     },
+     {
+      "label": "FTB — Social Security and California tax",
+      "url": "https://www.ftb.ca.gov/file/personal/income-types/social-security.html"
+     },
+     {
+      "label": "CA State Controller — Payroll Letter #26-016 (SDI 2027 1.4%)",
+      "url": "https://www.sco.ca.gov/Files-PPSD-Letters/Payr/pay26-016.pdf"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/california/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/california/"
+   },
+   "TX": {
+    "name": "Texas",
+    "slug": "texas",
+    "tax_authority": "Texas Comptroller of Public Accounts",
+    "income_tax": {
+     "type": "none",
+     "rate2026": "0%",
+     "rate2027": "0%",
+     "topRate": 0,
+     "status": "final",
+     "statusNote": "Texas does not impose a personal income tax (constitutionally limited).",
+     "stdDed": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ]
+     },
+     "notes": "State revenue comes from sales tax, property tax and the franchise tax."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt — no state income tax",
+     "pension401k": "Exempt — no state income tax",
+     "ira": "Exempt — no state income tax",
+     "note": "Only federal tax applies to retirement income."
+    },
+    "sources": [
+     {
+      "label": "Texas Comptroller — Franchise Tax rates and thresholds",
+      "url": "https://comptroller.texas.gov/taxes/franchise/index.php/taxes/"
+     },
+     {
+      "label": "Texas Comptroller — Form 05-915 instructions (PDF)",
+      "url": "https://comptroller.texas.gov/forms/05-915.pdf"
+     },
+     {
+      "label": "Texas Comptroller — Taxes (no personal income tax)",
+      "url": "https://comptroller.texas.gov/taxes/"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/texas/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/texas/"
+   },
+   "FL": {
+    "name": "Florida",
+    "slug": "florida",
+    "tax_authority": "Florida Department of Revenue",
+    "income_tax": {
+     "type": "none",
+     "rate2026": "0%",
+     "rate2027": "0%",
+     "topRate": 0,
+     "status": "final",
+     "statusNote": "Florida's constitution (Art. VII, §5) prohibits a personal income tax.",
+     "stdDed": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ]
+     },
+     "notes": "No personal income tax; intangible asset tax repealed."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt — no state income tax",
+     "pension401k": "Exempt — no state income tax",
+     "ira": "Exempt — no state income tax",
+     "note": "Only federal tax applies."
+    },
+    "sources": [
+     {
+      "label": "Florida Division of Elections — Amendment 3 (2026-11-03)",
+      "url": "https://constitutionalinitiatives.dos.fl.gov/Home/InitDetail?account=10&seqnum=110"
+     },
+     {
+      "label": "Miami-Dade Property Appraiser — Amendment 3",
+      "url": "https://www.miamidadepa.gov/pa/amendment-3.page"
+     },
+     {
+      "label": "Florida Department of Revenue — Taxes",
+      "url": "https://floridarevenue.com/taxes/Pages/default.aspx"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/florida/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/florida/"
+   },
+   "NY": {
+    "name": "New York",
+    "slug": "new-york",
+    "tax_authority": "New York State Department of Taxation and Finance",
+    "income_tax": {
+     "type": "progressive",
+     "rate2026": "3.9%–10.9%",
+     "rate2027": "3.8%–10.9%",
+     "topRate": 10.9,
+     "status": "provisional",
+     "statusNote": "2027 rates follow the FY2026 budget middle-class tax cut (Tax Law §601); confirm with the 2027 IT-201 instructions when posted.",
+     "stdDed": {
+      "single": 8000,
+      "mfj": 16050,
+      "hoh": 11200
+     },
+     "brackets": {
+      "single": [
+       [
+        8500,
+        0.038
+       ],
+       [
+        11700,
+        0.043
+       ],
+       [
+        13900,
+        0.0505
+       ],
+       [
+        80650,
+        0.053
+       ],
+       [
+        215400,
+        0.058
+       ],
+       [
+        1077550,
+        0.0685
+       ],
+       [
+        5000000,
+        0.0965
+       ],
+       [
+        25000000,
+        0.103
+       ],
+       [
+        1000000000000.0,
+        0.109
+       ]
+      ],
+      "mfj": [
+       [
+        17150,
+        0.038
+       ],
+       [
+        23600,
+        0.043
+       ],
+       [
+        27900,
+        0.0505
+       ],
+       [
+        161550,
+        0.053
+       ],
+       [
+        323200,
+        0.058
+       ],
+       [
+        2155350,
+        0.0685
+       ],
+       [
+        5000000,
+        0.0965
+       ],
+       [
+        25000000,
+        0.103
+       ],
+       [
+        1000000000000.0,
+        0.109
+       ]
+      ],
+      "hoh": [
+       [
+        12800,
+        0.038
+       ],
+       [
+        17650,
+        0.043
+       ],
+       [
+        20900,
+        0.0505
+       ],
+       [
+        107650,
+        0.053
+       ],
+       [
+        269300,
+        0.058
+       ],
+       [
+        1616450,
+        0.0685
+       ],
+       [
+        5000000,
+        0.0965
+       ],
+       [
+        25000000,
+        0.103
+       ],
+       [
+        1000000000000.0,
+        0.109
+       ]
+      ]
+     },
+     "deduct401k": true,
+     "notes": "2027: the five lowest rates fall 0.1 point to 3.8 / 4.3 / 5.05 / 5.3 / 5.8%. Rates of 6.85% and up are unchanged. High earners (NY AGI above $107,650 single / $161,550 married filing jointly) are subject to a recapture that phases out the benefit of the lower brackets. NYC and Yonkers local taxes are not included."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt — Social Security benefits are fully excluded",
+     "pension401k": "Private pension, 401(k) and IRA: up to $20,000 per person excluded at age 59½+ (2027); NY State, local and federal pensions fully excluded",
+     "ira": "Up to $20,000 excluded at 59½+",
+     "note": "Public pensions are fully excluded; private retirement income gets the $20,000 exclusion."
+    },
+    "sources": [
+     {
+      "label": "NY Tax Dept — Information for retired persons (2026-12-01)",
+      "url": "https://www.tax.ny.gov/pit/file/information_for_seniors.htm"
+     },
+     {
+      "label": "NY 2026 Form IT-201-I (instructions)",
+      "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm"
+     },
+     {
+      "label": "Governor FY2026 budget — middle-class tax cut (2025-05-09)",
+      "url": "https://www.governor.ny.gov/news/money-your-pockets-governor-hochul-signs-new-legislation-cut-taxes-middle-class-new-yorkers"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/new-york/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/new-york/"
+   },
+   "WA": {
+    "name": "Washington",
+    "slug": "washington",
+    "tax_authority": "Washington State Department of Revenue",
+    "income_tax": {
+     "type": "none",
+     "rate2026": "0% on wages · 7% capital gains over $290,000",
+     "rate2027": "0% on wages · 7% capital gains over $290,000",
+     "topRate": 0,
+     "status": "provisional",
+     "statusNote": "Capital-gains deduction $290,000 is the 2026 DOR table; 2027 amount not yet posted (DOR publishes each October).",
+     "stdDed": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0
+       ]
+      ]
+     },
+     "notes": "No tax on wages, salaries, 401(k), IRA, pensions or Social Security. A 7% excise tax applies to long-term capital gains above the standard deduction ($290,000 in 2026). Retirement account transactions are exempt."
+    },
+    "payroll": {
+     "waCares": {
+      "rate": 0.0058,
+      "wageCap": null,
+      "label": "WA Cares",
+      "note": "0.58% of wages, no wage cap (2027 wage base $37,705 used for benefits)"
+     },
+     "paidLeave": {
+      "rate": 0.008484,
+      "cap": 192300,
+      "label": "WA Paid Leave",
+      "note": "Total premium 1.13% (2026) → 1.20% (2027); employee share 71.43% = 0.8072% in 2026, 70.70% = 0.8484% in 2027, up to the SS wage base $192,300"
+     }
+    },
+    "retirement": {
+     "ss": "Exempt — no state income tax",
+     "pension401k": "Exempt — no state income tax (retirement accounts also exempt from the capital-gains tax)",
+     "ira": "Exempt",
+     "note": "Only federal tax applies."
+    },
+    "sources": [
+     {
+      "label": "WA DOR — Capital gains tax (updated amounts)",
+      "url": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+     },
+     {
+      "label": "WA Cares Fund — FAQ",
+      "url": "https://wacaresfund.wa.gov/toolkit/faq"
+     },
+     {
+      "label": "WA Paid Leave",
+      "url": "https://paidleave.wa.gov/"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/washington/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/washington/"
+   },
+   "IL": {
+    "name": "Illinois",
+    "slug": "illinois",
+    "tax_authority": "Illinois Department of Revenue",
+    "income_tax": {
+     "type": "flat",
+     "rate2026": "4.95%",
+     "rate2027": "4.95%",
+     "topRate": 4.95,
+     "status": "final",
+     "statusNote": "35 ILCS 5/201 sets a 4.95% flat rate indefinitely.",
+     "stdDed": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "exemption": {
+      "single": 3025,
+      "mfj": 6050,
+      "hoh": 3025
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0.0495
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0.0495
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0.0495
+       ]
+      ]
+     },
+     "deduct401k": true,
+     "notes": "No standard deduction. Personal exemption $3,025 per person for 2027 (IDOR 2026-12-18); exemption phases out at $250k (single) / $500k (joint) AGI."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt",
+     "pension401k": "Fully exempt — 401(k), IRA and pension income is not taxed by Illinois (IDOR Pub 120), including early withdrawals and Roth conversions",
+     "ira": "Exempt",
+     "note": "One of the most retirement-friendly states for 401(k) and IRA income."
+    },
+    "sources": [
+     {
+      "label": "IL DOR — Income Tax Rates",
+      "url": "https://tax.illinois.gov/research/taxrates/income.html"
+     },
+     {
+      "label": "IL DOR — Pub 120 Retirement Income",
+      "url": "https://tax.illinois.gov/research/publications/pubs/retirement-income.html"
+     },
+     {
+      "label": "IL DOR — FY 2027-01 Bulletin",
+      "url": "https://tax.illinois.gov/research/publications/bulletins.html"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/illinois/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/illinois/"
+   },
+   "PA": {
+    "name": "Pennsylvania",
+    "slug": "pennsylvania",
+    "tax_authority": "Pennsylvania Department of Revenue",
+    "income_tax": {
+     "type": "flat",
+     "rate2026": "3.07%",
+     "rate2027": "3.07%",
+     "topRate": 3.07,
+     "status": "final",
+     "statusNote": "No 2027 change announced; 3.07% flat since 2004.",
+     "stdDed": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "exemption": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0.0307
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0.0307
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0.0307
+       ]
+      ]
+     },
+     "deduct401k": false,
+     "localInput": true,
+     "notes": "3.07% on eight classes of income. No standard deduction, no personal exemption, and 401(k) deferrals are not deductible for PA. Local Earned Income Tax is 0.5%–1% in most places (Philadelphia 3.75%)."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt",
+     "pension401k": "Exempt once retirement requirements are met — employer pensions after retirement, 401(k) after retirement, IRA at 59½+",
+     "ira": "Exempt at 59½+",
+     "note": "Early distributions (above contributions) can be taxable."
+    },
+    "sources": [
+     {
+      "label": "PA DOR — REV-581 Personal Income Tax FAQ (PDF)",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-581.pdf"
+     },
+     {
+      "label": "PA DOR — Personal Income Tax",
+      "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
+     },
+     {
+      "label": "PA DOR — Forms and publications",
+      "url": "https://www.pa.gov/agencies/revenue/resources.html"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/pennsylvania/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/pennsylvania/"
+   },
+   "OH": {
+    "name": "Ohio",
+    "slug": "ohio",
+    "tax_authority": "Ohio Department of Taxation",
+    "income_tax": {
+     "type": "flat-oh",
+     "rate2026": "0% ≤ $26,050, then 2.75%",
+     "rate2027": "0% ≤ $26,050, then 2.75%",
+     "topRate": 2.75,
+     "status": "final",
+     "statusNote": "R.C. 5747.02 (HB 96): 2026 and thereafter. The $26,050 threshold is frozen for 2026–2027 (indexing resumes in August 2027).",
+     "zeroUpTo": 26050,
+     "base": 332,
+     "stdDed": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        26050,
+        0
+       ],
+       [
+        1000000000000.0,
+        0.0275
+       ]
+      ],
+      "mfj": [
+       [
+        26050,
+        0
+       ],
+       [
+        1000000000000.0,
+        0.0275
+       ]
+      ],
+      "hoh": [
+       [
+        26050,
+        0
+       ],
+       [
+        1000000000000.0,
+        0.0275
+       ]
+      ]
+     },
+     "deduct401k": true,
+     "localInput": true,
+     "notes": "Ohio starts from federal AGI (so pre-tax 401(k) reduces Ohio taxable income). Tax = $332 + 2.75% of income over $26,050. School district income tax (0.25%–1.5%) and municipal tax are separate; add a school district rate in the optional field. Business income over $250,000 is taxed at 3%."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt (federal tax applies)",
+     "pension401k": "Taxable — private pensions, 401(k) and IRA income is taxed, with a retirement-income credit up to $200 (MAGI under $100k) and a $50 senior credit at 65+",
+     "ira": "Taxable",
+     "note": "Military and railroad retirement pay are exempt."
+    },
+    "sources": [
+     {
+      "label": "Ohio Tax — What's New",
+      "url": "https://tax.ohio.gov/individual/who-must-file/whats-new"
+     },
+     {
+      "label": "R.C. 5747.02 (Ohio Revised Code)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+     },
+     {
+      "label": "Ohio Tax — Senior Citizens and Ohio Income Tax",
+      "url": "https://tax.ohio.gov/individual/file-now/senior-citizens-and-ohio-income-tax"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/ohio/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/ohio/"
+   },
+   "GA": {
+    "name": "Georgia",
+    "slug": "georgia",
+    "tax_authority": "Georgia Department of Revenue",
+    "income_tax": {
+     "type": "flat",
+     "rate2026": "4.99%",
+     "rate2027": "4.99%",
+     "topRate": 4.99,
+     "status": "provisional",
+     "statusNote": "2027 stays at 4.99% unless three revenue tests are met by December 1, which would cut it to 4.865% (HB 463).",
+     "stdDed": {
+      "single": 15000,
+      "mfj": 30000,
+      "hoh": 15000
+     },
+     "exemption": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0.0499
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0.0499
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0.0499
+       ]
+      ]
+     },
+     "deduct401k": true,
+     "notes": "Flat 4.99% (HB 463, signed May 11, 2026). Standard deduction $15,000 single / $30,000 MFJ. If revenue tests are met the 2027 rate would drop to 4.865% with standard deduction $15,375 / $30,750."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt",
+     "pension401k": "65+: retirement income exclusion rises to $70,000 in 2027; $35,000 for other eligible taxpayers. Overtime and tips exempt through 2028",
+     "ira": "Same $70,000 65+ exclusion",
+     "note": "Retirement exclusion applies to pension, 401(k) and IRA income."
+    },
+    "sources": [
+     {
+      "label": "Georgia Governor — press release (2026-05-11)",
+      "url": "https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth"
+     },
+     {
+      "label": "Georgia HB 463 (PDF)",
+      "url": "https://www.legis.ga.gov/api/legislation/document/20252026/249080"
+     },
+     {
+      "label": "GA DOR — Important Tax Updates",
+      "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/georgia/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/georgia/"
+   },
+   "NC": {
+    "name": "North Carolina",
+    "slug": "north-carolina",
+    "tax_authority": "North Carolina Department of Revenue",
+    "income_tax": {
+     "type": "flat",
+     "rate2026": "3.99%",
+     "rate2027": "3.49%",
+     "topRate": 3.49,
+     "status": "final",
+     "statusNote": "S.L. 2026-41 (SB 257, signed July 7, 2026) sets 3.49% for 2027 with no conditions.",
+     "stdDed": {
+      "single": 12750,
+      "mfj": 25500,
+      "hoh": 19125
+     },
+     "exemption": {
+      "single": 0,
+      "mfj": 0,
+      "hoh": 0
+     },
+     "brackets": {
+      "single": [
+       [
+        1000000000000.0,
+        0.0349
+       ]
+      ],
+      "mfj": [
+       [
+        1000000000000.0,
+        0.0349
+       ]
+      ],
+      "hoh": [
+       [
+        1000000000000.0,
+        0.0349
+       ]
+      ]
+     },
+     "deduct401k": true,
+     "notes": "Flat 3.49% in 2027, down from 3.99%. Standard deduction fixed at $12,750 single / $25,500 MFJ / $19,125 HoH (no extra for 65+). Scheduled to fall to 3.24% by 2030 and 2.99% by 2033."
+    },
+    "payroll": {},
+    "retirement": {
+     "ss": "Exempt",
+     "pension401k": "Taxable at 3.49% — private pension, 401(k) and IRA income. Bailey Decision (public/federal/military pensions from 5+ years of service before Aug 12, 1989) and 20-year military pensions are exempt",
+     "ira": "Taxable",
+     "note": "No age-based retirement subtraction."
+    },
+    "sources": [
+     {
+      "label": "NC General Assembly — SB 257 (S.L. 2026-41) summary",
+      "url": "https://dashboard.ncleg.gov/api/Services/BillSummary/2025/S257-SMSV-136(sl)-v-4"
+     },
+     {
+      "label": "NCDOR — Tax Rate Schedules",
+      "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules"
+     },
+     {
+      "label": "NCDOR — Bailey Decision (state and local retirement benefits)",
+      "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/bailey-decision-concerning-federal-state-and-local-retirement-benefits"
+     }
+    ],
+    "take_home_calculator": "https://rulecalc.io/us/states/north-carolina/take-home-pay/",
+    "tax_guide": "https://rulecalc.io/us/states/north-carolina/"
+   }
+  },
+  "2026": {
+   "CA": {
+    "type": "progressive",
+    "topRate": 13.3,
+    "stdDed": {
+     "single": 5900,
+     "mfj": 11800,
+     "hoh": 11800
+    },
+    "brackets": {
+     "single": [
+      [
+       11456,
+       0.01
+      ],
+      [
+       27157,
+       0.02
+      ],
+      [
+       42861,
+       0.04
+      ],
+      [
+       59498,
+       0.06
+      ],
+      [
+       75197,
+       0.08
+      ],
+      [
+       384109,
+       0.093
+      ],
+      [
+       460927,
+       0.103
+      ],
+      [
+       768213,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ],
+     "mfj": [
+      [
+       22912,
+       0.01
+      ],
+      [
+       54314,
+       0.02
+      ],
+      [
+       85722,
+       0.04
+      ],
+      [
+       118996,
+       0.06
+      ],
+      [
+       150394,
+       0.08
+      ],
+      [
+       768218,
+       0.093
+      ],
+      [
+       921854,
+       0.103
+      ],
+      [
+       1536426,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ],
+     "hoh": [
+      [
+       11456,
+       0.01
+      ],
+      [
+       27157,
+       0.02
+      ],
+      [
+       42861,
+       0.04
+      ],
+      [
+       59498,
+       0.06
+      ],
+      [
+       75197,
+       0.08
+      ],
+      [
+       384109,
+       0.093
+      ],
+      [
+       460927,
+       0.103
+      ],
+      [
+       768213,
+       0.113
+      ],
+      [
+       1000000000000.0,
+       0.123
+      ]
+     ]
+    },
+    "surtax": {
+     "threshold": 1000000,
+     "rate": 0.01,
+     "label": "Mental Health Services Tax (1% over $1M)"
+    },
+    "deduct401k": true,
+    "localInput": false,
+    "payroll": {
+     "sdi": {
+      "rate": 0.013,
+      "cap": null
+     }
+    }
+   },
+   "TX": {
+    "type": "none",
+    "topRate": 0,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "payroll": {}
+   },
+   "FL": {
+    "type": "none",
+    "topRate": 0,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "payroll": {}
+   },
+   "NY": {
+    "type": "progressive",
+    "topRate": 10.9,
+    "stdDed": {
+     "single": 8000,
+     "mfj": 16050,
+     "hoh": 11200
+    },
+    "brackets": {
+     "single": [
+      [
+       8500,
+       0.039
+      ],
+      [
+       11700,
+       0.044
+      ],
+      [
+       13900,
+       0.0515
+      ],
+      [
+       80650,
+       0.054
+      ],
+      [
+       215400,
+       0.059
+      ],
+      [
+       1077550,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ],
+     "mfj": [
+      [
+       17150,
+       0.039
+      ],
+      [
+       23600,
+       0.044
+      ],
+      [
+       27900,
+       0.0515
+      ],
+      [
+       161550,
+       0.054
+      ],
+      [
+       323200,
+       0.059
+      ],
+      [
+       2155350,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ],
+     "hoh": [
+      [
+       12800,
+       0.039
+      ],
+      [
+       17650,
+       0.044
+      ],
+      [
+       20900,
+       0.0515
+      ],
+      [
+       107650,
+       0.054
+      ],
+      [
+       269300,
+       0.059
+      ],
+      [
+       1616450,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       1000000000000.0,
+       0.109
+      ]
+     ]
+    },
+    "deduct401k": true,
+    "payroll": {}
+   },
+   "WA": {
+    "type": "none",
+    "topRate": 0,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "payroll": {
+     "waCares": {
+      "rate": 0.0058,
+      "wageCap": null
+     },
+     "paidLeave": {
+      "rate": 0.00807159,
+      "cap": 184500
+     }
+    }
+   },
+   "IL": {
+    "type": "flat",
+    "topRate": 4.95,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "exemption": {
+     "single": 2925,
+     "mfj": 5850,
+     "hoh": 2925
+    },
+    "deduct401k": true,
+    "payroll": {}
+   },
+   "PA": {
+    "type": "flat",
+    "topRate": 3.07,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": false,
+    "localInput": true,
+    "payroll": {}
+   },
+   "OH": {
+    "type": "flat-oh",
+    "topRate": 2.75,
+    "zeroUpTo": 26050,
+    "base": 332,
+    "stdDed": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": true,
+    "localInput": true,
+    "payroll": {}
+   },
+   "GA": {
+    "type": "flat",
+    "topRate": 4.99,
+    "stdDed": {
+     "single": 15000,
+     "mfj": 30000,
+     "hoh": 15000
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": true,
+    "payroll": {}
+   },
+   "NC": {
+    "type": "flat",
+    "topRate": 3.99,
+    "stdDed": {
+     "single": 12750,
+     "mfj": 25500,
+     "hoh": 19125
+    },
+    "exemption": {
+     "single": 0,
+     "mfj": 0,
+     "hoh": 0
+    },
+    "deduct401k": true,
+    "payroll": {}
+   }
+  }
+ },
+ "sources": {
+  "federal_2027": [
+   {
+    "label": "IRS IR-2026-133 — 2027 inflation adjustments (Nov 5, 2026)",
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+   },
+   {
+    "label": "IRS Rev. Proc. 2026-35 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+   },
+   {
+    "label": "IRS IR-2026-136 — 401(k) limit $25,500 for 2027",
+    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+   },
+   {
+    "label": "SSA — 2027 COLA 3.6% (Oct 14, 2026)",
+    "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html"
+   }
+  ],
+  "federal_2026": [
+   {
+    "label": "IRS Rev. Proc. 2025-32 — 2026 inflation adjustments (PDF)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+   },
+   {
+    "label": "IRS Notice 2025-67 — 2026 retirement plan limits, 401(k) $24,500 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+   }
+  ],
+  "states_2027": {
+   "CA": [
+    {
+     "label": "FTB — 2026 Tax Rate Schedules (PDF)",
+     "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+    },
+    {
+     "label": "FTB — Social Security and California tax",
+     "url": "https://www.ftb.ca.gov/file/personal/income-types/social-security.html"
+    },
+    {
+     "label": "CA State Controller — Payroll Letter #26-016 (SDI 2027 1.4%)",
+     "url": "https://www.sco.ca.gov/Files-PPSD-Letters/Payr/pay26-016.pdf"
+    }
+   ],
+   "TX": [
+    {
+     "label": "Texas Comptroller — Franchise Tax rates and thresholds",
+     "url": "https://comptroller.texas.gov/taxes/franchise/index.php/taxes/"
+    },
+    {
+     "label": "Texas Comptroller — Form 05-915 instructions (PDF)",
+     "url": "https://comptroller.texas.gov/forms/05-915.pdf"
+    },
+    {
+     "label": "Texas Comptroller — Taxes (no personal income tax)",
+     "url": "https://comptroller.texas.gov/taxes/"
+    }
+   ],
+   "FL": [
+    {
+     "label": "Florida Division of Elections — Amendment 3 (2026-11-03)",
+     "url": "https://constitutionalinitiatives.dos.fl.gov/Home/InitDetail?account=10&seqnum=110"
+    },
+    {
+     "label": "Miami-Dade Property Appraiser — Amendment 3",
+     "url": "https://www.miamidadepa.gov/pa/amendment-3.page"
+    },
+    {
+     "label": "Florida Department of Revenue — Taxes",
+     "url": "https://floridarevenue.com/taxes/Pages/default.aspx"
+    }
+   ],
+   "NY": [
+    {
+     "label": "NY Tax Dept — Information for retired persons (2026-12-01)",
+     "url": "https://www.tax.ny.gov/pit/file/information_for_seniors.htm"
+    },
+    {
+     "label": "NY 2026 Form IT-201-I (instructions)",
+     "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm"
+    },
+    {
+     "label": "Governor FY2026 budget — middle-class tax cut (2025-05-09)",
+     "url": "https://www.governor.ny.gov/news/money-your-pockets-governor-hochul-signs-new-legislation-cut-taxes-middle-class-new-yorkers"
+    }
+   ],
+   "WA": [
+    {
+     "label": "WA DOR — Capital gains tax (updated amounts)",
+     "url": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+    },
+    {
+     "label": "WA Cares Fund — FAQ",
+     "url": "https://wacaresfund.wa.gov/toolkit/faq"
+    },
+    {
+     "label": "WA Paid Leave",
+     "url": "https://paidleave.wa.gov/"
+    }
+   ],
+   "IL": [
+    {
+     "label": "IL DOR — Income Tax Rates",
+     "url": "https://tax.illinois.gov/research/taxrates/income.html"
+    },
+    {
+     "label": "IL DOR — Pub 120 Retirement Income",
+     "url": "https://tax.illinois.gov/research/publications/pubs/retirement-income.html"
+    },
+    {
+     "label": "IL DOR — FY 2027-01 Bulletin",
+     "url": "https://tax.illinois.gov/research/publications/bulletins.html"
+    }
+   ],
+   "PA": [
+    {
+     "label": "PA DOR — REV-581 Personal Income Tax FAQ (PDF)",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-581.pdf"
+    },
+    {
+     "label": "PA DOR — Personal Income Tax",
+     "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
+    },
+    {
+     "label": "PA DOR — Forms and publications",
+     "url": "https://www.pa.gov/agencies/revenue/resources.html"
+    }
+   ],
+   "OH": [
+    {
+     "label": "Ohio Tax — What's New",
+     "url": "https://tax.ohio.gov/individual/who-must-file/whats-new"
+    },
+    {
+     "label": "R.C. 5747.02 (Ohio Revised Code)",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+    },
+    {
+     "label": "Ohio Tax — Senior Citizens and Ohio Income Tax",
+     "url": "https://tax.ohio.gov/individual/file-now/senior-citizens-and-ohio-income-tax"
+    }
+   ],
+   "GA": [
+    {
+     "label": "Georgia Governor — press release (2026-05-11)",
+     "url": "https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth"
+    },
+    {
+     "label": "Georgia HB 463 (PDF)",
+     "url": "https://www.legis.ga.gov/api/legislation/document/20252026/249080"
+    },
+    {
+     "label": "GA DOR — Important Tax Updates",
+     "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+    }
+   ],
+   "NC": [
+    {
+     "label": "NC General Assembly — SB 257 (S.L. 2026-41) summary",
+     "url": "https://dashboard.ncleg.gov/api/Services/BillSummary/2025/S257-SMSV-136(sl)-v-4"
+    },
+    {
+     "label": "NCDOR — Tax Rate Schedules",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules"
+    },
+    {
+     "label": "NCDOR — Bailey Decision (state and local retirement benefits)",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/bailey-decision-concerning-federal-state-and-local-retirement-benefits"
+    }
+   ]
+  },
+  "states_2026": {
+   "CA": [
+    {
+     "label": "California FTB — 2026 tax indexing: standard deduction $5,900, brackets",
+     "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
+    },
+    {
+     "label": "CA State Controller — Payroll Letter #26-016 (SDI 1.4% for 2027; 1.3% was 2026)",
+     "url": "https://www.sco.ca.gov/Files-PPSD-Letters/Payr/pay26-016.pdf"
+    }
+   ],
+   "TX": [
+    {
+     "label": "Texas — no individual income tax (constitutionally limited)",
+     "url": "https://comptroller.texas.gov/taxes/"
+    }
+   ],
+   "FL": [
+    {
+     "label": "Florida — no individual income tax (Fla. Const. Art. VII, §5)",
+     "url": "https://floridarevenue.com/taxes/Pages/default.aspx"
+    }
+   ],
+   "NY": [
+    {
+     "label": "New York DTF — Form IT-201-I instructions (2026 returns: 2026 rates, NYC schedule, recapture)",
+     "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm"
+    }
+   ],
+   "WA": [
+    {
+     "label": "Washington ESD — Paid Leave premium rate 1.13% for 2026",
+     "url": "https://esd.wa.gov/about-us/news-release/2025/paid-family-medical-leave-premium-rate-increases-113-2026"
+    },
+    {
+     "label": "Washington Paid Leave — 2026 and 2027 premium rates and employee share",
+     "url": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/"
+    }
+   ],
+   "IL": [
+    {
+     "label": "Illinois DOR — 2026 IL-700-T withholding: exemption $2,925",
+     "url": "https://tax.illinois.gov/forms/withholding/2026/il-700-t-withholding-guide-tables.html"
+    }
+   ],
+   "PA": [
+    {
+     "label": "Pennsylvania DOR — Personal income tax 3.07%",
+     "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
+    }
+   ],
+   "OH": [
+    {
+     "label": "Ohio Revised Code § 5747.02 — 0% to $26,050, then $332 + 2.75%",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+    }
+   ],
+   "GA": [
+    {
+     "label": "Georgia DOR — Important tax updates: 4.99% rate, $15,000 standard deduction",
+     "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+    }
+   ],
+   "NC": [
+    {
+     "label": "North Carolina DOR — Tax rate schedules (2026: 3.99%)",
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules"
+    }
+   ]
+  }
+ },
+ "related_files": {
+  "calculator_engine_data": "https://rulecalc.io/data/us-states-2027.json",
+  "take_home_csv_2026_vs_2027": "https://rulecalc.io/rulecalc-2026-vs-2027-10-state-take-home.csv",
+  "methodology_and_changelog": "https://rulecalc.io/us/methodology/"
+ },
+ "verification": "1,450+ cross-check cases against an independent reference implementation — 0 mismatches (last run 2026-12-29)."
+}

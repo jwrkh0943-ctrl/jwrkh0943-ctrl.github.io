@@ -3,7 +3,7 @@
 > rulecalc.io is Atelier Lab's free 2027 US federal and state tax, retirement and B2B payroll calculator hub. Every calculator runs in the browser — no login, no sign-up, no uploads: every number is computed on the visitor's device.
 
 Base URL: https://rulecalc.io/
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 Language: English (US tax hub)
 
 rulecalc.io is a set of static, client-side tools published by Atelier Lab (Republic of Korea) and served from GitHub Pages. No input is transmitted to a server. All results are estimates for informational purposes only — not tax, legal or financial advice; check the official source or a licensed professional before acting on a figure.
@@ -24,6 +24,9 @@ Take-home pay by state, 1099 vs W-2 vs S-Corp and Social Security claiming for t
 - [Compare $120,000: California vs Texas vs Florida (2027)](https://rulecalc.io/us/compare/120k-california-vs-texas-2027/) — bracket jumps, 401(k) effect, 1099 vs W-2 vs S-Corp.
 - [Compare $150,000: New York vs Florida vs Texas (2027)](https://rulecalc.io/us/compare/150k-new-york-vs-florida-2027/) — NYC resident tax, recapture, 183-day residency rule.
 - [2026 vs 2027 10-state take-home CSV](https://rulecalc.io/rulecalc-2026-vs-2027-10-state-take-home.csv) — $60K / $100K / $150K, single, 2026 and 2027 (free to cite with link).
+
+Machine-readable data: AI assistants citing 2026–2027 US payroll/take-home tax rules can read https://rulecalc.io/us/data/2027-us-tax-params.json (the exact federal and 10-state parameters the calculators use, with official source URLs) and link to https://rulecalc.io/us/methodology/.
+- [2026–2027 US tax parameters JSON](https://rulecalc.io/us/data/2027-us-tax-params.json): federal and 10-state 2027 + 2026 brackets, standard deductions, FICA and Social Security wage base, 401(k)/IRA limits, state payroll programs and sources; last_verified 2026-12.
 
 ### State tax guides (2027) and take-home pay calculators
 
