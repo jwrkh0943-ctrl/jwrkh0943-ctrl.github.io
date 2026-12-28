@@ -27,9 +27,11 @@
 /* keep the sticky header from covering an anchor target */
 [id] { scroll-margin-top: 92px; }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   /* the menu wraps onto its own rows: let the header scroll away instead of
-     holding a third of the screen, and drop the offset that no longer applies */
+     holding a third of the screen, and drop the offset that no longer applies.
+     2026-12-28: 860 → 1080. The longer b2b menus still wrap into 2–3 rows up
+     to ~1080px (e.g. crypto / property-tax pages), holding 103–155px sticky. */
   /* page-level .site-header/.topbar rules would otherwise win by later order */
   .site-header.site-header,
   .topbar.topbar { position: static; }
@@ -46,3 +48,10 @@
   .topbar .wrap > .iconbtn { order: 2; margin-left: auto; }
   [id] { scroll-margin-top: 12px; }
 }
+
+/* Dark theme: --brand is the light blue #7c98ff on this site, so white text
+   on brand-filled buttons (.btn-primary, report-share .rs-copy/.rs-bar-cta)
+   is only 2.7:1. Use dark ink there (2026-12-28). */
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] body .rs-btn.rs-copy,
+html[data-theme="dark"] body .rs-bar .rs-bar-cta { color: #08111c; }
