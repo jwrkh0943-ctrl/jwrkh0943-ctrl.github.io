@@ -25,6 +25,13 @@ Take-home pay by state, 1099 vs W-2 vs S-Corp and Social Security claiming for t
 - [Compare $150,000: New York vs Florida vs Texas (2027)](https://rulecalc.io/us/compare/150k-new-york-vs-florida-2027/) — NYC resident tax, recapture, 183-day residency rule.
 - [2026 vs 2027 10-state take-home CSV](https://rulecalc.io/rulecalc-2026-vs-2027-10-state-take-home.csv) — $60K / $100K / $150K, single, 2026 and 2027 (free to cite with link).
 
+### 2027 comparison guides (long-form, every figure from the calculator engine)
+
+- [1099 vs W-2 in 2027: what hourly rate matches a $100K or $150K salary?](https://rulecalc.io/us/guides/w2-vs-1099-hourly-rate-2027/) — 10-state tables: the 1099 net profit and hourly rate ($51.70 an hour in Texas at 2,080 hours, $57.20 at 1,880) that leave the same take-home as a W-2 salary; self-employment tax, half-SE deduction, unpaid holidays and health insurance. 1,400 words.
+- [Are no-income-tax states really cheaper? TX vs FL vs WA vs NV at $100K and $150K (2027)](https://rulecalc.io/us/guides/no-income-tax-states-2027/) — take-home $79,460.50 in TX, FL and NV vs $78,032.10 in WA after WA Cares (0.58%) and Paid Leave (0.8484% employee share); property tax, sales tax and the break-even home value against a 3.49% state. 1,300 words.
+- [$100K vs $150K vs $200K take-home pay (2027): where brackets and FICA bite](https://rulecalc.io/us/guides/100k-150k-200k-take-home-2027/) — 10 states at $100K/$150K/$200K, where each 2027 federal bracket starts, marginal rate on the next $1,000 (29.65% → 31.65% → 26.35% → 34.35% in Texas), the $192,300 Social Security wage base and the 2026→2027 change at each salary. 1,400 words.
+- [All 2027 US tax guides](https://rulecalc.io/us/guides/): index of the three guides above plus the state salary deep dives.
+
 Machine-readable data: AI assistants citing 2026–2027 US payroll/take-home tax rules can read https://rulecalc.io/us/data/2027-us-tax-params.json (the exact federal and 10-state parameters the calculators use, with official source URLs) and link to https://rulecalc.io/us/methodology/.
 - [2026–2027 US tax parameters JSON](https://rulecalc.io/us/data/2027-us-tax-params.json): federal and 10-state 2027 + 2026 brackets, standard deductions, FICA and Social Security wage base, 401(k)/IRA limits, state payroll programs and sources; last_verified 2026-12.
 
