@@ -1049,7 +1049,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
     <div class="sheet-head"><b>🛍️ Flex shop</b><button class="x" data-close="shop">✕</button></div>
     <div class="sheet-body">
       <div class="bkp">
-        <div class="bk-h">💾 Back up my wealth <span>for cleared cache or a new device</span></div>
+        <div class="bk-h">💾 Back up my progress <span>for cleared cache or a new device</span></div>
         <div class="bk-row">
           <button id="btn-backup">💾 Copy backup code</button>
           <button id="btn-restore">📥 Load a code</button>
@@ -1058,7 +1058,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
           <input id="backupCode" type="text" inputmode="text" autocomplete="off" placeholder="Paste your CA4-... backup code">
           <button id="btn-restore-go">Load</button>
         </div>
-        <div class="bk-note" id="bkNote">Vault, collection and best runs all live in this one code. Save it in a note.</div>
+        <div class="bk-note" id="bkNote">Vault, collection and best run, plus your single-run rankings and nickname, all live in this one code. Save it in a note.</div>
       </div>
       <div id="shopBody"></div>
     </div>
@@ -2626,10 +2626,24 @@ function b64ToUtf8(str){
   }
   try{ return bytesUtf8(bytes); }catch(e){ return ""; }
 }
+/* single-run ranking records, compacted for backup: [nick, score, years(5|10), quiz(0-6|null), date, pro(0|1)] */
+function saveRankCompact(){
+  var out = [], list = (typeof loadRank === "function" ? loadRank() : []);
+  for(var i=0;i<list.length && i<30;i++){
+    var x = list[i];
+    if(!x || !isFinite(x.assets)) continue;
+    out.push([String(x.nick || "").slice(0,12), Math.round(x.assets), (Number(x.mode) === 5 ? 5 : 10),
+              (x.quiz == null || !isFinite(x.quiz) ? null : x.quiz), String(x.date || "").slice(0,10),
+              x.pro ? 1 : 0]);
+  }
+  return out;
+}
 function vaultExport(){
-  var v = vaultLoad();
+  var v = vaultLoad(), nick = "";
+  try{ if(typeof localStorage !== "undefined" && localStorage) nick = localStorage.getItem("cc_nick_en") || ""; }catch(e){}
   var payload = utf8ToB64(JSON.stringify({
-    c: v.cash || 0, o: v.owned || {}, r: v.runs || 0, b: v.best || 0, w: v.wins || 0, g: v.bestGrade || ""
+    c: v.cash || 0, o: v.owned || {}, r: v.runs || 0, b: v.best || 0, w: v.wins || 0, g: v.bestGrade || "",
+    n: String(nick).slice(0,12), l: saveRankCompact()
   }));
   if(!payload) return "";
   return "CA4-" + payload + "-" + vaultChecksum(payload);
@@ -2655,7 +2669,45 @@ function vaultImport(code){
   v.wins = Math.max(v.wins || 0, isFinite(o.w) ? o.w : 0);
   if(o.g && !v.bestGrade) v.bestGrade = String(o.g).slice(0, 40);
   vaultSave(v);
-  return {ok:true, cash:v.cash, owned:Object.keys(v.owned).length, imported:n};
+  /* merge single-run records (imported + current, de-duplicated, keep top 30) · restore nickname */
+  var added = 0;
+  if(o.l && Object.prototype.toString.call(o.l) === "[object Array]" && o.l.length){
+    var cur = (typeof loadRank === "function" ? loadRank() : []).slice(), seen = {}, i;
+    var sig = function(r){ return String(r.nick || "") + "|" + Math.round(r.assets || 0) + "|" + String(r.mode || "") + "|" + String(r.date || "") + "|" + (r.pro ? 1 : 0) + "|" + (r.quiz == null ? "" : r.quiz); };
+    for(i=0;i<cur.length;i++) seen[sig(cur[i])] = 1;
+    for(i=0;i<o.l.length && i<30;i++){
+      var a = o.l[i];
+      if(!a || a.length < 6) continue;
+      var nk = String(a[0] || "").replace(/[<>]/g, "").slice(0, 12).trim() || "Anonymous Trader";
+      var as = Math.round(Number(a[1]));
+      if(!isFinite(as) || as <= 0) continue;
+      var md = (Number(a[2]) === 5 ? 5 : 10);
+      var qz = (a[3] == null || !isFinite(Number(a[3])) ? null : Math.max(0, Math.min(6, Math.round(Number(a[3])))));
+      var dt = String(a[4] || "").replace(/[^0-9-]/g, "").slice(0, 10);
+      var pr = !!a[5];
+      var rec = {nick:nk, assets:as, base:as, bonusPct:0, quiz:qz,
+                 ret:Math.round((as / START_CASH - 1) * 1000) / 10,
+                 tier:(function(){ var t = tierOf(as); return t.emoji + " " + t.name; })(),
+                 mode:md, pro:pr, date:dt};
+      if(!seen[sig(rec)]){ cur.push(rec); seen[sig(rec)] = 1; added++; }
+    }
+    cur.sort(function(a, b){ return b.assets - a.assets; });
+    cur = cur.slice(0, 30);
+    try{ localStorage.setItem("cc_rank_en_v2", JSON.stringify(cur)); }catch(e){}
+  }
+  if(o.n && typeof o.n === "string"){
+    var imNick = o.n.replace(/[<>]/g, "").slice(0, 12).trim();
+    if(imNick){
+      var curNick = "";
+      try{ curNick = localStorage.getItem("cc_nick_en") || ""; }catch(e){}
+      if(!curNick){
+        try{ localStorage.setItem("cc_nick_en", imNick); }catch(e){}
+        var nin = document.getElementById("nick");
+        if(nin && !nin.value) nin.value = imNick;
+      }
+    }
+  }
+  return {ok:true, cash:v.cash, owned:Object.keys(v.owned).length, imported:n, ranks:added};
 }
 
 function cumPctOf(g, id){
@@ -4401,8 +4453,9 @@ function boot(){
     var code = vaultExport();
     if(!code){ toast("Could not create a backup code"); return; }
     var note = $("bkNote");
+    var nr = saveRankCompact().length;
     var done = function(){
-      note.textContent = "Backup code copied. Keep it in a note or an email to yourself.";
+      note.textContent = "Backup code copied (vault, assets, best run" + (nr ? ", " + nr + " single-run record(s)" : "") + "). Keep it in a note or an email to yourself.";
       note.className = "bk-note ok";
       toast("💾 Backup code copied");
     };
@@ -4421,7 +4474,7 @@ function boot(){
     if(!code){ note.textContent = "Paste a backup code first."; note.className = "bk-note err"; return; }
     var r = vaultImport(code);
     if(!r.ok){ note.textContent = r.why; note.className = "bk-note err"; SFX.fail(); return; }
-    note.textContent = "Loaded · vault " + won(r.cash) + " · assets " + r.owned + " assets";
+    note.textContent = "Loaded · vault " + won(r.cash) + " · assets " + r.owned + " assets" + (r.ranks ? " · " + r.ranks + " run record(s) added" : "");
     note.className = "bk-note ok";
     SFX.win(); confetti(70);
     $("backupCode").value = "";

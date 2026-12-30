@@ -1022,7 +1022,7 @@ h1 em{font-style:normal;color:var(--blue)}
     <div class="sheet-head"><b>🛍️ 플렉스 상점</b><button class="x" data-close="shop">✕</button></div>
     <div class="sheet-body">
       <div class="bkp">
-        <div class="bk-h">💾 내 재산 백업 <span>캐시 삭제·기기 변경 대비</span></div>
+        <div class="bk-h">💾 내 기록 백업 <span>캐시 삭제·기기 변경 대비</span></div>
         <div class="bk-row">
           <button id="btn-backup">💾 백업 코드 복사</button>
           <button id="btn-restore">📥 코드 불러오기</button>
@@ -1031,7 +1031,7 @@ h1 em{font-style:normal;color:var(--blue)}
           <input id="backupCode" type="text" inputmode="text" autocomplete="off" placeholder="CA4-... 백업 코드를 붙여넣기">
           <button id="btn-restore-go">불러오기</button>
         </div>
-        <div class="bk-note" id="bkNote">금고·컬렉션·최고기록이 이 코드 하나에 담깁니다. 메모장에 저장해 두세요.</div>
+        <div class="bk-note" id="bkNote">금고·컬렉션·최고기록에 단판 랭킹 기록과 닉네임까지 이 코드 하나에 담깁니다. 메모장에 저장해 두세요.</div>
       </div>
       <div id="shopBody"></div>
     </div>
@@ -2606,10 +2606,24 @@ function b64ToUtf8(str){
   }
   try{ return bytesUtf8(bytes); }catch(e){ return ""; }
 }
+/* 단판 랭킹 기록을 백업용으로 압축: [닉네임, 점수, 연수(5|10), 추리(0~6|null), 날짜, 프로(0|1)] */
+function saveRankCompact(){
+  var out = [], list = (typeof loadRank === "function" ? loadRank() : []);
+  for(var i=0;i<list.length && i<30;i++){
+    var x = list[i];
+    if(!x || !isFinite(x.assets)) continue;
+    out.push([String(x.nick || "").slice(0,12), Math.round(x.assets), (Number(x.mode) === 5 ? 5 : 10),
+              (x.quiz == null || !isFinite(x.quiz) ? null : x.quiz), String(x.date || "").slice(0,10),
+              x.pro ? 1 : 0]);
+  }
+  return out;
+}
 function vaultExport(){
-  var v = vaultLoad();
+  var v = vaultLoad(), nick = "";
+  try{ if(typeof localStorage !== "undefined" && localStorage) nick = localStorage.getItem("cc_nick") || ""; }catch(e){}
   var payload = utf8ToB64(JSON.stringify({
-    c: v.cash || 0, o: v.owned || {}, r: v.runs || 0, b: v.best || 0, w: v.wins || 0, g: v.bestGrade || ""
+    c: v.cash || 0, o: v.owned || {}, r: v.runs || 0, b: v.best || 0, w: v.wins || 0, g: v.bestGrade || "",
+    n: String(nick).slice(0,12), l: saveRankCompact()
   }));
   if(!payload) return "";
   return "CA4-" + payload + "-" + vaultChecksum(payload);
@@ -2635,7 +2649,45 @@ function vaultImport(code){
   v.wins = Math.max(v.wins || 0, isFinite(o.w) ? o.w : 0);
   if(o.g && !v.bestGrade) v.bestGrade = String(o.g).slice(0, 40);
   vaultSave(v);
-  return {ok:true, cash:v.cash, owned:Object.keys(v.owned).length, imported:n};
+  /* 단판 랭킹 기록 병합(가져온 기록 + 현재 기록, 중복 제거, 상위 30개 유지) · 닉네임 복원 */
+  var added = 0;
+  if(o.l && Object.prototype.toString.call(o.l) === "[object Array]" && o.l.length){
+    var cur = (typeof loadRank === "function" ? loadRank() : []).slice(), seen = {}, i;
+    var sig = function(r){ return String(r.nick || "") + "|" + Math.round(r.assets || 0) + "|" + String(r.mode || "") + "|" + String(r.date || "") + "|" + (r.pro ? 1 : 0) + "|" + (r.quiz == null ? "" : r.quiz); };
+    for(i=0;i<cur.length;i++) seen[sig(cur[i])] = 1;
+    for(i=0;i<o.l.length && i<30;i++){
+      var a = o.l[i];
+      if(!a || a.length < 6) continue;
+      var nk = String(a[0] || "").replace(/[<>]/g, "").slice(0, 12).trim() || "익명의투자자";
+      var as = Math.round(Number(a[1]));
+      if(!isFinite(as) || as <= 0) continue;
+      var md = (Number(a[2]) === 5 ? 5 : 10);
+      var qz = (a[3] == null || !isFinite(Number(a[3])) ? null : Math.max(0, Math.min(6, Math.round(Number(a[3])))));
+      var dt = String(a[4] || "").replace(/[^0-9-]/g, "").slice(0, 10);
+      var pr = !!a[5];
+      var rec = {nick:nk, assets:as, base:as, bonusPct:0, quiz:qz,
+                 ret:Math.round((as / START_CASH - 1) * 1000) / 10,
+                 tier:(function(){ var t = tierOf(as); return t.emoji + " " + t.name; })(),
+                 mode:md, pro:pr, date:dt};
+      if(!seen[sig(rec)]){ cur.push(rec); seen[sig(rec)] = 1; added++; }
+    }
+    cur.sort(function(a, b){ return b.assets - a.assets; });
+    cur = cur.slice(0, 30);
+    try{ localStorage.setItem("cc_rank_v2", JSON.stringify(cur)); }catch(e){}
+  }
+  if(o.n && typeof o.n === "string"){
+    var imNick = o.n.replace(/[<>]/g, "").slice(0, 12).trim();
+    if(imNick){
+      var curNick = "";
+      try{ curNick = localStorage.getItem("cc_nick") || ""; }catch(e){}
+      if(!curNick){
+        try{ localStorage.setItem("cc_nick", imNick); }catch(e){}
+        var nin = document.getElementById("nick");
+        if(nin && !nin.value) nin.value = imNick;
+      }
+    }
+  }
+  return {ok:true, cash:v.cash, owned:Object.keys(v.owned).length, imported:n, ranks:added};
 }
 
 function cumPctOf(g, id){
@@ -4289,8 +4341,9 @@ function boot(){
     var code = vaultExport();
     if(!code){ toast("백업 코드를 만들지 못했습니다"); return; }
     var note = $("bkNote");
+    var nr = saveRankCompact().length;
     var done = function(){
-      note.textContent = "백업 코드를 복사했습니다. 메모장·메일에 저장해 두세요.";
+      note.textContent = "백업 코드를 복사했습니다(금고·자산·최고기록" + (nr ? "·단판 기록 " + nr + "건" : "") + "). 메모장·메일에 저장해 두세요.";
       note.className = "bk-note ok";
       toast("💾 백업 코드를 복사했습니다");
     };
@@ -4309,7 +4362,7 @@ function boot(){
     if(!code){ note.textContent = "백업 코드를 붙여넣어 주세요."; note.className = "bk-note err"; return; }
     var r = vaultImport(code);
     if(!r.ok){ note.textContent = r.why; note.className = "bk-note err"; SFX.fail(); return; }
-    note.textContent = "불러오기 완료 · 금고 " + won(r.cash) + " · 자산 " + r.owned + "종";
+    note.textContent = "불러오기 완료 · 금고 " + won(r.cash) + " · 자산 " + r.owned + "종" + (r.ranks ? " · 단판 기록 " + r.ranks + "건 추가" : "");
     note.className = "bk-note ok";
     SFX.win(); confetti(70);
     $("backupCode").value = "";
