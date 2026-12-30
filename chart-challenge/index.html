@@ -269,6 +269,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .tiername{font-size:15px;font-weight:900;margin-top:6px;color:var(--neon)}
 .final{font-size:33px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .finalret{font-size:14px;font-weight:800}
+.quip{font-size:13.5px;font-weight:700;color:#4e5968;line-height:1.5;margin:8px auto 0;max-width:460px;letter-spacing:-.01em;word-break:keep-all}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .stat{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .stat span{display:block;font-size:11px;color:var(--dim);font-weight:700;margin-bottom:2px}
@@ -643,6 +644,13 @@ h1 em{font-style:normal;color:var(--blue)}
 .rc-nav a:hover{color:#111;text-decoration:underline}
 @media(max-width:720px){.rc-top-in{padding:0 16px;min-height:40px;gap:8px}.rc-brand span{display:none}.rc-nav{gap:12px;font-size:12.5px}}
 @media(max-width:400px){.rc-nav{gap:10px;font-size:12px}}
+
+/* ---------- 2026-12-30: result-screen actions (1200×630 result card) ---------- */
+.res-actions{display:grid;gap:8px;margin:12px 0 2px}
+.ra-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:12px;
+  font-weight:900;font-size:15px;text-decoration:none;line-height:1.25;padding:6px 10px;text-align:center}
+.ra-card{background:#2563eb;color:#fff}
+.ra-card:active{background:#1d4ed8}
 </style>
 </head>
 <body>
@@ -798,6 +806,7 @@ h1 em{font-style:normal;color:var(--blue)}
       <div class="final" id="res-asset">₩1,000,000</div>
       <div class="finalret" id="res-ret">0.0%</div>
       <div class="note" id="res-base" style="margin-top:4px"></div>
+      <div class="quip" id="res-quip"></div>
     </div>
 
     <button class="revbtn hide" id="btn-revenge"></button>
@@ -810,6 +819,9 @@ h1 em{font-style:normal;color:var(--blue)}
     <div class="mini" style="margin-top:8px">
       <button class="ghost" id="btn-png">🖼️ 이미지 저장 (PNG)</button>
       <button class="ghost" id="btn-share">📋 텍스트 복사</button>
+    </div>
+    <div class="res-actions">
+      <button class="ra-btn ra-card" id="btn-rescard" type="button">🖼️ 결과 카드 저장 (1200×630)</button>
     </div>
 
     <div class="hb" id="res-holdings"></div>
@@ -3626,6 +3638,15 @@ function quizSkip(){ skipQuiz(S); showResult(); }
 /* =======================================================================
    결과
    ======================================================================= */
+/* 2026-12-30: 결과 화면·결과 카드용 데드팬 한 줄 — 등급 경계(-20 / 0 / +10 / +100%) 그대로 사용 */
+function resultQuip(ret){
+  if(!isFinite(ret)) ret = 0;
+  if(ret < -20) return "축하합니다. 돈을 인생 경험치로 바꾸셨네요.";
+  if(ret < 0)   return "그래도 진짜 월세로 안 한 게 다행입니다.";
+  if(ret < 10)  return "예금 이자랑 아주 치열하게 비겼습니다.";
+  if(ret < 100) return "괜찮네요. 수수료는 잠깐 잊어 두세요.";
+  return "담당 자산관리사한테는 보여 주지 마세요.";
+}
 function showResult(){
   var total = S.final.total, base = S.final.base, ret = S.final.ret;
   try{ if(typeof gtag === "function") gtag("event","game_complete",{game:"chart_arcade", lang:"ko", years:S.years.length, pro:!!S.pro, final_asset:Math.round(total), return_pct:Math.round(S.final.ret*10)/10, trades:S.trades}); }catch(e){}
@@ -3641,6 +3662,7 @@ function showResult(){
   $("res-ret").textContent = pct(ret);
   $("res-ret").style.color = ret >= 0 ? "#0b8f5e" : "#d92d20";
   $("res-base").textContent = (S.quiz.bonusPct > 0) ? ("정체 추리 보너스 적용 전 " + won(base)) : "";
+  $("res-quip").textContent = resultQuip(ret);
   $("res-trades").textContent = S.trades + "회";
   var nt = nextTier(total);
   $("res-nexttier").textContent = nt ? ("다음 등급 " + nt.emoji + " " + nt.name + "까지 " + won(Math.max(0, nt.min - total)) + " 남았습니다") : "최고 등급 달성! 🎉";
@@ -3905,6 +3927,99 @@ function drawShareCard(){
   c.fillStyle = "#8b95a1"; c.font = cf(700, 26);
   c.fillText("rulecalc.io/chart-challenge/  ·  100% 무료 · 기록은 이 기기에만", W/2, 1300);
 }
+/* 2026-12-30: 1200×630 결과 카드 (PNG) + 공유 한 줄 — EN Save Result Card와 같은 규격 */
+function resultShareLine630(){
+  if(!S) return "";
+  return "차트 아케이드: ₩1,000,000 → " + won(S.final.total) + " (" + pct(S.final.ret) + ") · 기록 깨보세요 → https://rulecalc.io/chart-challenge/";
+}
+function resultCardHoldings630(){
+  var lsnap = (S.log && S.log.length) ? S.log[S.log.length-1] : null, out = [], i;
+  if(lsnap && lsnap.rows){
+    for(i=0;i<lsnap.rows.length;i++) if(lsnap.rows[i].shares > 0) out.push(lsnap.rows[i].label + " " + lsnap.rows[i].shares + "주");
+  }
+  return out.length ? out.join(" · ") : "마지막 해엔 전량 현금";
+}
+function drawResultCard630(){
+  var W = 1200, H = 630;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var c = cv.getContext("2d");
+  var total = S.final.total, ret = S.final.ret, gd = gradeOf(ret), mult = total / START_CASH;
+  var fin = standings(S), rk = rankOf(fin), topPct = topPctOf(mult);
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#2563eb"; c.fillRect(0, 0, W, 12);
+  c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.fillStyle = "#2563eb"; c.font = cf(800, 26); c.fillText("CHART ARCADE", 64, 64);
+  var hw = c.measureText("CHART ARCADE").width;
+  c.fillStyle = "#8b95a1"; c.font = cf(700, 20);
+  c.fillText(S.years[0] + "–" + S.years[S.years.length-1] + " · " + S.years.length + "년 · 실제 역사 주가", 64 + hw + 26, 64);
+  c.textAlign = "center";
+  c.font = cf(400, 94); c.fillStyle = "#111827"; c.fillText(gd.emoji, 990, 176);
+  c.font = cf(900, 36); c.fillStyle = "#191f28"; c.fillText(gd.name, 990, 232);
+  c.font = cf(800, 23); c.fillStyle = "#1d4ed8";
+  c.fillText("상위 " + topPct + "% · AI 라이벌 " + rk + "위/" + fin.length, 990, 270);
+  c.textAlign = "left";
+  c.fillStyle = "#191f28"; c.font = cf(900, 54);
+  c.fillText("₩1,000,000이 이렇게 됐습니다", 64, 168);
+  c.fillStyle = ret >= 0 ? "#0b8f5e" : "#d92d20";
+  c.font = cf(900, 52); var pw = c.measureText(pct(ret)).width;
+  var bs = 114, big = won(total);
+  c.font = cf(900, bs);
+  while(bs > 60 && c.measureText(big).width + 22 + pw > 720){ bs -= 4; c.font = cf(900, bs); }
+  var bigW = c.measureText(big).width;
+  c.fillText(big, 64, 288);
+  c.fillStyle = "#191f28"; c.font = cf(900, 52);
+  c.fillText(pct(ret), 64 + bigW + 22, 286);
+  c.fillStyle = "#4e5968"; c.font = cf(700, 25);
+  c.fillText("등급 " + gd.name + " · 정체 추리 " + S.quiz.score + "/6 · 거래 " + S.trades + "회 · " + (S.nick || "익명"), 64, 356);
+  c.fillStyle = "#4e5968"; c.font = cf(700, 23);
+  var holdEnd = wrapText(c, "마지막 해 보유: " + resultCardHoldings630(), 64, 398, 1070, 32, 2);
+  /* 데드팬 한 줄: 한 줄 유지(넘치면 자동 축소), 구분선 위 */
+  var quip = resultQuip(ret), qy = holdEnd > 430 ? 506 : 490, qs = 34;
+  c.font = cf(800, qs);
+  while(qs > 20 && c.measureText(quip).width > 1072){ qs--; c.font = cf(800, qs); }
+  c.fillStyle = "#191f28";
+  c.fillText(quip, 64, qy);
+  c.fillStyle = "#e5e8eb"; c.fillRect(64, 548, 1072, 1.5);
+  c.textAlign = "left"; c.fillStyle = "#191f28"; c.font = cf(800, 26);
+  c.fillText("rulecalc.io/chart-challenge/", 64, 592);
+  c.textAlign = "right"; c.fillStyle = "#8b95a1"; c.font = cf(700, 20);
+  c.fillText("100% 무료 · 로그인 없음 · 기록은 이 기기에만", 1136, 592);
+  return cv;
+}
+function saveResultCard(){
+  if(!S) return;
+  var cv;
+  try{ cv = drawResultCard630(); }catch(e){ toast("결과 카드를 만들지 못했습니다"); return; }
+  var line = resultShareLine630();
+  var copied = function(){ toast("결과 카드 저장 · 공유 문구 복사됨"); };
+  var copyLine = function(){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(line).then(copied, function(){ fallbackCopy(line); copied(); });
+      }else{ fallbackCopy(line); copied(); }
+    }catch(e){ fallbackCopy(line); copied(); }
+  };
+  try{
+    if(cv.toBlob){
+      cv.toBlob(function(b){
+        if(!b){ toast("이미지를 만들지 못했습니다"); return; }
+        var a = document.createElement("a");
+        a.download = "chart-arcade-result-card.png";
+        a.href = URL.createObjectURL(b);
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 2000);
+        copyLine();
+      }, "image/png");
+    }else{
+      var a2 = document.createElement("a");
+      a2.download = "chart-arcade-result-card.png";
+      a2.href = cv.toDataURL("image/png");
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      copyLine();
+    }
+  }catch(e){ toast("저장이 막혔습니다 — 카드를 길게 눌러 저장하세요"); }
+}
+
 function saveCard(){
   var cv = $("shareCanvas");
   if(!cv) return;
@@ -4372,6 +4487,7 @@ function boot(){
   $("btn-lev").addEventListener("click", function(){ applyItem("lev"); });
   $("btn-sh").addEventListener("click", function(){ applyItem("shield"); });
   $("btn-png").addEventListener("click", function(){ SFX.tap(); saveCard(); });
+  $("btn-rescard").addEventListener("click", function(){ SFX.tap(); saveResultCard(); });
   $("btn-revenge").addEventListener("click", function(){ SFX.tap(); startGame(S.nick, S.mode, S.pro); });
   $("btn-revenge2").addEventListener("click", function(){ SFX.tap(); if(S) startGame(S.nick, S.mode, S.pro); });
   renderHome();

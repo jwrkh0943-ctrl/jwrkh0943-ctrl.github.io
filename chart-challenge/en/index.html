@@ -275,6 +275,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .tiername{font-size:15px;font-weight:900;margin-top:6px;color:var(--neon)}
 .final{font-size:33px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .finalret{font-size:14px;font-weight:800}
+.quip{font-size:13.5px;font-weight:700;color:#4e5968;line-height:1.5;margin:8px auto 0;max-width:460px;letter-spacing:-.01em;word-break:keep-all}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .stat{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .stat span{display:block;font-size:11px;color:var(--dim);font-weight:700;margin-bottom:2px}
@@ -821,6 +822,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
       <div class="final" id="res-asset">$10,000</div>
       <div class="finalret" id="res-ret">0.0%</div>
       <div class="note" id="res-base" style="margin-top:4px"></div>
+      <div class="quip" id="res-quip"></div>
     </div>
 
     <button class="revbtn hide" id="btn-revenge"></button>
@@ -3656,6 +3658,15 @@ function quizSkip(){ skipQuiz(S); showResult(); }
 /* =======================================================================
    Result
    ======================================================================= */
+/* 2026-12-30: deadpan one-line result quip — brackets sit on the game's own grade cut-offs (-20 / 0 / +10 / +100%) */
+function resultQuip(ret){
+  if(!isFinite(ret)) ret = 0;
+  if(ret < -20) return "Congrats. You turned money into character development.";
+  if(ret < 0)   return "Still outperformed doing it with real rent money.";
+  if(ret < 10)  return "You basically defeated a savings account. Barely.";
+  if(ret < 100) return "Solid. Please ignore the fees in your head.";
+  return "Don't show this to your financial advisor.";
+}
 function showResult(){
   var total = S.final.total, base = S.final.base, ret = S.final.ret;
   try{ if(typeof gtag === "function") gtag("event","game_complete",{game:"chart_arcade", lang:"en", years:S.years.length, pro:!!S.pro, final_asset:Math.round(total), return_pct:Math.round(S.final.ret*10)/10, trades:S.trades}); }catch(e){}
@@ -3671,6 +3682,7 @@ function showResult(){
   $("res-ret").textContent = pct(ret);
   $("res-ret").style.color = ret >= 0 ? "#0b8f5e" : "#d92d20";
   $("res-base").textContent = (S.quiz.bonusPct > 0) ? ("Before quiz bonus: " + won(base)) : "";
+  $("res-quip").textContent = resultQuip(ret);
   $("res-trades").textContent = S.trades;
   var nt = nextTier(total);
   $("res-nexttier").textContent = nt ? ("Next grade: " + nt.emoji + " " + nt.name + ", " + won(Math.max(0, nt.min - total)) + " to go") : "Top grade reached! 🎉";
@@ -3975,7 +3987,13 @@ function drawResultCard630(){
   c.fillStyle = "#4e5968"; c.font = cf(700, 25);
   c.fillText("Grade " + gd.name + " · quiz " + S.quiz.score + "/6 · " + S.trades + " trades · " + (S.nick || "Anonymous"), 64, 356);
   c.fillStyle = "#4e5968"; c.font = cf(700, 23);
-  wrapText(c, "Final holdings: " + resultCardHoldings(), 64, 398, 1070, 32, 2);
+  var holdEnd = wrapText(c, "Final holdings: " + resultCardHoldings(), 64, 398, 1070, 32, 2);
+  /* deadpan one-liner: stays on one line (shrinks to fit) above the divider */
+  var quip = resultQuip(ret), qy = holdEnd > 430 ? 506 : 490, qs = 34;
+  c.font = cf(800, qs);
+  while(qs > 20 && c.measureText(quip).width > 1072){ qs--; c.font = cf(800, qs); }
+  c.fillStyle = "#191f28";
+  c.fillText(quip, 64, qy);
   c.fillStyle = "#e5e8eb"; c.fillRect(64, 548, 1072, 1.5);
   c.textAlign = "left"; c.fillStyle = "#191f28"; c.font = cf(800, 26);
   c.fillText("rulecalc.io/chart-challenge/en/", 64, 592);
