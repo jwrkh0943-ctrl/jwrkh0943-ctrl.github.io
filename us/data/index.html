@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026–2027 US Tax Parameters — Free JSON Dataset</title>
+<meta name="description" content="Free JSON dataset of 2027 and 2026 US federal and 10-state tax parameters: brackets, standard deductions, FICA, 401(k) and IRA limits, with source links.">
+<link rel="canonical" href="https://rulecalc.io/us/data/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/us/data/">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/us/data/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rulecalc.io · US Tax &amp; Retirement">
+<meta property="og:title" content="2026–2027 US Tax Parameters — Free JSON Dataset">
+<meta property="og:description" content="Free JSON dataset of 2027 and 2026 US federal and 10-state tax parameters: brackets, standard deductions, FICA, 401(k) and IRA limits, with source links.">
+<meta property="og:url" content="https://rulecalc.io/us/data/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rulecalc.io/assets/us/og-us-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rulecalc.io — 2027 US take-home pay by state">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/us/us.css?v=2026-12-29">
+<script defer src="/assets/us/zip-us.js?v=2026-12-29"></script>
+<script defer src="/assets/us/us-data.js?v=2026-12-29"></script>
+<script defer src="/assets/us/us.js?v=2026-12-29"></script>
+<script async src="/ga4.js"></script>
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "Dataset", "name": "rulecalc.io — 2026–2027 US federal and state take-home / payroll tax parameters", "description": "Machine-readable 2027 and 2026 US federal and 10-state tax parameters used by the rulecalc.io take-home pay calculators: income tax brackets, standard deductions, FICA, Social Security wage base, 401(k)/IRA limits, 10 state income tax schedules, state payroll programs and official source links.", "url": "https://rulecalc.io/us/data/", "identifier": "rulecalc-us-tax-params-2026-2027", "version": "2026-12", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en-US", "isAccessibleForFree": true, "license": "https://rulecalc.io/terms.html", "creator": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}, "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"}, "temporalCoverage": "2026/2027", "spatialCoverage": ["United States", "California", "Texas", "Florida", "New York", "Washington", "Illinois", "Pennsylvania", "Ohio", "Georgia", "North Carolina"], "keywords": ["US tax brackets 2027", "take-home pay 2027", "federal income tax", "FICA", "Social Security wage base", "401(k) limit 2027", "state income tax", "payroll tax parameters"], "variableMeasured": ["Federal income tax bracket threshold", "Standard deduction", "Social Security wage base", "FICA rate", "401(k) deferral limit", "State income tax bracket", "State disability insurance rate"], "measurementTechnique": "Each value is the constant the rulecalc.io US take-home pay calculator engine loads; checked against the IRS and state authority named in the sources.", "isBasedOn": "https://rulecalc.io/us/methodology/", "distribution": [{"@type": "DataDownload", "name": "JSON", "encodingFormat": "application/json", "contentUrl": "https://rulecalc.io/us/data/2027-us-tax-params.json", "contentSize": "42959"}], "citation": "Tools Lab (rulecalc.io), 2026–2027 US Federal and State Take-Home Tax Parameters, https://rulecalc.io/us/data/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Tax Hub", "item": "https://rulecalc.io/"}, {"@type": "ListItem", "position": 2, "name": "US tax parameters (JSON)"}]}]
+</script>
+</head>
+<style>
+.us-data pre{font:12.5px/1.55 var(--font-mono);background:var(--paper-2);border:1px solid var(--rule-2);border-radius:var(--radius);padding:12px 14px;margin:8px 0 0;overflow-x:auto;max-width:100%}
+.us-data code{font:12.5px/1.4 var(--font-mono);background:var(--paper-2);border:1px solid var(--rule-soft);border-radius:var(--radius);padding:1px 4px;overflow-wrap:anywhere}
+.us-data table.t code{overflow-wrap:normal;word-break:normal}
+.us-data pre code{background:none;border:0;padding:0;font:inherit}
+.us-data .data-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.us-data .data-actions .btn{height:auto;min-height:40px;padding:8px 14px;line-height:1.3;text-align:center}
+.us-data .data-code-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 0}
+.us-data .data-code-head h3{margin:0}
+.us-data .data-links{list-style:none;margin:0;padding:0;font-size:14px}
+.us-data .data-links li{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+.us-data .data-links .small{display:block}
+@media (max-width:720px){.us-data .data-actions .btn{flex:1 1 100%}.us-data table.t th,.us-data table.t td{padding:7px 6px}.us-data table.t td.num,.us-data table.t th.num{white-space:normal}}
+</style>
+<body class="us-data" data-page="plain" style="--state-accent:#111111">
+<a class="skip" href="#download">Skip to the download</a>
+<div class="active-state-bar" role="region" aria-label="Pick a state"><div class="asb-inner">
+<span class="asb-dot" aria-hidden="true"></span>
+<span class="asb-text">SELECT YOUR STATE<span class="asb-extra"> <span class="asb-sep">·</span> 10 state calculators</span></span>
+<button class="asb-btn" type="button" data-open-sheet aria-haspopup="dialog" aria-controls="asb-sheet">Switch state ▾</button>
+</div></div>
+<div class="asb-sheet" id="asb-sheet" role="dialog" aria-modal="true" aria-labelledby="asb-sheet-title">
+<div class="asb-backdrop" data-close-sheet></div>
+<div class="asb-panel">
+<h2 id="asb-sheet-title">Switch state</h2>
+<p class="small">Your numbers are kept — gross pay, filing status, ZIP and 401(k) carry over.</p>
+<ul class="asb-list"><li><a href="/us/states/california/take-home-pay/" data-switch data-href="/us/states/california/take-home-pay/"><span class="sw" style="background:#B98A1E"></span>California (CA) <span class="small">· 1%–12.3% + 1% over $1M</span></a></li><li><a href="/us/states/texas/take-home-pay/" data-switch data-href="/us/states/texas/take-home-pay/"><span class="sw" style="background:#BF5700"></span>Texas (TX) <span class="small">· No State Income Tax</span></a></li><li><a href="/us/states/florida/take-home-pay/" data-switch data-href="/us/states/florida/take-home-pay/"><span class="sw" style="background:#D9604C"></span>Florida (FL) <span class="small">· No State Income Tax</span></a></li><li><a href="/us/states/new-york/take-home-pay/" data-switch data-href="/us/states/new-york/take-home-pay/"><span class="sw" style="background:#1F3A5F"></span>New York (NY) <span class="small">· 3.8%–10.9%</span></a></li><li><a href="/us/states/washington/take-home-pay/" data-switch data-href="/us/states/washington/take-home-pay/"><span class="sw" style="background:#2F5D50"></span>Washington (WA) <span class="small">· No tax on wages</span></a></li><li><a href="/us/states/illinois/take-home-pay/" data-switch data-href="/us/states/illinois/take-home-pay/"><span class="sw" style="background:#566B3D"></span>Illinois (IL) <span class="small">· 4.95% flat</span></a></li><li><a href="/us/states/pennsylvania/take-home-pay/" data-switch data-href="/us/states/pennsylvania/take-home-pay/"><span class="sw" style="background:#1E4D6B"></span>Pennsylvania (PA) <span class="small">· 3.07% flat</span></a></li><li><a href="/us/states/ohio/take-home-pay/" data-switch data-href="/us/states/ohio/take-home-pay/"><span class="sw" style="background:#7A3E2A"></span>Ohio (OH) <span class="small">· 0% to $26,050 · 2.75%</span></a></li><li><a href="/us/states/georgia/take-home-pay/" data-switch data-href="/us/states/georgia/take-home-pay/"><span class="sw" style="background:#D98E73"></span>Georgia (GA) <span class="small">· 4.99% flat</span></a></li><li><a href="/us/states/north-carolina/take-home-pay/" data-switch data-href="/us/states/north-carolina/take-home-pay/"><span class="sw" style="background:#3F6F8F"></span>North Carolina (NC) <span class="small">· 3.49% flat</span></a></li></ul>
+<div class="asb-foot"><a href="/us/states/">All 10 state hubs →</a><button class="asb-btn" type="button" data-close-sheet>Close</button></div>
+</div></div>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/">rulecalc.io <span>US Tax &amp; Retirement</span></a>
+<nav class="site-nav" aria-label="Site">
+<a href="/us/states/">States</a>
+<a href="/us/compare/">Compare</a>
+<a href="/us/tools/">Tools</a>
+<a href="/chart-challenge/en/1980s/">Chart Arcade</a>
+</nav>
+</div></header>
+<main>
+<div class="page-head"><div class="wrap">
+<p class="eyebrow">OPEN DATA · TAX YEARS 2026–2027 · LAST VERIFIED 2026-12-29</p>
+<h1>2026–2027 US tax parameters, as JSON</h1>
+<p class="sub">Every federal and 10-state number the rulecalc.io take-home pay calculators load — 2027 and 2026 income-tax brackets, standard deductions, FICA, the Social Security wage base, 401(k) and IRA limits, state payroll programs and the official source for each. One file, free, CORS-enabled, no API key.</p>
+<nav class="small" aria-label="Breadcrumb" style="margin-top:6px"><a href="/">US Tax Hub</a> / <span aria-current="page">US tax parameters (JSON)</span></nav>
+</div></div>
+<div class="wrap">
+<section class="block" id="download">
+<p class="kicker">Download</p>
+<h2>2027-us-tax-params.json</h2>
+<p class="lead">42,959 bytes of UTF-8 JSON, served from rulecalc.io with <code>Access-Control-Allow-Origin: *</code>. No sign-up, no key — open it in a browser tab, fetch it from a page or pull it from a script.</p>
+<div class="data-actions">
+<a class="btn primary" href="/us/data/2027-us-tax-params.json" download>Download JSON · 42,959 B</a>
+<a class="btn" href="/us/data/2027-us-tax-params.json">Open raw JSON</a>
+</div>
+<table class="facts">
+<tr><th>File</th><td><code>2027-us-tax-params.json</code></td></tr>
+<tr><th>Size</th><td>42,959 bytes · 42.0 KiB</td></tr>
+<tr><th>Format</th><td>JSON (UTF-8), one object — <code>application/json; charset=utf-8</code></td></tr>
+<tr><th>Tax years</th><td>2027 and 2026 (both blocks in the same file)</td></tr>
+<tr><th>Coverage</th><td>US federal + 10 states: CA, TX, FL, NY, WA, IL, PA, OH, GA, NC</td></tr>
+<tr><th>Access</th><td><code>Access-Control-Allow-Origin: *</code> · no API key · GET only</td></tr>
+<tr><th>Version</th><td>2026-12 · last verified 2026-12-29</td></tr>
+<tr><th>License</th><td><a href="/terms.html">rulecalc.io Terms</a> — free to use and cite with attribution</td></tr>
+</table>
+<div class="data-code-head"><h3>Fetch it with curl</h3><button type="button" class="btn" data-copy-target="curl-snippet">Copy curl command</button></div>
+<pre id="curl-snippet"><code>curl -s https://rulecalc.io/us/data/2027-us-tax-params.json \
+  | jq -c &#x27;.federal.&quot;2027&quot;.stdDed&#x27;
+# {&quot;single&quot;:16600,&quot;mfj&quot;:33200,&quot;hoh&quot;:24925}</code></pre>
+<div class="data-code-head"><h3>…or from JavaScript</h3><button type="button" class="btn" data-copy-target="js-snippet">Copy JavaScript</button></div>
+<pre id="js-snippet"><code>fetch(&#x27;https://rulecalc.io/us/data/2027-us-tax-params.json&#x27;)
+  .then((r) =&gt; r.json())
+  .then((d) =&gt; console.log(d.federal[&#x27;2027&#x27;].ssWageBase)); // 192300</code></pre>
+</section>
+
+<section class="block" id="inside">
+<p class="kicker">What is inside</p>
+<h2>Federal 2027 and 2026, plus 10 state schedules</h2>
+<p class="lead">These are the exact constants the calculator engine loads (<code>assets/us/us-data.js</code> is built from the same source objects). Bracket tables are annual marginal brackets — <code>[upper_bound, marginal_rate]</code> — and the last entry uses <code>1e12</code> to mean no upper bound.</p>
+<div class="table-wrap"><table class="t">
+<thead><tr><th>Key</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>federal.2027</code><br><code>federal.2026</code></td><td>Standard deduction (single / MFJ / head of household, plus the age 65+ amount), income-tax brackets, FICA rates, Social Security wage base, 401(k) / IRA / HSA limits, sources and the 2027 changes list.</td></tr>
+<tr><td><code>states.2027</code><br><code>states.2026</code></td><td>The 10 states: income-tax type, rates, brackets, standard deduction, payroll programs (CA SDI; WA Cares and WA Paid Leave), retirement treatment and sources. <code>status: "provisional"</code> marks a 2027 schedule the state had not published when last checked — the 2026 schedule is used.</td></tr>
+<tr><td><code>sources</code></td><td>Official link for each value: IRS Rev. Proc. 2026-35, IRS Notice 2026-66, the SSA 2027 Fact Sheet and each state's revenue department.</td></tr>
+<tr><td><code>verification</code></td><td>1,450+ cross-check cases against an independent reference implementation — 0 mismatches (last run 2026-12-29).</td></tr>
+<tr><td><code>related_files</code></td><td>The calculator engine data, the 2026 vs 2027 CSV and the methodology page.</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:22px">Federal parameters — 2027 vs 2026</h3>
+<div class="table-wrap"><table class="t">
+<thead><tr><th>Parameter</th><th class="num">2027</th><th class="num">2026</th></tr></thead>
+<tbody><tr><td>Standard deduction — single / MFJ / HoH</td><td class="num"><b>$16,600 / $33,200 / $24,925</b></td><td class="num">$16,100 / $32,200 / $24,150</td></tr><tr><td>Additional deduction, age 65+ — single / MFJ / HoH</td><td class="num"><b>$2,100 / $1,700 / $2,100</b></td><td class="num">$2,050 / $1,650 / $2,050</td></tr><tr><td>Social Security wage base</td><td class="num"><b>$192,300</b></td><td class="num">$184,500</td></tr><tr><td>FICA rates</td><td class="num"><b>6.2% Social Security · 1.45% Medicare</b></td><td class="num">6.2% Social Security · 1.45% Medicare</td></tr><tr><td>Additional Medicare tax</td><td class="num"><b>+0.9% over $200,000 single / $250,000 MFJ</b></td><td class="num">+0.9% over $200,000 single / $250,000 MFJ</td></tr><tr><td>401(k) employee deferral limit</td><td class="num"><b>$25,500</b></td><td class="num">$24,500</td></tr><tr><td>401(k) catch-up — age 50+ / 60–63</td><td class="num"><b>$8,500 / $11,750</b></td><td class="num">—</td></tr><tr><td>IRA limit — with age 50+ catch-up</td><td class="num"><b>$7,500 — +$1,100</b></td><td class="num">—</td></tr><tr><td>HSA — self-only / family</td><td class="num"><b>$4,500 / $9,000</b></td><td class="num">—</td></tr><tr><td>Social Security COLA — average retiree benefit</td><td class="num"><b>3.6% — $2,170/mo</b></td><td class="num">—</td></tr></tbody></table></div>
+<p class="small" style="margin-top:8px">The 2026 block carries only what the “vs. 2026 rules” comparison line needs (brackets, standard deduction, FICA, wage base, 401(k) limit); the 2027 block carries the full set of 2027 limits.</p>
+
+<h3 style="margin-top:22px">2027 federal brackets — taxable income up to (annual)</h3>
+<div class="table-wrap"><table class="t">
+<thead><tr><th class="num">Rate</th><th class="num">Single</th><th class="num">Married filing jointly</th><th class="num">Head of household</th></tr></thead>
+<tbody><tr><td class="num">10%</td><td class="num">$12,800</td><td class="num">$25,600</td><td class="num">$18,250</td></tr><tr><td class="num">12%</td><td class="num">$52,025</td><td class="num">$104,050</td><td class="num">$69,650</td></tr><tr><td class="num">22%</td><td class="num">$109,125</td><td class="num">$218,250</td><td class="num">$109,100</td></tr><tr><td class="num">24%</td><td class="num">$208,325</td><td class="num">$416,650</td><td class="num">$208,300</td></tr><tr><td class="num">32%</td><td class="num">$264,550</td><td class="num">$529,100</td><td class="num">$264,550</td></tr><tr><td class="num">35%</td><td class="num">$661,375</td><td class="num">$793,650</td><td class="num">$661,350</td></tr><tr><td class="num">37%</td><td class="num">over $661,375</td><td class="num">over $793,650</td><td class="num">over $661,350</td></tr></tbody></table></div>
+
+<h3 style="margin-top:22px">10 state schedules in the same file</h3>
+<div class="table-wrap"><table class="t">
+<thead><tr><th>State</th><th>2027 income tax</th><th>Calculator</th></tr></thead>
+<tbody><tr><td><b>California</b> (CA)</td><td>1%–12.3% + 1% over $1M <span class="tag">provisional</span></td><td class="small"><a href="/us/states/california/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Texas</b> (TX)</td><td>0%</td><td class="small"><a href="/us/states/texas/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Florida</b> (FL)</td><td>0%</td><td class="small"><a href="/us/states/florida/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>New York</b> (NY)</td><td>3.8%–10.9% <span class="tag">provisional</span></td><td class="small"><a href="/us/states/new-york/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Washington</b> (WA)</td><td>0% on wages · 7% capital gains over $290,000 <span class="tag">provisional</span></td><td class="small"><a href="/us/states/washington/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Illinois</b> (IL)</td><td>4.95%</td><td class="small"><a href="/us/states/illinois/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Pennsylvania</b> (PA)</td><td>3.07%</td><td class="small"><a href="/us/states/pennsylvania/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Ohio</b> (OH)</td><td>0% ≤ $26,050, then 2.75%</td><td class="small"><a href="/us/states/ohio/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>Georgia</b> (GA)</td><td>4.99% <span class="tag">provisional</span></td><td class="small"><a href="/us/states/georgia/take-home-pay/">Take-home calculator →</a></td></tr><tr><td><b>North Carolina</b> (NC)</td><td>3.49%</td><td class="small"><a href="/us/states/north-carolina/take-home-pay/">Take-home calculator →</a></td></tr></tbody></table></div>
+<p class="small" style="margin-top:8px">State payroll programs also included: CA SDI 1.4% (no wage cap) · WA Cares 0.58% (no wage cap) · WA Paid Leave 0.8484% up to $192,300.</p>
+</section>
+
+<section class="block" id="structure">
+<p class="kicker">Structure</p>
+<h2>How the file is organised</h2>
+<p class="lead">Abridged sample with real 2027 values — the full file repeats the same shapes for all three filing statuses and all 10 states.</p>
+<pre id="outline-snippet"><code>{
+  &quot;name&quot;: &quot;rulecalc.io — 2026–2027 US federal and state take-home / payroll tax parameters&quot;,
+  &quot;last_verified&quot;: &quot;2026-12&quot;,
+  &quot;last_verified_date&quot;: &quot;2026-12-29&quot;,
+  &quot;tax_years&quot;: [
+    2026,
+    2027
+  ],
+  &quot;federal&quot;: {
+    &quot;2027&quot;: {
+      &quot;stdDed&quot;: {
+        &quot;single&quot;: 16600,
+        &quot;mfj&quot;: 33200,
+        &quot;hoh&quot;: 24925
+      },
+      &quot;ssWageBase&quot;: 192300,
+      &quot;brackets&quot;: {
+        &quot;single&quot;: &quot;…&quot;,
+        &quot;mfj&quot;: &quot;…&quot;,
+        &quot;hoh&quot;: &quot;…&quot;
+      },
+      &quot;limits&quot;: {
+        &quot;k401_2027&quot;: 25500,
+        &quot;k401_2026&quot;: 24500,
+        &quot;catchup50&quot;: 8500,
+        &quot;catchup6063&quot;: 11750,
+        &quot;ira_2027&quot;: 7500,
+        &quot;iraCatchup&quot;: 1100,
+        &quot;hsaSelf&quot;: 4500,
+        &quot;hsaFamily&quot;: 9000
+      }
+    },
+    &quot;2026&quot;: &quot;…&quot;
+  },
+  &quot;states&quot;: {
+    &quot;2027&quot;: {
+      &quot;CA&quot;: {
+        &quot;income_tax&quot;: &quot;…&quot;,
+        &quot;payroll&quot;: &quot;…&quot;
+      },
+      &quot;TX&quot;: &quot;…&quot;,
+      &quot;… 8 more&quot;: &quot;…&quot;
+    },
+    &quot;2026&quot;: &quot;…&quot;
+  },
+  &quot;sources&quot;: &quot;…&quot;,
+  &quot;related_files&quot;: {
+    &quot;calculator_engine_data&quot;: &quot;https://rulecalc.io/data/us-states-2027.json&quot;,
+    &quot;take_home_csv_2026_vs_2027&quot;: &quot;https://rulecalc.io/rulecalc-2026-vs-2027-10-state-take-home.csv&quot;,
+    &quot;methodology_and_changelog&quot;: &quot;https://rulecalc.io/us/methodology/&quot;
+  }
+}</code></pre>
+<p class="small" style="margin-top:8px">The complete key list, descriptions and notes are at the top of the file itself (<code>notes[]</code>).</p>
+</section>
+
+<section class="block" id="sources">
+<p class="kicker">Sources</p>
+<h2>Where the numbers come from</h2>
+<ul class="source-list"><li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="noopener">IRS IR-2026-133 — 2027 inflation adjustments (Nov 5, 2026) ↗</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35 (PDF) ↗</a></li><li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" rel="noopener">IRS IR-2026-136 — 401(k) limit $25,500 for 2027 ↗</a></li><li><a href="https://www.ssa.gov/news/en/press/releases/2026-10-14.html" rel="noopener">SSA — 2027 COLA 3.6% (Oct 14, 2026) ↗</a></li></ul>
+<p class="small" style="margin-top:8px">Every state schedule carries its own revenue-department link inside <code>states.2027[code].sources</code>.</p>
+</section>
+
+<section class="block" id="related">
+<p class="kicker">Method, changes and related files</p>
+<h2>How the numbers are used and what changed</h2>
+<ul class="data-links">
+<li><a href="/us/methodology/">Methodology &amp; changelog</a> — how every take-home figure is calculated, the assumptions and exclusions, and how each release is checked.<span class="small">https://rulecalc.io/us/methodology/</span></li>
+<li><a href="/us/what-changed-2027/">What changed for 2027</a> — the federal and state moves behind the 2026 → 2027 difference.<span class="small">https://rulecalc.io/us/what-changed-2027/</span></li>
+<li><a href="/rulecalc-2026-vs-2027-10-state-take-home.csv">2026 vs 2027 take-home CSV (30 rows)</a> — $60K, $100K and $150K single, all 10 states.<span class="small">https://rulecalc.io/rulecalc-2026-vs-2027-10-state-take-home.csv</span></li>
+<li><a href="/data/us-states-2027.json">Calculator engine dataset</a> — all 2027 state rules as loaded by <code>us-data.js</code>.<span class="small">https://rulecalc.io/data/us-states-2027.json</span></li>
+<li><a href="/data/">All open data</a> — global tax and compliance rules, schemas and CSV files.<span class="small">https://rulecalc.io/data/</span></li>
+<li><a href="/us/states/">10 state take-home calculators</a> — the tools this dataset feeds.<span class="small">https://rulecalc.io/us/states/</span></li>
+</ul>
+<p class="small" style="margin-top:10px">Cite as: Tools Lab (rulecalc.io), 2026–2027 US Federal and State Take-Home Tax Parameters, https://rulecalc.io/us/data/</p>
+<p class="verified-line">Last verified: Dec 2026 · 1,450+ test cases, 0 mismatches · IRS Rev. Proc. 2026-35 · <a href="/us/methodology/">Methodology &amp; Changelog →</a></p>
+<div class="note-box"><b>Not tax advice.</b> Educational estimate only — this dataset is published for developers, journalists and researchers. Confirm every figure with the IRS and the relevant state revenue department before acting on it. See the <a href="/terms.html">Terms</a>.</div>
+</section>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a> <a href="/us/what-changed-2027/">2027 changes</a> <a href="/us/methodology/">Methodology</a> <a href="/global/">Archive</a> <a href="/llms.txt">llms.txt</a> <a href="https://serverdex.io" target="_blank" rel="noopener">Featured on Serverdex</a>
+<p class="copy">© 2026 Atelier Lab · Tools Lab · rulecalc.io · Business registration no. 583-20-02461. Educational estimate only — not tax advice. Numbers stay in your browser; ZIP is checked locally and never sent to a server.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('[data-copy-target]');
+  function note(msg){ var t = document.getElementById('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(t._rcH); t._rcH = setTimeout(function(){ t.classList.remove('show'); }, 1800); }
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-copy-target'));
+      var txt = el ? el.textContent.trim() : '';
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){ note('Copied to clipboard'); }, function(){ note('Copy blocked — select the text and copy'); });
+      } else { note('Select the text and copy'); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
